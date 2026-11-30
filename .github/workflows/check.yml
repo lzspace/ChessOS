@@ -1,0 +1,45 @@
+name: Slices 1 und 2
+on: [push, pull_request]
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.5-alpine
+        env:
+          POSTGRES_USER: chess
+          POSTGRES_PASSWORD: test-password
+          POSTGRES_DB: chess_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U chess -d chess_test" --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m venv .venv
+      - run: .venv/bin/pip install -r backend/requirements.txt
+      - run: .venv/bin/alembic -c backend/alembic.ini upgrade head
+        env:
+          DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
+      - run: .venv/bin/alembic -c backend/alembic.ini check
+        env:
+          DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
+      - run: PYTHONPATH=backend .venv/bin/python -m app.openings
+        env:
+          DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
+      - run: PYTHONPATH=backend .venv/bin/pytest backend/tests -q
+      - run: PYTHONPATH=backend .venv/bin/pytest backend/tests -q
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:e2e
+        working-directory: web

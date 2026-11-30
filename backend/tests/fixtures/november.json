@@ -1,0 +1,61 @@
+{
+  "games": [
+    {
+      "uuid": "fixture-0",
+      "url": "https://www.chess.com/game/live/1000",
+      "pgn": "[Event \"Offline acceptance fixture\"]\n[White \"referenz\"]\n[Black \"gegner\"]\n[Result \"0-1\"]\n\n1. f3 {[%clk 0:09:55]} e5 2. g4 Qh4# 0-1",
+      "white": {
+        "username": "referenz",
+        "result": "checkmated",
+        "rating": 1200
+      },
+      "black": {
+        "username": "gegner",
+        "result": "win",
+        "rating": 1250
+      },
+      "end_time": 1796036400,
+      "time_class": "rapid",
+      "time_control": "600",
+      "rules": "chess"
+    },
+    {
+      "uuid": "fixture-1",
+      "url": "https://www.chess.com/game/live/1001",
+      "pgn": "[Event \"Offline acceptance fixture\"]\n[White \"gegner\"]\n[Black \"referenz\"]\n[Result \"1/2-1/2\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 1/2-1/2",
+      "white": {
+        "username": "gegner",
+        "result": "agreed",
+        "rating": 1200
+      },
+      "black": {
+        "username": "referenz",
+        "result": "agreed",
+        "rating": 1250
+      },
+      "end_time": 1796036401,
+      "time_class": "blitz",
+      "time_control": "180+2",
+      "rules": "chess"
+    },
+    {
+      "uuid": "fixture-2",
+      "url": "https://www.chess.com/game/live/1002",
+      "pgn": "[Event \"Offline acceptance fixture\"]\n[White \"referenz\"]\n[Black \"gegner\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Ke9 1-0",
+      "white": {
+        "username": "referenz",
+        "result": "win",
+        "rating": 1200
+      },
+      "black": {
+        "username": "gegner",
+        "result": "resigned",
+        "rating": 1250
+      },
+      "end_time": 1796036402,
+      "time_class": "rapid",
+      "time_control": "600",
+      "rules": "chess"
+    }
+  ]
+}

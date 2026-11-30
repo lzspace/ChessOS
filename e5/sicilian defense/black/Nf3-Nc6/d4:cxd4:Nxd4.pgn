@@ -1,0 +1,12 @@
+[Result "*"]
+[Round "1"]
+[Date "2024.05.03"]
+[Event "?"]
+[Black "?"]
+[Site "Earth"]
+[White "?"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 e6 
+( 4... Nf6 5. Bb5 ( 5. Nc3 e5 6. Ndb5 d6 7. Nd5 Nxd5 8. exd5 Nb8 9. a4 ) 5... Qa5+ 6. Nc3 Nxe4 7. Ne2 e6 8. O-O Nxc3 9. Nxc3 ) 
+5. Bb5 Nf6 6. Nxc6 bxc6 7. Bd3 *
+

@@ -1,0 +1,137 @@
+{
+  "games": [
+    {
+      "uuid": "repertoire-0",
+      "url": "https://www.chess.com/game/live/2000",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"repertoire\"]\n[Black \"gegner\"]\n[Result \"1-0\"]\n\n1. e4 e6 2. d4 d5 3. e5 1-0",
+      "white": {
+        "username": "repertoire",
+        "result": "win",
+        "rating": 1200
+      },
+      "black": {
+        "username": "gegner",
+        "result": "resigned",
+        "rating": 1250
+      },
+      "end_time": 1793491200,
+      "time_class": "rapid",
+      "time_control": "600",
+      "rules": "chess"
+    },
+    {
+      "uuid": "repertoire-1",
+      "url": "https://www.chess.com/game/live/2001",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"gegner\"]\n[Black \"repertoire\"]\n[Result \"1/2-1/2\"]\n\n1. d4 e6 2. e4 d5 3. e5 1/2-1/2",
+      "white": {
+        "username": "gegner",
+        "result": "agreed",
+        "rating": 1200
+      },
+      "black": {
+        "username": "repertoire",
+        "result": "agreed",
+        "rating": 1250
+      },
+      "end_time": 1793663999,
+      "time_class": "blitz",
+      "time_control": "180+2",
+      "rules": "chess"
+    },
+    {
+      "uuid": "repertoire-2",
+      "url": "https://www.chess.com/game/live/2002",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"gegner\"]\n[Black \"repertoire\"]\n[Result \"0-1\"]\n\n1. e4 e6 2. d4 d5 3. e5 0-1",
+      "white": {
+        "username": "gegner",
+        "result": "resigned",
+        "rating": 1200
+      },
+      "black": {
+        "username": "repertoire",
+        "result": "win",
+        "rating": 1250
+      },
+      "end_time": 1793707200,
+      "time_class": "rapid",
+      "time_control": "600",
+      "rules": "chess"
+    },
+    {
+      "uuid": "repertoire-3",
+      "url": "https://www.chess.com/game/live/2003",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"repertoire\"]\n[Black \"gegner\"]\n[Result \"0-1\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 0-1",
+      "white": {
+        "username": "repertoire",
+        "result": "resigned",
+        "rating": 1200
+      },
+      "black": {
+        "username": "gegner",
+        "result": "win",
+        "rating": 1250
+      },
+      "end_time": 1793793600,
+      "time_class": "rapid",
+      "time_control": "600",
+      "rules": "chess"
+    },
+    {
+      "uuid": "repertoire-4",
+      "url": "https://www.chess.com/game/live/2004",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"repertoire\"]\n[Black \"gegner\"]\n[Result \"1/2-1/2\"]\n\n1. a3 a6 1/2-1/2",
+      "white": {
+        "username": "repertoire",
+        "result": "agreed",
+        "rating": 1200
+      },
+      "black": {
+        "username": "gegner",
+        "result": "agreed",
+        "rating": 1250
+      },
+      "end_time": 1796083199,
+      "time_class": "rapid",
+      "time_control": "600",
+      "rules": "chess"
+    },
+    {
+      "uuid": "repertoire-5",
+      "url": "https://www.chess.com/game/live/2005",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"gegner\"]\n[Black \"repertoire\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Ke9 1-0",
+      "white": {
+        "username": "gegner",
+        "result": "win",
+        "rating": 1200
+      },
+      "black": {
+        "username": "repertoire",
+        "result": "resigned",
+        "rating": 1250
+      },
+      "end_time": 1793880000,
+      "time_class": "blitz",
+      "time_control": "180+2",
+      "rules": "chess"
+    },
+    {
+      "uuid": "repertoire-6",
+      "url": "https://www.chess.com/game/live/2006",
+      "pgn": "[Event \"S2 offline acceptance fixture\"]\n[White \"repertoire\"]\n[Black \"gegner\"]\n[Result \"1/2-1/2\"]\n\n1. e4 e6 1/2-1/2",
+      "white": {
+        "username": "repertoire",
+        "result": "agreed",
+        "rating": 1200
+      },
+      "black": {
+        "username": "gegner",
+        "result": "agreed",
+        "rating": 1250
+      },
+      "end_time": 1793620800,
+      "time_class": "blitz",
+      "time_control": "180+2",
+      "rules": "chess"
+    }
+  ]
+}

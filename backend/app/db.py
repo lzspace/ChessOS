@@ -1,0 +1,200 @@
+"""Shared schema; personal records are always reached through an authenticated user."""
+import os
+import time
+import uuid
+from contextlib import contextmanager
+
+from sqlalchemy import (JSON, Float, ForeignKey, Index, Integer, String,
+                        Text, UniqueConstraint, create_engine, event)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+
+
+def identifier():
+    return str(uuid.uuid4())
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    username: Mapped[str] = mapped_column(String(32), unique=True)
+    password_hash: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class LoginSession(Base):
+    __tablename__ = "sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    expires_at: Mapped[float] = mapped_column(Float)
+
+
+class Profile(Base):
+    __tablename__ = "profiles"
+    __table_args__ = (UniqueConstraint("user_id", "provider", "username"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(20), default="chess.com")
+    username: Mapped[str] = mapped_column(String(25))
+    last_sync_at: Mapped[float | None] = mapped_column(Float)
+
+
+class Job(Base):
+    __tablename__ = "jobs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    profile_id: Mapped[str | None] = mapped_column(ForeignKey("profiles.id", ondelete="SET NULL"))
+    state: Mapped[str] = mapped_column(String(20), default="queued", index=True)
+    start_date: Mapped[str] = mapped_column(String(10))
+    end_date: Mapped[str] = mapped_column(String(10))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    finished_at: Mapped[float | None] = mapped_column(Float)
+    available_at: Mapped[float] = mapped_column(Float, default=0)
+    lease_until: Mapped[float] = mapped_column(Float, default=0)
+    lease_token: Mapped[str | None] = mapped_column(String(36))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    processed: Mapped[int] = mapped_column(Integer, default=0)
+    imported: Mapped[int] = mapped_column(Integer, default=0)
+    parse_errors: Mapped[int] = mapped_column(Integer, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(40))
+    message: Mapped[str | None] = mapped_column(Text)
+
+
+class ProviderLease(Base):
+    """One shared lease serializes requests even with multiple worker processes."""
+    __tablename__ = "provider_leases"
+    name: Mapped[str] = mapped_column(String(40), primary_key=True)
+    token: Mapped[str | None] = mapped_column(String(36))
+    expires_at: Mapped[float] = mapped_column(Float, default=0)
+
+
+class Archive(Base):
+    __tablename__ = "archives"
+    __table_args__ = (UniqueConstraint("profile_id", "url"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    profile_id: Mapped[str] = mapped_column(ForeignKey("profiles.id", ondelete="CASCADE"))
+    url: Mapped[str] = mapped_column(Text)
+    etag: Mapped[str | None] = mapped_column(Text)
+    last_modified: Mapped[str | None] = mapped_column(Text)
+    cache_control: Mapped[str | None] = mapped_column(Text)
+    expires_at: Mapped[float] = mapped_column(Float, default=0)
+    fetched_at: Mapped[float] = mapped_column(Float)
+    raw_hash: Mapped[str] = mapped_column(String(64))
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
+class Game(Base):
+    __tablename__ = "games"
+    __table_args__ = (
+        UniqueConstraint("user_id", "provider", "provider_game_id"),
+        Index("games_cursor", "user_id", "ended_at", "id"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    profile_id: Mapped[str] = mapped_column(ForeignKey("profiles.id", ondelete="CASCADE"))
+    provider: Mapped[str] = mapped_column(String(20), default="chess.com")
+    provider_game_id: Mapped[str] = mapped_column(String(160))
+    identity_source: Mapped[str] = mapped_column(String(20))
+    url: Mapped[str | None] = mapped_column(Text)
+    pgn: Mapped[str] = mapped_column(Text)
+    white: Mapped[str] = mapped_column(String(100))
+    black: Mapped[str] = mapped_column(String(100))
+    color: Mapped[str] = mapped_column(String(5))
+    result: Mapped[str] = mapped_column(String(10))
+    ended_at: Mapped[int] = mapped_column(Integer)
+    time_class: Mapped[str] = mapped_column(String(10))
+    time_control: Mapped[str] = mapped_column(String(50))
+    rating: Mapped[int | None] = mapped_column(Integer)
+    variant: Mapped[str] = mapped_column(String(20), default="chess")
+    parse_status: Mapped[str] = mapped_column(String(10))
+    parse_error: Mapped[str | None] = mapped_column(Text)
+    initial_fen: Mapped[str | None] = mapped_column(Text)
+    analysis_status: Mapped[str] = mapped_column(String(20), default="not_analyzed")
+
+
+class Move(Base):
+    __tablename__ = "moves"
+    __table_args__ = (UniqueConstraint("game_id", "ply"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    game_id: Mapped[str] = mapped_column(ForeignKey("games.id", ondelete="CASCADE"))
+    ply: Mapped[int] = mapped_column(Integer)
+    uci: Mapped[str] = mapped_column(String(5))
+    san: Mapped[str] = mapped_column(String(20))
+    fen_before: Mapped[str] = mapped_column(Text)
+    fen_after: Mapped[str] = mapped_column(Text)
+    clock: Mapped[float | None] = mapped_column(Float)
+
+
+class OpeningCatalog(Base):
+    __tablename__ = "opening_catalogs"
+    version: Mapped[str] = mapped_column(String(64), primary_key=True)
+    title: Mapped[str] = mapped_column(String(150))
+    source: Mapped[str] = mapped_column(Text)
+    license: Mapped[str] = mapped_column(String(30))
+    checksum: Mapped[str] = mapped_column(String(64))
+    entry_count: Mapped[int] = mapped_column(Integer)
+
+
+class Opening(Base):
+    __tablename__ = "openings"
+    __table_args__ = (UniqueConstraint("catalog_version", "slug"),)
+    id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    catalog_version: Mapped[str] = mapped_column(ForeignKey("opening_catalogs.version", ondelete="CASCADE"))
+    slug: Mapped[str] = mapped_column(String(64))
+    eco: Mapped[str] = mapped_column(String(3))
+    name: Mapped[str] = mapped_column(String(150))
+    family_id: Mapped[str] = mapped_column(String(64))
+    family_name: Mapped[str] = mapped_column(String(150))
+    pgn: Mapped[str] = mapped_column(Text)
+    position_key: Mapped[str] = mapped_column(Text)
+    depth: Mapped[int] = mapped_column(Integer)
+
+
+class GameOpening(Base):
+    __tablename__ = "game_openings"
+    game_id: Mapped[str] = mapped_column(ForeignKey("games.id", ondelete="CASCADE"), primary_key=True)
+    catalog_version: Mapped[str] = mapped_column(ForeignKey("opening_catalogs.version", ondelete="CASCADE"), primary_key=True)
+    opening_id: Mapped[str | None] = mapped_column(ForeignKey("openings.id", ondelete="CASCADE"))
+    matched_ply: Mapped[int | None] = mapped_column(Integer)
+    position_key: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20))
+
+
+class Idempotency(Base):
+    __tablename__ = "idempotency"
+    __table_args__ = (UniqueConstraint("user_id", "scope", "key"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    scope: Mapped[str] = mapped_column(String(100))
+    key: Mapped[str] = mapped_column(String(80))
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    response: Mapped[dict] = mapped_column(JSON)
+
+
+class Database:
+    def __init__(self, url=None):
+        self.engine = create_engine(
+            url or os.getenv("DATABASE_URL", "sqlite:///./chess.db"),
+            connect_args={"check_same_thread": False, "timeout": 15} if (url or os.getenv("DATABASE_URL", "sqlite:")).startswith("sqlite") else {},
+            pool_pre_ping=True,
+        )
+        if self.engine.dialect.name == "sqlite":
+            @event.listens_for(self.engine, "connect")
+            def sqlite_settings(connection, _):
+                connection.execute("PRAGMA foreign_keys=ON")
+                connection.execute("PRAGMA journal_mode=WAL")
+        self.sessions = sessionmaker(self.engine, expire_on_commit=False)
+
+    @contextmanager
+    def transaction(self):
+        with self.sessions.begin() as session:
+            yield session
+
+    def create_schema_for_tests(self):
+        Base.metadata.create_all(self.engine)
+        with self.transaction() as s:
+            if not s.get(ProviderLease, "chess.com"):
+                s.add(ProviderLease(name="chess.com"))
