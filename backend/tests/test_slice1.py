@@ -35,7 +35,7 @@ def test_import_replay_results_and_duplicate_safety(client, db, provider):
     games = client.get("/v1/games").json()["items"]
     assert len(games) == 3
     good = next(game for game in games if game["result"] == "0-1")
-    assert (good["white"], good["black"], good["color"], good["analysis_status"]) == ("referenz", "gegner", "white", "not_analyzed")
+    assert (good["white"], good["black"], good["color"], good["analysis_status"]) == ("referenz", "gegner", "white", "queued")
     detail = client.get("/v1/games/" + good["id"]).json()
     assert [move["uci"] for move in detail["moves"]] == ["f2f3", "e7e5", "g2g4", "d8h4"]
     assert chess.Board(detail["moves"][-1]["fen_after"]).is_checkmate()

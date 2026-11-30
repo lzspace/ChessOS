@@ -6,6 +6,10 @@ from contextlib import asynccontextmanager
 from app.db import Database
 from app.main import create_app
 from app.worker import work_once
+from app.analysis_worker import work_once as analyze_once
+from tests.test_slice3 import FixtureEngine
+from app.db import AnalysisRun, Game, Move
+from sqlalchemy import select
 from tests.fakes import fixture_provider
 
 db = Database(os.getenv("E2E_DATABASE_URL", "sqlite:////tmp/chess-e2e.db"))
@@ -19,6 +23,18 @@ async def lifespan(app):
     def run():
         while not stop.is_set():
             work_once(db, provider)
+            # Browser acceptance uses a deterministic fixture adapter. Stockfish
+            # strength and the real build are checked separately, never faked.
+            with db.transaction() as session:
+                queued = session.scalar(select(AnalysisRun).where(AnalysisRun.status == "queued").order_by(AnalysisRun.created_at).limit(1))
+                if queued:
+                    game = session.get(Game, queued.game_id)
+                    moves = list(session.scalars(select(Move.uci).where(Move.game_id == game.id).order_by(Move.ply)))
+                    own_color = game.color == "white"
+                else:
+                    moves, own_color = [], True
+            if queued:
+                analyze_once(db, lambda: FixtureEngine(moves, own_color))
             stop.wait(0.1)
     thread = threading.Thread(target=run, daemon=True)
     thread.start()

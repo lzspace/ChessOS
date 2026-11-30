@@ -21,7 +21,13 @@ Die ausgewählten direkten Paketversionen sind in `backend/requirements.txt` und
 | Playwright | 1.61.1 | Apache-2.0 | https://github.com/microsoft/playwright |
 | PostgreSQL-Container | 17.5-alpine | PostgreSQL License und Bestandteile des Basisimages | https://www.postgresql.org/about/licence/ |
 
-Stockfish und NNUE-Dateien werden in S1 noch nicht ausgeliefert. Die Schachfiguren sind Unicode-Zeichen der auf dem Endgerät verfügbaren Schrift; es wird kein fremdes Figurenset eingebunden. Die gespeicherten Testpartien wurden eigens für die Abnahme erstellt.
+S3 ergänzt **Stockfish 17.1**, Commit [`03e27488f3d21d8ff4dbf3065603afa21dbd0ef3`](https://github.com/official-stockfish/Stockfish/tree/03e27488f3d21d8ff4dbf3065603afa21dbd0ef3), GPL-3.0-or-later. Das Installationsskript bezieht den exakten offiziellen Quellstand und die zugehörigen NNUE-Dateien `nn-1c0000000000.nnue` und `nn-37f18f62d772.nnue` von `tests.stockfishchess.org/api/nn/`. Es prüft die im Dateinamen kodierten Hashpräfixe und protokolliert vollständige SHA-256-Werte. Der Adapter prüft vor jeder Prozessinitialisierung das Bundle gegen dieses Manifest und verwendet explizite Netzpfade.
+
+Bei der Engineauslieferung werden das exakte Quellarchiv, die Originaldateien `Copying.txt` und `AUTHORS`, die Netze und das Buildmanifest zusammen mit dem Binary mitgeliefert. Das Dockerimage enthält dieses Bundle unter `/opt/stockfish-17.1`. Die Stockfish-Projektdokumentation nennt Leela Chess Zero und dessen Trainingsdaten unter ODbL als Datenherkunft; weitere Hinweise stehen im mitgelieferten Originalquellstand. Ein unvollständiges Bundle gilt nicht als freigegebene Installation. Der Build und sein Netzdownload wurden in dieser Umgebung wegen fehlendem Netzwerkzugriff noch nicht ausgeführt.
+
+Primärquellen: [offizielle Veröffentlichung 17.1](https://stockfishchess.org/blog/2025/stockfish-17-1/), [Release](https://github.com/official-stockfish/Stockfish/releases/tag/sf_17.1), [UCI-Protokoll](https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html) und [python-chess 1.11.2 Engine-API](https://python-chess.readthedocs.io/en/stable/engine.html).
+
+Die Schachfiguren sind Unicode-Zeichen der auf dem Endgerät verfügbaren Schrift; es wird kein fremdes Figurenset eingebunden. Die gespeicherten Testpartien und UCI-Antworten wurden eigens für die Abnahme erstellt. Synthetische Enginefixtures ersetzen keine echte Stockfish-Qualitätsprüfung.
 
 ## Eröffnungskatalog (S2)
 

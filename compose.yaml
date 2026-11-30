@@ -14,11 +14,12 @@ services:
       retries: 20
   migrate:
     build: .
-    command: [sh, -c, "alembic -c backend/alembic.ini upgrade head && python -m app.openings"]
+    command: [sh, -c, "alembic -c backend/alembic.ini upgrade head && python -m app.openings && python -m app.analysis --enqueue-existing"]
     environment: &environment
       DATABASE_URL: postgresql+psycopg://chess:${POSTGRES_PASSWORD}@db:5432/chess
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       CHESSCOM_USER_AGENT: ${CHESSCOM_USER_AGENT:-PersonalChessTrainer/0.1 (local personal use)}
+      STOCKFISH_HOME: /opt/stockfish-17.1
     depends_on:
       db:
         condition: service_healthy
@@ -35,6 +36,17 @@ services:
     build: .
     command: [python, -m, app.worker]
     environment: *environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  analysis-worker:
+    build: .
+    command: [python, -m, app.analysis_worker]
+    environment: *environment
+    cpus: "1.0"
+    mem_limit: 512m
+    pids_limit: 64
     depends_on:
       migrate:
         condition: service_completed_successfully

@@ -1,4 +1,4 @@
-name: Slices 1 und 2
+name: Slices 1 bis 3
 on: [push, pull_request]
 jobs:
   acceptance:
@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       - run: python -m venv .venv
       - run: .venv/bin/pip install -r backend/requirements.txt
+      - run: python scripts/install_stockfish.py
       - run: .venv/bin/alembic -c backend/alembic.ini upgrade head
         env:
           DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
@@ -32,9 +33,12 @@ jobs:
         env:
           DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
       - run: PYTHONPATH=backend .venv/bin/pytest backend/tests -q
+        env:
+          REQUIRE_STOCKFISH_TESTS: '1'
       - run: PYTHONPATH=backend .venv/bin/pytest backend/tests -q
         env:
           TEST_DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
+          REQUIRE_STOCKFISH_TESTS: '1'
       - run: npm ci
         working-directory: web
       - run: npm run build

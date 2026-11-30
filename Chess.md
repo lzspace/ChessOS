@@ -1,6 +1,6 @@
 # Technisches Konzept: Persönlicher Schachtrainer
 
-Stand: 30. November 2026 · Status: S1 und S2 im Repository implementiert; 35 Python-Tests bestanden, Browser-/PostgreSQL-Abnahme ausstehend; S3–S9 geplant. Start und Prüfstand: [README.md](README.md).
+Stand: 30. November 2026 · Status: S1–S3 im Repository implementiert; 64 Python-Tests bestanden, ein echter Engine-Test übersprungen; Stockfish-/Benchmark-/Browser-/PostgreSQL-Abnahme ausstehend; S4–S9 geplant. Start und Prüfstand: [README.md](README.md).
 
 ## 1. Ziel und Umfang
 
@@ -117,6 +117,8 @@ Eröffnungsqualität ist vom Endergebnis getrennt. Für das MVP gilt transparent
 
 ### Fehlerbewertung
 
+Ein ergänzender Entwurf für die Bewertung jedes Zuges als „Bester Zug“, „Guter Zug“, „Brillant“, „Fehler“ usw. beschreibt Erwartungswertverluste, Sonderregeln, Analysequalität und die Einbindung in S3: [Konzept Zugbewertungen](docs/Zugbewertungen.md). Die dort vorgeschlagene Klassifikation ist noch nicht implementiert; Trainingsauswahl und Zugklasse bleiben getrennte Entscheidungen.
+
 Verglichen werden die beste geprüfte Fortsetzung und der gespielte Zug aus derselben Ausgangsstellung, mit gleicher Perspektive und vergleichbarem Budget. Kandidaten werden vertieft bestätigt. Unter- und Obergrenzen der Engineausgabe werden nicht als exakte Bewertungen behandelt.
 
 Startheuristik: bestätigter Verlust ab 100 cp = Trainingskandidat, ab 200 cp = hohe Priorität. Bereits klar verlorene Stellungen, triviale Rückzüge des Vorteils und unsichere Analysen werden niedriger gewichtet oder ausgeschlossen. Schwellen werden anhand eines kuratierten Datensatzes kalibriert. Eine Enginebewertung ist kein Beweis, warum ein Mensch einen Zug gespielt hat.
@@ -194,6 +196,8 @@ Umfang: Stockfish-Worker, zweistufige Analyse, Perspektivnormalisierung, Fehlere
 Abhängigkeiten: S1; kann fachlich unabhängig von S2 entstehen.
 
 Abnahme: Referenzstellungen für Weiß, Schwarz, Matt, Patt, Rochade, Umwandlung und Wiederholung werden korrekt behandelt; kein Vorzeichenfehler; Worker-Absturz lässt sich ohne doppelte Ergebnisse fortsetzen; nicht analysierte Züge gelten nicht als fehlerfrei; instabile Kandidaten werden nicht als gesichert ausgewiesen. CPU-Zeit auf mindestens 100 repräsentativen Partien messen.
+
+Implementierung: separater Stockfish-17.1-Worker mit gepinntem Quellstand und NNUE-Manifest, eigene Entscheidungsanalyse mit Scan/Bestätigung, versionierte Läufe und Evidenz, Checkpoints, Leases, Zugriffsprüfung, Bestätigungsheuristik und nachspielbare Varianten. Die Abdeckung zählt eigene Entscheidungen ausdrücklich. Der ergänzende Entwurf zu Zugklassen bleibt eine getrennte spätere Erweiterung. Ein Benchmarkkommando verlangt mindestens 100 importierte Partien und misst die echte Worker-Pipeline isoliert; seine Ausführung sowie die echte Stockfish-Integration stehen wegen der lokalen Umgebungsbeschränkungen noch aus. Details: [README.md](README.md).
 
 ### S4 — Einen eigenen Fehler als Aufgabe trainieren
 

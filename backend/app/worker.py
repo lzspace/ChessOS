@@ -14,6 +14,7 @@ from sqlalchemy import and_, delete, or_, select, update
 from .db import Archive, Database, Game, Job, Move, Profile, ProviderLease, identifier
 from .pgn import parse_pgn
 from .openings import assign_game
+from .analysis import enqueue, invalidate, source_hash
 from .provider import ChessCom, ProviderError
 
 LEASE_SECONDS = 60
@@ -197,6 +198,7 @@ def import_job(db, provider, job_id, token):
             with db.transaction() as s:
                 job = owned_job(s, job_id, token)
                 existing = s.scalar(select(Game).where(Game.user_id == user_id, Game.provider == "chess.com", Game.provider_game_id == data["provider_game_id"]).with_for_update())
+                previous_source = source_hash(existing) if existing else None
                 if existing is None:
                     existing = Game(user_id=user_id, profile_id=profile_id, **data,
                                     initial_fen=initial, parse_status="error" if error else "ok", parse_error=error)
@@ -213,6 +215,12 @@ def import_job(db, provider, job_id, token):
                     existing.parse_status, existing.parse_error = "error" if error else "ok", error
                     s.add_all(Move(game_id=existing.id, **move) for move in moves)
                 assign_game(s, existing, initial, moves)
+                if previous_source is not None and previous_source != source_hash(existing):
+                    invalidate(s, existing)
+                if existing.parse_status == "ok":
+                    enqueue(s, existing)
+                else:
+                    existing.analysis_status = "unavailable"
                 job.processed += 1
                 job.parse_errors += int(existing.parse_status == "error")
             if len(seen) >= 50:

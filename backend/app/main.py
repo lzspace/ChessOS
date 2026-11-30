@@ -19,7 +19,8 @@ from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException
 
-from .db import Database, Game, Idempotency, Job, LoginSession, Move, Profile, User, identifier
+from .db import AnalysisRun, Database, Game, Idempotency, Job, LoginSession, Move, Profile, User, identifier
+from .analysis import detail_json as analysis_detail, enqueue as enqueue_analysis, latest_run, run_json
 from .openings import aggregate, describe_assignments, selection_condition
 from .worker import ACTIVE
 
@@ -70,7 +71,7 @@ def game_json(game):
 
 
 def create_app(database=None):
-    app = FastAPI(title="Persönlicher Schachtrainer", version="0.2.0")
+    app = FastAPI(title="Persönlicher Schachtrainer", version="0.3.0")
     db = database or Database()
     app.state.db = db
     # Single API process in S1; a shared gateway limiter is required when scaling it.
@@ -359,8 +360,32 @@ def create_app(database=None):
         with db.transaction() as s:
             game = game_owned(s, game_id, user["id"])
             moves = s.scalars(select(Move).where(Move.game_id == game.id).order_by(Move.ply))
+            run = latest_run(s, game)
             return dict(**game_json(game), opening=describe_assignments(s, [game])[game.id], initial_fen=game.initial_fen,
+                        analysis=run_json(run, game) if run else None,
                         moves=[{key: getattr(move, key) for key in ("ply", "uci", "san", "fen_before", "fen_after", "clock")} for move in moves])
+
+    @app.post("/v1/games/{game_id}/analysis", status_code=202)
+    def request_analysis(game_id: str, request: Request, user=Depends(current_user)):
+        with db.transaction() as s:
+            game = s.scalar(select(Game).where(Game.id == game_id, Game.user_id == user["id"]).with_for_update())
+            if game is None:
+                raise ApiError(404, "not_found", "Partie nicht gefunden.")
+            def action():
+                run = enqueue_analysis(s, game, retry=True)
+                if run is None:
+                    raise ApiError(409, "analysis_unavailable", "Analysierbar sind die jüngsten 200 gültigen Standardpartien in Blitz und Rapid.")
+                return {"run_id": run.id}
+            return idempotent(s, user["id"], request, {}, action)
+
+    @app.get("/v1/analyses/{run_id}")
+    def get_analysis(run_id: str, user=Depends(current_user)):
+        with db.transaction() as s:
+            run = s.scalar(select(AnalysisRun).where(AnalysisRun.id == run_id, AnalysisRun.user_id == user["id"]))
+            if run is None:
+                raise ApiError(404, "not_found", "Analyse nicht gefunden.")
+            game = game_owned(s, run.game_id, user["id"])
+            return analysis_detail(s, run, game)
 
     @app.get("/v1/games/{game_id}/pgn", response_class=PlainTextResponse)
     def export_pgn(game_id: str, user=Depends(current_user)):

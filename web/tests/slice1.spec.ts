@@ -11,9 +11,9 @@ test('Konto → Profilimport → Partie → Nachspielen → erneuter Import → 
   await page.getByLabel('Import bis').fill('2026-11-30');
   await page.getByLabel('Chess.com-Nutzername').fill('referenz');
   await page.getByRole('button', { name: 'Profil importieren' }).click();
-  await expect(page.getByRole('status')).toContainText('Import abgeschlossen');
-  await expect(page.getByRole('status')).toContainText('3 neu importiert');
-  await expect(page.getByRole('status')).toContainText('1 Partie(n) mit PGN-Fehler');
+  await expect(page.locator('.job-status')).toContainText('Import abgeschlossen');
+  await expect(page.locator('.job-status')).toContainText('3 neu importiert');
+  await expect(page.locator('.job-status')).toContainText('1 Partie(n) mit PGN-Fehler');
   await expect(page.locator('.game-row')).toHaveCount(3);
   await page.locator('.game-row').filter({ hasText: '0-1' }).click();
   await expect(page.getByRole('img', { name: /Schachbrett, Halbzug 0/ })).toBeVisible();
@@ -26,7 +26,7 @@ test('Konto → Profilimport → Partie → Nachspielen → erneuter Import → 
   await page.reload();
   await expect(page.locator('.game-row')).toHaveCount(3);
   await page.getByRole('button', { name: 'Synchronisieren', exact: false }).click();
-  await expect(page.getByRole('status')).toContainText('0 neu importiert');
+  await expect(page.locator('.job-status')).toContainText('0 neu importiert');
   await expect(page.locator('.game-row')).toHaveCount(3);
   await page.getByLabel('Eigene Farbe', { exact: true }).selectOption('black');
   await expect(page.locator('.game-row')).toHaveCount(1);
@@ -44,7 +44,7 @@ test('mobile Einrichtung zeigt einen verständlichen 404-Fehler', async ({ page 
   await page.getByRole('button', { name: 'Konto erstellen' }).click();
   await page.getByLabel('Chess.com-Nutzername').fill('missing');
   await page.getByRole('button', { name: 'Profil importieren' }).click();
-  await expect(page.getByRole('status')).toContainText('404');
-  await expect(page.getByRole('status')).toContainText('Import fehlgeschlagen');
+  await expect(page.locator('.job-status')).toContainText('404');
+  await expect(page.locator('.job-status')).toContainText('Import fehlgeschlagen');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
 });

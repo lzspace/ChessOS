@@ -10,7 +10,7 @@ test('Repertoire → Varianten → passende Partien und konsistente Filter', asy
   await page.getByLabel('Import bis').fill('2026-11-30');
   await page.getByLabel('Chess.com-Nutzername').fill('repertoire');
   await page.getByRole('button', { name: 'Profil importieren' }).click();
-  await expect(page.getByRole('status')).toContainText('7 neu importiert');
+  await expect(page.locator('.job-status')).toContainText('7 neu importiert');
   await page.getByRole('button', { name: 'Eröffnungen', exact: false }).click();
   await expect(page.getByRole('heading', { name: 'Mein Repertoire.' })).toBeVisible();
   await expect(page.getByTestId('repertoire-total')).toHaveText('7');

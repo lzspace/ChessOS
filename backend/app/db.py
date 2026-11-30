@@ -163,6 +163,74 @@ class GameOpening(Base):
     status: Mapped[str] = mapped_column(String(20))
 
 
+class AnalysisRun(Base):
+    __tablename__ = "analysis_runs"
+    __table_args__ = (UniqueConstraint("game_id", "source_hash", "configuration_key", "generation"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    game_id: Mapped[str] = mapped_column(ForeignKey("games.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    source_hash: Mapped[str] = mapped_column(String(64))
+    configuration_key: Mapped[str] = mapped_column(String(64))
+    generation: Mapped[int] = mapped_column(Integer, default=1)
+    policy_version: Mapped[str] = mapped_column(String(50))
+    policy: Mapped[dict] = mapped_column(JSON)
+    engine: Mapped[dict | None] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    finished_at: Mapped[float | None] = mapped_column(Float)
+    available_at: Mapped[float] = mapped_column(Float, default=0)
+    lease_until: Mapped[float] = mapped_column(Float, default=0)
+    lease_token: Mapped[str | None] = mapped_column(String(36))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    total_positions: Mapped[int] = mapped_column(Integer)
+    processed_positions: Mapped[int] = mapped_column(Integer, default=0)
+    cpu_seconds: Mapped[float] = mapped_column(Float, default=0)
+    wall_seconds: Mapped[float] = mapped_column(Float, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(50))
+    message: Mapped[str | None] = mapped_column(Text)
+
+
+class PositionEvaluation(Base):
+    __tablename__ = "position_evaluations"
+    __table_args__ = (UniqueConstraint("run_id", "ply", "phase"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.id", ondelete="CASCADE"))
+    ply: Mapped[int] = mapped_column(Integer)
+    phase: Mapped[str] = mapped_column(String(20))
+    context_key: Mapped[str] = mapped_column(String(64))
+    score_white: Mapped[dict | None] = mapped_column(JSON)
+    bound: Mapped[str] = mapped_column(String(10))
+    depth: Mapped[int] = mapped_column(Integer)
+    nodes: Mapped[int] = mapped_column(Integer)
+    budget: Mapped[int] = mapped_column(Integer)
+    pv: Mapped[list] = mapped_column(JSON)
+    wdl_white: Mapped[list | None] = mapped_column(JSON)
+    complete: Mapped[bool] = mapped_column()
+
+
+class AnalysisDecision(Base):
+    __tablename__ = "analysis_decisions"
+    __table_args__ = (UniqueConstraint("run_id", "ply"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.id", ondelete="CASCADE"))
+    ply: Mapped[int] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(String(50))
+    loss_cp: Mapped[int | None] = mapped_column(Integer)
+
+
+class MistakeEvent(Base):
+    __tablename__ = "mistake_events"
+    __table_args__ = (UniqueConstraint("run_id", "ply"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.id", ondelete="CASCADE"))
+    ply: Mapped[int] = mapped_column(Integer)
+    category: Mapped[str] = mapped_column(String(30))
+    priority: Mapped[str] = mapped_column(String(10))
+    loss_cp: Mapped[int | None] = mapped_column(Integer)
+    evidence: Mapped[list] = mapped_column(JSON)
+
+
 class Idempotency(Base):
     __tablename__ = "idempotency"
     __table_args__ = (UniqueConstraint("user_id", "scope", "key"),)
