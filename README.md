@@ -278,6 +278,8 @@ Validierung: zeitgesteuerte Tests für Fälligkeit, lokale Tagesgrenze, Sommer-/
 
 ### Eröffnungswissen und Damengambit-Pilotkurs (S6a, Lern-/Bedarfsadapter)
 
+Die Redaktion kann die Damengambit-Strategiedaten nach Mechanismus und Variante durchsuchen und die überarbeiteten Lektionen ansehen. [AP03-Strategieentwurf](docs/openings/damengambit/AP03_Eroeffnungswissensmodell.md) · [AP04-Mechanismenbibliothek](docs/openings/damengambit/AP04_Mechanismenbibliothek.md) · [AP05-Lektionsüberarbeitung](docs/openings/damengambit/AP05_Lektionsueberarbeitung.md) · [AP06-Variantenvergleich](docs/openings/damengambit/AP06_Variantenvergleich.md)
+
 Die Oberfläche verwendet ein gemeinsames dunkles Farbsystem mit Türkisakzenten. Der Kursbereich bietet Suche, Farbfilter, Kurskarten, nummerierte Kapitel und eine fokussierte Brettansicht mit aufklappbaren Erklärungen. Kennzahlen und Übungsfortschritt stammen aus tatsächlichen API-Daten. [Gestaltung, isolierte Vorschau und Browserprüfstand](docs/UI_Design.md).
 
 Neu: **Eröffnungen lernen** im Menü und im Repertoire. Versionierte Module bleiben bis zur kontrollierten Recherche-, Engine- und Fachfreigabe unsichtbar. Veröffentlichte Lernpfade erklären beide Farben Zug für Zug; eigene Modulübungen laufen als Übungsfolge mit gespeicherten privaten Versuchen, Alternativprüfung und Analyse im neuen Tab. Sie erhalten einen eigenen Ursprung, ohne bisherige Partieaufgaben oder Tageslernstände umzuschreiben.

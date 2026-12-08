@@ -7,6 +7,7 @@ from sqlalchemy import select
 from typing import Literal
 from . import knowledge, knowledge_learning as learning, knowledge_recommendations as recommendations
 from .knowledge_schema import DraftPackage
+from .knowledge_types import Identifier
 from . import knowledge_progress as progress
 from . import personal_lessons
 from .db import (User, KnowledgeEditor, OpeningModuleVersion, ModuleValidationJob, ModuleLearningSession,
@@ -23,6 +24,10 @@ class Action(BaseModel):
 class SessionInput(BaseModel):
     version_id: str
     mode: Literal['study', 'test'] = 'test'
+
+
+class TransferAnswer(BaseModel):
+    option_id: Identifier
 
 
 class Answer(BaseModel):
@@ -73,6 +78,28 @@ def install(app, db, current_user, idempotent):
             raise knowledge.KnowledgeError('Modulversion nicht gefunden.', 404)
         return row
 
+    def chapter_content(row):
+        public = {key: value for key, value in row.compiled['paths'].items() if value['role'] != 'exercise'}
+        claim_ids = {key for path in public.values() for step in path['steps'] for key in step['claim_ids']}
+        content = dict(module=knowledge.version_json(row), paths=list(public.values()),
+            chapters=[dict(chapter, path_ids=[key for key in chapter['path_ids'] if key in public])
+                      for chapter in row.payload['chapters']],
+            claims=[claim for claim in row.payload['claims'] if claim['id'] in claim_ids],
+            objectives=row.payload['objectives'], sources=row.payload['sources'], coverage=row.payload['coverage'])
+        if row.compiled.get('chapter_guides'):
+            content['chapter_guides'] = row.compiled['chapter_guides']
+        if row.compiled.get('variant_study'):
+            content['variant_study'] = row.compiled['variant_study']
+        return content
+
+    def transfer_feedback(row, case_id, option_id):
+        options = row.compiled.get('transfer_answers', {}).get(case_id) if row else None
+        if options is None:
+            raise knowledge.KnowledgeError('Vergleichsfrage nicht gefunden.', 404)
+        if option_id not in options:
+            raise knowledge.KnowledgeError('Die Auswahl gehört nicht zu dieser Vergleichsfrage.')
+        return options[option_id]
+
     @app.get('/v1/opening-module-schema')
     def schema(user=Depends(current_user)):
         return DraftPackage.model_json_schema()
@@ -117,8 +144,39 @@ def install(app, db, current_user, idempotent):
         with db.transaction() as s:
             row = locked_version(s, version_id)
             job = s.scalar(select(ModuleValidationJob).where(ModuleValidationJob.version_id == row.id))
-            return dict(**knowledge.version_json(row, editor=True), package=row.payload, source_package=row.source_package,
+            detail = dict(**knowledge.version_json(row, editor=True), package=row.payload, source_package=row.source_package,
                 job=dict(status=job.status, message=job.message) if job else None)
+            if 'strategy' in row.compiled:
+                detail['compiled_strategy'] = row.compiled['strategy']
+            return detail
+
+    @app.get('/v1/admin/opening-module-imports/{version_id}/mechanisms')
+    def mechanisms(version_id: str, user=Depends(editor)):
+        from .knowledge_mechanisms import build_library
+
+        with db.transaction() as s:
+            row = s.get(OpeningModuleVersion, version_id)
+            if row is None or row.payload.get('strategy') is None:
+                raise knowledge.KnowledgeError('Für diese Modulversion ist keine Mechanismenbibliothek hinterlegt.', 404)
+            return dict(version=knowledge.version_json(row), **build_library(row.payload['strategy']))
+
+    @app.get('/v1/admin/opening-module-imports/{version_id}/lesson-preview')
+    def lesson_preview(version_id: str, user=Depends(editor)):
+        with db.transaction() as s:
+            row = s.get(OpeningModuleVersion, version_id)
+            if row is None or not row.compiled.get('chapter_guides'):
+                raise knowledge.KnowledgeError('Für diese Modulversion ist keine Lektionsvorschau verfügbar.', 404)
+            return chapter_content(row)
+
+    @app.post('/v1/admin/opening-module-imports/{version_id}/comparisons/{case_id}/answer')
+    def preview_transfer_answer(version_id: str, case_id: str, body: TransferAnswer, user=Depends(editor)):
+        with db.transaction() as s:
+            return transfer_feedback(s.get(OpeningModuleVersion, version_id), case_id, body.option_id)
+
+    @app.post('/v1/opening-modules/{version_id}/comparisons/{case_id}/answer')
+    def answer_transfer(version_id: str, case_id: str, body: TransferAnswer, user=Depends(current_user)):
+        with db.transaction() as s:
+            return transfer_feedback(knowledge.available(s, version_id), case_id, body.option_id)
 
     @app.get('/v1/learning-progress')
     def learning_progress(user=Depends(current_user)):
@@ -164,9 +222,7 @@ def install(app, db, current_user, idempotent):
             # Teaching exposure is user-private; it cannot masquerade as an unseen test.
             if not s.scalar(select(ModuleLearningSession.id).where(ModuleLearningSession.user_id == user['id'], ModuleLearningSession.version_id == row.id, ModuleLearningSession.exposed.is_(True)).limit(1)):
                 s.add(ModuleLearningSession(user_id=user['id'], version_id=row.id, exposed=True))
-            public = {key: value for key, value in row.compiled['paths'].items() if value['role'] != 'exercise'}
-            return dict(module=knowledge.version_json(row), chapters=[dict(chapter, path_ids=[key for key in chapter['path_ids'] if key in public]) for chapter in row.payload['chapters']],
-                paths=list(public.values()), claims=[claim for claim in row.payload['claims'] if claim['id'] in {key for path in public.values() for step in path['steps'] for key in step['claim_ids']}], objectives=row.payload['objectives'], sources=row.payload['sources'], coverage=row.payload['coverage'])
+            return chapter_content(row)
 
     @app.get('/v1/opening-modules/{version_id}/positions/{node_id}')
     def node(version_id: str, node_id: str, user=Depends(current_user)):

@@ -10,6 +10,8 @@ def adapt(raw):
         coverage=raw.get('coverage', {}), open_questions=[row if isinstance(row, str) else row.get('text', str(row)) for row in raw.get('open_questions', [])], review_checklist=[],
         structures=raw.get('structures', []), statistics=raw.get('statistics', []), matching_rules=raw.get('matching_rules', []))
     data['open_questions'].append('Importadapter research-template-v1: fehlende Erklärungsfelder, Kapitelzuordnungen und Aufgabentypen fachlich vervollständigen; Originalprotokolle sind nicht als Freigabe übernommen.')
+    if 'strategy' in raw:
+        data['strategy'] = raw['strategy']
     roles = {'catalog': 'catalog', 'authored_analysis': 'analysis', 'executed_validation': 'engine', 'catalog_reference': 'catalog', 'opening_reference': 'analysis', 'structure_reference': 'analysis', 'publisher_excerpt': 'analysis'}
     for row in raw.get('sources', []):
         data['sources'].append(dict(id=row['id'], uri=row['uri'], title=row['title'], author=row.get('author'), locator=row.get('locator', ''),

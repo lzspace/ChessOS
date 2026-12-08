@@ -1,0 +1,147 @@
+{
+  "additional_comparisons": [
+    {
+      "id": "AP06-VG10", "kind": "similar_development_different_purpose",
+      "references": ["R032", "R014"], "mechanisms": ["M08"], "same_position": false,
+      "conclusion": "Läuferaktivierung hat in beiden Stellungen eine konkrete Aufgabe. Farbe, Entwicklungsreihenfolge und Zielfigur ändern sich."
+    },
+    {
+      "id": "AP06-VG11", "kind": "shared_check_routine_different_tactics",
+      "references": ["R021", "R048"], "mechanisms": ["M16"], "same_position": false,
+      "conclusion": "Die Prüfroutine für forcierende Tempi ist übertragbar. Die konkrete Schachfolge hängt von Zugrecht und Brettgeometrie ab."
+    }
+  ],
+  "transfer_cases": [
+    {
+      "comparison_id": "AP06-VG10", "chapter_id": "CH01", "reference_ids": ["R032", "R014"],
+      "title": "Was soll der Damenläufer erreichen?",
+      "common": "Beide Läufer werden für eine konkrete Aufgabe außerhalb ihrer Ausgangsstellung entwickelt.",
+      "difference": "In R032 fesselt der weiße Läufer g5 den Springer f6 relativ an die Dame. In R014 hat Schwarz den Läufer nach f5 gebracht, bevor …e6 seinen Weg aus der Kette erschwert.",
+      "boundary": "Übertrage die Frage nach dem Zweck der Entwicklung. Die Fesselung und die Reihenfolge …Bf5 vor …e6 gehören zu unterschiedlichen Farben und Stellungen.",
+      "check": {
+        "prompt": "Welche Übertragung hilft beim Wechsel vom abgelehnten Damengambit zu Slawisch?",
+        "correct_option_id": "B",
+        "options": [
+          {"id":"A","text":"Ein Läufer außerhalb der Kette fesselt in beiden Stellungen automatisch den Springer.","feedback":"Die Fesselung braucht eine Figur und ein wertvolleres Ziel auf derselben Linie. Das ist nur in R032 der gezeigte Zweck."},
+          {"id":"B","text":"Bei der Entwicklung nach der konkreten Aufgabe und nach einem möglichen Hindernis fragen.","feedback":"In R032 ist die Fesselung relevant, in R014 der Entwicklungsausgang vor …e6."},
+          {"id":"C","text":"Der schwarze Läufer muss in beiden Aufbauten bis nach …e6 auf c8 bleiben.","feedback":"R014 zeigt gerade die Entwicklung nach f5 vor …e6."}
+        ]
+      }
+    },
+    {
+      "comparison_id": "VG05", "chapter_id": "CH02", "reference_ids": ["R002", "R029"],
+      "title": "Warum Slawisch-Abtausch kein Karlsbad ist",
+      "common": "Beide Varianten haben auf d5 abgetauscht und lassen die c-Linie für weißes Figurenspiel interessant werden.",
+      "difference": "In R002 ist die c-Linie für Weiß halboffen und der schwarze c6-Bauer ein mögliches Ziel. In R029 ist die c-Linie offen und die Bauernverteilung symmetrisch.",
+      "boundary": "Suche in R029 nach aktiven Figuren auf der offenen Linie. Der Karlsbader Minderheitsangriff braucht die konkrete Bauernverteilung und ein belastbares Ziel.",
+      "check": {
+        "prompt": "Welche Folgerung passt zur rechten Stellung R029?",
+        "correct_option_id": "C",
+        "options": [
+          {"id":"A","text":"Auf c6 steht derselbe schwarze Zielbauer wie in Karlsbad.","feedback":"Die c-Linie ist hier offen. Der Zielbauer des Karlsbader Beispiels fehlt."},
+          {"id":"B","text":"Ein Zug b4 würde in beiden Stellungen denselben Minderheitsangriff beginnen.","feedback":"Die symmetrische Bauernverteilung in R029 verändert Ziel und Folgen eines Bauernvorstoßes."},
+          {"id":"C","text":"Aktivität auf der offenen c-Linie prüfen und das Ziel des Flügelplans neu bestimmen.","feedback":"Liniendruck ist übertragbar. Der Karlsbader Flügelplan braucht ein Ziel, das in R029 erst neu begründet werden müsste."}
+        ]
+      }
+    },
+    {
+      "comparison_id": "VG01", "chapter_id": "CH02", "reference_ids": ["R002", "R003"],
+      "title": "Zwei Zugfolgen, dieselbe Karlsbader Stellung",
+      "common": "Figuren, Bauern, Zugrecht und Rochaderechte stimmen nach beiden Zugfolgen überein.",
+      "difference": "P01 und P11 erreichen das Brett über unterschiedliche Reihenfolgen. Die jeweils früher zugänglichen Antworten werden durch die Endstellung nicht beschrieben.",
+      "boundary": "Nutze dieselbe Planprüfung am erreichten Brett. Führe für konkrete Rückblicke beide Historien getrennt."
+    },
+    {
+      "comparison_id": "VG08", "chapter_id": "CH02", "reference_ids": ["R002", "R004"],
+      "title": "In Karlsbad zwischen Flügel und Zentrum wählen",
+      "common": "Beide Aufbauten starten von der Karlsbader Struktur und erlauben eine Wahl zwischen Flügel- und Zentrumsspiel.",
+      "difference": "Nf3 deckt das Zentrum und besetzt f3. Ne2 hält f3 für den f-Bauern frei, falls Weiß f3 und e4 vorbereitet.",
+      "boundary": "Entscheide nach Entwicklung, Königssicherheit und schwarzem Zentralspiel. Auch mit Ne2 ist f3–e4 eine vorbereitete Idee."
+    },
+    {
+      "comparison_id": "VG06", "chapter_id": "CH03", "reference_ids": ["R007", "R012"],
+      "title": "Blockade vor dem weißen oder schwarzen Isolani",
+      "common": "Dynamische Aktivität der Seite mit Isolani steht der Blockade durch die Gegenseite gegenüber.",
+      "difference": "Der weiße d4-Bauer in R007 wird vorwärts auf d5 blockiert. Beim schwarzen d5-Bauern in R012 liegt das entsprechende Feld auf d4.",
+      "boundary": "Übertrage das Bestimmen des Feldes vor dem Bauern. Prüfe Farbe, Zugrecht, Figurenrouten und Abtauschfolgen mit dem konkreten Brett.",
+      "check": {
+        "prompt": "Welche Frage lässt sich auf den schwarzen Isolani in R012 übertragen?",
+        "correct_option_id": "A",
+        "options": [
+          {"id":"A","text":"Wer kann d4 als Feld vor dem schwarzen Isolani besetzen und halten?","feedback":"Das Blockadefeld folgt aus der Laufrichtung des Bauern. Die Figur und ihre Route sind neu zu prüfen."},
+          {"id":"B","text":"Welcher schwarze Springer soll wie in R007 nach d5?","feedback":"d5 ist hier der Standort des schwarzen Isolani. Die Gegenseite prüft d4 als Blockadefeld."},
+          {"id":"C","text":"Führt derselbe Abtausch automatisch zum gleichen Endspiel?","feedback":"Die Figurenstellung und der konkrete Abtausch entscheiden. Die Struktur allein belegt kein Endspielergebnis."}
+        ]
+      }
+    },
+    {
+      "comparison_id": "VG03", "chapter_id": "CH03", "reference_ids": ["R009", "R034"],
+      "title": "Gleicher Isolani, andere schwarze Restbauern",
+      "common": "In beiden Stellungen ist der weiße Bauer auf d4 isoliert und das Vorfeld d5 zentral.",
+      "difference": "Nach dem e-Bauern-Abtausch bleibt in R009 Schwarz ein c-Bauer. In R034 bleibt nach dem c-Bauern-Abtausch ein schwarzer e-Bauer.",
+      "boundary": "Übertrage das Prüfen von Aktivität und Blockade. Berechne d5 und die schwarzen Hebel wegen der anderen Restbauern neu."
+    },
+    {
+      "comparison_id": "VG02", "chapter_id": "CH03", "reference_ids": ["R005", "R006"],
+      "title": "e3 oder Nf3 zuerst",
+      "common": "P02 und P14 führen in dieselbe Entwicklungsstellung des angenommenen Damengambits.",
+      "difference": "e3 öffnet früher die Läuferdiagonale, Nf3 entwickelt früher den Springer. Die frühe schwarze Antwort hängt von der jeweiligen Reihenfolge ab.",
+      "boundary": "Übertrage den Plan nach der Zugumstellung. Vor ihr verdienen die gegnerischen Antwortmöglichkeiten einen eigenen Vergleich."
+    },
+    {
+      "comparison_id": "VG09", "chapter_id": "CH03", "reference_ids": ["R007", "R037"],
+      "title": "Nach bxc3 ist d4 kein Isolani mehr",
+      "common": "Beide Stellungen zeigen einen weißen d4-Bauern mit Bedeutung für das Mittelspiel.",
+      "difference": "R007 zeigt den isolierten d4-Bauern. In R037 steht nach bxc3 ein eigener Bauer auf c3, der d4 stützt.",
+      "boundary": "Bestimme die Struktur nach jedem Abtausch neu. Die neue Frage lautet, ob c3 und d4 beweglich sind oder ob Schwarz c4 blockieren kann."
+    },
+    {
+      "comparison_id": "VG07", "chapter_id": "CH04", "reference_ids": ["R014", "R027"],
+      "title": "a4 erschwert …b5 und verändert b4",
+      "common": "In beiden Stellungen kann a4 einen stabilen schwarzen Aufbau mit …b5 erschweren.",
+      "difference": "In R014 gehört a4 zum slawischen Rückgewinn und Schwarz hat den Läufer bereits auf f5. In R027 kann Schwarz mit der Springerroute über c6 das Feld b4 ausnutzen.",
+      "boundary": "Wäge vor a4 die verhinderte Stütze gegen die Felder ab, die der Bauer aufgibt. …b5 bleibt als konkreter Zug zu prüfen.",
+      "check": {
+        "prompt": "Was muss Weiß vor der Übernahme von a4 zusätzlich prüfen?",
+        "correct_option_id": "B",
+        "options": [
+          {"id":"A","text":"Ob …b5 durch a4 in beiden Varianten illegal wird.","feedback":"a4 kann die Stabilität von …b5 verändern. Es ändert keine Zugregel für den schwarzen Bauern."},
+          {"id":"B","text":"Welche schwarzen Figuren das Feld b4 erreichen können.","feedback":"R027 zeigt die Springerroute über c6. Dieser Preis des prophylaktischen Zuges hängt von der Figurenstellung ab."},
+          {"id":"C","text":"Ob Schwarz in beiden Varianten dieselbe Läuferentwicklung hat.","feedback":"Die Läuferentwicklung kann sich unterscheiden. Gerade deshalb lohnt die konkrete Prüfung der Figurenrouten nach b4."}
+        ]
+      }
+    },
+    {
+      "comparison_id": "VG04", "chapter_id": "CH05", "reference_ids": ["R023", "R024"],
+      "title": "Qf3 ist legal, die Diagonale kann trotzdem gesperrt sein",
+      "common": "In beiden Stellungen kann die weiße Dame legal nach f3 ziehen.",
+      "difference": "In R023 ist f3–a8 offen. In R024 versperrt der eigene Bauer auf e4 der Dame denselben Blick bis a8.",
+      "boundary": "Prüfe für das Motiv die Felder der Diagonale und gegnerische Antworten. Fehlt der Angriff, ist Entwicklung für das Zentrum eine eigene Option.",
+      "check": {
+        "prompt": "Was hat sich in R024 gegenüber R023 verändert?",
+        "correct_option_id": "C",
+        "options": [
+          {"id":"A","text":"Der weiße e4-Bauer macht Qf3 illegal.","feedback":"Qf3 ist legal. Der Bauer blockiert einen Teil der anschließenden Wirkung der Dame."},
+          {"id":"B","text":"Qf3 greift den Turm a8 in beiden Stellungen unmittelbar an.","feedback":"Verfolge f3–e4–d5–c6–b7–a8. Auf e4 steht in R024 ein eigener Bauer."},
+          {"id":"C","text":"Der Bauer auf e4 unterbricht die Wirkung der Dame Richtung a8.","feedback":"Das unterscheidet den legalen Damenzug von dem konkreten Angriff auf das Zielfeld."}
+        ]
+      }
+    },
+    {
+      "comparison_id": "AP06-VG11", "chapter_id": "CH06", "reference_ids": ["R021", "R048"],
+      "title": "Schachgebote vor Materialgewinn prüfen",
+      "common": "In beiden Varianten kann ein Schachgebot die Reihenfolge eines scheinbar naheliegenden Rückschlags verändern.",
+      "difference": "Im Albin-Beispiel R021 hat Weiß zu entscheiden und muss den möglichen schwarzen Schlag von e3 nach f2 mit Schach einrechnen. Im frühen …Bf5-Aufbau R048 hat Weiß bereits mit der Dame auf a4 Schach gegeben; Schwarz muss darauf reagieren.",
+      "boundary": "Übertrage die Reihenfolge der Prüfung der Schachgebote. Die Albin-Bauernfolge und das Damenschach beruhen auf verschiedenen Linien, Figuren und Zugrechten.",
+      "check": {
+        "prompt": "Was lässt sich aus dem Albin-Beispiel in den frühen …Bf5-Aufbau mitnehmen?",
+        "correct_option_id": "A",
+        "options": [
+          {"id":"A","text":"Vor dem Materialgewinn prüfen, wer Schach gibt und welche Antworten legal sind.","feedback":"Die Prüfroutine passt zu beiden Varianten, auch wenn Farbe und schachgebende Figur wechseln."},
+          {"id":"B","text":"In beiden Stellungen muss Schwarz mit einem Bauern auf f2 schlagen.","feedback":"In R048 steht Schwarz bereits im Schach der Dame auf a4. Das Albin-Bauernmotiv ist eine andere Stellung."},
+          {"id":"C","text":"Ein möglicher Rückschlag ist immer dringender als ein Schachgebot.","feedback":"Ein Schachgebot schränkt die legalen Antworten sofort ein. Materialfragen werden in diesem Rahmen bewertet."}
+        ]
+      }
+    }
+  ]
+}

@@ -1,14 +1,10 @@
 """Executable research draft contract; imported reports never confer trust."""
-from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from typing import Literal
 
-Identifier = Annotated[str, Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$')]
-Uci = Annotated[str, Field(pattern=r'^[a-h][1-8][a-h][1-8][qrbn]?$')]
-Text = Annotated[str, Field(max_length=12000)]
+from pydantic import Field, model_validator
 
-
-class Record(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+from .knowledge_strategy_schema import StrategyDraft
+from .knowledge_types import Identifier, Record, Text, Uci
 
 
 class Module(Record):
@@ -183,3 +179,4 @@ class DraftPackage(Record):
     coverage: dict
     open_questions: list[Text] = []
     review_checklist: list[Text] = []
+    strategy: StrategyDraft | None = None

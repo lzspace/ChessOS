@@ -1,0 +1,128 @@
+[
+  {
+    "chapter_id": "CH01",
+    "introduction": "Mit 1.d4 d5 2.c4 setzt Weiß den Bauern d5 unter Druck. Vergleiche die schwarze Antwort zuerst nach ihrer Wirkung auf das Zentrum und den Läufer c8. Entscheide erst dann, welche Entwicklung oder welcher Rückgewinn zur Stellung passt.",
+    "mechanism_ids": ["M02", "M03", "M04", "M08", "M11", "M13", "M16"],
+    "model_game_ids": [],
+    "practice_candidate_id": "UE001",
+    "hints": ["Suche den Bauern, den beide Antworten stützen.", "Betrachte die Diagonale c8–d7–e6.", "Vergleiche, auf welchem dieser Felder nach der schwarzen Antwort ein eigener Bauer steht."],
+    "sections": [
+      {"topic":"idea","text":"Vier Antworten haben unterschiedliche Aufgaben. …e6 stützt d5 und öffnet f8; …c6 stützt d5 und lässt dem Läufer c8 zunächst Raum. …dxc4 gibt die Anwesenheit des schwarzen Bauern auf d5 auf und lädt zum Vergleich von Rückgewinn und Entwicklung ein. …e5 ist ein Gegenangriff auf das weiße Zentrum.","reference_ids":["R001","R041","R042"]},
+      {"topic":"structure","text":"Vergleiche die Felder e6 und c6 sowie das Zugrecht. Beim abgelehnten Damengambit kann …e6 den Läufer c8 zunächst einschränken. Beim angenommenen Damengambit ist die Spannung c4–d5 aufgelöst, doch d4 kann selbst zum Angriffsziel werden.","reference_ids":["R001","R032","R041"]},
+      {"topic":"plan","text":"Weiß entscheidet zwischen weiterem Zentraldruck und Entwicklung für einen günstigen Rückgewinn. Schwarz entscheidet, ob d5 stabilisiert, Material vorübergehend angenommen oder das Zentrum sofort angegriffen werden soll.","reference_ids":["R001","R041","R042"]},
+      {"topic":"counterplay","text":"Nach Annahme prüfe …c5 gegen d4 und nach frühem e3 auch …e5. Ein Versuch, den Bauern c4 um jeden Preis zurückzuholen, kann dem Gegner ein Entwicklungstempo geben.","reference_ids":["R041","R042"]},
+      {"topic":"development","text":"Prüfe bei Bg5 den Zweck des Läufers: In R032 steht hinter dem Springer f6 die Dame. Der Springer ist relativ gefesselt und darf grundsätzlich ziehen; die materielle Folge muss geprüft werden.","reference_ids":["R032"]},
+      {"topic":"pawn_breaks","text":"…c5 greift d4 an, wenn Schwarz die Zentralspannung herstellen kann. …e5 kann nach e3 sofort die weiße Mitte angreifen und andere Läuferdiagonalen öffnen. Beurteile beide Hebel im konkreten Aufbau.","reference_ids":["R041","R042"]},
+      {"topic":"theory","text":"Spiele P15 bis 2.c4. Ordne jeder schwarzen Antwort zuerst ihre Zentralfunktion und dann ihre Figurenauswirkung zu. R032 und R041 zeigen, wie unterschiedlich die resultierenden Entwicklungsfragen sind.","reference_ids":["R001","R032","R041"]},
+      {"topic":"mistakes","text":"Eine relative Fesselung verbietet keinen Zug. Prüfe vor einem routinemäßigen Rückschlag Schachgebote, wie im illustrativen 2…Bf5-Beispiel. Erst danach gilt die allgemeine Entwicklungsregel.","reference_ids":["R032","R048"]},
+      {"topic":"model_games","text":"Für die vier Einstiegsentscheidungen ist im AP02-Umfang keine passende vollständige Partie belegt. Der Vergleich benutzt die Referenzstellungen zum Einstieg und den späteren Druck gegen d4.","reference_ids":["R001","R041"]},
+      {"topic":"mechanisms","text":"Zentrumshebel und Läuferaktivierung kehren im angenommenen und slawischen Damengambit wieder. Die Stellung entscheidet, ob der Läufer vor der Kette entwickelt werden kann und welcher Zentralbauer angreifbar ist.","reference_ids":["R001","R014","R041","R042"]},
+      {"topic":"practice","text":"Vergleiche die beiden Stützzüge anhand der Stellung nach 2.c4 und begründe die Wirkung auf den Läufer c8.","reference_ids":["R001"]}
+    ]
+  },
+  {
+    "chapter_id": "CH02",
+    "introduction": "Nach cxd5 exd5 entsteht Karlsbad. Plane b4–b5 nur, wenn Zentrum und König ausreichend gesichert sind. Vergleiche den Nf3-Aufbau mit Ne2, das dem f-Bauern den Weg für einen vorbereiteten Zentralplan freihält.",
+    "mechanism_ids": ["M01", "M02", "M03", "M10", "M14", "M18", "M19"],
+    "model_game_ids": [],
+    "practice_candidate_id": "UE004",
+    "hints": ["Zähle die Damenflügelbauern und finde das Ziel des Vorstoßes.", "Prüfe, welche schwarzen Drohungen beim Vorrücken Zeit gewinnen.", "Beurteile die Sicherheit des weißen Zentrums, bevor du den Flügelplan wählst."],
+    "sections": [
+      {"topic":"idea","text":"Mit cxd5 exd5 wechselt die Aufgabe von der Eröffnungsspannung zum Spiel gegen langfristige Bauernziele. Weiß kann am Damenflügel Druck aufbauen oder einen Zentralplan vorbereiten.","reference_ids":["R002","R004"]},
+      {"topic":"structure","text":"In Karlsbad ist die c-Linie für Weiß halboffen und die e-Linie für Schwarz. Nach b4–b5 kann c6 zum Ziel werden. Im slawischen Abtausch ist die Struktur hingegen symmetrisch und die c-Linie offen.","reference_ids":["R002","R029"]},
+      {"topic":"plan","text":"Bereite den Minderheitsangriff mit Figuren vor, die c6 und die c-Linie tatsächlich erreichen. Wenn der Damenflügel geschlossen wird oder Schwarz schnell Gegenspiel bekommt, prüfe einen zentralen Aufbau statt weiterer Bauernzüge.","reference_ids":["R002","R004","R028"]},
+      {"topic":"counterplay","text":"Rechne mit Druck auf der e-Linie und zentralen Gegenstößen. In R028 verändert die Folge 12.b4 b5 13.a4 a5 die Flügelstruktur. Vergleiche erst danach, welche Schwäche überhaupt angreifbar bleibt.","reference_ids":["R002","R028"]},
+      {"topic":"development","text":"Nf3 entwickelt und hilft, das Zentrum zu sichern. Ne2 hält f3 für den f-Bauern frei. Entscheide zwischen beiden Aufbauten danach, ob der vorbereitete Zentralplan zur Stellung und zur gegnerischen Figurenaufstellung passt.","reference_ids":["R002","R004"]},
+      {"topic":"pawn_breaks","text":"b4–b5 ist ein mehrzügiger Flügelplan. f3 und e4 brauchen Deckung und müssen gegnerisches Zentralspiel berücksichtigen. Prüfe außerdem, ob Schwarz mit …c5 deinen Aufbau vorher verändert.","reference_ids":["R002","R004","R028"]},
+      {"topic":"theory","text":"P01 und P11 erreichen dieselbe Stellung einschließlich Zugrecht und Rochaderechten. Der Weg dorthin bleibt unterscheidbar. R004 ist eine legale Lehrrekonstruktion des Ne2-Aufbaus; für die zusätzlichen …Bd6-Kapitel reicht der ausgewertete Auszug nur als Teilbeleg.","reference_ids":["R002","R003","R004"]},
+      {"topic":"mistakes","text":"Spiele b4 nicht mechanisch, wenn Schwarz im Zentrum mit Tempo öffnen kann. Übertrage das Motiv auch nicht unverändert aus Karlsbad auf den slawischen Abtausch.","reference_ids":["R002","R028","R029"]},
+      {"topic":"model_games","text":"Eine vollständig belegte Modellpartie zur gewählten Karlsbader Hauptlinie und zum Ne2-Vergleich fehlt (F02). R028 ist ein analysierter Unterfall zum Gegenspiel und dient hier als Stellungsbeispiel.","reference_ids":["R002","R004","R028"]},
+      {"topic":"mechanisms","text":"Vergleiche Minderheitsangriff, Zentraldurchbruch und Liniendruck. R029 ist das Gegenbeispiel zum Minderheitsangriff; die offene c-Linie erlaubt dennoch eigenständiges Figurenspiel.","reference_ids":["R002","R004","R028","R029"]},
+      {"topic":"practice","text":"Prüfe zuerst Zentrum und gegnerische Aktivität. Entscheide dann, unter welcher Voraussetzung du den Flügelplan in R002 beginnen würdest.","reference_ids":["R002"]}
+    ]
+  },
+  {
+    "chapter_id": "CH03",
+    "introduction": "Im angenommenen Damengambit gehören Bauernrückgewinn, Entwicklung und Zentrum zusammen. Vergleiche e3, Nf3 und e4 und verfolge, welche Bauern nach dem zentralen Abtausch tatsächlich stehenbleiben.",
+    "mechanism_ids": ["M02", "M03", "M04", "M05", "M06", "M07", "M10", "M11", "M15", "M18"],
+    "model_game_ids": ["G01", "G05", "G06"],
+    "practice_candidate_id": "UE012",
+    "hints": ["Markiere den isolierten weißen Bauern in beiden Stellungen.", "Vergleiche die schwarzen Bauern im Bereich c- bis e-Linie.", "Verfolge, welcher schwarze Zentralbauer durch den Abtausch vom Brett gegangen ist."],
+    "sections": [
+      {"topic":"idea","text":"Nach …dxc4 muss Weiß zwischen sofortiger Zentralbesetzung und Entwicklung zum Rückgewinn abwägen. e3 öffnet die Läuferdiagonale, Nf3 deckt d4 und kontrolliert e5, e4 setzt sofort mehr Raum ein.","reference_ids":["R005","R006","R025","R031"]},
+      {"topic":"structure","text":"Ein weißer Isolani auf d4 kann aus verschiedenen Abtäuschen entstehen. R009 hat einen schwarzen c-Bauern, R034 einen schwarzen e-Bauern. In R037 stützt der neue c3-Bauer d4; neu beurteilen, ob die Bauern beweglich sind.","reference_ids":["R009","R034","R037"]},
+      {"topic":"plan","text":"Entwickle Figuren mit Zugriff auf das Zentrum und plane den Rückgewinn von c4 mit. Mit einem Isolani sucht Weiß aktive Linien oder einen vorbereiteten Vorstoß, während Schwarz d5 als Blockadefeld nutzen und Figuren tauschen kann.","reference_ids":["R005","R007","R008","R025"]},
+      {"topic":"counterplay","text":"…c5 setzt d4 unter Druck; …a6 kann …b5 vorbereiten. Nach frühem e3 ist auch …e5 zu prüfen. Nach …exd4 exd4 bleiben …Bd6 und …Bb4+ unterschiedliche Autorenempfehlungen, deren Voraussetzungen separat zu betrachten sind.","reference_ids":["R005","R009","R041","R042"]},
+      {"topic":"development","text":"Der Bauernzug e3 öffnet dem Läufer f1 den Weg zum Bauern c4, während Nf3 Entwicklung und Zentraldeckung verbindet. Nach einem Damentausch kann der Läuferrückschlag Schwarz die Rochadeoption lassen.","reference_ids":["R005","R006","R033"]},
+      {"topic":"pawn_breaks","text":"Schaue, mit welchem schwarzen Bauern d4 angegriffen wird und welcher nach dem Abtausch verbleibt. Der weiße Vorstoß d5 in R008 ist ein prüfbarer Kandidat, dessen Erfolg von den konkreten Antworten abhängt.","reference_ids":["R008","R009","R034","R041"]},
+      {"topic":"theory","text":"P02 und P14 führen in dieselbe Entwicklungsstellung. Vergleiche vor der Zugumstellung e3 und Nf3 sowie die Beispiele …Nc6 und …e5 nach 3.e4. Der Kurs zeigt diese Antworten als abgegrenzte Erweiterungen; für weitere Untervarianten fehlt eine belastbare Abdeckung.","reference_ids":["R005","R006","R030","R031"]},
+      {"topic":"mistakes","text":"Schließe aus dem Eröffnungsnamen weder auf einen Isolani noch auf denselben Mittelspielplan. Prüfe nach einem Rückschlag erneut Nachbarbauern und Blockadefelder; in der damentauschenden Linie kann eine weitgehend symmetrische Struktur entstehen.","reference_ids":["R009","R010","R034","R037"]},
+      {"topic":"model_games","text":"Verfolge in G01 den Übergang von Entwicklung zu einem zentralen Freibauern. G05 zeigt den Strukturwechsel nach bxc3; G06 zeigt die zentral symmetrisierte Stellung nach dem Damentausch. G05 und G06 sind belegte Ausschnitte.","reference_ids":["R010","R025","R037","R039"]},
+      {"topic":"mechanisms","text":"Isolani und Blockade lassen sich mit der Tarrasch- und Halb-Tarrasch-Struktur vergleichen. Farbe, Tempi und Restbauern ändern sich. Hängende Bauern besitzen wieder andere Bewegungs- und Deckungsfragen.","reference_ids":["R009","R011","R012","R013","R034"]},
+      {"topic":"practice","text":"Begründe den Unterschied zwischen R009 und R034 anhand der schwarzen Restbauern, obwohl der weiße d4-Bauer in beiden Stellungen isoliert ist.","reference_ids":["R009","R034"]}
+    ]
+  },
+  {
+    "chapter_id": "CH04",
+    "introduction": "Slawisch stützt d5 mit c6 und lässt dem Läufer c8 zunächst einen Weg nach draußen. Beurteile a4 nach der Figurenentwicklung und setze nach der Eröffnung den eigenen Zentralplan gegen die schwarzen Hebel ab.",
+    "mechanism_ids": ["M02", "M04", "M08", "M09", "M10", "M12", "M15", "M18", "M19"],
+    "model_game_ids": ["G02", "G03", "G04"],
+    "practice_candidate_id": "UE017",
+    "hints": ["Betrachte die Felder, die der weiße Bauer auf e4 kontrolliert.", "Zähle die aktiven schwarzen Figuren um das Zentrum.", "Prüfe, welcher schwarze Hebel die neue Zentralstellung später verändern kann."],
+    "sections": [
+      {"topic":"idea","text":"…c6 hält d5 und lässt die Entwicklung des Läufers c8 vor …e6 zu. Weiß kann a4 nutzen, um eine stabile Stütze durch …b5 zu erschweren. Welches Gegenspiel bleibt, hängt von der Figurenstellung ab.","reference_ids":["R014","R019"]},
+      {"topic":"structure","text":"Im slawischen Zentralaufbau konkurrieren weiße Raumgewinne mit den schwarzen Hebeln. Nach …Bxf3 gxf3 stehen Doppelbauern einer offenen g-Linie und möglichen aktiven Figuren gegenüber.","reference_ids":["R014","R015","R038"]},
+      {"topic":"plan","text":"Setze P03 gedanklich bis zu R015 fort. Weiß strebt nach Entwicklung und einer tragfähigen Zentralbesetzung mit e4. Schwarz kann Aktivität bewahren und die weiße Mitte später angreifen; e4 ist eine Entscheidung, keine Abschlussmarke.","reference_ids":["R014","R015","R016"]},
+      {"topic":"counterplay","text":"In G02 bereitet …Qe7 den Hebel …e5 vor. Nach dem h-Bauernvorstoß wird …Nc5 mit anschließender Turmaktivität untersucht. Das Beispiel zeigt konkretes Gegenspiel, ohne …Nc5 als einzig richtigen Zug festzulegen.","reference_ids":["R016","R017","R044"]},
+      {"topic":"development","text":"Der Läufer ist in R014 bereits außerhalb der Kette. …Na6 im anderen Aufbau erhält einen Sinn durch die Route nach b4. Frage bei jedem Randzug nach dem konkreten nächsten Feld.","reference_ids":["R014","R019"]},
+      {"topic":"pawn_breaks","text":"Prüfe vor e4, wie Schwarz den Zentralraum angreifen kann. …e5 in G02 ist zunächst eine Absicht. …f5 in G03 ist ein konkreter Planwechsel, der Turm und Läufer aktivieren kann.","reference_ids":["R015","R016","R018"]},
+      {"topic":"theory","text":"P03 bleibt die Basis. G02 zeigt den Anschluss mit Zentralbesetzung, G03 den separaten Ne5-Aufbau und G04 den Aufbau mit …Na6. Halte die drei Kontexte getrennt, wenn du konkrete Antworten vergleichst.","reference_ids":["R014","R015","R018","R019"]},
+      {"topic":"mistakes","text":"Ein h-Bauernvorstoß ersetzt keine Prüfung des Gegenspiels. In G02 verschiebt h4–h5 die Priorität zum Flügel, während Schwarz in der Mitte und auf offenen Linien aktiv werden kann. In G04 kann auch Weiß zu früh im Zentrum spielen und den Königsangriff übersehen.","reference_ids":["R017","R044","R046"]},
+      {"topic":"model_games","text":"G02 zeigt e4, die Vorbereitung von …e5 und schwarzes Gegenspiel gegen h4–h5. G03 illustriert den Hebel …f5. G04 verbindet das Springerziel b4 mit späteren Strukturkosten und Angriffschancen.","reference_ids":["R015","R016","R017","R018","R019","R038","R044","R046"]},
+      {"topic":"mechanisms","text":"Läuferaktivierung, Zentralhebel und Springerstützpunkte erscheinen auch in anderen Damengambitvarianten. Ob e4 oder …e5 wirksam wird, entscheidet der konkrete Figurenstand; a4 kann dabei neben Prophylaxe auch ein Feld preisgeben.","reference_ids":["R014","R015","R016","R019","R027"]},
+      {"topic":"practice","text":"Prüfe in R015 am Beispiel von e4, wie Schwarz seine aktiven Figuren und Hebel gegen das neue Zentrum einsetzen kann.","reference_ids":["R015"]}
+    ]
+  },
+  {
+    "chapter_id": "CH05",
+    "introduction": "Qf3 ist in beiden Vergleichsstellungen legal. Nur bei freier Diagonale f3–a8 entsteht derselbe Angriff. Prüfe Blockaden und schwarze Verteidigungen, bevor du ein bekanntes Muster überträgst.",
+    "mechanism_ids": ["M02", "M10", "M11", "M14", "M16", "M17"],
+    "model_game_ids": ["G01"],
+    "practice_candidate_id": "UE024",
+    "hints": ["Verfolge die Diagonale f3–a8 Feld für Feld.", "Suche nach einem legalen Entwicklungszug, der den Zentralraum unterstützt.", "Frage, welche weiße Leichtfigur noch auf ihrem Ausgangsfeld steht."],
+    "sections": [
+      {"topic":"idea","text":"Das Ziel ist die Wirkung einer geöffneten Linie, nicht Qf3 als Routinezug. Verfolge in R023 die Diagonale f3–a8 und prüfe in R024, welches zusätzliche Hindernis ihren Verlauf ändert.","reference_ids":["R023","R024"]},
+      {"topic":"structure","text":"Schwarz hält c4 mit dem Bauern b5. a4 greift diese Stütze an; die Rückschläge können Linien öffnen. Der weiße Bauer auf e4 sperrt die Diagonale, die im e3-Aufbau frei ist.","reference_ids":["R023","R024","R043"]},
+      {"topic":"plan","text":"Nutze die freie Diagonale nur nach konkreter Prüfung. Ist sie blockiert, nutze den Zentralraum zur Entwicklung. In R025 setzt 6.Nc3 den Aufbau fort und hilft bei der Kontrolle des Zentrums.","reference_ids":["R023","R024","R025"]},
+      {"topic":"counterplay","text":"Vergleiche im vorhandenen Material die Antworten …Nc6 und …a6 auf den Angriff. Sie führen zu verschiedenen materiellen Ergebnissen. Ein schwacher schwarzer Bauernaufbau ist ein Anschauungsfall und lässt keine allgemeine Zwangsfolge zu.","reference_ids":["R023","R043"]},
+      {"topic":"development","text":"Wenn der eigene e4-Bauer die Linie sperrt, gewinnt die Entwicklung des Springers b1 an Wert. Nc3 unterstützt den Zentralraum, ohne die Wirkung einer freien Diagonale vorauszusetzen.","reference_ids":["R024","R025"]},
+      {"topic":"pawn_breaks","text":"a4 greift b5 an. Prüfe die konkreten Rückschläge vor der Bewertung der danach offenen Linien. In G01 kann d5 später einen zentralen Freibauern schaffen, dessen Stärke von Zeit und Figurenaktivität abhängt.","reference_ids":["R043","R039"]},
+      {"topic":"theory","text":"P05, P12 und P13 bleiben Lehrpfade zu den Verteidigungsvarianten; P10 liefert das e4-Gegenbeispiel. G01 zeigt mit 6.Nc3 eine positive Alternative, wenn der Diagonalangriff ausfällt.","reference_ids":["R023","R024","R025"]},
+      {"topic":"mistakes","text":"Verwechsle einen legalen Damenzug nicht mit einer wirksamen Drohung. Auch ein späterer Bxc4-Versuch ist hier nur ein Quellenbeispiel. Die AP02-Engineprüfung EV06 rechtfertigt keinen eindeutigen Lösungszug; UE025 bleibt gesperrt.","reference_ids":["R023","R024","R026"]},
+      {"topic":"model_games","text":"G01 verbindet die Entwicklung mit dem Übergang zum d5-Freibauern. Vergleiche die Entwicklungsstellung mit dem späteren Zentraldruck und behandle das illustrative Bxc4 separat.","reference_ids":["R025","R026","R039"]},
+      {"topic":"mechanisms","text":"Bauernketten angreifen, forcierte Tempi nutzen und Liniengeometrie prüfen gehören zusammen. Das Motiv überträgt sich nur, wenn Stützen, Hindernisse und gegnerische Antworten tatsächlich vergleichbar sind.","reference_ids":["R023","R024","R043"]},
+      {"topic":"practice","text":"Suche nach einer Entwicklungsentscheidung, die den Zentralraum nutzt, wenn der unmittelbare Diagonalangriff entfällt.","reference_ids":["R025"]}
+    ]
+  },
+  {
+    "chapter_id": "CH06",
+    "introduction": "Albins Bauer auf d4 schafft einen Raumkeil. Lerne zuerst seine Wirkung auf die normale Entwicklung und prüfe anschließend die Schachgebote der Lasker-Lehrfolge getrennt.",
+    "mechanism_ids": ["M14", "M16", "M17", "M18"],
+    "model_game_ids": [],
+    "practice_candidate_id": "UE026",
+    "hints": ["Finde den schwarzen Bauern, der tief in der weißen Stellung steht.", "Ein schwarzer Bauer schlägt schräg in Richtung der kleineren Reihenzahlen.", "Berechne die beiden Schlagfelder ausgehend von d4."],
+    "sections": [
+      {"topic":"idea","text":"Nach dxe5 d4 erhält Schwarz Raum und Einfluss auf c3 und e3. Ziel des regulären Lehrpfads ist es, die weiße Entwicklung unter diesem Druck zu verstehen. Die Lasker-Folge zeigt eine eigene taktische Frage.","reference_ids":["R020","R021"]},
+      {"topic":"structure","text":"Der Bauer auf d4 wirkt als Keil gegen natürliche Entwicklungsfelder. Die taktische Stellung mit einem schwarzen Bauern auf e3 ist eine andere Struktur: Jetzt ist ein Schlag mit Schach auf f2 konkret zu prüfen.","reference_ids":["R020","R021"]},
+      {"topic":"plan","text":"Weiß koordiniert Springer, Fianchettoläufer und Königssicherheit, bevor der Keil angegriffen wird. Schwarz versucht den Raumvorteil für Entwicklung und Drohungen zu nutzen. Der passende spätere Unterminierungszug hängt von der Figurenstellung ab.","reference_ids":["R020"]},
+      {"topic":"counterplay","text":"Vor Bxb4 prüfe, ob Schwarz von e3 mit Schach auf f2 schlagen kann. Ein angebotener Läufer ist kein dringenderes Ziel als ein gegnerisches Schachgebot.","reference_ids":["R021","R022"]},
+      {"topic":"development","text":"P04 zeigt den Aufbau mit Nf3 und Bg2. Der eigene Springer f3 steht noch auf der langen Läuferdiagonale. Unterscheide deshalb Entwicklung im Plan von der schon tatsächlich offenen Figurwirkung.","reference_ids":["R020"]},
+      {"topic":"pawn_breaks","text":"d4 ist ein unmittelbarer Raumgewinn. Eine spätere Unterminierung dieses Keils ist ein eigener Plan und wird in R020 noch nicht als feste Repertoirefolge behauptet. In der Lasker-Stellung prüfe dagegen den konkreten Durchlauf des e3-Bauern.","reference_ids":["R020","R021"]},
+      {"topic":"theory","text":"Lies P04 als regulären Aufbau und die Lasker-Pfade als Lehrbeispiele zu Tempo und Umwandlung. Für die weiterführende reguläre Variante bleibt F01 offen.","reference_ids":["R020","R021","R022"]},
+      {"topic":"mistakes","text":"Werte die Damenumwandlung nicht automatisch höher. Auf g1 gibt in R022 der Springer gegen Ke2 Schach, die Dame nicht. Ohne dieses Schach kann Weiß selbst Qxd8+ in Betracht ziehen.","reference_ids":["R022"]},
+      {"topic":"model_games","text":"AP02 belegt noch keine vollständige reguläre Albin-Modellpartie (F01). Nutze R020 für die Struktur und R021/R022 für die getrennte taktische Demonstration.","reference_ids":["R020","R021","R022"]},
+      {"topic":"mechanisms","text":"Bauernketten und ihre Stützen, forcierte Tempi, Liniengeometrie und Planwechsel verbinden diese Lektion mit den anderen Varianten. Im Albin-Beispiel entscheiden konkrete Schachfelder und nicht allein die Art der Umwandlungsfigur.","reference_ids":["R020","R021","R022"]},
+      {"topic":"practice","text":"Ermittle die Wirkung des Keilbauern auf die weißen Entwicklungsfelder. Prüfe danach, welche Figur im regulären Lehrpfad bereits entwickelt ist.","reference_ids":["R020"]}
+    ]
+  }
+]

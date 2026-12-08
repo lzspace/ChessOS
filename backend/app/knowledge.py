@@ -155,11 +155,27 @@ def compile_package(package):
             raise KnowledgeError('Unbekannte Katalogversion oder Opening-ID.')
         if any(nodes[node]['position_key'] != entry['position_key'] for node in mapping.recognition_nodes):
             raise KnowledgeError('Erkennungsknoten muss die referenzierte Katalogstellung belegen.')
-    return dict(nodes=nodes, paths=paths, exercises=exercises, errors=errors, policy=POLICY)
+    compiled = dict(nodes=nodes, paths=paths, exercises=exercises, errors=errors, policy=POLICY)
+    if package.strategy is not None:
+        from .knowledge_strategy import compile_strategy
+        try:
+            compiled['strategy'] = compile_strategy(package.strategy, package, paths)
+            if package.strategy.chapter_guides is not None:
+                from .knowledge_chapter_guides import compile_chapter_guides
+                compiled['chapter_guides'] = compile_chapter_guides(package.strategy, package, paths, exercises)
+            if package.strategy.transfer_cases is not None:
+                from .knowledge_transfer import compile_transfer
+                compiled['variant_study'], compiled['transfer_answers'] = compile_transfer(package.strategy, paths, exercises)
+        except (ValueError, KeyError) as error:
+            raise KnowledgeError(f'Strategieentwurf: {error}') from None
+    return compiled
 
 
 def editorial_gaps(payload, compiled):
     gaps = []
+    if payload.get('strategy') is not None:
+        gaps.append('Strategieentwurf: Es fehlt eine eigene fachliche Freigabe mit aktueller Evidenz. '
+                    'Die bestehende Engineprüfung gilt nur für die bisherigen Kursobjekte.')
     if payload['open_questions']:
         gaps.append('Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.')
     sources = payload['sources']
@@ -200,6 +216,8 @@ def import_package(s, package, editor_id, source_package=None):
     if package.validations:
         raise KnowledgeError('Importierte Prüfwerte werden nicht als Engineprüfung übernommen. validations muss für Rechercheentwürfe leer sein.')
     raw = package.model_dump()
+    if package.strategy is None:
+        raw.pop('strategy')
     source = source_package if source_package is not None else raw
     canonical = json.dumps(source, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     if len(canonical.encode()) > 2_000_000:
@@ -247,6 +265,8 @@ def transition(s, row, action, editor_id, note, attest=False):
             raise KnowledgeError('Recherchefreigabe gesperrt: ' + '; '.join(gaps or ['Status oder Recherchebestätigung fehlt.']), 409)
         row.status = 'researched'
     elif action == 'validate':
+        if row.payload.get('strategy') is not None:
+            raise KnowledgeError('Die bestehende Engineprüfung deckt den Strategieentwurf nicht ab.', 409)
         if row.status not in ('researched', 'needs_revision'):
             raise KnowledgeError('Zuerst die Recherche prüfen.', 409)
         job = s.scalar(select(ModuleValidationJob).where(ModuleValidationJob.version_id == row.id))
@@ -277,6 +297,10 @@ def version_json(row, editor=False):
     result['review_kind'] = row.payload.get('coverage', {}).get('review_kind', 'editorial')
     if editor:
         result.update(gaps=editorial_gaps(row.payload, row.compiled), validation=row.validation, audit=row.audit)
+        if row.payload.get('strategy') is not None:
+            result['has_strategy'] = True
+        if row.compiled.get('chapter_guides'):
+            result['has_chapter_guides'] = True
     return result
 
 
