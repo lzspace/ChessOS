@@ -16,7 +16,54 @@ from starlette.testclient import TestClient
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / 'backend'))
 from app.db import Database, ModuleLearningAttempt, OpeningModuleVersion
+from app.engine import Stockfish
+from app.knowledge_practice import ANSWER_FIELDS
 from app.main import create_app
+
+
+def smoke_strategy(client, version_id, tasks):
+    path = f'/v1/opening-modules/{version_id}/strategy-practice'
+    response = client.get(path)
+    assert response.status_code == 200, response.text
+    items = response.json()['items']
+    assert {item['id'] for item in items} == tasks.keys()
+    assert all({'answer', 'sources', 'hint', 'explanation'}.isdisjoint(item) for item in items)
+    for key, task in tasks.items():
+        answer = task['answer']
+        fmt = answer['format']
+        history = []
+
+        def submit(selection):
+            response = client.post(f'{path}/{key}/answer', json=dict(selection=selection, history=history))
+            assert response.status_code == 200, response.text
+            return response.json()
+
+        if fmt == 'guided_board_sequence':
+            for ply in answer['learner_move_indices']:
+                result = submit(answer['accepted_sequence_uci'][ply])
+                history = result['history']
+            assert result['outcome'] == 'accepted'
+        elif fmt == 'sparring':
+            move = answer['goal_moves'][0]
+            for _ in range(answer['turns']):
+                result = submit(move)
+                history = result['history']
+                if result['outcome'] == 'completed':
+                    break
+                move = result['legal_moves'][0]
+            assert result['outcome'] == 'completed' and result['goal_reached']
+        else:
+            if fmt == 'move':
+                selections = [move['uci'] for move in answer['moves']]
+            elif fmt == 'arrow_select':
+                selections = [arrow['from_square'] + arrow['to_square'] for arrow in answer['accepted_arrows']]
+            else:
+                selections = answer[ANSWER_FIELDS[fmt]]
+            for selection in selections:
+                result = submit(selection)
+                assert result['outcome'] == 'accepted'
+        assert result['explanation'] and result['sources']
+    return len(items)
 
 
 def main():
@@ -39,6 +86,7 @@ def main():
             assert version is not None and version.status == 'published'
             version_id, content_hash = version.id, version.content_hash
             answers = version.compiled['exercises']
+            strategy_tasks = version.compiled.get('practice_exercises', {})
             baseline = s.scalar(select(func.count()).select_from(ModuleLearningAttempt))
         app = create_app(db)
         def unexpected_engine():
@@ -79,6 +127,12 @@ def main():
                 outcomes.append(dict(id=task['local_id'], type=answer['type'], outcome=data['outcome']))
             resumed = client.get(f'/v1/learning-sessions/{session["id"]}').json()
             assert resumed['completed'] == resumed['total'] == len(answers)
+            strategy_count = 0
+            if strategy_tasks:
+                assert course['chapter_guides'] and course['variant_study'] and course['study_boards'] and course['model_game_studies']
+                assert all(not source['uri'].lower().endswith('.pdf') for source in course['sources'])
+                app.state.training_engine_factory = Stockfish
+                strategy_count = smoke_strategy(client, version_id, strategy_tasks)
             with db.transaction() as s:
                 assert s.scalar(select(func.count()).select_from(ModuleLearningAttempt)) == baseline + len(answers)
         db.engine.dispose()
@@ -86,7 +140,7 @@ def main():
         passed=True, mode='in_process_FastAPI_on_disposable_database_copy',
         source_database_modified=False, browser_test=False,
         public_chapters=len(course['chapters']), public_paths=len(course['paths']),
-        completed=len(outcomes), exercises=outcomes,
+        completed=len(outcomes), exercises=outcomes, strategic_exercises_completed=strategy_count,
         checks=['published_catalog', 'review_disclosure', 'complete_comment_fields',
             'reserved_exercise_path_hidden', 'answer_keys_hidden_before_submission',
             'all_answer_types', 'exposure_prevents_independent_credit',

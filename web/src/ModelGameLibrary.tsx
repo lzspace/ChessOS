@@ -35,13 +35,14 @@ type Board = ComponentType<TheoryBoardProps>;
 
 const gameName = (game: PlayerGame) => `${game.white} – ${game.black}`;
 
-function ModelGamePlayer({ game, mechanisms, annotations, Board }: {
+function ModelGamePlayer({ game, mechanisms, annotations, Board, focusOnPlan }: {
   game: PlayerGame;
   mechanisms: ModelGameStudies['mechanisms'];
   annotations?: StudyBoards['references'];
   Board: Board;
+  focusOnPlan?: boolean;
 }) {
-  const [ply, setPly] = useState(game.stages[0].ply);
+  const [ply, setPly] = useState((focusOnPlan ? game.stages.find(stage => stage.topic === 'plan') : undefined)?.ply ?? game.stages[0].ply);
   const position = game.frames[ply];
   const last = game.frames.length - 1;
   const stage = game.stages.filter(item => item.ply <= ply).at(-1);
@@ -66,12 +67,15 @@ function ModelGamePlayer({ game, mechanisms, annotations, Board }: {
         </label>
       </div>
       <div>
-        <nav className="model-game-stages" aria-label="Lernphasen der Modellpartie">
+        {focusOnPlan ? <details className="guided-more" open={false}><summary>Andere Lernphasen ansehen</summary><nav className="model-game-stages" aria-label="Lernphasen der Modellpartie">
+          {game.stages.map(item => <button key={item.topic} type="button" className="secondary"
+            aria-current={stage === item ? 'step' : undefined} onClick={() => setPly(item.ply)}>{topics[item.topic]}</button>)}
+        </nav></details> : <nav className="model-game-stages" aria-label="Lernphasen der Modellpartie">
           {game.stages.map((item, index) => <button key={item.topic} type="button" className="secondary"
             aria-current={stage === item ? 'step' : undefined} onClick={() => setPly(item.ply)}>
             {index + 1}. {topics[item.topic]}
           </button>)}
-        </nav>
+        </nav>}
         {stage && <section className="model-game-commentary" aria-label="Kommentar zur Lernphase">
           <h5>{topics[stage.topic]}</h5>
           <p>Lesepunkt {game.frames[stage.ply].notation ?? 'Ausgangsstellung'}</p>
@@ -98,13 +102,14 @@ function ModelGamePlayer({ game, mechanisms, annotations, Board }: {
   </article>;
 }
 
-export function ModelGameLibrary({ data, gameIds, annotations, Board }: {
+export function ModelGameLibrary({ data, gameIds, annotations, Board, focusOnPlan }: {
   data: ModelGameStudies;
   gameIds?: string[];
   annotations?: StudyBoards['references'];
   Board: Board;
+  focusOnPlan?: boolean;
 }) {
-  const [selectedId, setSelectedId] = useState('');
+  const [selectedId, setSelectedId] = useState(focusOnPlan ? gameIds?.[0] ?? '' : '');
   const [mechanism, setMechanism] = useState('');
   const coverage = mechanism ? data.coverage[mechanism] : null;
   const games = gameIds ?? (coverage ? [...coverage.full_games, ...coverage.excerpts] : Object.keys(data.games));
@@ -131,6 +136,6 @@ export function ModelGameLibrary({ data, gameIds, annotations, Board }: {
       })}
     </ul>}
     {selected && <ModelGamePlayer key={selected.id} game={selected} mechanisms={data.mechanisms}
-      annotations={annotations} Board={Board} />}
+      annotations={annotations} Board={Board} focusOnPlan={focusOnPlan} />}
   </section>;
 }

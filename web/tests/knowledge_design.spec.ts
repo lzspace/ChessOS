@@ -29,7 +29,7 @@ test('Kurskatalog, Suche, Kapitel und Übungsstart bleiben bedienbar', async ({ 
   await expect(page.getByRole('link', { name: 'Mit Stockfish analysieren' })).toHaveAttribute('target', '_blank');
   await page.screenshot({ path: testInfo.outputPath('reader-desktop.png'), fullPage: true });
   await page.getByRole('button', { name: 'Modulübungen starten' }).click();
-  await expect(page.getByRole('group')).toContainText('Welche Aussage beschreibt den Zweck von 2.c4');
+  await expect(page.getByLabel('Auswahlfrage').locator('fieldset')).toContainText('Welche Aussage beschreibt den Zweck von 2.c4');
   await expect(page.getByLabel('Auswahlfrage').getByRole('textbox')).toHaveCount(0);
   await page.getByRole('radio', { name: /Mit c4 vor allem die Diagonale/ }).check();
   await page.getByRole('button', { name: 'Antwort prüfen' }).click();

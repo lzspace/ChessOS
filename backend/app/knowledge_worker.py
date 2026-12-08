@@ -8,6 +8,7 @@ from .db import Database, ModuleValidationJob, OpeningModuleVersion, identifier
 from .engine import Stockfish, EngineError
 from .classification import classify_pair, stable_classification, is_exact
 from .knowledge import KnowledgeError, board_from_context, editorial_gaps
+from .knowledge_practice import PRACTICE_ENGINE_BUDGETS, practice_engine_cases, practice_move_loss
 
 NODES = (100000, 1000000)
 EXTENDED_NODES = (3000000, 8000000)
@@ -161,9 +162,23 @@ def validate_run(db, engine, job_id, token):
         for index, uci in enumerate(pattern['refutation']):
             compare(board, uci, f'refutation:{key}:{index}')
             board.push_uci(uci)
+    strategy_checks = {}
+    for key, board, uci in practice_engine_cases(compiled.get('practice_exercises', {})):
+        losses = []
+        for nodes in PRACTICE_ENGINE_BUDGETS:
+            best = search(board, f'practice:{key}:{nodes}:best', nodes)
+            played = search(board, f'practice:{key}:{nodes}:played', nodes, board.parse_uci(uci))
+            try:
+                losses.append(practice_move_loss(board, best, played))
+            except ValueError as error:
+                raise KnowledgeError(f'Strategische Aufgabe {key} ({nodes} Knoten): {error}') from error
+        strategy_checks[key] = dict(budgets=list(PRACTICE_ENGINE_BUDGETS), cp_losses=losses)
     with db.transaction(immediate=True) as s:
         job, row = owned(s, job_id, token)
         row.validation = dict(row.validation, passed=True, finished_at=time.time())
+        if payload.get('strategy') is not None:
+            row.validation = dict(row.validation, strategy_policy='strategy-practice-v1',
+                                  strategy_checks=strategy_checks)
         row.status, job.status, job.message = 'validated', 'succeeded', 'Engineprüfung bestanden; fachliches Review steht aus.'
 
 

@@ -11,14 +11,13 @@ if __package__:
 else:
     from prepare_damengambit_ap08 import ROOT, build_ap08_draft
 
-from app.classification import is_exact
 from app.engine import Stockfish
-from app.knowledge import board_from_context, compile_package
+from app.knowledge import compile_package
+from app.knowledge_practice import PRACTICE_ENGINE_BUDGETS, practice_engine_cases, practice_move_loss
 from app.knowledge_strategy_schema import StrategyExercise
 
 CONTENT = ROOT / 'backend/data/knowledge/damengambit-ap09-practice.json'
 VERSION = '0.3.0-ap09.1'
-BUDGETS = (100_000, 500_000)
 
 
 def build_ap09_draft(content=CONTENT):
@@ -30,42 +29,21 @@ def build_ap09_draft(content=CONTENT):
     return draft
 
 
-def positions_for_check(task):
-    board = board_from_context(task['context'])
-    answer = task['answer']
-    fmt = answer['format']
-    if fmt == 'move':
-        yield board, [item['uci'] for item in answer['moves']]
-    elif fmt == 'sparring':
-        yield board, answer['goal_moves']
-    elif fmt == 'guided_board_sequence':
-        for ply, uci in enumerate(answer['accepted_sequence_uci']):
-            if ply in answer['learner_move_indices']:
-                yield board, [uci]
-            board.push_uci(uci)
-
-
 def check_engine(tasks):
     """Report concrete score losses for each intended learner move."""
     engine = Stockfish()
     checks = []
     try:
-        for task in tasks.values():
-            for board, moves in positions_for_check(task):
-                for budget in BUDGETS:
-                    best = engine.evaluate(board, budget, 10)
-                    for uci in moves:
-                        move = board.parse_uci(uci)
-                        played = engine.evaluate(board, budget, 10, move)
-                        if not is_exact(best) or not is_exact(played):
-                            raise ValueError(f'Unvollständige Suche für {task["id"]} {uci} ({budget} Knoten).')
-                        first, second = best['score_white'], played['score_white']
-                        if first['type'] != 'cp' or second['type'] != 'cp':
-                            raise ValueError(f'Mattbewertung für {task["id"]} {uci} gesondert prüfen.')
-                        loss = (first['value'] - second['value']) * (1 if board.turn else -1)
-                        if not -50 <= loss <= 50:
-                            raise ValueError(f'Engineabweichung bei {task["id"]} {uci}: {loss} cp ({budget} Knoten).')
-                        checks.append(dict(exercise=task['id'], san=board.san(move), budget=budget, cp_loss=loss))
+        for key, board, uci in practice_engine_cases(tasks):
+            move = board.parse_uci(uci)
+            for budget in PRACTICE_ENGINE_BUDGETS:
+                best = engine.evaluate(board, budget, 10)
+                played = engine.evaluate(board, budget, 10, move)
+                try:
+                    loss = practice_move_loss(board, best, played)
+                except ValueError as error:
+                    raise ValueError(f'{key} ({budget} Knoten): {error}') from error
+                checks.append(dict(exercise=key.split(':')[0], san=board.san(move), budget=budget, cp_loss=loss))
         return dict(engine=engine.identity, checks=checks)
     finally:
         engine.close()

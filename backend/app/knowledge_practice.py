@@ -22,6 +22,39 @@ ANSWER_FIELDS = {
     'region': 'regions', 'square_select': 'accepted_squares',
     'choice': 'correct_option_ids', 'comparison': 'correct_reference_ids',
 }
+PRACTICE_ENGINE_BUDGETS = (100_000, 500_000)
+
+
+def practice_engine_cases(tasks):
+    for task in tasks.values():
+        board = board_from_context(task['context'])
+        answer = task['answer']
+        fmt = answer['format']
+        if fmt == 'move':
+            for item in answer['moves']:
+                yield f'{task["id"]}:0:{item["uci"]}', board, item['uci']
+        elif fmt == 'sparring':
+            for uci in answer['goal_moves']:
+                yield f'{task["id"]}:0:{uci}', board, uci
+        elif fmt == 'guided_board_sequence':
+            for ply, uci in enumerate(answer['accepted_sequence_uci']):
+                if ply in answer['learner_move_indices']:
+                    yield f'{task["id"]}:{ply}:{uci}', board.copy(stack=True), uci
+                board.push_uci(uci)
+
+
+def practice_move_loss(board, best, played):
+    from .classification import is_exact
+
+    if not is_exact(best) or not is_exact(played):
+        raise ValueError('Unvollständige Suche.')
+    first, second = best['score_white'], played['score_white']
+    if first['type'] != 'cp' or second['type'] != 'cp':
+        raise ValueError('Mattbewertung gesondert prüfen.')
+    loss = (first['value'] - second['value']) * (1 if board.turn else -1)
+    if not -50 <= loss <= 50:
+        raise ValueError(f'Engineabweichung {loss} cp überschreitet die Toleranz.')
+    return loss
 
 
 def play(board, history):

@@ -33,3 +33,7 @@ PYTHONPATH=backend .venv/bin/python -m app.knowledge check /tmp/damengambit-ap09
 Den erzeugten Entwurf in **Eröffnungen lernen → Redaktion** importieren und **Strategische Übungen testen** wählen. Über **Lektionen ansehen → Strategische Kapitelübungen** lässt sich die Runde auf ein Kapitel begrenzen. Die aktuelle Position in der Runde bleibt im geöffneten Tab. AP10 speichert die Nachweise neuer Versuche privat und versionsgebunden. Die bisherigen Versuche und Kursfortschritte liegen weiterhin in ihren jeweiligen Kursversionen.
 
 Stockfish 17.1 hat die vorgesehenen Lernzüge mit je 100.000 und 500.000 Knoten gegen die freie Suche geprüft. Alle 18 Vergleiche lagen bei höchstens 13 Centipawns Verlust aus Sicht der ziehenden Seite. Unterschiede durch das jeweilige Suchbudget sind im Prüfbericht des Generators sichtbar. Die Engineprüfung ergänzt die fachlichen Begründungen. Die redaktionelle Freigabe des Entwurfs steht aus.
+
+## Pilotfassung 0.3.0
+
+`scripts/prepare_damengambit_release.py` erzeugt die zur Freigabe bestimmte Inhaltsfassung. Der [Redaktionsvermerk](Review_0.3.0.md) dokumentiert die sechs Kapitelentscheidungen und die Nutzung der Quellen für eigene Erläuterungen. Der Freigabeworker prüft die bisherigen Modulzüge und die vorgesehenen Lernzüge der strategischen Runde. Eine Veröffentlichung gilt für die Anwendungsdatenbank, an die das Freigabeskript angeschlossen ist.

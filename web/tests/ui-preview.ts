@@ -4,6 +4,7 @@
 // Generate .preview-data.json with scripts/prepare_ui_preview.py first.
 const nativeFetch = window.fetch.bind(window);
 const fixture = await (await nativeFetch('/tests/.preview-data.json')).json();
+const guided = new URLSearchParams(location.search).has('guided');
 const results = new Map<string, unknown>();
 let savedFocus: typeof fixture.focus | null = null;
 const sourceTask = { ...fixture.tasks.find((row: { local_id: string }) => row.local_id === 'X02'),
@@ -22,12 +23,19 @@ window.fetch = async (input, init) => {
   const path = url.pathname.slice(3);
   let body: unknown;
   if (path === '/auth/session') body = { id: 'ui-only', username: 'Vorschau' };
-  else if (path === '/personal-lesson-plans' && init?.method === 'POST') {
+  else if ((path === '/personal-lesson-plans' || path === '/personal-strategy-plans') && init?.method === 'POST') {
     const request = JSON.parse(String(init.body));
     savedFocus = { ...fixture.focus, evidence: { ...fixture.focus.evidence, filters: { ...fixture.focus.evidence.filters, color: request.color, time_class: request.time_class } } };
+    if (path === '/personal-strategy-plans') {
+      savedFocus.strategy_items = [{ mechanism_id: 'M13', title: 'Fesselung am Brett erkennen', goal: 'Läufer und Springer vergleichen.',
+        chapter: { id: 'CH01', title: 'Zentrum und Varianten unterscheiden', path_id: 'P15', ply: 2 },
+        dimension: { label: 'Bedrohungen', level: 1 }, games: 1, gap_games: 1, alternatives: [], sources: [], examples: [],
+        exercises: [{ id: 'SE09', prompt: fixture.guided_answers.SE09.prompt }],
+        remeasurement: { previous_level: 1, current_level: 1, completed: 0, independent: 0 } }];
+    }
     body = { id: fixture.focus.id };
   }
-  else if (path === '/personal-lesson-plans') body = { items: savedFocus ? [{ id: savedFocus.id }] : [] };
+  else if (path === '/personal-lesson-plans' || path === '/personal-strategy-plans') body = { items: savedFocus ? [{ id: savedFocus.id }] : [] };
   else if (path === '/personal-lesson-plans/preview-focus' && savedFocus) body = savedFocus;
   else if (path === '/training/tasks') body = { items: [sourceTask] };
   else if (path === '/study/current') body = { session: daily() };
@@ -37,10 +45,30 @@ window.fetch = async (input, init) => {
   else if (path.endsWith('/progress')) body = { percent: 0 };
   else if (path.endsWith('/retry')) body = { session_id: 'preview-session' };
   else if (path === '/profiles') body = [];
-  else if (path === '/opening-modules') body = { items: [fixture.module] };
+  else if (path === '/opening-modules') body = { items: [guided ? fixture.guided_course.module : fixture.module] };
   else if (path === '/opening-modules/editor-access') body = { editor: false };
   else if (path === '/learning-recommendations') body = { items: [], research_needs: [] };
-  else if (path.endsWith('/chapters')) body = fixture.course;
+  else if (path.endsWith('/chapters')) body = guided ? fixture.guided_course : fixture.course;
+  else if (path.endsWith('/strategy-practice')) body = { items: fixture.guided_tasks };
+  else if (path.includes('/strategy-practice/') && path.endsWith('/answer')) {
+    const task = fixture.guided_answers[path.split('/').at(-2)!];
+    const answer = task.answer;
+    const { selection, attempt_id } = JSON.parse(String(init?.body));
+    if (!/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(attempt_id)) {
+      return Response.json({ message: 'Der Versuch muss für das Kompetenzprofil erfasst werden.' }, { status: 422 });
+    }
+    const correct: string[] = answer.correct_option_ids ?? answer.regions ?? answer.accepted_squares ??
+      answer.correct_reference_ids ?? answer.moves?.map((row: { uci: string }) => row.uci) ??
+      answer.accepted_arrows?.map((arrow: { from_square: string; to_square: string }) => arrow.from_square + arrow.to_square) ?? [];
+    const accepted = correct.includes(selection);
+    body = { outcome: accepted ? 'accepted' : 'rejected', explanation: task.explanation,
+      assessment: { outcome: accepted ? 'accepted' : 'rejected', assistance: [], independent: accepted, level: accepted ? 3 : 1 },
+      solutions: correct.map(value => ({ value, label: answer.options?.find((option: { id: string }) => option.id === value)?.text ?? value })),
+      sources: task.sources, mechanisms: task.mechanisms };
+  } else if (path.includes('/comparisons/') && path.endsWith('/answer')) {
+    const { option_id } = JSON.parse(String(init?.body));
+    body = fixture.comparison_answers[path.split('/').at(-2)!][option_id];
+  }
   else if (path === '/learning-sessions' || path === '/learning-sessions/preview-session') body = session();
   else if (path.endsWith('/attempts')) {
     const request = JSON.parse(String(init?.body));

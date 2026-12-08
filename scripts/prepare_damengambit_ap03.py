@@ -43,6 +43,7 @@ def build_draft(baseline=BASELINE, exchange=EXCHANGE):
     baseline_bytes = baseline.read_bytes()
     base_hash = sha256(baseline_bytes)
     course = DraftPackage.model_validate_json(baseline_bytes)
+    course.coverage.pop('review_kind', None)
     families = {exercise.id: exercise.family for exercise in course.exercises}
     artifacts = {}
 

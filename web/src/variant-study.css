@@ -1,5 +1,6 @@
-.variant-study { margin-top: 24px; scroll-margin-top: 16px; }
+.variant-study { margin-top: 8px; scroll-margin-top: 80px; }
 .variant-study h4 { margin: 0; }
+.variant-study-intro { color: var(--text); font-size: 15px; line-height: 1.65; margin: 12px 0; max-width: 68ch; }
 .variant-study-picker, .variant-matrix-filters label { display: grid; gap: 5px; min-width: 0; }
 .variant-study select { max-width: 100%; }
 .variant-comparison-boards, .variant-matrix-filters {
@@ -9,25 +10,48 @@
 }
 .variant-comparison-boards > section, .variant-check, .variant-explanation, .variant-matrix {
   min-width: 0;
-  border: 1px solid var(--line, #dfe5d6);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 12px;
 }
+.variant-comparison-boards > section { background: var(--surface-soft); }
 .variant-comparison-boards .board { max-width: 340px; margin: 0 auto; }
-.variant-motif-links { margin: 10px 0 0; padding-inline-start: 18px; }
+.variant-one-board { grid-template-columns: minmax(0, 1fr); }
+.variant-one-board > section { max-width: 410px; width: 100%; }
+.variant-study > .bishop-actions { margin-top: 12px; }
 .variant-check, .variant-explanation, .variant-matrix { margin: 12px 0 0; }
-.variant-check legend, .variant-explanation dt, .variant-matrix th { font-weight: 650; }
-.variant-check label { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-.variant-check label input { margin-top: 4px; }
+.variant-check { border: 0; padding: 0; }
+.variant-check legend { padding: 0; margin-bottom: 9px; color: var(--text); font-size: 18px; line-height: 1.35; font-weight: 680; }
+.variant-check > p:not([role]) { margin: 0 0 9px; }
+.variant-check .comparison-option { flex-direction: row; align-items: flex-start; gap: 10px; padding: 11px 13px; margin: 0 0 7px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); font-weight: 500; font-size: 14px; cursor: pointer; }
+.variant-check .comparison-option:has(input:checked) { border-color: #69b4a3; background: #1c3c39; }
+.variant-check label input { margin: 4px 0 0; flex: 0 0 auto; }
+.variant-check > button { margin-top: 4px; }
+.comparison-feedback { margin: 10px 0 0; padding: 11px 13px; color: #ffe6c5; background: #392f26; border-radius: 9px; line-height: 1.55; }
+.comparison-feedback[data-correct=true], .board-choice[data-result=correct], .variant-check .comparison-option[data-result=correct] { color: #b8f5dd; background: #1d3d34; border-color: #579e86; }
+.board-choice[data-result=incorrect], .variant-check .comparison-option[data-result=incorrect] { background: #392f26; border-color: #ae8262; }
+.variant-explanation dt, .variant-matrix th { font-weight: 650; }
 .variant-explanation dd { margin: 3px 0 10px; }
 .variant-matrix summary, .variant-explanation summary { cursor: pointer; font-weight: 650; }
 .variant-matrix-filters { margin-top: 10px; }
-.variant-matrix-scroll { overflow-x: auto; margin-top: 10px; }
-.variant-matrix table { border-collapse: collapse; min-width: 460px; width: 100%; }
-.variant-matrix th, .variant-matrix td { padding: 6px 10px; border-bottom: 1px solid #dfe5d6; text-align: left; }
-.variant-matrix td[data-relationship="characteristic"] { background: #e8eedc; }
-.variant-matrix td[data-relationship="not_characteristic"] { background: #f5ede2; }
-.variant-matrix td[data-relationship="insufficiently_investigated"] { color: #677262; }
+.variant-matrix-toggle { flex-direction: row; align-items: center; min-height: 40px; margin-top: 5px; }
+.variant-matrix-scroll { overflow: auto; margin-top: 5px; max-height: 480px; border: 1px solid var(--border); border-radius: 9px; }
+.variant-matrix table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
+.variant-matrix th, .variant-matrix td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; color: var(--text); overflow-wrap: anywhere; font-size: 13px; vertical-align: middle; }
+.variant-matrix th:first-child { width: 39%; }
+.variant-matrix thead th { position: sticky; top: 0; background: var(--surface-raised); color: var(--text); z-index: 1; }
+.variant-matrix tbody tr:nth-child(even) { background: var(--surface-soft); }
+.variant-matrix [data-relationship="characteristic"] { background: #1c3c34; color: #b8f5dd; }
+.variant-matrix [data-relationship="not_characteristic"] { background: #392b27; color: #ffdbc8; }
+.variant-matrix [data-relationship="insufficiently_investigated"] { background: #1b2634; color: #afc0d0; }
+.variant-matrix-cards { display: none; }
 @media (max-width: 750px) {
   .variant-comparison-boards, .variant-matrix-filters { grid-template-columns: minmax(0, 1fr); }
+  .variant-matrix .variant-matrix-table { display: none; }
+  .variant-matrix-cards { display: grid; }
+  .variant-matrix-cards section { padding: 12px; border-bottom: 1px solid var(--border); }
+  .variant-matrix .variant-matrix-cards h4 { font-size: 14px; color: var(--text); margin: 0 0 9px; }
+  .variant-matrix-cards dl { display: grid; gap: 7px; margin: 0; }
+  .variant-matrix-cards dt { color: #c3d0db; font-size: 12px; }
+  .variant-matrix-cards dd { display: inline-block; margin: 3px 0 0; padding: 2px 6px; border-radius: 4px; color: var(--text); font-size: 12px; }
 }

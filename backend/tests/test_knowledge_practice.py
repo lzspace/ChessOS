@@ -3,8 +3,8 @@ import pytest
 from sqlalchemy import select
 
 from app.db import ModuleLearningAttempt, ModuleLearningProgress, ModuleLearningSession, OpeningModuleVersion
-from app.knowledge import KnowledgeError, board_from_context, compile_package
-from app.knowledge_practice import FORMATS, answer_exercise
+from app.knowledge import KnowledgeError, board_from_context, compile_package, validation_passed
+from app.knowledge_practice import FORMATS, answer_exercise, practice_engine_cases
 from scripts.prepare_damengambit_ap08 import build_ap08_draft
 from scripts.prepare_damengambit_ap09 import build_ap09_draft
 from tests.test_knowledge import grant
@@ -38,6 +38,22 @@ def test_practice_keeps_the_existing_course_and_covers_all_types(draft, tasks):
     assert len(tasks) == 24
     assert {task['kind'] for task in tasks.values()} == set(FORMATS)
     assert all(task['sources'] and task['mechanisms'] for task in tasks.values())
+
+
+def test_legacy_or_incomplete_validation_does_not_clear_strategy_review(tasks):
+    row = OpeningModuleVersion(payload={'strategy': {}}, compiled={'practice_exercises': tasks},
+                               content_hash='current', validation={'passed': True})
+    assert not validation_passed(row)
+    cases = {key for key, _, _ in practice_engine_cases(tasks)}
+    assert {'SE08:0:f8e7', 'SE08:0:b8d7', 'SE15:2:a3h3', 'SE23:0:c7c5', 'SE24:0:e3e4'} <= cases
+    checks = {key: {'budgets': [100_000, 500_000], 'cp_losses': [0, 0]} for key in cases}
+    row.validation.update(content_hash='current', strategy_policy='strategy-practice-v1',
+                          strategy_checks=checks)
+    assert validation_passed(row)
+    assert not validation_passed(OpeningModuleVersion(payload=row.payload, compiled=row.compiled,
+        content_hash='different', validation=row.validation))
+    checks.pop('SE15:2:a3h3')
+    assert not validation_passed(row)
 
 
 def test_transfer_positions_and_held_content_are_enforced(draft):

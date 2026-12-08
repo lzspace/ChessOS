@@ -34,7 +34,6 @@ def build_ap05_draft(content=CONTENT):
     revisions = TypeAdapter(list[ChapterRevision]).validate_json(data)
     draft = build_draft()
     draft.module.version = VERSION
-    draft.coverage.pop('review_kind', None)
     strategy = draft.strategy
     strategy.artifacts[content.name] = hashlib.sha256(data).hexdigest()
     strategy.chapter_guides = []

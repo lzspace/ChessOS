@@ -11,7 +11,7 @@ PROJECT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT/'backend'))
 from app.db import Database, User, KnowledgeEditor, OpeningModuleVersion, ModuleValidationJob, identifier
 from app.engine import Stockfish
-from app.knowledge import KnowledgeError, ingest, transition, version_json
+from app.knowledge import KnowledgeError, ingest, transition, validation_passed, version_json
 from app.knowledge_worker import validate_run
 
 
@@ -29,12 +29,15 @@ def main():
     with source_db.transaction() as s:
         source=s.scalar(select(OpeningModuleVersion).where(OpeningModuleVersion.module_id==raw['module']['id'],
             OpeningModuleVersion.content_version==raw['module']['version'],OpeningModuleVersion.status=='validated'))
-        if not source or not source.validation.get('passed'):
+        if not source or not validation_passed(source):
             raise KnowledgeError('Keine tatsächlich validierte Inhaltsversion in der lokalen Worker-Datenbank.')
         validation, source_hash=source.validation, source.content_hash
     source_db.engine.dispose()
     review=args.review.read_text()
     if not review.strip(): raise KnowledgeError('Ein tatsächlicher Reviewvermerk ist erforderlich.')
+    review_hash=hashlib.sha256(args.review.read_bytes()).hexdigest()
+    if raw.get('strategy') and raw['strategy']['artifacts'].get(args.review.name)!=review_hash:
+        raise KnowledgeError('Reviewvermerk stimmt nicht mit der geprüften Strategieversion überein.')
     if raw.get('coverage',{}).get('review_kind') != args.review_kind:
         raise KnowledgeError('Prüfart muss mit der sichtbaren Inhaltsfassung übereinstimmen.')
     db=Database()
@@ -79,7 +82,7 @@ def main():
             engine.close()
     with db.transaction(immediate=True) as s:
         row=s.get(OpeningModuleVersion,version_id)
-        note=f"Prüfart: {args.review_kind}; Vermerk: {args.review.name}; SHA-256 {hashlib.sha256(review.encode()).hexdigest()}. Kein unabhängiges menschliches Review behauptet." if args.review_kind=='ai_assisted_editorial_pilot' else f'Menschliches Redaktionsreview: {args.review.name}.'
+        note=f"Prüfart: {args.review_kind}; Vermerk: {args.review.name}; SHA-256 {review_hash}. Kein unabhängiges menschliches Review behauptet." if args.review_kind=='ai_assisted_editorial_pilot' else f'Menschliches Redaktionsreview: {args.review.name}.'
         if row.status=='validated':
             transition(s,row,'reviewed',editor_id,note,attest=True)
         if row.status=='reviewed':

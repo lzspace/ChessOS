@@ -182,9 +182,11 @@ def compile_package(package):
 
 def editorial_gaps(payload, compiled):
     gaps = []
-    if payload.get('strategy') is not None:
-        gaps.append('Strategieentwurf: Es fehlt eine eigene fachliche Freigabe mit aktueller Evidenz. '
-                    'Die bestehende Engineprüfung gilt nur für die bisherigen Kursobjekte.')
+    coverage = payload['coverage']
+    if payload.get('strategy') is not None and (
+            coverage.get('content_version') != payload['module']['version']
+            or coverage.get('review_kind') not in ('human_editorial', 'ai_assisted_editorial_pilot')):
+        gaps.append('Strategiefassung benötigt eine ausgewiesene Prüfart für diese Inhaltsversion.')
     if payload['open_questions']:
         gaps.append('Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.')
     sources = payload['sources']
@@ -265,6 +267,19 @@ def ingest(s, raw, editor_id):
     return import_package(s, package, editor_id, source_package=raw)
 
 
+def validation_passed(row):
+    if not row.validation.get('passed'):
+        return False
+    if row.payload.get('strategy') is None:
+        return True
+    from .knowledge_practice import practice_engine_cases
+
+    required = {key for key, _, _ in practice_engine_cases(row.compiled.get('practice_exercises', {}))}
+    return (row.validation.get('strategy_policy') == 'strategy-practice-v1'
+            and row.validation.get('content_hash') == row.content_hash
+            and required == row.validation.get('strategy_checks', {}).keys())
+
+
 def transition(s, row, action, editor_id, note, attest=False):
     if not note.strip():
         raise KnowledgeError('Ein nachvollziehbarer Review-/Änderungsvermerk ist erforderlich.')
@@ -274,8 +289,6 @@ def transition(s, row, action, editor_id, note, attest=False):
             raise KnowledgeError('Recherchefreigabe gesperrt: ' + '; '.join(gaps or ['Status oder Recherchebestätigung fehlt.']), 409)
         row.status = 'researched'
     elif action == 'validate':
-        if row.payload.get('strategy') is not None:
-            raise KnowledgeError('Die bestehende Engineprüfung deckt den Strategieentwurf nicht ab.', 409)
         if row.status not in ('researched', 'needs_revision'):
             raise KnowledgeError('Zuerst die Recherche prüfen.', 409)
         job = s.scalar(select(ModuleValidationJob).where(ModuleValidationJob.version_id == row.id))
@@ -284,11 +297,11 @@ def transition(s, row, action, editor_id, note, attest=False):
         elif job.status != 'running':
             job.status, job.attempts, job.message = 'queued', 0, None
     elif action == 'reviewed':
-        if row.status != 'validated' or not row.validation.get('passed') or not attest:
+        if row.status != 'validated' or not validation_passed(row) or not attest:
             raise KnowledgeError('Fachliches/didaktisches Review erfordert bestandene Engineprüfung und Bestätigung.', 409)
         row.status = 'reviewed'
     elif action == 'published':
-        if row.status != 'reviewed' or gaps or not row.validation.get('passed'):
+        if row.status != 'reviewed' or gaps or not validation_passed(row):
             raise KnowledgeError('Veröffentlichungsvoraussetzungen fehlen.', 409)
         row.status = 'published'
     elif action == 'withdrawn':

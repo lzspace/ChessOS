@@ -40,7 +40,9 @@ export type StudyBoards = {
   references: Record<string, StudyAnnotation[]>;
   paths: Record<string, Record<string, string[]>>;
 };
-export type TheoryBoardProps = { fen: string; flipped: boolean; annotations?: StudyAnnotation[] };
+export type TheoryBoardProps = {
+  fen: string; flipped: boolean; annotations?: StudyAnnotation[]; teachingMarks?: StudyAnnotation[]; label?: string;
+};
 
 function Overlay({ marks, flipped, sequenceStep }: {
   marks: StudyAnnotation[];
@@ -87,7 +89,7 @@ function Overlay({ marks, flipped, sequenceStep }: {
   </svg>;
 }
 
-export function TheoryBoard({ fen, flipped, annotations = [] }: TheoryBoardProps) {
+export function TheoryBoard({ fen, flipped, annotations = [], teachingMarks = [], label = 'Erklärte Modulstellung' }: TheoryBoardProps) {
   const [shown, setShown] = useState(false);
   const [hidden, setHidden] = useState<Group[]>([]);
   const [sequence, setSequence] = useState<{ fen: string; id: string; step: number } | null>(null);
@@ -98,11 +100,12 @@ export function TheoryBoard({ fen, flipped, annotations = [] }: TheoryBoardProps
   const step = active && sequence ? sequence.step : 0;
   const move = active ? active.steps[step] : undefined;
   const currentFen = active ? move?.fen_before ?? active.steps[step - 1].fen_after : fen;
+  const visibleMarks = active ? marks : [...teachingMarks, ...marks];
   const availableGroups = (Object.keys(groups) as Group[]).filter(group =>
     annotations.some(mark => kinds[mark.kind].group === group));
   const cells = boardCells(currentFen);
   return <>
-    <div className="board" role="img" aria-label="Erklärte Modulstellung">
+    <div className="board" role="img" aria-label={label}>
       {(flipped ? [...cells].reverse() : cells).map((cell, index) => <div key={cell.square} className={'square ' + (cell.dark ? 'dark' : 'light')}>
         {index % 8 === 0 && <small className="rank">{cell.square[1]}</small>}
         {index >= 56 && <small className="file">{cell.square[0]}</small>}
@@ -110,7 +113,7 @@ export function TheoryBoard({ fen, flipped, annotations = [] }: TheoryBoardProps
           {pieces[cell.piece.toLowerCase()]}
         </span>}
       </div>)}
-      {(active ? !!move : marks.length > 0) && <Overlay marks={marks} flipped={flipped}
+      {(active ? !!move : visibleMarks.length > 0) && <Overlay marks={visibleMarks} flipped={flipped}
         sequenceStep={active && move ? { move, number: step + 1 } : null} />}
     </div>
     {annotations.length > 0 && <div className="study-board-controls">

@@ -9,7 +9,9 @@ sys.path.insert(0, str(PROJECT / 'backend'))
 from app.knowledge import compile_package
 from app.knowledge_schema import DraftPackage
 from app.knowledge_learning import public_exercise
+from app.knowledge_practice import public_exercise as public_strategy_exercise
 from app.personal_lessons import build as build_personal_focus
+from prepare_damengambit_release import build_release
 import time
 
 raw = json.loads((PROJECT / 'backend/data/knowledge/damengambit-0.2.2.json').read_text())
@@ -28,7 +30,19 @@ focus = build_personal_focus(SimpleNamespace(payload=raw, compiled=compiled), di
 focus.update(id='preview-focus', created_at=time.time(), can_open=True, status='proposed', evidence_status='current',
     policy='personal-opening-focus-v1', evidence=dict(captured_at=time.time(), filters=dict(color=None, time_class=None, window_days=90, limit=1000),
     coverage=dict(total_games=0, parsed_games=0, analyzed_games=0, opening_games=0, opening_analyzed_games=0, truncated=False, analysis_status='unknown')))
+guided = build_release()
+guided_compiled = compile_package(guided)
+guided_paths = {key: path for key, path in guided_compiled['paths'].items() if path['role'] != 'exercise'}
+guided_module = dict(module, id='ui-guided-course', version=guided.module.version,
+    scope=guided.module.scope, has_strategy_practice=True)
+guided_course = dict(module=guided_module, paths=list(guided_paths.values()),
+    sources=[source.model_dump() for source in guided.sources], chapters=[dict(chapter.model_dump(),
+        path_ids=[key for key in chapter.path_ids if key in guided_paths]) for chapter in guided.chapters],
+    **{key: guided_compiled[key] for key in ('chapter_guides', 'variant_study', 'study_boards', 'model_game_studies')})
+strategy = guided_compiled['practice_exercises']
 out = PROJECT / 'web/tests/.preview-data.json'
 out.write_text(json.dumps(dict(module=module, course=course, tasks=tasks,
-    answers=compiled['exercises'], focus=focus), ensure_ascii=False) + '\n')
+    answers=compiled['exercises'], focus=focus, guided_course=guided_course,
+    guided_tasks=[public_strategy_exercise(task) for task in strategy.values()],
+    guided_answers=strategy, comparison_answers=guided_compiled['transfer_answers']), ensure_ascii=False) + '\n')
 print(f'UI-only preview fixture generated: {len(tasks)} tasks, {len(paths)} public paths. No DB access.')

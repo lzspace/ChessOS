@@ -18,7 +18,7 @@ const kinds = {
 const regions = { queenside: 'Damenflügel', center: 'Zentrum', kingside: 'Königsflügel' };
 const promotions: Record<string, string> = { q: 'Dame', r: 'Turm', b: 'Läufer', n: 'Springer' };
 type Position = { fen: string; legal_moves: string[] };
-type Task = Position & {
+export type StrategyTask = Position & {
   id: string; kind: keyof typeof kinds; chapter_id: string; prompt: string; color: string;
   format: 'arrow_select' | 'region' | 'square_select' | 'move' | 'guided_board_sequence' | 'choice' | 'comparison' | 'sparring';
   turns?: number;
@@ -33,7 +33,9 @@ type Response = { outcome: 'continue' } & Advance | {
   solutions?: { value: string; label: string; feedback?: string }[];
   line?: VariationStep[]; goal_reached?: boolean; assessment?: StrategyAssessment;
 } & Partial<Advance>;
-type Result = Exclude<Response, { outcome: 'continue' }>;
+export type StrategyResult = Exclude<Response, { outcome: 'continue' }>;
+type Task = StrategyTask;
+type Result = StrategyResult;
 type Threats = { arrows: BoardArrow[]; scope: string };
 function region(square: string) {
   return square[0] <= 'c' ? 'queenside' : square[0] <= 'e' ? 'center' : 'kingside';
@@ -83,8 +85,9 @@ function PracticeBoard({ fen, flipped, arrows, selected, canDrag, locked, marks,
   </div>;
 }
 
-function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, last }: {
-  task: Task; round: PracticeRound; base: string; onNext: () => void; onRepeat: () => void; onEvidence: () => void; last: boolean;
+export function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, last, guided, onResult, nextLabel }: {
+  task: Task; round: PracticeRound; base: string; onNext: () => void; onRepeat?: () => void; last: boolean;
+  guided?: boolean; onResult?: (result: StrategyResult) => void; onEvidence?: () => void; nextLabel?: string;
 }) {
   const [attemptId] = useState(() => crypto.randomUUID());
   const [position, setPosition] = useState<Position>(task);
@@ -118,7 +121,11 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
         setHistory(next.history || []); setPlayed([...played, ...next.steps]); setThreats(null);
       }
       if (next.fen && next.legal_moves) setPosition({ fen: next.fen, legal_moves: next.legal_moves });
-      if (next.outcome !== 'continue') { setResult(next); onEvidence(); }
+      if (next.outcome !== 'continue') {
+        setResult(next);
+        onEvidence?.();
+        onResult?.(next);
+      }
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -126,7 +133,7 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
     setBusy(true); setError('');
     try {
       setHint((await api<{ text: string }>(base + '/hint?attempt_id=' + attemptId)).text);
-      onEvidence();
+      onEvidence?.();
     }
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
@@ -139,7 +146,7 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
         attempt_id: attemptId,
         history: reviewing ? line?.slice(0, reviewPly).map(step => step.uci) : history,
       }));
-      onEvidence();
+      onEvidence?.();
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -162,10 +169,12 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
     } else setSelected(canDrag(square) ? square : '');
   }
 
-  const solutions = result?.solutions || [];
+  const needsReview = result?.outcome === 'rejected' || (result?.outcome === 'completed' && !result.goal_reached);
+  const defer = guided && needsReview;
+  const solutions = defer ? [] : result?.solutions || [];
   const marks: Record<string, string> = {};
   const arrows: BoardArrow[] = [...(threats?.arrows || [])];
-  if (result && !reviewing) {
+  if (result && !reviewing && !defer) {
     if (task.format === 'region' || task.format === 'square_select') {
       for (const cell of boardCells(fen)) {
         const value = task.format === 'region' ? region(cell.square) : cell.square;
@@ -193,7 +202,7 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
         locked={busy || !!result || !!promotion || !interactive} canDrag={canDrag} marks={marks}
         onSquare={chooseSquare} onPair={choosePair} /> : <TheoryBoard fen={fen} flipped={flipped} />}
       {played.length > 0 && !reviewing && <p className="strategy-notation" role="status">{played.map(step => step.san).join(' · ')}</p>}
-      {line && <div className="board-controls strategy-review">
+      {line && !defer && <div className="board-controls strategy-review">
         <button type="button" disabled={!reviewPly} onClick={() => review(reviewPly! - 1)} aria-label="Vorheriger Halbzug">‹</button>
         <span>{reviewing ? currentStep?.san ?? 'Ausgangsstellung' : 'Zugfolge ansehen'} {reviewing && `· ${reviewPly}/${line.length}`}</span>
         <button type="button" disabled={reviewPly === line.length} onClick={() => review(reviewPly === null ? 0 : reviewPly + 1)} aria-label="Nächster Halbzug">›</button>
@@ -212,11 +221,12 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
       <div className="exercise-response">
         {error && <p role="alert" className="error">{error}</p>}
         {result ? <>
-          <h3 className="exercise-outcome" data-outcome={result.outcome} role="status">
-            {result.outcome === 'accepted' ? 'Richtig' : result.outcome === 'rejected' ? 'Diese Antwort passt hier nicht' :
-              result.goal_reached ? 'Planzug gespielt' : 'Partieausschnitt beendet'}
+          <h3 className="exercise-outcome" data-outcome={defer ? 'rejected' : result.outcome} role="status">
+            {defer ? 'Für die Korrektur vorgemerkt' : result.outcome === 'accepted' ? 'Richtig' :
+              result.outcome === 'rejected' ? 'Diese Antwort passt hier nicht' : result.goal_reached ? 'Planzug gespielt' : 'Partieausschnitt beendet'}
           </h3>
           {result.assessment && <small>{evidenceLabel(result.assessment)}</small>}
+          {defer ? <p>Am Ende der Etappe kannst du dir die Lösung ansehen und die Aufgabe erneut versuchen.</p> : <>
           {result.feedback && <p>{result.feedback}</p>}
           {result.outcome === 'completed' && !result.goal_reached && <p>Der gesuchte Bauernhebel kam in deiner Zugfolge nicht vor.</p>}
           <p>{result.explanation}</p>
@@ -229,10 +239,11 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
                 source.pdf_pages.length > 0 && 'PDF-S. ' + source.pdf_pages.join(', ')].filter(Boolean).join(' · ')}
             </li>)}</ul>
           </details>
+          </>}
           <button type="button" className="primary next-exercise" disabled={busy} onClick={onNext}>
-            {last ? 'Runde abschließen' : 'Nächste Übung →'}
+            {nextLabel ?? (last ? guided ? 'Zur Auswertung' : 'Runde abschließen' : 'Nächste Übung →')}
           </button>
-          <button type="button" className="text-button" disabled={busy} onClick={onRepeat}>Übung wiederholen</button>
+          {onRepeat && <button type="button" className="text-button" disabled={busy} onClick={onRepeat}>Übung wiederholen</button>}
         </> : <>
           {paired && <p className="exercise-instruction">{task.format === 'arrow_select' ?
             'Ziehe einen Pfeil vom Start- zum Zielfeld oder wähle beide Felder nacheinander.' :
@@ -256,12 +267,14 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, las
       <footer className="exercise-actions">
         {!result && !hint && <button type="button" className="secondary hint-action" disabled={busy}
           onClick={() => void showHint()}>Hinweis anzeigen</button>}
+        {(!guided || (result && !defer) || hint) && <>
         <div className="exercise-tools">
           <button type="button" className="secondary" disabled={busy} aria-pressed={!!threats}
             onClick={() => void toggleThreats()}>{threats ? 'Bedrohungen ausblenden' : 'Bedrohungen anzeigen'}</button>
           <a className="secondary" href={`/#analyse?${analysisQuery}`} target="_blank" rel="noopener noreferrer">Mit Stockfish analysieren ↗</a>
         </div>
         {threats && <small role="status">{threats.arrows.length ? threats.scope : 'Keine unmittelbaren Schläge oder aktuellen Schachgebote gefunden.'}</small>}
+        </>}
       </footer>
     </div>
   </div>;
