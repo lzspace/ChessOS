@@ -76,6 +76,9 @@ def install(app, db, current_user, idempotent):
                 raise knowledge.KnowledgeError('Redaktionsberechtigung erforderlich.', 403)
         return user
 
+    from .editorial_api import router as editorial_router
+    app.include_router(editorial_router(app, db, editor))
+
     from .knowledge_competencies import dashboard_profiles
     from .knowledge_practice_api import practice_router
     app.include_router(practice_router(db, app, current_user), prefix='/v1/opening-modules')

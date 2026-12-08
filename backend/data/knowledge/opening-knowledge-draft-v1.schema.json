@@ -1063,6 +1063,24 @@
           "minItems": 1,
           "title": "Reference Ids",
           "type": "array"
+        },
+        "passage_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+                "type": "string"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passage Ids"
         }
       },
       "required": [

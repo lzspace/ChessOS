@@ -68,7 +68,10 @@ AP09_DIMENSIONS = {
 
 def exercise_dimensions(version, task):
     dimensions = KIND_DIMENSIONS[task['kind']]
-    if (version.module_id, version.content_version) == ('damengambit-basis-both', '0.3.0-ap09.1'):
+    strategy = version.payload.get('strategy') or {}
+    ap09_catalog = strategy.get('artifacts', {}).get('damengambit-ap09-practice.json')
+    if (version.module_id == 'damengambit-basis-both'
+            and ap09_catalog == '3610b7b3190dd6c14b9886e890f895f5c03a6d35e8a7269256ba54e241a7946f'):
         return AP09_DIMENSIONS.get(task['id'], dimensions)
     return dimensions
 

@@ -420,6 +420,24 @@ class OpeningModulePosition(Base):
     fen: Mapped[str] = mapped_column(Text)
 
 
+class EditorialProposal(Base):
+    __tablename__ = 'editorial_proposals'
+    __table_args__ = (
+        Index('ix_editorial_proposals_base', 'base_version_id', 'created_at'),
+        UniqueConstraint('result_version_id'),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    base_version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    result_version_id: Mapped[str | None] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='SET NULL'))
+    status: Mapped[str] = mapped_column(String(20), default='pending')
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    context: Mapped[dict] = mapped_column(JSON)
+    change: Mapped[dict] = mapped_column(JSON)
+    validation: Mapped[dict] = mapped_column(JSON, default=dict)
+    history: Mapped[list] = mapped_column(JSON, default=list)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
 class ModuleExercise(Base):
     __tablename__ = 'module_exercises'
     __table_args__ = (UniqueConstraint('version_id', 'local_id'),)

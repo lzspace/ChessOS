@@ -347,6 +347,14 @@ class GuideSection(Record):
     topic: GuideTopic
     text: Annotated[str, Field(min_length=1, max_length=4000)]
     reference_ids: list[Identifier] = Field(min_length=1)
+    passage_ids: list[Identifier] | None = Field(default=None, min_length=1, max_length=20)
+
+    @model_serializer(mode='wrap')
+    def preserve_previous_drafts(self, handler):
+        data = handler(self)
+        if self.passage_ids is None:
+            data.pop('passage_ids', None)
+        return data
 
 
 class ChapterGuide(Record):

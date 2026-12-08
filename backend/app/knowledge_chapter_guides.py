@@ -81,7 +81,8 @@ def compile_chapter_guides(strategy, course, paths, exercises):
         compiled[guide.chapter_id] = dict(
             sections=[dict(topic=section.topic, text=section.text, reference_ids=section.reference_ids,
                            sources=[source(key) for key in dict.fromkeys(
-                               key for ref_id in section.reference_ids for key in referenced[ref_id].passage_ids)])
+                               [key for ref_id in section.reference_ids for key in referenced[ref_id].passage_ids]
+                               + (section.passage_ids or []))])
                       for section in guide.sections],
             references={ref_id: dict(title=entry.title, fen=entry.fen, description=entry.description)
                         for ref_id, entry in referenced.items()},
