@@ -61,6 +61,10 @@ class PersonalPlanInput(BaseModel):
     time_class: Literal['blitz', 'rapid'] | None = None
 
 
+class StrategyPlanInput(PersonalPlanInput):
+    preview: bool = False
+
+
 def install(app, db, current_user, idempotent):
     @app.exception_handler(knowledge.KnowledgeError)
     async def content_error(request, error):
@@ -72,9 +76,15 @@ def install(app, db, current_user, idempotent):
                 raise knowledge.KnowledgeError('Redaktionsberechtigung erforderlich.', 403)
         return user
 
+    from .knowledge_competencies import dashboard_profiles
     from .knowledge_practice_api import practice_router
     app.include_router(practice_router(db, app, current_user), prefix='/v1/opening-modules')
     app.include_router(practice_router(db, app, editor, preview=True), prefix='/v1/admin/opening-module-imports')
+
+    @app.get('/v1/strategy-competencies')
+    def strategy_competencies(user=Depends(current_user)):
+        with db.transaction() as s:
+            return dict(items=dashboard_profiles(s, user['id'], s.get(KnowledgeEditor, user['id']) is not None))
 
     def locked_version(s, version_id):
         row = s.scalar(select(OpeningModuleVersion).where(OpeningModuleVersion.id == version_id).with_for_update())
@@ -202,6 +212,18 @@ def install(app, db, current_user, idempotent):
     def personal_plans(version_id: str = Query(min_length=1, max_length=36), user=Depends(current_user)):
         with db.transaction() as s:
             return personal_lessons.list_plans(s, user['id'], version_id)
+
+    @app.post('/v1/personal-strategy-plans')
+    def create_strategy_plan(body: StrategyPlanInput, request: Request, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            s.scalar(select(User).where(User.id == user['id']).with_for_update())
+            return idempotent(s, user['id'], request, body.model_dump(), lambda: personal_lessons.create(
+                s, user['id'], body.version_id, body.color, body.time_class, strategic=True, preview=body.preview))
+
+    @app.get('/v1/personal-strategy-plans')
+    def strategy_plans(preview: bool = False, version_id: str = Query(min_length=1, max_length=36), user=Depends(current_user)):
+        with db.transaction() as s:
+            return personal_lessons.list_plans(s, user['id'], version_id, strategic=True, preview=preview)
 
     @app.get('/v1/personal-lesson-plans/{plan_id}')
     def personal_plan(plan_id: str, user=Depends(current_user)):

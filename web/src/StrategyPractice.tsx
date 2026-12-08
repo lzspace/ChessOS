@@ -6,6 +6,7 @@ import { ExerciseHint, ExercisePrompt, TurnIndicator } from './ExerciseUI';
 import { TheoryBoard } from './TheoryBoard';
 import type { VariationStep } from './Analysis';
 import { strategyPracticeBase, type PracticeRound } from './strategyPracticeRoute';
+import { evidenceLabel, StrategyCompetencies, type StrategyAssessment } from './StrategyCompetencies';
 import './strategy-practice.css';
 
 const kinds = {
@@ -30,7 +31,7 @@ type Response = { outcome: 'continue' } & Advance | {
   mechanisms: { id: string; name: string }[];
   sources: { title: string; authors: string[]; anchor: string | null; book_pages: string | null; pdf_pages: number[] }[];
   solutions?: { value: string; label: string; feedback?: string }[];
-  line?: VariationStep[]; goal_reached?: boolean;
+  line?: VariationStep[]; goal_reached?: boolean; assessment?: StrategyAssessment;
 } & Partial<Advance>;
 type Result = Exclude<Response, { outcome: 'continue' }>;
 type Threats = { arrows: BoardArrow[]; scope: string };
@@ -82,9 +83,10 @@ function PracticeBoard({ fen, flipped, arrows, selected, canDrag, locked, marks,
   </div>;
 }
 
-function PracticeExercise({ task, round, base, onNext, onRepeat, last }: {
-  task: Task; round: PracticeRound; base: string; onNext: () => void; onRepeat: () => void; last: boolean;
+function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, last }: {
+  task: Task; round: PracticeRound; base: string; onNext: () => void; onRepeat: () => void; onEvidence: () => void; last: boolean;
 }) {
+  const [attemptId] = useState(() => crypto.randomUUID());
   const [position, setPosition] = useState<Position>(task);
   const [history, setHistory] = useState<string[]>([]);
   const [played, setPlayed] = useState<VariationStep[]>([]);
@@ -110,19 +112,22 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, last }: {
     if (busy || result) return;
     setBusy(true); setError(''); setSubmitted(selection);
     try {
-      const next = await api<Response>(base + '/answer', 'POST', { selection, history });
+      const next = await api<Response>(base + '/answer', 'POST', { selection, history, attempt_id: attemptId });
       setSelected(''); setPromotion('');
       if (next.steps?.length) {
         setHistory(next.history || []); setPlayed([...played, ...next.steps]); setThreats(null);
       }
       if (next.fen && next.legal_moves) setPosition({ fen: next.fen, legal_moves: next.legal_moves });
-      if (next.outcome !== 'continue') setResult(next);
+      if (next.outcome !== 'continue') { setResult(next); onEvidence(); }
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
   async function showHint() {
     setBusy(true); setError('');
-    try { setHint((await api<{ text: string }>(base + '/hint')).text); }
+    try {
+      setHint((await api<{ text: string }>(base + '/hint?attempt_id=' + attemptId)).text);
+      onEvidence();
+    }
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -131,8 +136,10 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, last }: {
     setBusy(true); setError('');
     try {
       setThreats(await api<Threats>(base + '/threats', 'POST', {
+        attempt_id: attemptId,
         history: reviewing ? line?.slice(0, reviewPly).map(step => step.uci) : history,
       }));
+      onEvidence();
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -177,7 +184,7 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, last }: {
     }
   }
   const analysisMoves = reviewing ? line?.slice(0, reviewPly).map(step => step.uci) : history;
-  const analysisQuery = new URLSearchParams({ module: round.versionId, exercise: task.id, moves: (analysisMoves || []).join(',') });
+  const analysisQuery = new URLSearchParams({ module: round.versionId, exercise: task.id, attempt: attemptId, moves: (analysisMoves || []).join(',') });
   if (round.preview) analysisQuery.set('preview', '1');
   return <div className="training-layout exercise-layout">
     <div className="exercise-board-column">
@@ -209,6 +216,7 @@ function PracticeExercise({ task, round, base, onNext, onRepeat, last }: {
             {result.outcome === 'accepted' ? 'Richtig' : result.outcome === 'rejected' ? 'Diese Antwort passt hier nicht' :
               result.goal_reached ? 'Planzug gespielt' : 'Partieausschnitt beendet'}
           </h3>
+          {result.assessment && <small>{evidenceLabel(result.assessment)}</small>}
           {result.feedback && <p>{result.feedback}</p>}
           {result.outcome === 'completed' && !result.goal_reached && <p>Der gesuchte Bauernhebel kam in deiner Zugfolge nicht vor.</p>}
           <p>{result.explanation}</p>
@@ -264,15 +272,18 @@ export function StrategyPractice({ round, onExit }: { round: PracticeRound; onEx
   const [error, setError] = useState('');
   const [index, setIndex] = useState(0);
   const [attempt, setAttempt] = useState(0);
+  const [showProfile, setShowProfile] = useState(false);
+  const [revision, setRevision] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const base = strategyPracticeBase(round.versionId, round.preview);
   useEffect(() => {
     const abort = new AbortController();
     api<{ items: Task[] }>(base, 'GET', undefined, abort.signal)
-      .then(data => setTasks(data.items.filter(task => !round.chapterId || task.chapter_id === round.chapterId)))
+      .then(data => setTasks(data.items.filter(task => (!round.chapterId || task.chapter_id === round.chapterId)
+        && (!round.exerciseIds || round.exerciseIds.includes(task.id)))))
       .catch(e => { if (!abort.signal.aborted) setError(e.message); });
     return () => abort.abort();
-  }, [base, round.chapterId]);
+  }, [base, round.chapterId, round.exerciseIds]);
   const task = tasks?.[index];
   function goTo(next: number) {
     setIndex(next); heading.current?.focus();
@@ -282,13 +293,17 @@ export function StrategyPractice({ round, onExit }: { round: PracticeRound; onEx
     <div className="practice-heading"><h2 tabIndex={-1} ref={heading}>Strategische Übungen</h2>
       {tasks && tasks.length > 0 && <span>{task ? `Übung ${index + 1} von ${tasks.length}` : `${tasks.length} Aufgaben bearbeitet`}</span>}
     </div>
+    <button className="secondary" type="button" aria-expanded={showProfile} onClick={() => setShowProfile(!showProfile)}>
+      {showProfile ? 'Kompetenzprofil ausblenden' : 'Kompetenzprofil ansehen'}
+    </button>
+    {showProfile && <StrategyCompetencies endpoint={base + '/competencies'} revision={revision} />}
     {round.preview && <p className="sample-note">Redaktionelle Vorschau</p>}
     {error ? <p className="error" role="alert">{error}</p> : !tasks ? <p role="status">Übungen werden geladen …</p> :
       tasks.length === 0 ? <p>Für dieses Kapitel sind keine strategischen Übungen hinterlegt.</p> :
       <>
         <progress className="course-progress" aria-label="Fortschritt der Übungsrunde" max={tasks.length} value={index} />
         {task ? <PracticeExercise key={task.id + '-' + attempt} task={task} round={round} base={base + '/' + encodeURIComponent(task.id)}
-          onNext={() => goTo(index + 1)} onRepeat={() => { setAttempt(attempt + 1); heading.current?.focus(); }} last={index === tasks.length - 1} /> :
+          onNext={() => goTo(index + 1)} onEvidence={() => setRevision(value => value + 1)} onRepeat={() => { setAttempt(attempt + 1); heading.current?.focus(); }} last={index === tasks.length - 1} /> :
           <div className="course-complete"><h3>Runde abgeschlossen</h3>
             <button className="primary" type="button" onClick={() => goTo(0)}>Nochmal üben</button>
           </div>}

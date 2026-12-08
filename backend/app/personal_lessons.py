@@ -5,8 +5,9 @@ import time
 from collections import defaultdict
 from sqlalchemy import select
 from .db import (Game, Move, AnalysisRun, MoveClassification, MistakeEvent, ModuleExercise,
-                 ModuleLearningSession, ModuleLearningAttempt, OpeningModuleVersion,
+                 ModuleLearningSession, ModuleLearningAttempt, OpeningModuleVersion, KnowledgeEditor,
                  LearningEvidenceSnapshot, PersonalLessonPlan)
+from . import personal_strategy
 from .analysis import source_hash
 from .openings import position_key
 from .knowledge import available, version_json, KnowledgeError
@@ -20,7 +21,7 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 
-def capture(s, user_id, version, color=None, time_class=None, now=None):
+def capture(s, user_id, version, color=None, time_class=None, now=None, *, strategic=False, preview=False):
     now = time.time() if now is None else now
     perspective = version.payload['module']['perspective']
     if perspective != 'both':
@@ -120,6 +121,10 @@ def capture(s, user_id, version, color=None, time_class=None, now=None):
         game_refs=refs, matched_game_ids=sorted(matched),
         chapter_games={key:sorted(set(value)) for key,value in chapter_games.items()},
         errors=errors, unmapped_errors=unmapped, attempts=attempts)
+    if strategic:
+        data['policy'] = personal_strategy.POLICY
+        data['strategy'] = personal_strategy.collect(
+            s, user_id, version, preview, games, moves, runs, grades, recognition)
     data['digest'] = digest(data)
     data.update(captured_at=now, since=now-90*86400, until=now)
     return data
@@ -191,20 +196,23 @@ def build(version, evidence):
         scope='Kapitelplan zum Lernen. Übungen und Kursfortschritt behalten ihren bisherigen Umfang; kein persönlicher Abschlussnachweis.')
 
 
-def create(s, user_id, version_id, color=None, time_class=None, now=None):
-    version=available(s,version_id)
-    evidence=capture(s,user_id,version,color,time_class,now)
+def create(s, user_id, version_id, color=None, time_class=None, now=None, *, strategic=False, preview=False):
+    version = personal_strategy.available(s, user_id, version_id, preview) if strategic else available(s, version_id)
+    policy = personal_strategy.POLICY if strategic else POLICY
+    evidence = capture(s, user_id, version, color, time_class, now, strategic=strategic, preview=preview)
     snapshot=s.scalar(select(LearningEvidenceSnapshot).where(LearningEvidenceSnapshot.user_id==user_id,
         LearningEvidenceSnapshot.version_id==version_id, LearningEvidenceSnapshot.digest==evidence['digest']))
     if snapshot is None:
         snapshot=LearningEvidenceSnapshot(user_id=user_id,version_id=version_id,digest=evidence['digest'],data=evidence)
         s.add(snapshot); s.flush()
     plan=s.scalar(select(PersonalLessonPlan).where(PersonalLessonPlan.user_id==user_id,
-        PersonalLessonPlan.snapshot_id==snapshot.id, PersonalLessonPlan.policy==POLICY))
+        PersonalLessonPlan.snapshot_id==snapshot.id, PersonalLessonPlan.policy==policy))
     if plan is None:
         payload=build(version,snapshot.data)
+        if strategic:
+            payload = dict(payload, schema_version=policy, strategy_items=personal_strategy.build(version, snapshot.data['strategy']))
         plan=PersonalLessonPlan(user_id=user_id,version_id=version_id,snapshot_id=snapshot.id,
-            policy=POLICY,content_hash=digest(payload),data=payload)
+            policy=policy,content_hash=digest(payload),data=payload)
         s.add(plan); s.flush()
     return dict(id=plan.id)
 
@@ -219,12 +227,17 @@ def detail(s,user_id,plan_id,now=None):
     plan=owned(s,user_id,plan_id)
     version=s.get(OpeningModuleVersion,plan.version_id)
     snapshot=s.get(LearningEvidenceSnapshot,plan.snapshot_id)
+    before=snapshot.data
+    strategy = before.get('strategy')
+    preview = bool(strategy and strategy['preview'])
+    if preview and not s.get(KnowledgeEditor, user_id):
+        raise KnowledgeError('Redaktionsberechtigung erforderlich.', 403)
     result=dict(id=plan.id,created_at=plan.created_at,module=version_json(version),policy=plan.policy,
         content_hash=plan.content_hash,snapshot_id=snapshot.id,status='proposed',can_open=False)
-    if version.status!='published':
+    if version.status == 'withdrawn' or not preview and version.status != 'published':
         return dict(result,evidence_status='unavailable',items=[],notice='Die Inhaltsversion wurde zurückgezogen oder ist nicht veröffentlicht.')
-    current=capture(s,user_id,version,**{key:snapshot.data['filters'][key] for key in ('color','time_class')},now=now)
-    before=snapshot.data
+    current=capture(s,user_id,version,**{key:before['filters'][key] for key in ('color','time_class')},now=now,
+                    strategic=strategy is not None, preview=preview)
     refs={row['game_id']:row for row in current['game_refs']}
     invalid=any(row['game_id'] not in refs or refs[row['game_id']]!=row for row in before['game_refs'])
     attempts={row['id']:row for row in current['attempts']}
@@ -233,6 +246,11 @@ def detail(s,user_id,plan_id,now=None):
     invalid=invalid or any(errors.get(row['id'])!=row for row in before['errors'])
     unmapped={(row['run_id'],row['ply']):row for row in current['unmapped_errors']}
     invalid=invalid or any(unmapped.get((row['run_id'],row['ply']))!=row for row in before['unmapped_errors'])
+    if strategy:
+        updated = current['strategy']
+        new_findings = {(row['game_id'], row['mechanism_id']): row for row in updated['findings']}
+        invalid = (invalid or strategy['rules_sha'] != updated['rules_sha']
+                   or any(new_findings.get((row['game_id'], row['mechanism_id'])) != row for row in strategy['findings']))
     if invalid:
         return dict(result,evidence_status='invalidated',items=[],notice='Quellbelege sind geändert, gelöscht oder nicht mehr im Datenfenster. Bitte neu berechnen.')
     # A new calendar day alone is not new personal evidence. The day remains
@@ -240,16 +258,24 @@ def detail(s,user_id,plan_id,now=None):
     def content_basis(data):
         return {key:value for key,value in data.items() if key not in ('day','digest','captured_at','since','until')}
     changed = content_basis(current) != content_basis(before)
-    return dict(result,**{key:value for key,value in plan.data.items() if key!='schema_version'},
+    content = {key:value for key,value in plan.data.items() if key!='schema_version'}
+    if strategy:
+        content['strategy_items'] = personal_strategy.remeasure(content['strategy_items'], strategy, current['strategy'])
+    return dict(result,**content,
         can_open=True,evidence_status='updates_available' if changed else 'current',
         evidence=dict(captured_at=before['captured_at'],since=before['since'],until=before['until'],
             filters=before['filters'],coverage=before['coverage'],errors=before['errors'],
             unmapped_errors=before['unmapped_errors'],attempts=before['attempts']))
 
 
-def list_plans(s,user_id,version_id):
-    rows=s.scalars(select(PersonalLessonPlan).where(PersonalLessonPlan.user_id==user_id,
-        PersonalLessonPlan.version_id==version_id).order_by(PersonalLessonPlan.created_at.desc(),PersonalLessonPlan.id.desc()).limit(20))
+def list_plans(s,user_id,version_id, *, strategic=False, preview=False):
+    policy = personal_strategy.POLICY if strategic else POLICY
+    query = select(PersonalLessonPlan).where(PersonalLessonPlan.user_id == user_id,
+        PersonalLessonPlan.version_id == version_id, PersonalLessonPlan.policy == policy)
+    if strategic:
+        personal_strategy.available(s, user_id, version_id, preview)
+        query = query.join(LearningEvidenceSnapshot).where(LearningEvidenceSnapshot.data['strategy']['preview'].as_boolean() == preview)
+    rows = s.scalars(query.order_by(PersonalLessonPlan.created_at.desc(), PersonalLessonPlan.id.desc()).limit(20))
     return dict(items=[dict(id=row.id,created_at=row.created_at,version_id=row.version_id,policy=row.policy) for row in rows])
 
 

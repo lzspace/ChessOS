@@ -504,6 +504,25 @@ class ModuleLearningProgress(Base):
     updated_at: Mapped[float] = mapped_column(Float, default=time.time)
 
 
+class StrategyPracticeAttempt(Base):
+    __tablename__ = 'strategy_practice_attempts'
+    __table_args__ = (
+        Index('ix_strategy_attempts_version', 'user_id', 'version_id', 'preview'),
+        Index('ix_strategy_attempts_position', 'user_id', 'position_key'),
+    )
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    exercise_id: Mapped[str] = mapped_column(String(80))
+    position_key: Mapped[str] = mapped_column(String(150))
+    preview: Mapped[bool] = mapped_column()
+    tracked: Mapped[bool] = mapped_column()
+    state: Mapped[dict] = mapped_column(JSON, default=dict)
+    assessment: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    completed_at: Mapped[float | None] = mapped_column(Float)
+
+
 class LearningEvidenceSnapshot(Base):
     __tablename__ = 'learning_evidence_snapshots'
     __table_args__ = (UniqueConstraint('user_id', 'version_id', 'digest'),)

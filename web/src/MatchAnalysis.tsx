@@ -13,6 +13,7 @@ export function MatchAnalysis() {
   const moduleId = query.get('module') || '';
   const pathId = query.get('path') || '';
   const exerciseId = query.get('exercise');
+  const practiceAttempt = query.get('attempt') || undefined;
   const preview = query.get('preview') === '1';
   const sessionId = query.get('session') || undefined;
   const [ply, setPly] = useState(Math.max(0, Number(query.get('ply')) || 0));
@@ -28,10 +29,10 @@ export function MatchAnalysis() {
       ? `${strategyPracticeBase(moduleId, preview)}/${encodeURIComponent(exerciseId)}/position-analysis`
       : moduleId ? `/opening-modules/${encodeURIComponent(moduleId)}/position-analysis`
       : `/games/${encodeURIComponent(gameId)}/position-analysis`;
-    const body = exerciseId ? { moves } : { ply, moves, ...(moduleId ? { path_id: pathId, session_id: sessionId } : {}) };
+    const body = exerciseId ? { moves, attempt_id: practiceAttempt } : { ply, moves, ...(moduleId ? { path_id: pathId, session_id: sessionId } : {}) };
     api<Position>(endpoint, 'POST', body, abort.signal).then(next => { if (!abort.signal.aborted) { setPosition(next); setPendingMove(''); } }).catch(e => { if (e.name !== 'AbortError') { setError(e.message); setPendingMove(''); } }).finally(() => { if (!abort.signal.aborted) setBusy(false); });
     return () => abort.abort();
-  }, [gameId, moduleId, pathId, exerciseId, preview, sessionId, ply, moves]);
+  }, [gameId, moduleId, pathId, exerciseId, practiceAttempt, preview, sessionId, ply, moves]);
   function play(uci: string) { if (position?.legal_moves.includes(uci)) { setPendingMove(uci); setMoves([...moves, uci]); } }
   function down(event: PointerEvent<HTMLButtonElement>, square: string) { if (busy || !position?.legal_moves.some(move => move.startsWith(square)) || event.button !== 0) return; drag.current = { from: square, x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }
   function up(event: PointerEvent<HTMLButtonElement>) {

@@ -1,0 +1,62 @@
+[
+  {
+    "reference_id": "R021",
+    "chapter_id": "CH06",
+    "mechanism_id": "M16",
+    "dimension": "threat_recognition",
+    "kind": "threat",
+    "candidates": ["f2e3"],
+    "error_moves": ["d2b4"],
+    "explanation": "Nach Bxb4 kann der Bauer e3 mit …exf2+ ein Tempo gewinnen. fxe3 entfernt den Bauern, bevor sein Schach wirksam wird."
+  },
+  {
+    "reference_id": "R023",
+    "chapter_id": "CH05",
+    "mechanism_id": "M17",
+    "dimension": "opening_theory",
+    "kind": "opportunity",
+    "candidates": ["d1f3"],
+    "error_moves": ["g1f3"],
+    "explanation": "Die Diagonale f3–a8 ist frei. Qf3 nutzt den konkreten Angriff auf den Turm, bevor Schwarz seine Bauernkette und Figuren ordnet."
+  },
+  {
+    "reference_id": "R024",
+    "chapter_id": "CH05",
+    "mechanism_id": "M17",
+    "dimension": "transfer",
+    "kind": "plan",
+    "candidates": ["b1c3"],
+    "error_moves": ["d1f3"],
+    "explanation": "Der eigene Bauer auf e4 sperrt die bekannte Diagonale. Nc3 entwickelt eine Figur und unterstützt das Zentrum in der veränderten Stellung."
+  },
+  {
+    "reference_id": "R041",
+    "chapter_id": "CH03",
+    "mechanism_id": "M03",
+    "dimension": "pawn_breaks",
+    "kind": "opportunity",
+    "candidates": ["c7c5"],
+    "error_moves": [],
+    "explanation": "…c5 greift den Bauern d4 an. Schwarz kann die Zentralspannung auch durch einen vorbereitenden Zug erhalten, wenn die konkrete Stellung ihn erlaubt."
+  },
+  {
+    "reference_id": "R015",
+    "chapter_id": "CH04",
+    "mechanism_id": "M02",
+    "dimension": "pawn_breaks",
+    "kind": "opportunity",
+    "candidates": ["e3e4"],
+    "error_moves": [],
+    "explanation": "e4 gewinnt Raum und greift den Läufer f5 mit Tempo an. Prüfe danach, wie Schwarz den Läufer zurückzieht oder das weiße Zentrum angreift."
+  },
+  {
+    "reference_id": "R044",
+    "chapter_id": "CH04",
+    "mechanism_id": "M18",
+    "dimension": "counterplay",
+    "kind": "plan",
+    "candidates": ["f4d2"],
+    "error_moves": ["h4h5"],
+    "explanation": "Vor h5 kommt die Aktivität der schwarzen Figuren. Bd2 ist eine konkrete Engine-Alternative in dieser Stellung. Der Quellenfall zeigt das schwarze Gegenspiel über …Nc5 und die Turmlinie."
+  }
+]

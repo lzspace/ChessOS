@@ -1,0 +1,16 @@
+.personal-strategy-lessons { display: grid; gap: 12px; margin-block: 18px; }
+.personal-strategy-card { padding: 18px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; }
+.personal-strategy-card h3 { margin: 0 0 7px; }
+.personal-strategy-card p, .personal-strategy-example li { color: var(--muted); line-height: 1.65; font-size: 13px; }
+.personal-strategy-card .strategy-lesson-why { margin: 8px 0; color: var(--accent); }
+.personal-strategy-evidence { margin-top: 12px; }
+.personal-strategy-example { padding: 9px 0; border-top: 1px solid var(--border-soft); }
+.personal-strategy-example summary { font-size: 13px; font-weight: 600; cursor: pointer; }
+.personal-strategy-example[open] summary { margin-bottom: 8px; }
+.personal-strategy-example ul { padding-inline-start: 18px; margin-top: 10px; }
+.personal-strategy-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; max-width: 720px; margin: 12px 0; }
+.personal-strategy-boards figure { margin: 0; min-width: 0; }
+.personal-strategy-boards figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; }
+.strategy-lesson-measurement { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 12px 0; font-size: 12px; color: var(--muted); }
+.strategy-lesson-measurement strong { color: var(--text); }
+.strategy-lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; }

@@ -136,11 +136,12 @@ export function OpeningKnowledge() {
       history.replaceState(null, '', '#wissen');
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  function startStrategy(versionId: string, preview?: boolean, chapterId?: string) {
+  function startStrategy(versionId: string, preview?: boolean, chapterId?: string, exerciseIds?: string[]) {
     const query = new URLSearchParams({ strategy: versionId });
     if (preview) query.set('preview', '1');
     if (chapterId) query.set('chapter', chapterId);
-    setStrategyRound({ versionId, preview, chapterId });
+    if (exerciseIds) query.set('exercises', exerciseIds.join(','));
+    setStrategyRound({ versionId, preview, chapterId, exerciseIds });
     history.replaceState(null, '', '#wissen?' + query);
   }
   async function start(versionId: string) {
@@ -160,8 +161,8 @@ export function OpeningKnowledge() {
     setCourse(null); setSession(null); setReading(false); history.replaceState(null, '', '#wissen');
     void load().catch(e => setError(e.message));
   }
-  function selectPath(id: string) {
-    setPathId(id); setPly(0); setReading(true);
+  function selectPath(id: string, startPly = 0) {
+    setPathId(id); setPly(startPly); setReading(true);
     requestAnimationFrame(() => { reader.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); reader.current?.focus({ preventScroll: true }); });
   }
   const path = course?.paths.find(path => path.id === pathId), edge = path && ply > 0 ? path.steps[ply - 1] : null;
@@ -187,7 +188,9 @@ export function OpeningKnowledge() {
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
 
-  if (strategyRound) return <StrategyPractice key={strategyRound.versionId + ':' + strategyRound.preview + ':' + strategyRound.chapterId}
+  const strategyFocus = course?.module.module_id === 'damengambit-basis-both'
+    && !!course.module.has_strategy_practice && !!course.chapter_guides;
+  if (strategyRound) return <StrategyPractice key={JSON.stringify(strategyRound)}
     round={strategyRound} onExit={() => {
     setStrategyRound(null); history.replaceState(null, '', '#wissen');
   }} />;
@@ -206,7 +209,9 @@ export function OpeningKnowledge() {
       {course.preview && <p role="status" className="sample-note">Redaktionelle Vorschau · Version {course.module.version}</p>}
       {!reading && <header className="course-hero"><OpeningArt /><div><div className="course-tags"><span className="badge badge-accent">Eröffnungskurs</span><span className="badge">{perspectiveLabel(course.module.perspective)}</span></div><h2>{shortTitle(course.module)}</h2><p>{course.module.scope}</p><div className="course-facts"><span><Icon name="book" size={16} /> {course.chapters.length} Kapitel</span><span><Icon name="layers" size={16} /> {course.paths.length} Lernpfade</span><span>Version {course.module.version}</span></div></div></header>}
       {reading && <nav className="chapter-stepper" aria-label="Kapitelnavigation"><button className="text-button" onClick={() => setReading(false)}>← Kapitelübersicht</button>{course.chapters.map((chapter, index) => <button key={chapter.id} className="chapter-step" aria-label={`Kapitel ${index + 1}: ${chapter.title}`} aria-current={activeChapter?.id === chapter.id ? 'step' : undefined} disabled={!chapter.path_ids.length} onClick={() => selectPath(chapter.path_ids[0])}>{index + 1}</button>)}</nav>}
-      {!reading && !course.preview && <PersonalLearningFocus key={course.module.id} versionId={course.module.id} perspective={course.module.perspective} onOpenPath={selectPath} />}
+      {!reading && (!course.preview || strategyFocus) && <PersonalLearningFocus key={course.module.id + ':' + course.preview}
+        versionId={course.module.id} perspective={course.module.perspective} strategic={strategyFocus} preview={course.preview}
+        onOpenPath={selectPath} onPractice={ids => startStrategy(course.module.id, course.preview, undefined, ids)} />}
       {!reading && <div className="course-layout"><div className="chapter-section"><div className="section-heading"><h2>Dein Lernpfad</h2><span className="muted">Verstehen. Anwenden. Vertiefen.</span></div><div className="chapter-list">{course.chapters.map((chapter, index) => {
         const selected = reading && activeChapter?.id === chapter.id;
         return <div className={'chapter-row' + (selected ? ' active' : '')} key={chapter.id}><button className="chapter-trigger" aria-expanded={selected} aria-controls={'chapter-' + chapter.id} disabled={!chapter.path_ids.length} onClick={() => selectPath(chapter.path_ids[0])}><span className="chapter-number">{String(index + 1).padStart(2, '0')}</span><span className="chapter-title"><small>KAPITEL {index + 1}</small><strong>{chapter.title}</strong><span>{chapter.path_ids.length} {chapter.path_ids.length === 1 ? 'Lernpfad' : 'Lernpfade'}</span></span><span className="chapter-open"><Icon name="chevron" size={18} /></span></button><div className="chapter-expanded" hidden={!selected} id={'chapter-' + chapter.id}><p>{chapter.introduction}</p><div className="path-options" aria-label="Varianten auswählen">{chapter.path_ids.map((id, i) => <button key={id} aria-pressed={id === pathId} onClick={() => selectPath(id)}>Variante {i + 1}<span>{course.paths.find(row => row.id === id)?.steps.length} Halbzüge</span></button>)}</div></div></div>;

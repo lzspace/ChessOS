@@ -21,7 +21,7 @@ Züge und Pfeile lassen sich ziehen oder über zwei Felder auswählen. Feldwahl,
 
 Bei SE08 werden zwei Entwicklungszüge mit je eigener Begründung akzeptiert. SE18 lässt zwei bedingte Pläne zu. Bei SE15 folgen die schwarzen Antworten der Quelle. Bei SE23 und SE24 berechnet Stockfish die Antworten auf die tatsächlich gespielten Züge. Die Auswertung zeigt, ob der benannte Hebel gespielt wurde.
 
-Die zwei zusätzlichen Transferstellungen sind redaktionelle Fortsetzungen. Beim Import wird geprüft, dass sie in keinem Theorie- oder Aufgabenpfad, keiner Referenzstellung und keiner Modellpartie des Kurspakets vorkommen. Die Runde ermöglicht das Üben an diesen Stellungen. Die gemessene Transferwirkung und ein dauerhaftes Kompetenzprofil gehören zu AP10 und zur späteren Validierung.
+Die zwei zusätzlichen Transferstellungen sind redaktionelle Fortsetzungen. Beim Import wird geprüft, dass sie in keinem Theorie- oder Aufgabenpfad, keiner Referenzstellung und keiner Modellpartie des Kurspakets vorkommen. Die Runde ermöglicht das Üben an diesen Stellungen. AP10 leitet aus neuen Übungsversuchen Nachweise für das persönliche Kompetenzprofil ab. [AP10-Kompetenzmodell](AP10_Kompetenzmodell.md)
 
 ## Entwurf prüfen
 
@@ -30,6 +30,6 @@ PYTHONPATH=backend .venv/bin/python scripts/prepare_damengambit_ap09.py /tmp/dam
 PYTHONPATH=backend .venv/bin/python -m app.knowledge check /tmp/damengambit-ap09.json
 ```
 
-Den erzeugten Entwurf in **Eröffnungen lernen → Redaktion** importieren und **Strategische Übungen testen** wählen. Über **Lektionen ansehen → Strategische Kapitelübungen** lässt sich die Runde auf ein Kapitel begrenzen. Die Runde speichert ihren Fortschritt im geöffneten Tab bis zum Verlassen der Übungsansicht. Die bisherigen Versuche und Kursfortschritte liegen weiterhin in ihren jeweiligen Kursversionen.
+Den erzeugten Entwurf in **Eröffnungen lernen → Redaktion** importieren und **Strategische Übungen testen** wählen. Über **Lektionen ansehen → Strategische Kapitelübungen** lässt sich die Runde auf ein Kapitel begrenzen. Die aktuelle Position in der Runde bleibt im geöffneten Tab. AP10 speichert die Nachweise neuer Versuche privat und versionsgebunden. Die bisherigen Versuche und Kursfortschritte liegen weiterhin in ihren jeweiligen Kursversionen.
 
 Stockfish 17.1 hat die vorgesehenen Lernzüge mit je 100.000 und 500.000 Knoten gegen die freie Suche geprüft. Alle 18 Vergleiche lagen bei höchstens 13 Centipawns Verlust aus Sicht der ziehenden Seite. Unterschiede durch das jeweilige Suchbudget sind im Prüfbericht des Generators sichtbar. Die Engineprüfung ergänzt die fachlichen Begründungen. Die redaktionelle Freigabe des Entwurfs steht aus.

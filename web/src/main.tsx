@@ -15,6 +15,7 @@ import './theme.css';
 import './exercise.css';
 import { Icon } from './Icon';
 import { ContinueLearning } from './ContinueLearning';
+import { StrategyCompetencies } from './StrategyCompetencies';
 
 type User = { id: string; username: string };
 type Job = { id: string; state: string; processed: number; imported: number; parse_errors: number; message: string | null; error_code: string | null; available_at: number };
@@ -243,7 +244,9 @@ function Workspace({ user, onLogout }: { user: User; onLogout: () => void }) {
           const ownResult = game.result === '1/2-1/2' ? 'Remis' : (game.result === '1-0') === (game.color === 'white') ? 'Sieg' : 'Niederlage';
           return <button key={game.id} aria-pressed={gameId === game.id} className={'game-row ' + (gameId === game.id ? 'chosen' : '')} onClick={() => { setSourcePly(0); setGameId(game.id); }}><span className={'result-mark ' + (ownResult === 'Sieg' ? 'win' : ownResult === 'Remis' ? 'draw' : 'loss')}>{ownResult === 'Sieg' ? '+' : ownResult === 'Remis' ? '=' : '−'}</span><span className="game-row-main"><strong>{game.color === 'white' ? game.black : game.white}</strong><small>{dateLabel(game.ended_at)} · {game.time_class === 'rapid' ? 'Rapid' : 'Blitz'} · {game.color === 'white' ? 'Weiß' : 'Schwarz'}</small><small>{game.parse_status === 'error' ? '⚠ PGN-Fehler' : analysisLabel(game.analysis_status)}</small></span><span className="game-result">{ownResult}<small>{game.result}</small></span></button>;
         })}{page.next_cursor && <button className="load-more secondary" disabled={busy} onClick={async () => { setBusy(true); try { const result = await api<Page>('/games' + filterQuery() + '&cursor=' + encodeURIComponent(page.next_cursor!)); setPage(old => ({ items: [...old.items, ...result.items], next_cursor: result.next_cursor })); } catch (error) { setError((error as Error).message); } finally { setBusy(false); } }}>Weitere Partien laden</button>}</div><div className="game-detail">{loadingGame ? <p className="empty">Partie wird geladen …</p> : detail ? <Replay key={detail.id + ":" + sourcePly} initialPly={sourcePly} game={detail} onStatus={status => analysisChanged(detail.id, status)} /> : <p className="empty">Wähle eine Partie aus.</p>}</div></div>}
-      </section>}<footer className="page-footer"><span>Deine Partien. Deine Entscheidungen.</span><span>Unabhängig von Chess.com · Öffentliche API-Daten können verzögert sein.</span></footer>
+      </section>}
+      {view === 'dashboard' && <StrategyCompetencies />}
+      <footer className="page-footer"><span>Deine Partien. Deine Entscheidungen.</span><span>Unabhängig von Chess.com · Öffentliche API-Daten können verzögert sein.</span></footer>
     </main>
   </div>;
 }

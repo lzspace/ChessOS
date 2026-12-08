@@ -1,9 +1,10 @@
-export type PracticeRound = { versionId: string; preview?: boolean; chapterId?: string };
+export type PracticeRound = { versionId: string; preview?: boolean; chapterId?: string; exerciseIds?: string[] };
 
 export function readPracticeRound(): PracticeRound | null {
   const query = new URLSearchParams(window.location.hash.split('?')[1] || '');
   const versionId = query.get('strategy');
-  return versionId ? { versionId, preview: query.get('preview') === '1', chapterId: query.get('chapter') || undefined } : null;
+  const exerciseIds = query.get('exercises')?.split(',').filter(Boolean);
+  return versionId ? { versionId, preview: query.get('preview') === '1', chapterId: query.get('chapter') || undefined, exerciseIds } : null;
 }
 
 export function strategyPracticeBase(versionId: string, preview?: boolean) {
