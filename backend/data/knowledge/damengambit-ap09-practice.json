@@ -1,0 +1,733 @@
+[
+  {
+    "id": "SE01",
+    "kind": "direction",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R002",
+    "mechanism_ids": [
+      "M01",
+      "M10"
+    ],
+    "passage_ids": [
+      "passage-772be98a2f4c5df1e4274aa4",
+      "passage-4fa93d95b7d1064f78409e69"
+    ],
+    "prompt": "Auf welchem Flügel setzt Weiß den Karlsbader Minderheitsangriff an?",
+    "hint": "Vergleiche die weißen und schwarzen Bauern auf den a-, b- und c-Linien.",
+    "explanation": "Weiß hat am Damenflügel zwei Bauern gegen drei. Mit b4 und später b5 kann Weiß c6 angreifen und nach Abtäuschen eine Schwäche für die Türme schaffen. Das Tempo hängt vom schwarzen Gegenspiel ab.",
+    "answer": {
+      "format": "region",
+      "regions": [
+        "queenside"
+      ]
+    }
+  },
+  {
+    "id": "SE02",
+    "kind": "plan",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R002",
+    "mechanism_ids": [
+      "M01"
+    ],
+    "passage_ids": [
+      "passage-772be98a2f4c5df1e4274aa4",
+      "passage-4fa93d95b7d1064f78409e69"
+    ],
+    "prompt": "Welche Bedingung gehört vor einen Minderheitsangriff?",
+    "hint": "Überlege, wie Schwarz den langsamen Flügelplan unterbrechen könnte.",
+    "explanation": "Vor b4 und b5 muss Weiß zentralen Gegenschlägen und Angriffen gegen den eigenen König Rechnung tragen. Die Struktur eröffnet den Flügelplan. Die Figurenstellung bestimmt, ob dafür Zeit bleibt.",
+    "answer": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Schwarz darf keine Bauernmehrheit am Damenflügel besitzen.",
+          "feedback": "Gerade die kleinere weiße Bauernzahl gibt dem Plan seinen Namen."
+        },
+        {
+          "id": "B",
+          "text": "Der Zug b4 ist unabhängig von der Figurenstellung immer vorrangig.",
+          "feedback": "Drohungen und Zeitfaktoren können den Flügelplan unterbrechen."
+        },
+        {
+          "id": "C",
+          "text": "Das Zentrum und gegnerisches Gegenspiel müssen ausreichend kontrolliert sein.",
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ]
+    },
+    "candidate_id": "UE004"
+  },
+  {
+    "id": "SE03",
+    "kind": "key_square",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R002",
+    "mechanism_ids": [
+      "M01"
+    ],
+    "passage_ids": [
+      "passage-772be98a2f4c5df1e4274aa4",
+      "passage-4fa93d95b7d1064f78409e69"
+    ],
+    "prompt": "Welchen schwarzen Bauern greift der weiße b-Bauer nach b4–b5 typischerweise an?",
+    "hint": "Ab b5 kontrolliert ein weißer Bauer zwei Felder auf der sechsten Reihe.",
+    "explanation": "Der b-Bauer greift c6 an. Ein Abtausch oder ein Vorstoß kann rückständige oder isolierte Bauern hinterlassen. Weiß braucht anschließend Figuren, die diese Schwäche angreifen.",
+    "answer": {
+      "format": "square_select",
+      "accepted_squares": [
+        "c6"
+      ]
+    }
+  },
+  {
+    "id": "SE04",
+    "kind": "plan",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R004",
+    "mechanism_ids": [
+      "M02"
+    ],
+    "passage_ids": [
+      "passage-83107fd9078c522ed27ae76c",
+      "passage-05cc8753e3c4e01dc6a3a2ce"
+    ],
+    "prompt": "Welche konkrete Funktion hat Ne2 für einen f3/e4-Aufbau?",
+    "hint": "Welcher weiße Bauer soll den Vorstoß e4 stützen?",
+    "explanation": "Ne2 hält f3 für den f-Bauern frei. Nach f3 kann dieser Bauer e4 stützen. Ob Weiß beide Tempi hat, hängt von der schwarzen Antwort ab.",
+    "answer": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nach Ne2 kann Weiß ohne Zeitverlust sofort zwei Bauernzüge gleichzeitig spielen.",
+          "feedback": "f3 und e4 brauchen getrennte Züge und gegnerische Antworten."
+        },
+        {
+          "id": "B",
+          "text": "Der Springer lässt f3 für den f-Bauern frei.",
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Ne2 garantiert unabhängig von Schwarz einen Königsangriff.",
+          "feedback": "Ein Entwicklungsfeld garantiert keinen Angriff; die Bedingungen bleiben zu prüfen."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ]
+    },
+    "candidate_id": "UE005"
+  },
+  {
+    "id": "SE05",
+    "kind": "key_square",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R004",
+    "mechanism_ids": [
+      "M02"
+    ],
+    "passage_ids": [
+      "passage-83107fd9078c522ed27ae76c",
+      "passage-05cc8753e3c4e01dc6a3a2ce"
+    ],
+    "prompt": "Markiere das Feld, auf das der f-Bauer zur Vorbereitung von e4 ziehen kann.",
+    "hint": "Der Bauer f2 soll e4 decken, sobald der e-Bauer vorzieht.",
+    "explanation": "Auf f3 deckt der f-Bauer e4. Der Springer auf e2 lässt dieses Feld frei. Bei einem Springer auf f3 muss Weiß für denselben Aufbau erst umgruppieren.",
+    "answer": {
+      "format": "square_select",
+      "accepted_squares": [
+        "f3"
+      ]
+    }
+  },
+  {
+    "id": "SE06",
+    "kind": "comparison",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R002",
+    "mechanism_ids": [
+      "M01",
+      "M10"
+    ],
+    "passage_ids": [
+      "passage-772be98a2f4c5df1e4274aa4",
+      "passage-4fa93d95b7d1064f78409e69",
+      "passage-45f4f561dd48339c4e4c239a",
+      "passage-fdfebe90e7abdc839189543a",
+      "passage-83107fd9078c522ed27ae76c",
+      "passage-05cc8753e3c4e01dc6a3a2ce",
+      "passage-7ca8adc7bdca1d86bb68d627",
+      "passage-49dc91e17a91442496aa3661"
+    ],
+    "prompt": "Welche Vergleichsstellung hat trotz anders entwickeltem weißem Springer dieselbe Karlsbader Bauernstruktur?",
+    "hint": "Vergleiche vor allem c6, d5 und den fehlenden weißen c-Bauern.",
+    "explanation": "Der Springerwechsel von f3 nach e2 ändert die möglichen Pläne, lässt aber die Bauernformation gleich. In der slawischen Abtauschstellung ist die c-Linie beidseitig offen. In der slawischen Hauptlinie stehen die Zentralbauern ebenfalls anders.",
+    "answer": {
+      "format": "comparison",
+      "reference_ids": [
+        "R029",
+        "R004",
+        "R014"
+      ],
+      "correct_reference_ids": [
+        "R004"
+      ]
+    }
+  },
+  {
+    "id": "SE07",
+    "kind": "mistake",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R028",
+    "mechanism_ids": [
+      "M01",
+      "M18"
+    ],
+    "passage_ids": [
+      "passage-4b757bc5ce48a4d18319ba98"
+    ],
+    "prompt": "Weiß möchte den b-Bauern sofort gerade vorrücken. Welches Feld blockiert diesen Zug?",
+    "hint": "Ein Bauer zieht gerade nur auf ein freies Feld.",
+    "explanation": "Auf b5 steht bereits ein schwarzer Bauer. Nach …b5 und …a5 muss Weiß die Kontakte auf dem Damenflügel neu beurteilen. Ein Abtausch auf einer Nachbarlinie verändert die Struktur anders als der geplante Vorstoß.",
+    "answer": {
+      "format": "square_select",
+      "accepted_squares": [
+        "b5"
+      ]
+    }
+  },
+  {
+    "id": "SE08",
+    "kind": "development",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R032",
+    "mechanism_ids": [
+      "M08",
+      "M13"
+    ],
+    "passage_ids": [
+      "passage-5edfe7f21058f0bcf850d5d3",
+      "passage-ef7e68201cfbae788f1df8ed"
+    ],
+    "prompt": "Entwickle eine schwarze Leichtfigur, ohne den Springer aus der relativen Fesselung zu ziehen.",
+    "hint": "Sieh dir die noch unentwickelten Figuren auf der achten Reihe an.",
+    "explanation": "Schwarz kann den Königsläufer entwickeln oder den Damenspringer ins Spiel bringen. Die Reihenfolge beeinflusst, wie rasch Schwarz rochiert und wie es das Zentrum deckt.",
+    "answer": {
+      "format": "move",
+      "moves": [
+        {
+          "uci": "f8e7",
+          "feedback": "…Be7 entwickelt den Königsläufer, stellt ihn zwischen Springer und Dame und bereitet die Rochade vor."
+        },
+        {
+          "uci": "b8d7",
+          "feedback": "…Nbd7 entwickelt den Damenspringer und stützt f6, während der Königsläufer später entwickelt werden kann."
+        }
+      ]
+    }
+  },
+  {
+    "id": "SE09",
+    "kind": "threat",
+    "chapter_id": "CH01",
+    "objective_id": "O01",
+    "reference_id": "R032",
+    "mechanism_ids": [
+      "M13"
+    ],
+    "passage_ids": [
+      "passage-5edfe7f21058f0bcf850d5d3",
+      "passage-ef7e68201cfbae788f1df8ed"
+    ],
+    "prompt": "Wähle den Pfeil des Läufers zur gebundenen Figur.",
+    "hint": "Verfolge die Diagonale des weißen Läufers in Richtung der schwarzen Dame.",
+    "explanation": "Bg5 bindet den Springer f6 an die Dame d8. Die Fesselung ist relativ, weil der Springer bei einer konkreten taktischen Rechtfertigung legal ziehen darf.",
+    "answer": {
+      "format": "arrow_select",
+      "accepted_arrows": [
+        {
+          "from_square": "g5",
+          "to_square": "f6"
+        }
+      ]
+    },
+    "candidate_id": "UE038"
+  },
+  {
+    "id": "SE10",
+    "kind": "transfer",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R004",
+    "mechanism_ids": [
+      "M02"
+    ],
+    "passage_ids": [
+      "passage-83107fd9078c522ed27ae76c",
+      "passage-05cc8753e3c4e01dc6a3a2ce"
+    ],
+    "prompt": "Welcher Aufbau bleibt für Weiß in dieser Stellung möglich, und was prüfst du zuerst?",
+    "hint": "Vergleiche f3 mit der Stellung des Springers. Prüfe danach, welche Tempi Schwarz hat.",
+    "explanation": "Ne2 lässt f3 weiterhin frei. Der Läufer auf h4 und der schwarze Springer auf f8 verändern die Figurenstellung, während der weiße Aufbau über f3 und e4 möglich bleibt. Vor den beiden Bauernzügen prüft Weiß, ob Schwarz dazwischen aktiv werden kann.",
+    "answer": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "f3 und später e4 vorbereiten. Zuerst prüfen, wie Schwarz im Zentrum reagieren kann.",
+          "feedback": "Der Springer blockiert f3 nicht. Weiß muss Zeit für beide Bauernzüge haben."
+        },
+        {
+          "id": "B",
+          "text": "Sofort mit f2–f4 den Bauern auf e4 decken.",
+          "feedback": "Ein Bauer auf f4 deckt e5, nicht e4."
+        },
+        {
+          "id": "C",
+          "text": "Den Aufbau verwerfen, da der Springer auf f3 den f-Bauern blockiert.",
+          "feedback": "Der Springer steht auf e2."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ]
+    },
+    "continuation_uci": [
+      "h7h6",
+      "g5h4",
+      "d7f8"
+    ]
+  },
+  {
+    "id": "SE11",
+    "kind": "plan",
+    "chapter_id": "CH02",
+    "objective_id": "O02",
+    "reference_id": "R029",
+    "mechanism_ids": [
+      "M10"
+    ],
+    "passage_ids": [
+      "passage-45f4f561dd48339c4e4c239a",
+      "passage-fdfebe90e7abdc839189543a"
+    ],
+    "prompt": "Auf welche Linie können sich die Türme beider Seiten in der slawischen Abtauschstruktur konzentrieren?",
+    "hint": "Suche die Linie, auf der nach dem Rückschlag von c6 kein Bauer mehr steht.",
+    "explanation": "Beide c-Bauern sind abgetauscht. Die c-Linie ist offen und für beide Seiten erreichbar. In Karlsbad ist c6 dagegen ein mögliches Angriffsziel für den b-Bauern.",
+    "answer": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Auf die c-Linie.",
+          "feedback": "Auf der c-Linie stehen keine Bauern mehr."
+        },
+        {
+          "id": "B",
+          "text": "Auf die d-Linie.",
+          "feedback": "Auf d4 und d5 stehen noch Bauern."
+        },
+        {
+          "id": "C",
+          "text": "Auf die b-Linie.",
+          "feedback": "Beide b-Bauern stehen noch auf dem Brett."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "SE12",
+    "kind": "threat",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R005",
+    "mechanism_ids": [
+      "M03"
+    ],
+    "passage_ids": [
+      "passage-dc30d6ac61206c0eca55c98d",
+      "passage-d904f2fd53ee4a34cfedb630"
+    ],
+    "prompt": "Zeichne den Angriff des schwarzen c-Bauern auf den weißen Zentralbauern.",
+    "hint": "Schwarze Bauern schlagen diagonal in Richtung der ersten Reihe.",
+    "explanation": "Der schwarze c5-Bauer greift d4 an. Nach …cxd4 kann exd4 einen weißen Isolani entstehen lassen. Prüfe auch, wie Schwarz seine Figuren gegen d4 aufstellt.",
+    "answer": {
+      "format": "arrow_select",
+      "accepted_arrows": [
+        {
+          "from_square": "c5",
+          "to_square": "d4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "SE13",
+    "kind": "key_square",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R007",
+    "mechanism_ids": [
+      "M05",
+      "M06"
+    ],
+    "passage_ids": [
+      "passage-022a03c2ccedd14046c3a33d"
+    ],
+    "prompt": "Markiere das Blockadefeld gegen den weißen Isolani.",
+    "hint": "Das Feld liegt unmittelbar vor dem isolierten weißen Bauern.",
+    "explanation": "Der schwarze Springer auf d5 steht direkt vor d4 und verhindert d4–d5. Der isolierte Bauer kann dadurch gebunden bleiben, während Schwarz Druck aufbaut.",
+    "answer": {
+      "format": "square_select",
+      "accepted_squares": [
+        "d5"
+      ]
+    }
+  },
+  {
+    "id": "SE14",
+    "kind": "pawn_break",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R041",
+    "mechanism_ids": [
+      "M03",
+      "M11"
+    ],
+    "passage_ids": [
+      "passage-dc30d6ac61206c0eca55c98d",
+      "passage-c81e12e081eb180768b7be8e"
+    ],
+    "prompt": "Spiele den schwarzen c-Bauernhebel gegen den weißen Bauern d4.",
+    "hint": "Der c-Bauer kann d4 aus der Nachbarlinie angreifen, wenn er zwei Felder vorrückt.",
+    "explanation": "…c5 greift d4 an und zwingt Weiß, mögliche Abtäusche, Entwicklung und die entstehende Bauernstruktur zusammen zu beurteilen.",
+    "answer": {
+      "format": "move",
+      "moves": [
+        {
+          "uci": "c7c5",
+          "feedback": "…c5 stellt den Kontakt zu d4 her und schafft schwarzes Gegenspiel im Zentrum."
+        }
+      ]
+    }
+  },
+  {
+    "id": "SE15",
+    "kind": "maneuver",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R045",
+    "mechanism_ids": [
+      "M10",
+      "M12"
+    ],
+    "passage_ids": [
+      "passage-83a45642b22e346513e5f150"
+    ],
+    "prompt": "Führe die gezeigte Quellenroute Ra3–h3 aus. Die gegnerischen Antworten sind vorgegeben.",
+    "hint": "Der Turm a1 kann zunächst auf die dritte Reihe wechseln.",
+    "explanation": "Der Turm wechselt über a3 nach h3 und übt Druck am Königsflügel aus. In der vorgegebenen Zugfolge entwickelt Schwarz zwischen den Turmzügen den Läufer nach b7. Die Route setzt voraus, dass die dritte Reihe frei bleibt.",
+    "answer": {
+      "format": "guided_board_sequence",
+      "accepted_sequence_uci": [
+        "a1a3",
+        "c8b7",
+        "a3h3",
+        "d5f6"
+      ],
+      "learner_move_indices": [
+        0,
+        2
+      ]
+    },
+    "candidate_id": "UE036"
+  },
+  {
+    "id": "SE16",
+    "kind": "key_square",
+    "chapter_id": "CH04",
+    "objective_id": "O04",
+    "reference_id": "R019",
+    "mechanism_ids": [
+      "M09"
+    ],
+    "passage_ids": [
+      "passage-b63bffb80c83eb3b521ed5cf"
+    ],
+    "prompt": "Markiere das in der Quelle begründete Zielfeld für den Springer a6.",
+    "hint": "Welches Feld kann der a-Bauer nach a4 nicht mehr decken?",
+    "explanation": "b4 ist ein mögliches Zielfeld des Springers a6. Der weiße a-Bauer auf a4 deckt b5, wodurch b4 an Bedeutung gewinnt.",
+    "answer": {
+      "format": "square_select",
+      "accepted_squares": [
+        "b4"
+      ]
+    },
+    "candidate_id": "UE037"
+  },
+  {
+    "id": "SE17",
+    "kind": "pawn_break",
+    "chapter_id": "CH04",
+    "objective_id": "O04",
+    "reference_id": "R015",
+    "mechanism_ids": [
+      "M02",
+      "M08"
+    ],
+    "passage_ids": [
+      "passage-bee5cc3b3f167828f7c3fa3a"
+    ],
+    "prompt": "Nutze die Entwicklung und besetze das Zentrum mit dem weißen e-Bauern.",
+    "hint": "Die Dame auf e2 unterstützt den Bauern auf der e-Linie.",
+    "explanation": "e4 gewinnt Raum und greift den Läufer f5 an. Schwarz kann den Läufer zurückziehen und mit Figurenaktivität und Zentralhebeln dagegenhalten.",
+    "answer": {
+      "format": "move",
+      "moves": [
+        {
+          "uci": "e3e4",
+          "feedback": "e4 stellt die Frage an den Läufer f5 und baut ein breites Bauernzentrum auf."
+        }
+      ]
+    }
+  },
+  {
+    "id": "SE18",
+    "kind": "plan",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R011",
+    "mechanism_ids": [
+      "M07"
+    ],
+    "passage_ids": [
+      "passage-679fe7de8510ee4edb6ad056",
+      "passage-c62d52da3ee1b57e033892a9"
+    ],
+    "prompt": "Welche Idee kommt für Schwarz mit hängenden Bauern auf c5 und d5 in Frage, wenn die Stellung sie trägt?",
+    "hint": "Überlege, wann ein Vorstoß Raum gewinnt und wann er das Nachbarfeld schwächt.",
+    "explanation": "Die Bauern geben Raum und können vorstoßen, wenn die Figuren sie stützen. Nach einem Vorstoß kann ein Feld schwach werden. Nach einem Abtausch kann ein isolierter Bauer zurückbleiben.",
+    "answer": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Einen Vorstoß nach Vorbereitung mit den Figuren prüfen.",
+          "feedback": "Die Figuren müssen die Vorstoßfelder und mögliche Gegenschläge berücksichtigen."
+        },
+        {
+          "id": "B",
+          "text": "Beide Bauern unabhängig von der Figurenstellung sofort vorziehen.",
+          "feedback": "Ein einzelner Vorstoß kann den anderen Bauern oder das Nachbarfeld preisgeben."
+        },
+        {
+          "id": "C",
+          "text": "Die Stellung sofort mit jedem verfügbaren Abtausch vereinfachen.",
+          "feedback": "Abtäusche können den Deckungsbedarf des verbleibenden Bauern erhöhen."
+        },
+        {
+          "id": "D",
+          "text": "Die Spannung halten und beide Bauern decken, solange der Vorstoß verfrüht wäre.",
+          "feedback": "Deckung durch die Figuren hält die Vorstoßmöglichkeit offen, ohne ein schwaches Feld vorzeitig freizugeben."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ]
+    }
+  },
+  {
+    "id": "SE19",
+    "kind": "comparison",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R009",
+    "mechanism_ids": [
+      "M05",
+      "M06"
+    ],
+    "passage_ids": [
+      "passage-5f66472a35ed6d1217727a7b",
+      "passage-5bc712d23ee32f66bdae6cbe",
+      "passage-142a8dd01c49b0fbe35a5f3a",
+      "passage-8fd944a6458257ebae19de82",
+      "passage-f50948b7fde1104c38887762",
+      "passage-679fe7de8510ee4edb6ad056",
+      "passage-c62d52da3ee1b57e033892a9"
+    ],
+    "prompt": "Welche zweite Stellung zeigt ebenfalls einen weißen Isolani d4, aber einen schwarzen e-Bauern statt des schwarzen c-Bauern?",
+    "hint": "Ein weißer Nachbarbauer auf der c-Linie hebt die Isolation von d4 auf.",
+    "explanation": "In beiden passenden Stellungen steht der weiße Bauer isoliert auf d4. In der ersten hat Schwarz den c-Bauern, in der gewählten den e-Bauern. Die verbleibenden Bauern ändern die Hebel und die geöffneten Linien.",
+    "answer": {
+      "format": "comparison",
+      "reference_ids": [
+        "R037",
+        "R034",
+        "R011"
+      ],
+      "correct_reference_ids": [
+        "R034"
+      ]
+    }
+  },
+  {
+    "id": "SE20",
+    "kind": "mistake",
+    "chapter_id": "CH05",
+    "objective_id": "O09",
+    "reference_id": "R024",
+    "mechanism_ids": [
+      "M17"
+    ],
+    "passage_ids": [
+      "passage-0edc0f8fed4840240ba7ea1e",
+      "passage-10b607279538a58a29439aa5"
+    ],
+    "prompt": "Weiß plant Qf3 mit Angriff auf a8. Welches Feld auf der langen Diagonale macht diesen Plan hier wirkungslos?",
+    "hint": "Verfolge die Linie f3–e4–d5–c6–b7–a8 rückwärts.",
+    "explanation": "Der weiße Bauer e4 sperrt die Diagonale von f3 nach a8. Qf3 kann legal sein, ohne den Turm zu bedrohen. Eine Entwicklungsalternative ist Nc3.",
+    "answer": {
+      "format": "square_select",
+      "accepted_squares": [
+        "e4"
+      ]
+    }
+  },
+  {
+    "id": "SE21",
+    "kind": "prophylaxis",
+    "chapter_id": "CH06",
+    "objective_id": "O07",
+    "reference_id": "R021",
+    "mechanism_ids": [
+      "M16",
+      "M17"
+    ],
+    "passage_ids": [
+      "passage-e4468810fbf8c079b8017084"
+    ],
+    "prompt": "Verhindere das drohende …exf2+ und entferne den weit vorgerückten schwarzen Bauern.",
+    "hint": "Prüfe zuerst den weißen f-Bauern, bevor du den Läufer auf b4 schlägst.",
+    "explanation": "fxe3 beseitigt den Bauern, der nach Bxb4 mit …exf2+ ein wichtiges Tempo gewinnen würde. Weiß unterbindet damit das Motiv, bevor es auf eine Umwandlung hinausläuft.",
+    "answer": {
+      "format": "move",
+      "moves": [
+        {
+          "uci": "f2e3",
+          "feedback": "fxe3 entfernt die Quelle des Bauernschachs."
+        }
+      ]
+    }
+  },
+  {
+    "id": "SE22",
+    "kind": "transfer",
+    "chapter_id": "CH05",
+    "objective_id": "O09",
+    "reference_id": "R024",
+    "mechanism_ids": [
+      "M14",
+      "M17"
+    ],
+    "passage_ids": [
+      "passage-0edc0f8fed4840240ba7ea1e",
+      "passage-10b607279538a58a29439aa5"
+    ],
+    "prompt": "Kann die weiße Dame von f3 aus in dieser Stellung den Turm a8 angreifen?",
+    "hint": "Prüfe jedes Feld zwischen f3 und a8, auch wenn sich die Springer bewegt haben.",
+    "explanation": "Zwei neue Springerzüge ändern die Sperre auf e4 nicht. Der eigene e-Bauer steht weiterhin in der Diagonale. Das bekannte Motiv verlangt eine tatsächlich freie Linie.",
+    "answer": {
+      "format": "choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nein. Der eigene Bauer e4 steht auf der Diagonale.",
+          "feedback": "Die Linie endet für die Dame schon beim ersten besetzten Feld e4."
+        },
+        {
+          "id": "B",
+          "text": "Ja. Durch Nc3 ist die ganze Strecke von f3 nach a8 jetzt frei.",
+          "feedback": "Nc3 räumt e4 nicht."
+        },
+        {
+          "id": "C",
+          "text": "Nein. Das schwarze Rochaderecht verbietet den Angriff.",
+          "feedback": "Rochaderechte spielen für die Angriffslinie der Dame keine Rolle."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ]
+    },
+    "continuation_uci": [
+      "b1c3",
+      "b8c6"
+    ]
+  },
+  {
+    "id": "SE23",
+    "kind": "sparring",
+    "chapter_id": "CH03",
+    "objective_id": "O03",
+    "reference_id": "R041",
+    "mechanism_ids": [
+      "M03",
+      "M11"
+    ],
+    "passage_ids": [
+      "passage-dc30d6ac61206c0eca55c98d",
+      "passage-c81e12e081eb180768b7be8e"
+    ],
+    "prompt": "Setze Schwarz mit dem c-Bauern gegen d4 in Bewegung und reagiere drei Züge lang auf Stockfish.",
+    "hint": "Der Hebel entsteht, sobald der schwarze c-Bauer von c7 nach c5 zieht.",
+    "explanation": "Nach …c5 kommt es darauf an, ob Weiß das Zentrum hält oder die Spannung auflöst. Betrachte die verbleibenden Bauern und entwickle oder rochiere entsprechend der konkreten Antwort.",
+    "answer": {
+      "format": "sparring",
+      "turns": 3,
+      "goal_moves": [
+        "c7c5"
+      ]
+    }
+  },
+  {
+    "id": "SE24",
+    "kind": "sparring",
+    "chapter_id": "CH04",
+    "objective_id": "O04",
+    "reference_id": "R015",
+    "mechanism_ids": [
+      "M02"
+    ],
+    "passage_ids": [
+      "passage-bee5cc3b3f167828f7c3fa3a"
+    ],
+    "prompt": "Versuche, mit Weiß e4 zu besetzen. Passe die nächsten Züge an Stockfishs Gegenspiel an.",
+    "hint": "e4 gewinnt Raum und fragt den schwarzen Läufer. Prüfe nach jedem Gegenzug, wie d4 und e4 gedeckt sind.",
+    "explanation": "e4 stellt die Frage an den Läufer f5. Beobachte, ob Schwarz die Spannung im Zentrum erhöht oder den Läufer umgruppiert. Drei Züge zeigen eine mögliche Reaktion auf den Plan.",
+    "answer": {
+      "format": "sparring",
+      "turns": 3,
+      "goal_moves": [
+        "e3e4"
+      ]
+    }
+  }
+]

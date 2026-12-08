@@ -1,8 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { squareCenter } from './BoardArrows';
+import { boardCells, pieceSymbols as pieces } from './boardPosition';
 import './study-board.css';
-
-const pieces: Record<string, string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 const kinds = {
   strategic_direction: { group: 'plans', label: 'Spielplan', color: '#28623d' },
   concrete_attack: { group: 'threats', label: 'Konkreter Angriff', color: '#952d27' },
@@ -101,17 +100,7 @@ export function TheoryBoard({ fen, flipped, annotations = [] }: TheoryBoardProps
   const currentFen = active ? move?.fen_before ?? active.steps[step - 1].fen_after : fen;
   const availableGroups = (Object.keys(groups) as Group[]).filter(group =>
     annotations.some(mark => kinds[mark.kind].group === group));
-  const cells: { square: string; piece: string | null; dark: boolean }[] = [];
-  currentFen.split(' ')[0].split('/').forEach((rank, row) => {
-    let file = 0;
-    for (const token of rank) {
-      const count = /\d/.test(token) ? Number(token) : 1;
-      for (let i = 0; i < count; i++, file++) {
-        cells.push({ square: 'abcdefgh'[file] + (8-row), piece: /\d/.test(token) ? null : token,
-          dark: (row + file) % 2 === 1 });
-      }
-    }
-  });
+  const cells = boardCells(currentFen);
   return <>
     <div className="board" role="img" aria-label="Erklärte Modulstellung">
       {(flipped ? [...cells].reverse() : cells).map((cell, index) => <div key={cell.square} className={'square ' + (cell.dark ? 'dark' : 'light')}>

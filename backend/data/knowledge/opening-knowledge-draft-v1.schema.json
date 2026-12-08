@@ -431,6 +431,43 @@
       "title": "ClearRay",
       "type": "object"
     },
+    "ComparisonAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "comparison",
+          "title": "Format",
+          "type": "string"
+        },
+        "reference_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "title": "Reference Ids",
+          "type": "array"
+        },
+        "correct_reference_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Correct Reference Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "reference_ids",
+        "correct_reference_ids"
+      ],
+      "title": "ComparisonAnswer",
+      "type": "object"
+    },
     "ConditionalThreat": {
       "additionalProperties": false,
       "properties": {
@@ -861,6 +898,27 @@
         "transfer_status"
       ],
       "title": "ExerciseCandidate",
+      "type": "object"
+    },
+    "ExplainedMove": {
+      "additionalProperties": false,
+      "properties": {
+        "uci": {
+          "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+          "title": "Uci",
+          "type": "string"
+        },
+        "feedback": {
+          "maxLength": 12000,
+          "title": "Feedback",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uci",
+        "feedback"
+      ],
+      "title": "ExplainedMove",
       "type": "object"
     },
     "ExternalCheck": {
@@ -1743,6 +1801,31 @@
       "title": "Move",
       "type": "object"
     },
+    "MoveAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "move",
+          "title": "Format",
+          "type": "string"
+        },
+        "moves": {
+          "items": {
+            "$ref": "#/$defs/ExplainedMove"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Moves",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "moves"
+      ],
+      "title": "MoveAnswer",
+      "type": "object"
+    },
     "Objective": {
       "additionalProperties": false,
       "properties": {
@@ -2201,6 +2284,42 @@
       "title": "Position",
       "type": "object"
     },
+    "PracticeChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "choice",
+          "title": "Format",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/CandidateChoiceOption"
+          },
+          "maxItems": 6,
+          "minItems": 2,
+          "title": "Options",
+          "type": "array"
+        },
+        "correct_option_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Correct Option Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "options",
+        "correct_option_ids"
+      ],
+      "title": "PracticeChoice",
+      "type": "object"
+    },
     "ReferencePosition": {
       "additionalProperties": false,
       "properties": {
@@ -2361,6 +2480,36 @@
         "annotations"
       ],
       "title": "ReferencePosition",
+      "type": "object"
+    },
+    "RegionAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "region",
+          "title": "Format",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "enum": [
+              "queenside",
+              "center",
+              "kingside"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "regions"
+      ],
+      "title": "RegionAnswer",
       "type": "object"
     },
     "Root": {
@@ -2840,6 +2989,39 @@
       "title": "SourceWork",
       "type": "object"
     },
+    "SparringAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "sparring",
+          "title": "Format",
+          "type": "string"
+        },
+        "turns": {
+          "maximum": 5,
+          "minimum": 2,
+          "title": "Turns",
+          "type": "integer"
+        },
+        "goal_moves": {
+          "items": {
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Goal Moves",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "turns",
+        "goal_moves"
+      ],
+      "title": "SparringAnswer",
+      "type": "object"
+    },
     "SquareAnswer": {
       "additionalProperties": false,
       "properties": {
@@ -3061,6 +3243,23 @@
           ],
           "default": null,
           "title": "Model Game Studies"
+        },
+        "practice_exercises": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/StrategyExercise"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Practice Exercises"
         }
       },
       "required": [
@@ -3087,6 +3286,161 @@
         "open_questions"
       ],
       "title": "StrategyDraft",
+      "type": "object"
+    },
+    "StrategyExercise": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "passage_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Passage Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "threat",
+            "direction",
+            "key_square",
+            "development",
+            "maneuver",
+            "pawn_break",
+            "prophylaxis",
+            "plan",
+            "comparison",
+            "mistake",
+            "transfer",
+            "sparring"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "chapter_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Chapter Id",
+          "type": "string"
+        },
+        "objective_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "mechanism_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Mechanism Ids",
+          "type": "array"
+        },
+        "reference_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "continuation_uci": {
+          "items": {
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Continuation Uci",
+          "type": "array"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Id"
+        },
+        "prompt": {
+          "maxLength": 12000,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "hint": {
+          "maxLength": 12000,
+          "title": "Hint",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 12000,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "answer": {
+          "discriminator": {
+            "mapping": {
+              "arrow_select": "#/$defs/ArrowAnswer",
+              "choice": "#/$defs/PracticeChoice",
+              "comparison": "#/$defs/ComparisonAnswer",
+              "guided_board_sequence": "#/$defs/SequenceAnswer",
+              "move": "#/$defs/MoveAnswer",
+              "region": "#/$defs/RegionAnswer",
+              "sparring": "#/$defs/SparringAnswer",
+              "square_select": "#/$defs/SquareAnswer"
+            },
+            "propertyName": "format"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RegionAnswer"
+            },
+            {
+              "$ref": "#/$defs/MoveAnswer"
+            },
+            {
+              "$ref": "#/$defs/PracticeChoice"
+            },
+            {
+              "$ref": "#/$defs/ComparisonAnswer"
+            },
+            {
+              "$ref": "#/$defs/SparringAnswer"
+            },
+            {
+              "$ref": "#/$defs/ArrowAnswer"
+            },
+            {
+              "$ref": "#/$defs/SquareAnswer"
+            },
+            {
+              "$ref": "#/$defs/SequenceAnswer"
+            }
+          ],
+          "title": "Answer"
+        }
+      },
+      "required": [
+        "id",
+        "passage_ids",
+        "kind",
+        "chapter_id",
+        "objective_id",
+        "mechanism_ids",
+        "reference_id",
+        "prompt",
+        "hint",
+        "explanation",
+        "answer"
+      ],
+      "title": "StrategyExercise",
       "type": "object"
     },
     "StructureProfile": {

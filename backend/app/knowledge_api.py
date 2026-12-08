@@ -72,6 +72,10 @@ def install(app, db, current_user, idempotent):
                 raise knowledge.KnowledgeError('Redaktionsberechtigung erforderlich.', 403)
         return user
 
+    from .knowledge_practice_api import practice_router
+    app.include_router(practice_router(db, app, current_user), prefix='/v1/opening-modules')
+    app.include_router(practice_router(db, app, editor, preview=True), prefix='/v1/admin/opening-module-imports')
+
     def locked_version(s, version_id):
         row = s.scalar(select(OpeningModuleVersion).where(OpeningModuleVersion.id == version_id).with_for_update())
         if row is None:

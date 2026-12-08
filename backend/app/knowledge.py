@@ -172,6 +172,9 @@ def compile_package(package):
             if package.strategy.model_game_studies is not None:
                 from .knowledge_model_games import compile_model_game_studies
                 compiled['model_game_studies'] = compile_model_game_studies(package.strategy, compiled)
+            if package.strategy.practice_exercises is not None:
+                from .knowledge_practice import compile_practice
+                compiled['practice_exercises'] = compile_practice(package.strategy, package, paths, exercises)
         except (ValueError, KeyError) as error:
             raise KnowledgeError(f'Strategieentwurf: {error}') from None
     return compiled
@@ -301,6 +304,8 @@ def version_json(row, editor=False):
         perspective=row.payload['module']['perspective'], locale=row.payload['module']['locale'], status=row.status,
         scope=row.payload['module']['scope'], exclusions=row.payload['module']['exclusions'], content_hash=row.content_hash)
     result['review_kind'] = row.payload.get('coverage', {}).get('review_kind', 'editorial')
+    if row.compiled.get('practice_exercises'):
+        result['has_strategy_practice'] = True
     if editor:
         result.update(gaps=editorial_gaps(row.payload, row.compiled), validation=row.validation, audit=row.audit)
         if row.payload.get('strategy') is not None:
@@ -331,7 +336,11 @@ def main():
         from .knowledge_adapter import adapt
         package = adapt(raw) if raw.get('moves') and 'from_position_id' in raw['moves'][0] else DraftPackage.model_validate(raw)
         compiled = compile_package(package)
-        print(json.dumps(dict(nodes=len(compiled['nodes']), paths=len(compiled['paths']), exercises=len(compiled['exercises']), gaps=editorial_gaps(package.model_dump(), compiled), published=False), ensure_ascii=False, indent=2))
+        report = dict(nodes=len(compiled['nodes']), paths=len(compiled['paths']), exercises=len(compiled['exercises']),
+                      gaps=editorial_gaps(package.model_dump(), compiled), published=False)
+        if 'practice_exercises' in compiled:
+            report['strategy_exercises'] = len(compiled['practice_exercises'])
+        print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     db = Database()
     with db.transaction(immediate=True) as s:

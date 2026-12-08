@@ -375,6 +375,63 @@ class TransferCase(Record):
     check: TransferCheck | None = None
 
 
+PracticeKind = Literal['threat', 'direction', 'key_square', 'development', 'maneuver', 'pawn_break',
+                       'prophylaxis', 'plan', 'comparison', 'mistake', 'transfer', 'sparring']
+BoardRegion = Literal['queenside', 'center', 'kingside']
+
+
+class RegionAnswer(Record):
+    format: Literal['region']
+    regions: list[BoardRegion] = Field(min_length=1, max_length=3)
+
+
+class ExplainedMove(Record):
+    uci: Uci
+    feedback: Text
+
+
+class MoveAnswer(Record):
+    format: Literal['move']
+    moves: list[ExplainedMove] = Field(min_length=1, max_length=8)
+
+
+class PracticeChoice(Record):
+    format: Literal['choice']
+    options: list[CandidateChoiceOption] = Field(min_length=2, max_length=6)
+    correct_option_ids: list[Identifier] = Field(min_length=1, max_length=5)
+
+
+class ComparisonAnswer(Record):
+    format: Literal['comparison']
+    reference_ids: list[Identifier] = Field(min_length=2, max_length=4)
+    correct_reference_ids: list[Identifier] = Field(min_length=1, max_length=3)
+
+
+class SparringAnswer(Record):
+    format: Literal['sparring']
+    turns: int = Field(ge=2, le=5)
+    goal_moves: list[Uci] = Field(min_length=1, max_length=8)
+
+
+PracticeAnswer = Annotated[
+    RegionAnswer | MoveAnswer | PracticeChoice | ComparisonAnswer | SparringAnswer |
+    ArrowAnswer | SquareAnswer | SequenceAnswer, Field(discriminator='format')]
+
+
+class StrategyExercise(CitedRecord):
+    kind: PracticeKind
+    chapter_id: Identifier
+    objective_id: Identifier
+    mechanism_ids: list[Identifier] = Field(min_length=1)
+    reference_id: Identifier
+    continuation_uci: list[Uci] = Field(default_factory=list, max_length=10)
+    candidate_id: Identifier | None = None
+    prompt: Text
+    hint: Text
+    explanation: Text
+    answer: PracticeAnswer
+
+
 class StrategyDraft(Record):
     schema_version: Literal['opening-strategy-draft-v1']
     base_version: str
@@ -401,6 +458,7 @@ class StrategyDraft(Record):
     chapter_guides: list[ChapterGuide] | None = None
     transfer_cases: list[TransferCase] | None = None
     model_game_studies: list[ModelGameStudy] | None = None
+    practice_exercises: list[StrategyExercise] | None = Field(default=None, min_length=1, max_length=100)
 
     @model_serializer(mode='wrap')
     def preserve_previous_drafts(self, handler):
@@ -411,4 +469,6 @@ class StrategyDraft(Record):
             data.pop('transfer_cases', None)
         if self.model_game_studies is None:
             data.pop('model_game_studies', None)
+        if self.practice_exercises is None:
+            data.pop('practice_exercises', None)
         return data
