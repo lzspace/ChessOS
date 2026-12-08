@@ -49,7 +49,9 @@ def main():
             if not nets[name].startswith(name[3:15]):
                 raise SystemExit("NNUE-Prüfsumme stimmt nicht mit dem gepinnten Dateinamen überein.")
         machine = platform.machine().lower()
-        architecture = "armv8" if machine in ("arm64", "aarch64") else "x86-64" if machine in ("x86_64", "amd64") else None
+        # Stockfish's Darwin Makefile maps apple-silicon to clang's arm64.
+        # Generic armv8 would instead be forwarded as invalid '-arch armv8'.
+        architecture = ("apple-silicon" if platform.system() == "Darwin" else "armv8") if machine in ("arm64", "aarch64") else "x86-64" if machine in ("x86_64", "amd64") else None
         if architecture is None:
             raise SystemExit("Nicht unterstützte Zielarchitektur.")
         compiler = "clang" if platform.system() == "Darwin" else "gcc"

@@ -1,0 +1,1019 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "htw-bauernendspiele",
+    "version": "0.1.0",
+    "title": "Bauernendspiele: Tempo, Quadrat und Königsunterstützung",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Spieler mit Kenntnis der legalen Züge, von Schach, Matt und algebraischer Brettnotation; Grundlagen bis frühes Mittelstufenniveau.",
+    "scope": "Abgegrenzte Lerneinheit mit eigenen deutschen Erklärungen, legalen Lehrbeispielen und sechs Aufgaben. Das Zugrecht bei der Quadratregel ausdrücklich berücksichtigen.",
+    "exclusions": [
+      "Keine vollständige Buchzusammenfassung und kein offizieller Kurs des Autors.",
+      "Keine übernommenen Buchdiagramme oder Textpassagen; Lehrstellungen sind eigens ausgewählte Konstruktionen und allgemein bekannte Zugfolgen.",
+      "Keine empirisch nachgewiesene Trainingswirkung, keine Behauptung über persönliche Schwächen oder wiederkehrende Motive.",
+      "Nur Einzelzug- und Auswahlantworten; keine mehrzügige interaktive Prüfung.",
+      "Entwurf: keine Systemfreigabe, kein abgeschlossenes unabhängiges fachliches oder didaktisches Review."
+    ]
+  },
+  "catalog_mappings": [],
+  "sources": [
+    {
+      "id": "S_BOOK",
+      "uri": "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "title": "How to Win at Chess: The Ultimate Guide for Beginners and Beyond",
+      "author": "Levy Rozman",
+      "locator": "Ten Speed Press, 2023; E-Book ISBN 9781984862082; PDF-Seiten 453–463 (1-basiert, nicht Druckseiten). SHA-256 4b8d2564a6cbf25daff52719b93a2b53a8098cfec484756c61ceddb9940c6489",
+      "accessed_at": "2026-12-08",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "open",
+      "usage_note": "Vom Nutzer bereitgestellte PDF als Themenquelle. Nur eigene Erläuterungen und ausgewählte allgemeine Schachkonzepte; keine Text-/Bildübernahme. Redaktionelle Nutzungsentscheidung für Veröffentlichung noch offen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Das Zugrecht bei der Quadratregel ausdrücklich berücksichtigen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C2",
+      "text": "Einen freien Bauern rechtzeitig vorrücken oder mit dem König in sein Quadrat eintreten.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C3",
+      "text": "Die Grenzen einer Faustregel bei gedeckten Bauern und Randbauern erkennen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Das Zugrecht bei der Quadratregel ausdrücklich berücksichtigen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O2",
+      "text": "Einen freien Bauern rechtzeitig vorrücken oder mit dem König in sein Quadrat eintreten.",
+      "prerequisites": [
+        "O1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Die Grenzen einer Faustregel bei gedeckten Bauern und Randbauern erkennen.",
+      "prerequisites": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH1",
+      "title": "Das Wettrennen zählt Halbzüge",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "path_ids": [
+        "P01",
+        "P02"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Das Quadrat des Bauern ist eine schnelle Orientierung, wenn ein König einen ungestützten Freibauern verfolgen muss. Zähle bis zur Umwandlung und berücksichtige das Zugrecht. Eine Bauernumwandlung nützt nichts, wenn die neue Figur sofort legal geschlagen wird. Die Beispiele beginnen bereits jenseits der Ausgangsreihe; ein anfänglicher Doppelschritt ist hier kein Sonderfall."
+    },
+    {
+      "id": "CH2",
+      "title": "König und Bauer arbeiten zusammen",
+      "objective_ids": [
+        "O3"
+      ],
+      "path_ids": [
+        "P03",
+        "P04"
+      ],
+      "prerequisite_ids": [
+        "CH1"
+      ],
+      "introduction": "Sobald der eigene König eingreift, reicht das bloße Quadrat nicht mehr. Die Königskontrolle verhindert Schläge und verschafft Einbruchsfelder. Opposition ist ein Mittel zum Erreichen solcher Felder, kein Selbstzweck. Beim Randbauern kann die vom Verteidiger erreichte Umwandlungsecke einen Gewinn verhindern."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R02",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 b - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R03",
+      "initial_fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R04",
+      "initial_fen": "k7/P7/K7/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R05",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R06",
+      "initial_fen": "k7/8/8/8/7p/3K4/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R07",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R08",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 b - - 0 1",
+      "history": [
+        "d6e6",
+        "h5h6",
+        "e6f6",
+        "h6h7",
+        "f6g7"
+      ]
+    },
+    {
+      "id": "R09",
+      "initial_fen": "k7/P7/K7/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R10",
+      "initial_fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R11",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R12",
+      "initial_fen": "8/8/3k4/7P/8/8/8/K7 b - - 0 1",
+      "history": []
+    }
+  ],
+  "positions": [
+    {
+      "id": "N01_0",
+      "fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_1",
+      "fen": "8/8/3k3P/8/8/8/8/K7 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_2",
+      "fen": "8/8/4k2P/8/8/8/8/K7 w - - 1 2",
+      "position_key": null
+    },
+    {
+      "id": "N01_3",
+      "fen": "8/7P/4k3/8/8/8/8/K7 b - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N02_0",
+      "fen": "8/8/3k4/7P/8/8/8/K7 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_1",
+      "fen": "8/8/4k3/7P/8/8/8/K7 w - - 1 2",
+      "position_key": null
+    },
+    {
+      "id": "N02_2",
+      "fen": "8/8/4k2P/8/8/8/8/K7 b - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N02_3",
+      "fen": "8/8/5k1P/8/8/8/8/K7 w - - 1 3",
+      "position_key": null
+    },
+    {
+      "id": "N02_4",
+      "fen": "8/7P/5k2/8/8/8/8/K7 b - - 0 3",
+      "position_key": null
+    },
+    {
+      "id": "N02_5",
+      "fen": "8/6kP/8/8/8/8/8/K7 w - - 1 4",
+      "position_key": null
+    },
+    {
+      "id": "N03_0",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_1",
+      "fen": "4k3/8/3K4/4P3/8/8/8/8 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_2",
+      "fen": "3k4/8/3K4/4P3/8/8/8/8 w - - 2 2",
+      "position_key": null
+    },
+    {
+      "id": "N03_3",
+      "fen": "3k4/8/3KP3/8/8/8/8/8 b - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N03_4",
+      "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 1 3",
+      "position_key": null
+    },
+    {
+      "id": "N03_5",
+      "fen": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 3",
+      "position_key": null
+    },
+    {
+      "id": "N04_0",
+      "fen": "k7/P7/K7/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_1",
+      "fen": "k7/P7/1K6/8/8/8/8/8 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N05_0",
+      "fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N06_0",
+      "fen": "k7/8/8/8/7p/3K4/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N07_0",
+      "fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N08_0",
+      "fen": "8/6kP/8/8/8/8/8/K7 w - - 1 4",
+      "position_key": null
+    },
+    {
+      "id": "N09_0",
+      "fen": "k7/P7/K7/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N10_0",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N11_0",
+      "fen": "8/8/3k4/7P/8/8/8/K7 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N12_0",
+      "fen": "8/8/3k4/7P/8/8/8/K7 b - - 0 1",
+      "position_key": null
+    }
+  ],
+  "moves": [
+    {
+      "id": "M01_1",
+      "from_node": "N01_0",
+      "to_node": "N01_1",
+      "uci": "h5h6",
+      "san": "h6",
+      "purpose": "Der Freibauer beginnt rechtzeitig seinen Lauf.",
+      "change": "h6: Weiß zieht von h5 nach h6.",
+      "attention": "Der schwarze König d6 ist außerhalb der rechtzeitig erreichbaren Umwandlungsroute.",
+      "counterplay": "Im Beispiel folgt Ke6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kb2, Ka2, Kb1. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der schwarze König d6 ist außerhalb der rechtzeitig erreichbaren Umwandlungsroute. Der Freibauer beginnt rechtzeitig seinen Lauf.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Beim Bauernrennen zählt das Zugrecht.",
+      "rule": "Beim Bauernrennen zählt das Zugrecht.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_2",
+      "from_node": "N01_1",
+      "to_node": "N01_2",
+      "uci": "d6e6",
+      "san": "Ke6",
+      "purpose": "Der König nähert sich dem Bauern.",
+      "change": "Ke6: Schwarz zieht von d6 nach e6.",
+      "attention": "Nach dem bereits erfolgten h6 kommt er zu spät.",
+      "counterplay": "Im Beispiel folgt h7; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ke7, Kd7, Kc7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Nach dem bereits erfolgten h6 kommt er zu spät. Der König nähert sich dem Bauern.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Nicht allein Entfernung auf dem Ausgangsbild zählen.",
+      "rule": "Nicht allein Entfernung auf dem Ausgangsbild zählen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_3",
+      "from_node": "N01_2",
+      "to_node": "N01_3",
+      "uci": "h6h7",
+      "san": "h7",
+      "purpose": "Der Bauer erreicht die siebte Reihe.",
+      "change": "h7: Weiß zieht von h6 nach h7.",
+      "attention": "h8 ist frei und wird vom König e6 nicht kontrolliert.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kb2, Ka2, Kb1. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "h8 ist frei und wird vom König e6 nicht kontrolliert. Der Bauer erreicht die siebte Reihe.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Vor der Umwandlung das Zielfeld und mögliche Schläge prüfen.",
+      "rule": "Vor der Umwandlung das Zielfeld und mögliche Schläge prüfen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_1",
+      "from_node": "N02_0",
+      "to_node": "N02_1",
+      "uci": "d6e6",
+      "san": "Ke6",
+      "purpose": "Schwarz tritt rechtzeitig in das Bauernquadrat ein.",
+      "change": "Ke6: Schwarz zieht von d6 nach e6.",
+      "attention": "h8 bleibt über f6 und g7 erreichbar.",
+      "counterplay": "Im Beispiel folgt h6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ke7, Kd7, Kc7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "h8 bleibt über f6 und g7 erreichbar. Schwarz tritt rechtzeitig in das Bauernquadrat ein.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Ein gewonnenes Tempo kann das Ergebnis ändern.",
+      "rule": "Ein gewonnenes Tempo kann das Ergebnis ändern.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_2",
+      "from_node": "N02_1",
+      "to_node": "N02_2",
+      "uci": "h5h6",
+      "san": "h6",
+      "purpose": "Weiß versucht dennoch zu laufen.",
+      "change": "h6: Weiß zieht von h5 nach h6.",
+      "attention": "Der König darf jedes Tempo ebenfalls nutzen.",
+      "counterplay": "Im Beispiel folgt Kf6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kb2, Ka2, Kb1. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der König darf jedes Tempo ebenfalls nutzen. Weiß versucht dennoch zu laufen.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Beide Seiten abwechselnd rechnen.",
+      "rule": "Beide Seiten abwechselnd rechnen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_3",
+      "from_node": "N02_2",
+      "to_node": "N02_3",
+      "uci": "e6f6",
+      "san": "Kf6",
+      "purpose": "Der König kommt näher an h8.",
+      "change": "Kf6: Schwarz zieht von e6 nach f6.",
+      "attention": "Die gerade Linie des Bauern ist nun rechtzeitig abfangbar.",
+      "counterplay": "Im Beispiel folgt h7; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kf7, Ke7, Kd7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die gerade Linie des Bauern ist nun rechtzeitig abfangbar. Der König kommt näher an h8.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Keine gegnerischen Züge auslassen.",
+      "rule": "Keine gegnerischen Züge auslassen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_4",
+      "from_node": "N02_3",
+      "to_node": "N02_4",
+      "uci": "h6h7",
+      "san": "h7",
+      "purpose": "Der Bauer erreicht h7.",
+      "change": "h7: Weiß zieht von h6 nach h7.",
+      "attention": "Die Umwandlung allein garantiert noch keinen Gewinn.",
+      "counterplay": "Im Beispiel folgt Kg7; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kb2, Ka2, Kb1. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Umwandlung allein garantiert noch keinen Gewinn. Der Bauer erreicht h7.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Das Feld nach der Umwandlung prüfen.",
+      "rule": "Das Feld nach der Umwandlung prüfen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_5",
+      "from_node": "N02_4",
+      "to_node": "N02_5",
+      "uci": "f6g7",
+      "san": "Kg7",
+      "purpose": "Der König erreicht g7 und kontrolliert h8.",
+      "change": "Kg7: Schwarz zieht von f6 nach g7.",
+      "attention": "Nach h8=Q folgt Kxh8.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kf7, Ke7, Kg6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Nach h8=Q folgt Kxh8. Der König erreicht g7 und kontrolliert h8.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eine sofort verlorene Umwandlungsfigur löst das Problem nicht.",
+      "rule": "Eine sofort verlorene Umwandlungsfigur löst das Problem nicht.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_1",
+      "from_node": "N03_0",
+      "to_node": "N03_1",
+      "uci": "e6d6",
+      "san": "Kd6",
+      "purpose": "Der König räumt e6 und unterstützt den Bauern von d6.",
+      "change": "Kd6: Weiß zieht von e6 nach d6.",
+      "attention": "Der Bauer darf nicht ungedeckt in den König laufen.",
+      "counterplay": "Im Beispiel folgt Kd8; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kf6, Kf5, Kd5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Bauer darf nicht ungedeckt in den König laufen. Der König räumt e6 und unterstützt den Bauern von d6.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Aktiven König und Bauernfortschritt koordinieren.",
+      "rule": "Aktiven König und Bauernfortschritt koordinieren.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_2",
+      "from_node": "N03_1",
+      "to_node": "N03_2",
+      "uci": "e8d8",
+      "san": "Kd8",
+      "purpose": "Schwarz hält sich vor dem Bauern.",
+      "change": "Kd8: Schwarz zieht von e8 nach d8.",
+      "attention": "Dies ist eine Beispielantwort, keine vollständige Verteidigungsanalyse.",
+      "counterplay": "Im Beispiel folgt e6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kf8, Kf7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Dies ist eine Beispielantwort, keine vollständige Verteidigungsanalyse. Schwarz hält sich vor dem Bauern.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Die tatsächlichen Königskontrollen beachten.",
+      "rule": "Die tatsächlichen Königskontrollen beachten.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_3",
+      "from_node": "N03_2",
+      "to_node": "N03_3",
+      "uci": "e5e6",
+      "san": "e6",
+      "purpose": "Der Bauer rückt auf ein vom König gedecktes Feld vor.",
+      "change": "e6: Weiß zieht von e5 nach e6.",
+      "attention": "Kd6 kontrolliert e6.",
+      "counterplay": "Im Beispiel folgt Ke8; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ke6, Kc6, Kd5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Kd6 kontrolliert e6. Der Bauer rückt auf ein vom König gedecktes Feld vor.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Gedecktes Vorrücken unterscheidet sich vom Sololauf.",
+      "rule": "Gedecktes Vorrücken unterscheidet sich vom Sololauf.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_4",
+      "from_node": "N03_3",
+      "to_node": "N03_4",
+      "uci": "d8e8",
+      "san": "Ke8",
+      "purpose": "Der König weicht auf e8 aus.",
+      "change": "Ke8: Schwarz zieht von d8 nach e8.",
+      "attention": "d7 und e7 sind durch den weißen König eingeschränkt.",
+      "counterplay": "Im Beispiel folgt e7; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kc8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "d7 und e7 sind durch den weißen König eingeschränkt. Der König weicht auf e8 aus.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Die legalen Fluchtfelder des Verteidigers prüfen.",
+      "rule": "Die legalen Fluchtfelder des Verteidigers prüfen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_5",
+      "from_node": "N03_4",
+      "to_node": "N03_5",
+      "uci": "e6e7",
+      "san": "e7",
+      "purpose": "Der Bauer erreicht gedeckt die siebte Reihe.",
+      "change": "e7: Weiß zieht von e6 nach e7.",
+      "attention": "Die Umwandlung muss weiterhin vorbereitet werden.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kc7, Kc6, Ke5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Umwandlung muss weiterhin vorbereitet werden. Der Bauer erreicht gedeckt die siebte Reihe.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Nicht vor dem erreichten Ergebnis aufhören zu rechnen.",
+      "rule": "Nicht vor dem erreichten Ergebnis aufhören zu rechnen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_1",
+      "from_node": "N04_0",
+      "to_node": "N04_1",
+      "uci": "a6b6",
+      "san": "Kb6",
+      "purpose": "Der König nimmt dem Verteidiger den letzten legalen Zug.",
+      "change": "Kb6: Weiß zieht von a6 nach b6. Die resultierende Stellung ist Patt.",
+      "attention": "Ka8 ist nicht im Schach; der Bauer a7 kann nicht vorziehen.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Kb5, Ka5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Ka8 ist nicht im Schach; der Bauer a7 kann nicht vorziehen. Der König nimmt dem Verteidiger den letzten legalen Zug.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Randbauer und erreichte Umwandlungsecke können einen Gewinn verhindern.",
+      "rule": "Randbauer und erreichte Umwandlungsecke können einen Gewinn verhindern.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N01_0",
+      "move_ids": [
+        "M01_1",
+        "M01_2",
+        "M01_3"
+      ],
+      "role": "mainline",
+      "selection_reason": "Eigenes Bauernrennen mit festgelegtem Zugrecht.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P02",
+      "root_id": "R02",
+      "start_node": "N02_0",
+      "move_ids": [
+        "M02_1",
+        "M02_2",
+        "M02_3",
+        "M02_4",
+        "M02_5"
+      ],
+      "role": "branch",
+      "selection_reason": "Gleiche Figuren, anderes Zugrecht: Verteidigung im Quadrat.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P03",
+      "root_id": "R03",
+      "start_node": "N03_0",
+      "move_ids": [
+        "M03_1",
+        "M03_2",
+        "M03_3",
+        "M03_4",
+        "M03_5"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigene Stellung zur Königsunterstützung, keine vollständige Endspieltheorie.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P04",
+      "root_id": "R04",
+      "start_node": "N04_0",
+      "move_ids": [
+        "M04_1"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigenes Randbauerngegenbeispiel: Patt trotz Bauernvorteil.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P05",
+      "root_id": "R05",
+      "start_node": "N05_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P06",
+      "root_id": "R06",
+      "start_node": "N06_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P07",
+      "root_id": "R07",
+      "start_node": "N07_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P08",
+      "root_id": "R08",
+      "start_node": "N08_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P09",
+      "root_id": "R09",
+      "start_node": "N09_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P10",
+      "root_id": "R10",
+      "start_node": "N10_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P11",
+      "root_id": "R11",
+      "start_node": "N11_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P12",
+      "root_id": "R12",
+      "start_node": "N12_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E1",
+      "node_id": "N11_0",
+      "path_id": "P11",
+      "ply": 0,
+      "move": "a1b1",
+      "better_moves": [
+        "h5h6"
+      ],
+      "refutation": [
+        "d6e6"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Der Königszug verschenkt das entscheidende Tempo; Schwarz tritt in das Quadrat ein und fängt den Bauern bei korrekter Fortsetzung ab."
+    },
+    {
+      "id": "E2",
+      "node_id": "N12_0",
+      "path_id": "P12",
+      "ply": 0,
+      "move": "d6c6",
+      "better_moves": [
+        "d6e6"
+      ],
+      "refutation": [
+        "h5h6"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Der König entfernt sich vom rechtzeitigen Abfangweg. Weiß beginnt den Lauf, während ...Ke6 das Remis erhalten hätte."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X1",
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "node_id": "N05_0",
+      "path_id": "P05",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Weiß am Zug: Erhalte den Gewinn im Bauernrennen.",
+      "solutions": [
+        "h5h6"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Zähle die Bauernzüge bis h8.",
+        "Ein weißer Königszug hilft dem weit entfernten Bauern nicht rechtzeitig.",
+        "Spiele h5–h6."
+      ],
+      "explanation": "h6 hält den schwarzen König außerhalb der rechtzeitig erreichbaren Route. Nach h6 Ke6 h7 Kf6 h8=Q ist die Dame nicht sofort schlagbar. Ein Königszug wie Kb1 verschenkt das entscheidende Tempo.",
+      "claim_ids": [
+        "C2"
+      ],
+      "transfer": "original",
+      "family": "htw-bauernendspiele_X1"
+    },
+    {
+      "id": "X2",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N06_0",
+      "path_id": "P06",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Weiß am Zug: Halte den schwarzen Freibauern rechtzeitig auf.",
+      "solutions": [
+        "d3e3"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Du spielst hier den verteidigenden König.",
+        "Das Ziel ist h1; nähere dich über die dritte Reihe.",
+        "Ziehe Kd3–e3."
+      ],
+      "explanation": "Ke3 tritt in das Quadrat des schwarzen h-Bauern ein. Nach ...h3 Kf3 ...h2 Kg2 kann h1=Q mit Kxh1 beantwortet werden. Auch andere gleichwertige Königszüge benötigen Prüfung.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "near_transfer",
+      "family": "htw-bauernendspiele_X2"
+    },
+    {
+      "id": "X3",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N07_0",
+      "path_id": "P07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welche Änderung ist in dieser konkreten Stellung entscheidend für das Bauernrennen?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Das Zugrecht."
+        },
+        {
+          "id": "B",
+          "text": "Die optische Farbe der Brettfelder."
+        },
+        {
+          "id": "C",
+          "text": "Ob das Brett aus weißer Sicht angezeigt wird."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Vergleiche denselben Aufbau mit vertauschtem Zugrecht.",
+        "Jede Seite benötigt für jeden Königsschritt einen Zug.",
+        "Wer zuerst zieht, gewinnt oder verliert ein entscheidendes Tempo."
+      ],
+      "explanation": "Mit Weiß am Zug kommt h6 rechtzeitig. Mit Schwarz am Zug erreicht ...Ke6 das Quadrat und erlaubt späteres Abfangen. Das Zugrecht ändert hier das Ergebnis.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-bauernendspiele_X3"
+    },
+    {
+      "id": "X4",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N08_0",
+      "path_id": "P08",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum gewinnt h8=Q hier nicht?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil ein h-Bauer nicht umwandeln darf."
+        },
+        {
+          "id": "B",
+          "text": "Weil Schwarz Kxh8 spielen kann."
+        },
+        {
+          "id": "C",
+          "text": "Weil Weiß bereits im Schach steht."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Betrachte den König g7.",
+        "Er kann diagonal nach h8 schlagen.",
+        "Nach der Umwandlung folgt Kxh8."
+      ],
+      "explanation": "Der schwarze König g7 kontrolliert h8 und kann die Umwandlungsfigur sofort mit Kxh8 schlagen. Danach stehen nur noch die beiden Könige auf dem Brett.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-bauernendspiele_X4"
+    },
+    {
+      "id": "X5",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N09_0",
+      "path_id": "P09",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Was passiert nach Kb6?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weiß setzt sofort matt."
+        },
+        {
+          "id": "B",
+          "text": "Schwarz kann legal Kxa7 spielen."
+        },
+        {
+          "id": "C",
+          "text": "Remis durch Patt."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "hints": [
+        "Prüfe Schach und alle möglichen Königszüge.",
+        "Der Randbauer kontrolliert b8.",
+        "Nach Kb6 bleibt Schwarz ohne legalen Zug und ohne Schach."
+      ],
+      "explanation": "Patt. Der schwarze König a8 steht nicht im Schach, a7 ist vom weißen König gedeckt, und b7 sowie b8 sind kontrolliert. Schwarz hat keine andere Figur.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "counterexample",
+      "family": "htw-bauernendspiele_X5"
+    },
+    {
+      "id": "X6",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N10_0",
+      "path_id": "P10",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche Aussagen über die Unterstützung des e-Bauern sind richtig?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "e5–e6 ist in der Ausgangsstellung legal."
+        },
+        {
+          "id": "B",
+          "text": "Der König e6 blockiert zunächst e6."
+        },
+        {
+          "id": "C",
+          "text": "Nach Kd6 deckt der weiße König e6."
+        },
+        {
+          "id": "D",
+          "text": "Könige dürfen im Endspiel direkt nebeneinander stehen."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "hints": [
+        "Vergleiche die Stellung vor und nach Kd6.",
+        "Ein eigener König blockiert ebenfalls ein Bauernfeld.",
+        "Kd6 räumt und schützt e6 zugleich."
+      ],
+      "explanation": "Ke6 besetzt zunächst e6, deshalb ist e5–e6 jetzt nicht legal. Nach Kd6 wird e6 frei und gleichzeitig vom König d6 gedeckt. Der König unterstützt den Fortschritt; der Bauer läuft nicht isoliert.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "original",
+      "family": "htw-bauernendspiele_X6"
+    }
+  ],
+  "structures": [],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "module_order": 5,
+    "recommended_module_prerequisites": [
+      "htw-matt-ohne-patt"
+    ],
+    "source_pdf_pages": "453–463",
+    "source_page_system": "1-based PDF page index",
+    "material": "Eigenständige Auswahl; kein Ersatz für das Buch.",
+    "positions": "Eigene Lehrkonstruktionen / allgemeine legale Eröffnungsfolgen; keine aus der PDF extrahierten Diagramme.",
+    "theory": "Vier begrenzte illustrative Lernpfade; keine Behauptung einer erzwungenen Hauptvariante.",
+    "exercises": "Sechs Aufgaben; near_transfer bezeichnet nur eine in diesem Modul vorher nicht erklärte Vergleichsstellung, keinen empirischen Transfernachweis.",
+    "choice_review": "Antwortschlüssel redaktionell entworfen; unabhängiges Fachreview ausstehend.",
+    "engine_evidence": "Separater lokaler Vorprüfbericht; validations bleibt leer. Die Freigabepipeline führt ihre eigene Prüfung aus.",
+    "recognition": "Kein ECO-Mapping und kein automatisches Matching allgemeiner Strukturähnlichkeit auf Nutzerpartien."
+  },
+  "open_questions": [
+    "Unabhängiges fachliches und didaktisches Review einschließlich Auswahlantworten, Hinweise und Anfängerverständlichkeit durchführen.",
+    "Nutzungsentscheidung dokumentieren und den geltenden Quellenumfang für Veröffentlichung ergänzen; das Buch zählt als eine Quelle.",
+    "Aktuelle Freigabepipeline mit tatsächlicher Engineprüfung nach Abschluss der redaktionellen Arbeit ausführen."
+  ],
+  "review_checklist": [
+    "Sind Ziele, Voraussetzungen und Grenzen in jedem Kapitel verständlich?",
+    "Passen Quellenfundstellen zu den Ideen, ohne fremde Darstellung zu übernehmen?",
+    "Sind Lösung, stärkste Gegenantwort und akzeptierte Alternativen geprüft?",
+    "Bleiben Antworten und Hilfen vor dem Versuch im Aufgabenmodus verborgen?",
+    "Sind Versionsnummer, Quellhash und tatsächliche Prüfart dokumentiert?"
+  ]
+}

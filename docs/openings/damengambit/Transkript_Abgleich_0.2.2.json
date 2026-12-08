@@ -1,0 +1,54 @@
+{
+  "version": "0.2.2",
+  "sources": [
+    {
+      "id": "T01",
+      "file": "docs/Das Damengambit Schacheröffnungen erklärt.md",
+      "sha256": "581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee",
+      "anchor": "Carlsbad structure",
+      "character_start": 9611,
+      "use": "Abtauschstruktur, Entwicklungsfolge, Ne2 gegenüber Nf3 und Zentralhebel."
+    },
+    {
+      "id": "T02",
+      "file": "docs/How To Play The Queen's Gambit.md",
+      "sha256": "1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5",
+      "anchor": "solid foundation",
+      "character_start": 3411,
+      "use": "Grundlagen zuerst, Varianten nach Voraussetzungen lernen; keine pauschalen Angriffsgarantien."
+    },
+    {
+      "id": "T03",
+      "file": "docs/Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+      "sha256": "b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4",
+      "anchor": "control e5 square",
+      "character_start": 302,
+      "use": "Nf3 gegen den Hebel e5; schwarzer Zentraldruck mit c5; a6 und Isolani als bedingte Ideen."
+    },
+    {
+      "id": "T04",
+      "file": "docs/Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+      "sha256": "567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b",
+      "anchor": "focus on the lines without",
+      "character_start": 120,
+      "use": "Unterschiede von e3 und e4 sowie schwarzes Gegenspiel gegen d4."
+    },
+    {
+      "id": "T05",
+      "file": "docs/Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+      "sha256": "467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b",
+      "anchor": "undermine",
+      "character_start": 419,
+      "use": "Zentralspannung, Läufer c8, Isolani und hängende Bauern als Strukturfragen."
+    }
+  ],
+  "decisions": [
+    "ASR-Fehler wie efore, III, poem und rug werden nicht als Zugnotation importiert; SAN/UCI stammt aus legalem Parserlauf.",
+    "Pauschaler Turmgewinn nach Qf3 auf konkret geprüften Materialvorteil mit mehreren Verteidigungen begrenzt.",
+    "Angreifende Flügelbauernzüge und Opfer ohne vollständige Brett-/Variantenangabe nicht als neue Repertoirepflicht übernommen.",
+    "Aussagen wie nie gleich, unbreakable oder Tarrasch schlecht nicht als objektive Bewertungen übernommen.",
+    "Ne2/f3/e4 und Nf3-Aufbau getrennt; Isolani und hängende Bauern nur nach passenden tatsächlichen Abtäuschen benennen.",
+    "Originalvideo, Sprecheridentität und Zeitmarken wurden nicht erfunden; Fundstelle über Dateihash und Textanker."
+  ],
+  "review_scope": "KI-gestützte redaktionelle Überarbeitung und Stellungsabgleich; kein unabhängiges menschliches Review."
+}

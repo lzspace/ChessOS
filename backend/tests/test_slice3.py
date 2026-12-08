@@ -25,7 +25,7 @@ class FixtureEngine:
         self.bound, self.unstable, self.callback = bound, unstable, callback
         self.calls = []
 
-    def evaluate(self, board, nodes, seconds, root_move=None):
+    def evaluate(self, board, nodes, seconds, root_move=None, *, root_moves=None):
         self.calls.append((board.copy(stack=True), nodes, root_move))
         if self.callback:
             callback, self.callback = self.callback, None
@@ -33,12 +33,13 @@ class FixtureEngine:
         if len(self.calls) == self.fail_at:
             raise EngineError("engine_timeout", "Fixture interruption", True)
         actual = self.moves[len(board.move_stack)]
-        move = root_move or next(move for move in board.legal_moves if move.uci() != actual)
+        move = root_move or (root_moves[0] if root_moves else next(move for move in board.legal_moves if move.uci() != actual))
         own_score = 0 if root_move else 210 if nodes > 100_000 else 200
         if self.unstable and nodes > 100_000 and root_move:
             own_score = 180
-        return dict(score_white=dict(type="cp", value=own_score * (1 if self.color else -1)), bound=self.bound,
-                    depth=14, nodes=nodes, budget=nodes, pv=legal_pv(board, [move]), wdl_white=None, complete=True)
+        wdl = [700, 0, 300] if not root_move else [500, 0, 500]
+        return dict(score_white=dict(type="cp", value=own_score * (1 if board.turn else -1)), bound=self.bound,
+                    depth=14, nodes=nodes, budget=nodes, pv=legal_pv(board, [move]), wdl_white=wdl if board.turn else list(reversed(wdl)), complete=True)
 
     def close(self):
         pass
@@ -47,7 +48,7 @@ class FixtureEngine:
 def prepare(client, db, color="white"):
     game_id, profile_id = seed_game(client, db, color=color)
     with db.transaction() as s:
-        run = enqueue(s, s.get(Game, game_id))
+        run = enqueue(s, s.get(Game, game_id), policy=Policy())
         run_id = run.id
     moves = ["e2e4", "e7e6", "d2d4", "d7d5", "e4e5"]
     return game_id, profile_id, run_id, moves
@@ -206,10 +207,12 @@ def test_existing_games_are_queued_once(client, db):
 
 def test_authorization_and_request_idempotency(client, db):
     game_id, _, run_id, _ = prepare(client, db)
+    requested = []
     for _ in range(2):
-        assert client.post(f"/v1/games/{game_id}/analysis", headers={"Idempotency-Key": "same-analysis"}).json()["run_id"] == run_id
+        requested.append(client.post(f"/v1/games/{game_id}/analysis", headers={"Idempotency-Key": "same-analysis"}).json()["run_id"])
+    assert requested[0] == requested[1]
     with db.transaction() as s:
-        assert s.scalar(select(func.count()).select_from(AnalysisRun)) == 1
+        assert s.scalar(select(func.count()).select_from(AnalysisRun)) == 2  # legacy run retained alongside new review
     with TestClient(create_app(db)) as other:
         other.headers["X-Requested-With"] = "ChessTrainer"
         other.post("/v1/auth/register", json={"username": "other_user", "password": "another-long-password"})
@@ -353,3 +356,36 @@ def test_real_stockfish_pinned_build_when_installed():
             assert value["pv"]
     finally:
         engine.close()
+
+
+def test_explicit_request_promotes_waiting_game(client, db):
+    from dataclasses import replace
+    from app.analysis import detail_json, prioritize
+    game_id, _, first_id, _ = prepare(client, db)
+    with db.transaction() as s:
+        game = s.get(Game, game_id)
+        second = enqueue(s, game, policy=replace(Policy(), version="priority-test"))
+        second_id = second.id
+        prioritize(second, game)
+    with db.transaction() as s:
+        second = s.get(AnalysisRun, second_id)
+        assert detail_json(s, second, s.get(Game, game_id))["queue_position"] == 1
+    assert claim(db)[0] == second_id
+    assert claim(db)[0] == first_id
+
+
+def test_explicit_request_recovers_expired_but_not_live_lease(client, db):
+    from app.analysis import prioritize, run_json
+    game_id, _, run_id, _ = prepare(client, db)
+    _, token = claim(db)
+    with db.transaction() as s:
+        run, game = s.get(AnalysisRun, run_id), s.get(Game, game_id)
+        prioritize(run, game)
+        assert run.status == "running" and run.lease_token == token
+        run.lease_until = 0
+        assert run_json(run, game)["lease_expired"]
+        prioritize(run, game)
+        assert run.status == "queued" and run.lease_token is None
+    with pytest.raises(LeaseLost):
+        analyze_run(db, FixtureEngine([]), run_id, token)
+    assert claim(db)[0] == run_id

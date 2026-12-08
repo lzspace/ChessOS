@@ -9,7 +9,9 @@ from sqlalchemy import and_, func, or_, select, update
 from .analysis import (Policy, confirm_assessment, context_key, eligible,
                        pair_assessment, source_hash)
 from .db import (AnalysisDecision, AnalysisRun, Database, Game, MistakeEvent, Move,
-                 PositionEvaluation, identifier)
+                 MoveClassification, PositionEvaluation, identifier)
+from .classification import VERSION as CLASSIFICATION_VERSION, review_move, row_values, save_classification
+from .openings import get_catalog
 from .engine import EngineError, Stockfish, legal_pv
 
 LEASE_SECONDS = 90
@@ -25,7 +27,7 @@ def claim(db):
     with db.transaction() as s:
         condition = or_(and_(AnalysisRun.status.in_(("queued", "retry_wait")), AnalysisRun.available_at <= now),
                         and_(AnalysisRun.status == "running", AnalysisRun.lease_until <= now))
-        run = s.scalar(select(AnalysisRun).where(condition).order_by(AnalysisRun.created_at).limit(1).with_for_update(skip_locked=True))
+        run = s.scalar(select(AnalysisRun).where(condition).order_by(AnalysisRun.available_at, AnalysisRun.created_at).limit(1).with_for_update(skip_locked=True))
         if run is None:
             return None
         claimed = s.execute(update(AnalysisRun).where(AnalysisRun.id == run.id, condition).values(
@@ -56,6 +58,9 @@ def analyze_run(db, engine, run_id, token):
     with db.transaction() as s:
         run, game = owned(s, run_id, token)
         policy = Policy(**run.policy)
+        policy_snapshot = run.policy
+        if policy.classify_moves and (policy.classification_policy_version != CLASSIFICATION_VERSION or policy.catalog_version != get_catalog().version):
+            raise EngineError("classification_changed", "Zugbewertung oder Eröffnungskatalog wurden verändert. Bitte einen neuen Analyselauf starten.")
         if not eligible(s, game, policy):
             raise EngineError("analysis_limit", "Die Partie gehört nicht zu den jüngsten 200 analysierbaren Partien.")
         if run.engine is not None and run.engine != engine.identity:
@@ -65,8 +70,8 @@ def analyze_run(db, engine, run_id, token):
         initial, color = game.initial_fen, game.color == "white"
         moves = [dict(ply=move.ply, uci=move.uci, fen_before=move.fen_before, fen_after=move.fen_after) for move in s.scalars(select(Move).where(Move.game_id == game.id).order_by(Move.ply))]
 
-    def search(board, ply, phase, nodes, root_move=None):
-        key = context_key(board, root_move, nodes, engine.identity, policy)
+    def search(board, ply, phase, nodes, root_move=None, roots=None):
+        key = context_key(board, root_move, nodes, engine.identity, policy_snapshot, roots)
         with db.transaction() as s:
             owned(s, run_id, token)
             saved = s.scalar(select(PositionEvaluation).where(PositionEvaluation.run_id == run_id, PositionEvaluation.ply == ply, PositionEvaluation.phase == phase))
@@ -76,11 +81,13 @@ def analyze_run(db, engine, run_id, token):
                 return saved.id, evaluation_values(saved)
         if time.monotonic() - started > policy.run_seconds:
             raise EngineError("run_timeout", "Das Zeitbudget dieser Partie ist ausgeschöpft.")
-        values = engine.evaluate(board.copy(stack=True), nodes, policy.position_seconds, root_move)
+        values = engine.evaluate(board.copy(stack=True), nodes, policy.position_seconds, root_move, **({"root_moves": roots} if roots is not None else {}))
         # Validate even adapter output before persistence; no unchecked branch reaches UI.
         pv = legal_pv(board, [chess.Move.from_uci(step["uci"]) for step in values["pv"]])
         if root_move and pv and pv[0]["uci"] != root_move.uci():
             raise EngineError("invalid_pv", "Die Variante prüft nicht den gespielten Zug.", True)
+        if roots is not None and (not pv or pv[0]["uci"] not in {allowed.uci() for allowed in roots}):
+            raise EngineError("invalid_pv", "Die Variante verwendet keinen erlaubten Alternativzug.", True)
         values = dict(values, pv=pv)
         with db.transaction() as s:
             owned(s, run_id, token)
@@ -92,27 +99,42 @@ def analyze_run(db, engine, run_id, token):
     board = chess.Board(initial)
     for row in moves:
         move, ply = chess.Move.from_uci(row["uci"]), row["ply"]
+        if board.is_game_over(claim_draw=False):
+            raise EngineError("source_terminal", "Die Zugfolge wird nach einer bereits beendeten Brettstellung fortgesetzt.")
         if board.fen() != row["fen_before"] or move not in board.legal_moves:
             raise EngineError("source_invalid", "Die gespeicherte Zugfolge widerspricht der Quellstellung.")
-        if board.turn == color:
+        if board.turn == color or policy.review_both:
             with db.transaction() as s:
                 owned(s, run_id, token)
                 completed = s.scalar(select(AnalysisDecision.id).where(AnalysisDecision.run_id == run_id, AnalysisDecision.ply == ply))
             if not completed:
                 best_id, best = search(board, ply, "scan_best", policy.scan_nodes)
                 played_id, played = search(board, ply, "scan_played", policy.scan_nodes, move)
-                assessment = pair_assessment(best, played, color, move.uci(), policy)
+                assessment = pair_assessment(best, played, board.turn, move.uci(), policy)
                 evidence = [best_id, played_id]
+                if policy.classify_moves:
+                    with db.transaction() as s:
+                        owned(s, run_id, token)
+                        previous_row = s.scalar(select(MoveClassification).where(MoveClassification.run_id == run_id,
+                            MoveClassification.ply == ply - 1, MoveClassification.classification_policy_version == CLASSIFICATION_VERSION))
+                        previous = row_values(previous_row) if previous_row else None
+                    def find(phase, nodes, root=None, roots=None):
+                        return search(board, ply, phase, nodes, root, roots)
+                    def save(values, ids, comparisons):
+                        with db.transaction() as s:
+                            owned(s, run_id, token)
+                            save_classification(s, run_id, ply, values, ids, comparisons)
+                    review_move(board, move, (best_id, best, played_id, played), find, save, policy, previous)
                 if assessment["state"] == "candidate":
                     confirmed_best_id, confirmed_best = search(board, ply, "confirm_best", policy.confirm_nodes)
                     confirmed_played_id, confirmed_played = search(board, ply, "confirm_played", policy.confirm_nodes, move)
-                    confirmed = pair_assessment(confirmed_best, confirmed_played, color, move.uci(), policy)
+                    confirmed = pair_assessment(confirmed_best, confirmed_played, board.turn, move.uci(), policy)
                     assessment = confirm_assessment(assessment, confirmed, policy)
                     evidence += [confirmed_best_id, confirmed_played_id]
                 with db.transaction() as s:
                     run, game = owned(s, run_id, token)
                     s.add(AnalysisDecision(run_id=run_id, ply=ply, state=assessment["state"], reason=assessment["reason"], loss_cp=assessment["loss_cp"]))
-                    if assessment["state"] == "confirmed":
+                    if assessment["state"] == "confirmed" and board.turn == color:
                         loss = assessment["loss_cp"]
                         s.add(MistakeEvent(run_id=run_id, ply=ply, category=assessment["category"], loss_cp=loss,
                                            priority="high" if loss is None or loss >= policy.priority_cp else "normal", evidence=evidence))
@@ -124,8 +146,11 @@ def analyze_run(db, engine, run_id, token):
         run, game = owned(s, run_id, token)
         run.status, run.finished_at = "succeeded", time.time()
         run.error_code = None
-        run.message = f"{run.processed_positions} von {run.total_positions} eigenen Entscheidungen geprüft."
+        unit = "Halbzügen beider Farben" if policy.review_both else "eigenen Entscheidungen"
+        run.message = f"{run.processed_positions} von {run.total_positions} {unit} geprüft."
         uncertain = s.scalar(select(func.count()).select_from(AnalysisDecision).where(AnalysisDecision.run_id == run_id, AnalysisDecision.state == "uncertain"))
+        if policy.classify_moves:
+            uncertain = s.scalar(select(func.count()).select_from(MoveClassification).where(MoveClassification.run_id == run_id, MoveClassification.status != "confirmed"))
         game.analysis_status = "partial" if uncertain else "analyzed"
 
 

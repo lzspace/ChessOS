@@ -1,0 +1,838 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "htw-kandidaten-und-antworten",
+    "version": "0.1.0",
+    "title": "Variantenrechnung: Schach, Schlagen, Drohung",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Spieler mit Kenntnis der legalen Züge, von Schach, Matt und algebraischer Brettnotation; Grundlagen bis frühes Mittelstufenniveau.",
+    "scope": "Abgegrenzte Lerneinheit mit eigenen deutschen Erklärungen, legalen Lehrbeispielen und sechs Aufgaben. Schachgebote, Schlagzüge und konkrete Drohungen für beide Seiten als Kandidaten sammeln.",
+    "exclusions": [
+      "Keine vollständige Buchzusammenfassung und kein offizieller Kurs des Autors.",
+      "Keine übernommenen Buchdiagramme oder Textpassagen; Lehrstellungen sind eigens ausgewählte Konstruktionen und allgemein bekannte Zugfolgen.",
+      "Keine empirisch nachgewiesene Trainingswirkung, keine Behauptung über persönliche Schwächen oder wiederkehrende Motive.",
+      "Nur Einzelzug- und Auswahlantworten; keine mehrzügige interaktive Prüfung.",
+      "Entwurf: keine Systemfreigabe, kein abgeschlossenes unabhängiges fachliches oder didaktisches Review."
+    ]
+  },
+  "catalog_mappings": [],
+  "sources": [
+    {
+      "id": "S_BOOK",
+      "uri": "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "title": "How to Win at Chess: The Ultimate Guide for Beginners and Beyond",
+      "author": "Levy Rozman",
+      "locator": "Ten Speed Press, 2023; E-Book ISBN 9781984862082; PDF-Seiten 512–514; 533; 536; 640–641 (1-basiert, nicht Druckseiten). SHA-256 4b8d2564a6cbf25daff52719b93a2b53a8098cfec484756c61ceddb9940c6489",
+      "accessed_at": "2026-12-08",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "open",
+      "usage_note": "Vom Nutzer bereitgestellte PDF als Themenquelle. Nur eigene Erläuterungen und ausgewählte allgemeine Schachkonzepte; keine Text-/Bildübernahme. Redaktionelle Nutzungsentscheidung für Veröffentlichung noch offen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Schachgebote, Schlagzüge und konkrete Drohungen für beide Seiten als Kandidaten sammeln.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C2",
+      "text": "Eine kurze forcierte Variante mit legaler gegnerischer Antwort nachrechnen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C3",
+      "text": "Eine Suchreihenfolge von einer automatischen Zugempfehlung unterscheiden.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Schachgebote, Schlagzüge und konkrete Drohungen für beide Seiten als Kandidaten sammeln.",
+      "prerequisites": []
+    },
+    {
+      "id": "O2",
+      "text": "Eine kurze forcierte Variante mit legaler gegnerischer Antwort nachrechnen.",
+      "prerequisites": [
+        "O1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Eine Suchreihenfolge von einer automatischen Zugempfehlung unterscheiden.",
+      "prerequisites": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH1",
+      "title": "Kandidaten systematisch finden",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "path_ids": [
+        "P01",
+        "P02"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Beginne mit gegnerischen Drohungen und eigenen Schachgeboten, Schlagzügen und direkten Angriffen. Untersuche die gegnerische Antwort ebenso sorgfältig. Diese Suchroutine schränkt Kandidaten ein; sie beweist nicht, dass jeder Schachzug gut ist."
+    },
+    {
+      "id": "CH2",
+      "title": "Nach der ersten Antwort weiterdenken",
+      "objective_ids": [
+        "O3"
+      ],
+      "path_ids": [
+        "P03",
+        "P04"
+      ],
+      "prerequisite_ids": [
+        "CH1"
+      ],
+      "introduction": "Ein Doppelangriff wirkt nur, wenn die angegriffenen Ziele nach der Verteidigung noch erreichbar sind. Rechne mindestens bis zum erwarteten Materialgewinn oder bis zur Auflösung der Drohung. Das Modul prüft Einzelzüge; mehrzügiges Mitspielen ist kein Bestandteil dieser Importfassung."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R02",
+      "initial_fen": "3k4/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R03",
+      "initial_fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R04",
+      "initial_fen": "6k1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R05",
+      "initial_fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R06",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R07",
+      "initial_fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R08",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6"
+      ]
+    },
+    {
+      "id": "R09",
+      "initial_fen": "6k1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R10",
+      "initial_fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R11",
+      "initial_fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R12",
+      "initial_fen": "6k1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    }
+  ],
+  "positions": [
+    {
+      "id": "N01_0",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_1",
+      "fen": "4R1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_0",
+      "fen": "3k4/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_1",
+      "fen": "3k4/5ppp/8/3R4/8/8/5PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_0",
+      "fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_1",
+      "fen": "1q6/4kppp/2N5/8/8/8/5PPP/6K1 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_2",
+      "fen": "1q6/5ppp/2Nk4/8/8/8/5PPP/6K1 w - - 2 2",
+      "position_key": null
+    },
+    {
+      "id": "N03_3",
+      "fen": "1N6/5ppp/3k4/8/8/8/5PPP/6K1 b - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N04_0",
+      "fen": "6k1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_1",
+      "fen": "6k1/5Bpp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_2",
+      "fen": "8/5kpp/8/8/8/8/5PPP/6K1 w - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N05_0",
+      "fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N06_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N07_0",
+      "fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N08_0",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "position_key": null
+    },
+    {
+      "id": "N09_0",
+      "fen": "6k1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N10_0",
+      "fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N11_0",
+      "fen": "1q6/4kppp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N12_0",
+      "fen": "6k1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    }
+  ],
+  "moves": [
+    {
+      "id": "M01_1",
+      "from_node": "N01_0",
+      "to_node": "N01_1",
+      "uci": "e1e8",
+      "san": "Re8#",
+      "purpose": "Der Turm setzt auf der Grundreihe matt.",
+      "change": "Re8#: Weiß zieht von e1 nach e8. Die resultierende Stellung ist Schachmatt.",
+      "attention": "Die Bauern f7, g7 und h7 versperren dem schwarzen König die Flucht.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Kh1, Kf1, Re7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Bauern f7, g7 und h7 versperren dem schwarzen König die Flucht. Der Turm setzt auf der Grundreihe matt.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Schachgebote zuerst prüfen, anschließend ihre tatsächliche Wirkung.",
+      "rule": "Schachgebote zuerst prüfen, anschließend ihre tatsächliche Wirkung.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_1",
+      "from_node": "N02_0",
+      "to_node": "N02_1",
+      "uci": "d1d5",
+      "san": "Rxd5+",
+      "purpose": "Der Turm gewinnt die Dame mit Schach.",
+      "change": "Rxd5+: Weiß zieht von d1 nach d5. Dabei wird eine Dame geschlagen. Die Gegenseite steht im Schach.",
+      "attention": "Der gegnerische König muss auf das Schach reagieren.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kh1, Kf1, Rd4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der gegnerische König muss auf das Schach reagieren. Der Turm gewinnt die Dame mit Schach.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Schlagzug und Schach können sich verbinden.",
+      "rule": "Schlagzug und Schach können sich verbinden.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_1",
+      "from_node": "N03_0",
+      "to_node": "N03_1",
+      "uci": "e5c6",
+      "san": "Nc6+",
+      "purpose": "Der Springer greift König e7 und Dame b8 gleichzeitig an.",
+      "change": "Nc6+: Weiß zieht von e5 nach c6. Die Gegenseite steht im Schach.",
+      "attention": "Der König steht im Schach; eine Damenrettung allein genügt nicht.",
+      "counterplay": "Im Beispiel folgt Kd6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nxf7, Nd7, Ng6+. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der König steht im Schach; eine Damenrettung allein genügt nicht. Der Springer greift König e7 und Dame b8 gleichzeitig an.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Zwei Ziele und eine erzwungene Reaktion gemeinsam suchen.",
+      "rule": "Zwei Ziele und eine erzwungene Reaktion gemeinsam suchen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_2",
+      "from_node": "N03_1",
+      "to_node": "N03_2",
+      "uci": "e7d6",
+      "san": "Kd6",
+      "purpose": "Der König weicht dem Schach aus.",
+      "change": "Kd6: Schwarz zieht von e7 nach d6.",
+      "attention": "Dies ist eine legale Beispielverteidigung, nicht die einzig mögliche.",
+      "counterplay": "Im Beispiel folgt Nxb8; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kf8, Ke8, Kd7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Dies ist eine legale Beispielverteidigung, nicht die einzig mögliche. Der König weicht dem Schach aus.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Auch den Verteidigungszug legal nachspielen.",
+      "rule": "Auch den Verteidigungszug legal nachspielen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_3",
+      "from_node": "N03_2",
+      "to_node": "N03_3",
+      "uci": "c6b8",
+      "san": "Nxb8",
+      "purpose": "Der Springer schlägt die Dame auf b8.",
+      "change": "Nxb8: Weiß zieht von c6 nach b8. Dabei wird eine Dame geschlagen.",
+      "attention": "Der Materialgewinn tritt erst nach dem zweiten weißen Zug ein.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Nd8, Ne7, Na7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Materialgewinn tritt erst nach dem zweiten weißen Zug ein. Der Springer schlägt die Dame auf b8.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Bis zum Ergebnis rechnen, nicht beim ersten Schach aufhören.",
+      "rule": "Bis zum Ergebnis rechnen, nicht beim ersten Schach aufhören.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_1",
+      "from_node": "N04_0",
+      "to_node": "N04_1",
+      "uci": "c4f7",
+      "san": "Bxf7+",
+      "purpose": "Weiß gibt absichtlich ein unzureichend begründetes Schach.",
+      "change": "Bxf7+: Weiß zieht von c4 nach f7. Dabei wird ein Bauer geschlagen. Die Gegenseite steht im Schach.",
+      "attention": "Der König g8 kann den Läufer auf f7 schlagen.",
+      "counterplay": "Im Beispiel folgt Kxf7; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Be6, Ba6, Bd5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der König g8 kann den Läufer auf f7 schlagen. Weiß gibt absichtlich ein unzureichend begründetes Schach.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Ein Schachgebot rechtfertigt kein beliebiges Opfer.",
+      "rule": "Ein Schachgebot rechtfertigt kein beliebiges Opfer.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_2",
+      "from_node": "N04_1",
+      "to_node": "N04_2",
+      "uci": "g8f7",
+      "san": "Kxf7",
+      "purpose": "Schwarz schlägt den ungeschützten Läufer.",
+      "change": "Kxf7: Schwarz zieht von g8 nach f7. Dabei wird ein Läufer geschlagen.",
+      "attention": "Der König zieht dabei auf kein weiß angegriffenes Feld.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kh8, Kf8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der König zieht dabei auf kein weiß angegriffenes Feld. Schwarz schlägt den ungeschützten Läufer.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Nach dem Schach die stärkste Antwort suchen.",
+      "rule": "Nach dem Schach die stärkste Antwort suchen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N01_0",
+      "move_ids": [
+        "M01_1"
+      ],
+      "role": "mainline",
+      "selection_reason": "Eigene reduzierte Grundreihenstellung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P02",
+      "root_id": "R02",
+      "start_node": "N02_0",
+      "move_ids": [
+        "M02_1"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigener Vergleich: derselbe Schlagzug erhält durch den Königsort zusätzlich Schach.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P03",
+      "root_id": "R03",
+      "start_node": "N03_0",
+      "move_ids": [
+        "M03_1",
+        "M03_2",
+        "M03_3"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigene Springergabel mit legaler Beispielverteidigung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P04",
+      "root_id": "R04",
+      "start_node": "N04_0",
+      "move_ids": [
+        "M04_1",
+        "M04_2"
+      ],
+      "role": "branch",
+      "selection_reason": "Gegenbeispiel zu einem mechanischen Schachgebot; kein weißer Lösungsvorschlag.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P05",
+      "root_id": "R05",
+      "start_node": "N05_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P06",
+      "root_id": "R06",
+      "start_node": "N06_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P07",
+      "root_id": "R07",
+      "start_node": "N07_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P08",
+      "root_id": "R08",
+      "start_node": "N08_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P09",
+      "root_id": "R09",
+      "start_node": "N09_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P10",
+      "root_id": "R10",
+      "start_node": "N10_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P11",
+      "root_id": "R11",
+      "start_node": "N11_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P12",
+      "root_id": "R12",
+      "start_node": "N12_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E1",
+      "node_id": "N11_0",
+      "path_id": "P11",
+      "ply": 0,
+      "move": "e5f3",
+      "better_moves": [
+        "e5c6"
+      ],
+      "refutation": [
+        "b8b1"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Der ruhige Springerzug verpasst den unmittelbar gewinnenden forcierten Doppelangriff; Schwarz erhält ein sicheres Schach mit der Dame."
+    },
+    {
+      "id": "E2",
+      "node_id": "N12_0",
+      "path_id": "P12",
+      "ply": 0,
+      "move": "c4f7",
+      "better_moves": [
+        "g1f1"
+      ],
+      "refutation": [
+        "g8f7"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Das bloße Schachgebot kostet den Läufer. Kf1 dient als konkrete erhaltende Vergleichsoption, nicht als allgemeines strategisches Gebot."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X1",
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "node_id": "N05_0",
+      "path_id": "P05",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Weiß am Zug: Finde den forcierten Doppelangriff.",
+      "solutions": [
+        "e5c6"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Prüfe zuerst Springerschachgebote.",
+        "Ein Zielfeld greift e7 und b8 zugleich an.",
+        "Spiele Ne5–c6+."
+      ],
+      "explanation": "Nc6+ greift den König e7 und die Dame b8 an. Nach einer legalen Königsantwort folgt Nxb8. Die Dame kann nicht einfach wegziehen, weil zunächst das Schach beantwortet werden muss.",
+      "claim_ids": [
+        "C2"
+      ],
+      "transfer": "original",
+      "family": "htw-kandidaten-und-antworten_X1"
+    },
+    {
+      "id": "X2",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N06_0",
+      "path_id": "P06",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Schwarz am Zug: Finde den sofortigen Abschluss auf der Grundreihe.",
+      "solutions": [
+        "e8e1"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Prüfe Turmschachgebote.",
+        "Die gegnerische Grundreihe ist schwach.",
+        "Ziehe den Turm von e8 nach e1."
+      ],
+      "explanation": "Re1# ist Matt: Die weiße Grundreihe wird beherrscht, während f2, g2 und h2 die Flucht des Königs einschränken.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "near_transfer",
+      "family": "htw-kandidaten-und-antworten_X2"
+    },
+    {
+      "id": "X3",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N07_0",
+      "path_id": "P07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welche zwei schwarzen Figuren greift der Springer nach Nc6+ an?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "König e7 und Dame b8."
+        },
+        {
+          "id": "B",
+          "text": "König e7 und Bauer h7."
+        },
+        {
+          "id": "C",
+          "text": "Dame b8 und Bauer f7."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Verfolge die acht möglichen Springersprünge von c6.",
+        "e7 und b8 sind erreichbar.",
+        "Gesucht sind König und Dame."
+      ],
+      "explanation": "Ein Springer auf c6 greift e7 und b8 an: dort stehen der König und die Dame. Andere Ziele ersetzen diesen konkreten Doppelangriff nicht.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-kandidaten-und-antworten_X3"
+    },
+    {
+      "id": "X4",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N08_0",
+      "path_id": "P08",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Was muss vor einem ruhigen weiteren weißen Entwicklungszug geprüft werden?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Nur der eigene Plan, denn Schwarz hat bereits gezogen."
+        },
+        {
+          "id": "B",
+          "text": "Gegnerische Drohungen, darunter der Angriff auf e4, und eigene forcierte Kandidaten."
+        },
+        {
+          "id": "C",
+          "text": "Ausschließlich die nominellen Figurenwerte."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Betrachte den letzten schwarzen Zug.",
+        "Der Springer f6 erreicht e4.",
+        "Frage nach gegnerischen Drohungen und eigenen forcierten Kandidaten."
+      ],
+      "explanation": "Beide Seiten haben Angriffsoptionen. Der Springer f6 greift e4 an. Das ist kein Beweis, dass Weiß nur einen Zug hat; es ist ein konkreter Prüfpunkt vor der Entscheidung.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-kandidaten-und-antworten_X4"
+    },
+    {
+      "id": "X5",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N09_0",
+      "path_id": "P09",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum ist Bxf7+ hier kein begründeter Materialgewinn?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil Läufer niemals mit Schach schlagen dürfen."
+        },
+        {
+          "id": "B",
+          "text": "Weil nach Kxf7 der Läufer für einen Bauern verloren geht."
+        },
+        {
+          "id": "C",
+          "text": "Weil Bxf7+ Patt setzt."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Spiele den Schachzug gedanklich aus.",
+        "Wer kann den Läufer auf f7 schlagen?",
+        "Der König g8 kann nach f7 ziehen."
+      ],
+      "explanation": "Nach Bxf7+ kann der schwarze König den Läufer legal mit Kxf7 schlagen. Weiß gibt einen Läufer für einen Bauern. Ein Schachgebot ist ein Kandidat, kein Qualitätsbeweis.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "counterexample",
+      "family": "htw-kandidaten-und-antworten_X5"
+    },
+    {
+      "id": "X6",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N10_0",
+      "path_id": "P10",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche Aussagen zur Variante Nc6+ Kd6 Nxb8 sind richtig?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Kd6 ist eine legale Antwort auf das Schach."
+        },
+        {
+          "id": "B",
+          "text": "Nxb8 schlägt anschließend die Dame."
+        },
+        {
+          "id": "C",
+          "text": "Kd6 ist die einzige legale Antwort."
+        },
+        {
+          "id": "D",
+          "text": "Die Variante beweist einen Gewinn durch jedes Springerschach."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "hints": [
+        "Trenne Legalität, Materialgewinn und Allgemeinbehauptung.",
+        "Die Dame bleibt nach Kd6 auf b8.",
+        "Die Variante zeigt ein konkretes Ergebnis, keine universelle Regel."
+      ],
+      "explanation": "Kd6 ist eine legale Königsantwort. Nxb8 gewinnt anschließend die Dame. Das Lehrbeispiel macht Kd6 nicht zur einzigen legalen Antwort und beweist noch keine Wirkung des Trainings auf neue Stellungen.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "original",
+      "family": "htw-kandidaten-und-antworten_X6"
+    }
+  ],
+  "structures": [],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "module_order": 3,
+    "recommended_module_prerequisites": [
+      "htw-figurensicherheit"
+    ],
+    "source_pdf_pages": "512–514; 533; 536; 640–641",
+    "source_page_system": "1-based PDF page index",
+    "material": "Eigenständige Auswahl; kein Ersatz für das Buch.",
+    "positions": "Eigene Lehrkonstruktionen / allgemeine legale Eröffnungsfolgen; keine aus der PDF extrahierten Diagramme.",
+    "theory": "Vier begrenzte illustrative Lernpfade; keine Behauptung einer erzwungenen Hauptvariante.",
+    "exercises": "Sechs Aufgaben; near_transfer bezeichnet nur eine in diesem Modul vorher nicht erklärte Vergleichsstellung, keinen empirischen Transfernachweis.",
+    "choice_review": "Antwortschlüssel redaktionell entworfen; unabhängiges Fachreview ausstehend.",
+    "engine_evidence": "Separater lokaler Vorprüfbericht; validations bleibt leer. Die Freigabepipeline führt ihre eigene Prüfung aus.",
+    "recognition": "Kein ECO-Mapping und kein automatisches Matching allgemeiner Strukturähnlichkeit auf Nutzerpartien."
+  },
+  "open_questions": [
+    "Unabhängiges fachliches und didaktisches Review einschließlich Auswahlantworten, Hinweise und Anfängerverständlichkeit durchführen.",
+    "Nutzungsentscheidung dokumentieren und den geltenden Quellenumfang für Veröffentlichung ergänzen; das Buch zählt als eine Quelle.",
+    "Aktuelle Freigabepipeline mit tatsächlicher Engineprüfung nach Abschluss der redaktionellen Arbeit ausführen."
+  ],
+  "review_checklist": [
+    "Sind Ziele, Voraussetzungen und Grenzen in jedem Kapitel verständlich?",
+    "Passen Quellenfundstellen zu den Ideen, ohne fremde Darstellung zu übernehmen?",
+    "Sind Lösung, stärkste Gegenantwort und akzeptierte Alternativen geprüft?",
+    "Bleiben Antworten und Hilfen vor dem Versuch im Aufgabenmodus verborgen?",
+    "Sind Versionsnummer, Quellhash und tatsächliche Prüfart dokumentiert?"
+  ]
+}

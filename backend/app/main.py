@@ -19,8 +19,9 @@ from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException
 
-from .db import AnalysisRun, Database, Game, Idempotency, Job, LoginSession, Move, Profile, User, identifier
-from .analysis import detail_json as analysis_detail, enqueue as enqueue_analysis, latest_run, run_json
+from .db import TrainingTask, TrainingAttempt, AnalysisRun, Database, Game, Idempotency, Job, LoginSession, Move, Profile, User, identifier
+from .analysis import detail_json as analysis_detail, enqueue as enqueue_analysis, latest_run, prioritize, run_json, source_hash
+from .classification import classification_map, pending_classification
 from .openings import aggregate, describe_assignments, selection_condition
 from .worker import ACTIVE
 
@@ -28,6 +29,23 @@ from .worker import ACTIVE
 class ApiError(Exception):
     def __init__(self, status, code, message):
         self.status, self.code, self.message = status, code, message
+
+
+class AttemptInput(BaseModel):
+    request_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,80}$")
+    move: str = Field(pattern=r"^[a-h][1-8][a-h][1-8][qrbn]?$")
+    reflection: str = Field(default="", max_length=1000)
+    session_item_id: str | None = Field(default=None, max_length=36)
+
+
+class PositionInput(BaseModel):
+    ply: int = Field(ge=0, le=2000)
+    moves: list[str] = Field(default_factory=list, max_length=100)
+
+
+class StudyInput(BaseModel):
+    minutes: int = Field(default=10, ge=2, le=60)
+    timezone: str = Field(default='Europe/Berlin', max_length=80)
 
 
 class Credentials(BaseModel):
@@ -63,15 +81,20 @@ def job_json(job):
     )}
 
 
-def game_json(game):
-    return {key: getattr(game, key) for key in (
+def game_json(game, run=None):
+    result = {key: getattr(game, key) for key in (
         "id", "profile_id", "url", "white", "black", "color", "result", "ended_at",
         "time_class", "time_control", "rating", "parse_status", "parse_error", "analysis_status", "identity_source",
     )}
+    if run is not None:
+        result["analysis_status"] = ("queued" if run.status == "running" and run.lease_until <= time.time()
+                                     else run.status if run.status in ("queued", "running", "failed")
+                                     else "queued" if run.status == "retry_wait" else game.analysis_status)
+    return result
 
 
 def create_app(database=None):
-    app = FastAPI(title="Persönlicher Schachtrainer", version="0.3.0")
+    app = FastAPI(title="Persönlicher Schachtrainer", version="0.5.0")
     db = database or Database()
     app.state.db = db
     # Single API process in S1; a shared gateway limiter is required when scaling it.
@@ -306,6 +329,8 @@ def create_app(database=None):
                 # Lock jobs first, matching the worker's write order.
                 jobs = list(s.scalars(select(Job).where(Job.profile_id == profile_id, Job.user_id == user["id"]).with_for_update()))
                 profile = profile_owned(s, profile_id, user["id"], lock=True)
+                from .personal_lessons import purge_profile
+                purge_profile(s, user["id"], profile_id)
                 for job in jobs:
                     if job.state in ACTIVE:
                         job.state, job.finished_at = "cancelled", time.time()
@@ -317,6 +342,14 @@ def create_app(database=None):
                     if entry.response.get("id") == profile_id or entry.scope == f"POST /v1/profiles/{profile_id}/sync":
                         s.delete(entry)
                 s.delete(profile)
+                s.flush()
+                from .study import prune
+                prune(s, user["id"])
+                from .db import LearningRecommendationPause, LearningRecommendationRecord
+                s.execute(delete(LearningRecommendationRecord).where(LearningRecommendationRecord.user_id == user["id"]))
+                remaining = set(s.scalars(select(Game.id).where(Game.user_id == user["id"])))
+                for pause in s.scalars(select(LearningRecommendationPause).where(LearningRecommendationPause.user_id == user["id"])):
+                    pause.severe_games = [game_id for game_id in pause.severe_games if game_id in remaining]
                 return {"ok": True}
             return idempotent(s, user["id"], request, {}, action)
 
@@ -340,7 +373,7 @@ def create_app(database=None):
             page = rows[:limit]
             next_cursor = base64.urlsafe_b64encode(json.dumps([page[-1].ended_at, page[-1].id]).encode()).decode() if len(rows) > limit else None
             assignments = describe_assignments(s, page)
-            return {"items": [dict(**game_json(game), opening=assignments[game.id]) for game in page], "next_cursor": next_cursor}
+            return {"items": [dict(**game_json(game, latest_run(s, game)), opening=assignments[game.id]) for game in page], "next_cursor": next_cursor}
 
     @app.get("/v1/openings")
     def openings(level: str = Query("family", pattern="^(family|variation)$"), profile_id: str | None = None,
@@ -361,9 +394,12 @@ def create_app(database=None):
             game = game_owned(s, game_id, user["id"])
             moves = s.scalars(select(Move).where(Move.game_id == game.id).order_by(Move.ply))
             run = latest_run(s, game)
-            return dict(**game_json(game), opening=describe_assignments(s, [game])[game.id], initial_fen=game.initial_fen,
+            classifications = classification_map(s, run.id if run else None)
+            return dict(**game_json(game, run), opening=describe_assignments(s, [game])[game.id], initial_fen=game.initial_fen,
+                        source_hash=source_hash(game),
                         analysis=run_json(run, game) if run else None,
-                        moves=[{key: getattr(move, key) for key in ("ply", "uci", "san", "fen_before", "fen_after", "clock")} for move in moves])
+                        moves=[dict(**{key: getattr(move, key) for key in ("ply", "uci", "san", "fen_before", "fen_after", "clock")},
+                                    classification=classifications.get(move.ply, pending_classification(move.ply))) for move in moves])
 
     @app.post("/v1/games/{game_id}/analysis", status_code=202)
     def request_analysis(game_id: str, request: Request, user=Depends(current_user)):
@@ -375,8 +411,24 @@ def create_app(database=None):
                 run = enqueue_analysis(s, game, retry=True)
                 if run is None:
                     raise ApiError(409, "analysis_unavailable", "Analysierbar sind die jüngsten 200 gültigen Standardpartien in Blitz und Rapid.")
+                prioritize(run, game)
                 return {"run_id": run.id}
             return idempotent(s, user["id"], request, {}, action)
+
+    @app.post("/v1/games/{game_id}/position-analysis")
+    def analyze_position(game_id: str, body: PositionInput, user=Depends(current_user)):
+        from .position_analysis import analyze
+        from .engine import EngineError
+        with db.transaction() as s:
+            game = game_owned(s, game_id, user["id"])
+            if game.parse_status != 'ok':
+                raise ApiError(409, 'invalid_source', 'Die Partie ist nicht lesbar.')
+            try:
+                return analyze(s, game, body.ply, body.moves, app.state.training_engine_factory)
+            except ValueError:
+                raise ApiError(422, 'invalid_position', 'Ungültiger Halbzug oder illegale Variante.') from None
+            except EngineError as error:
+                raise ApiError(503, error.code, error.message) from None
 
     @app.get("/v1/analyses/{run_id}")
     def get_analysis(run_id: str, user=Depends(current_user)):
@@ -387,11 +439,175 @@ def create_app(database=None):
             game = game_owned(s, run.game_id, user["id"])
             return analysis_detail(s, run, game)
 
+    from . import study
+    from .db import StudySession
+    from zoneinfo import ZoneInfoNotFoundError
+
+    @app.exception_handler(study.StudyError)
+    async def study_error(request, error):
+        return JSONResponse(status_code=error.status, content={"code": "study_conflict", "message": error.message})
+
+    @app.get("/v1/study/current")
+    def current_study(user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            study.locked_user(s, user["id"])
+            return {"session": study.current(s, user["id"])}
+
+    @app.post("/v1/study/sessions")
+    def start_study(body: StudyInput, request: Request, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            try:
+                return idempotent(s, user["id"], request, body.model_dump(), lambda: study.start(s, user["id"], body.minutes, body.timezone))
+            except (ZoneInfoNotFoundError, ValueError):
+                raise ApiError(422, 'invalid_timezone', 'Bitte eine gültige IANA-Zeitzone wählen.') from None
+
+    @app.get("/v1/study/sessions/{session_id}")
+    def get_study(session_id: str, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            study.locked_user(s, user["id"])
+            session = s.get(StudySession, session_id)
+            if session is None or session.user_id != user["id"]:
+                raise ApiError(404, 'not_found', 'Tagesrunde nicht gefunden.')
+            return study.session_json(s, session)
+
+    @app.post("/v1/study/items/{item_id}/begin")
+    def begin_study(item_id: str, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            return study.begin(s, item_id, user["id"])
+
+    @app.post("/v1/study/items/{item_id}/{kind}")
+    def help_study(item_id: str, kind: str, request: Request, user=Depends(current_user)):
+        if kind not in ('hint', 'threats', 'exposure'):
+            raise ApiError(404, 'not_found', 'Aktion nicht gefunden.')
+        with db.transaction(immediate=True) as s:
+            return idempotent(s, user["id"], request, {}, lambda: study.help_item(s, item_id, user["id"], kind))
+
+    from . import opening_lessons
+
+    @app.api_route("/v1/opening-lessons", methods=["GET", "POST"])
+    def lessons(request: Request, profile_id: str | None = None,
+                color: str | None = Query(None, pattern="^(white|black)$"),
+                time_class: str | None = Query(None, pattern="^(blitz|rapid)$"),
+                start_date: date | None = None, end_date: date | None = None,
+                opening_id: str | None = Query(None, max_length=80), user=Depends(current_user)):
+        with db.transaction() as s:
+            conditions = game_conditions(s, user["id"], profile_id, color, time_class, start_date, end_date, opening_id)
+            if request.method == 'POST':
+                s.scalar(select(User).where(User.id == user["id"]).with_for_update())
+            return opening_lessons.overview(s, user["id"], conditions, prepare=request.method == 'POST')
+
+    from . import motifs
+
+    @app.get("/v1/patterns")
+    def get_patterns(user=Depends(current_user)):
+        with db.transaction() as s:
+            return motifs.overview(s, user["id"])
+
+    @app.post("/v1/patterns/refresh")
+    def refresh_patterns(user=Depends(current_user)):
+        with db.transaction() as s:
+            s.scalar(select(User).where(User.id == user["id"]).with_for_update())
+            return motifs.overview(s, user["id"], prepare=True)
+
+    from . import training
+    from .engine import EngineError
+    app.state.training_engine_factory = training.Stockfish
+
+    def training_owned(s, task_id, user_id):
+        reference = s.scalar(select(TrainingTask).where(TrainingTask.id == task_id, TrainingTask.user_id == user_id))
+        if reference is None:
+            raise ApiError(404, "not_found", "Aufgabe nicht gefunden.")
+        game = s.scalar(select(Game).where(Game.id == reference.game_id).with_for_update())
+        task = s.scalar(select(TrainingTask).where(TrainingTask.id == task_id).with_for_update().execution_options(populate_existing=True))
+        if task.evidence["source_hash"] != source_hash(game):
+            raise ApiError(409, "source_changed", "Die Quellpartie wurde verändert. Bitte eine neue Aufgabe wählen.")
+        return task
+
+    @app.post("/v1/training/tasks")
+    def prepare_training(user=Depends(current_user)):
+        with db.transaction() as s:
+            # Serialize generation per user, including concurrent tab requests.
+            s.scalar(select(User).where(User.id == user["id"]).with_for_update())
+            training.prepare(s, user["id"])
+            s.flush()
+            tasks = s.scalars(select(TrainingTask).where(TrainingTask.user_id == user["id"]))
+            return {"items": [training.public_task(task) for task in tasks if task.evidence["source_hash"] == source_hash(s.get(Game, task.game_id))]}
+
+    @app.get("/v1/training/tasks/{task_id}/attempts")
+    def training_history(task_id: str, user=Depends(current_user)):
+        with db.transaction() as s:
+            training_owned(s, task_id, user["id"])
+            return {"items": [dict(id=row.id, move=row.move, hint_level=row.hint_level, reflection=row.reflection,
+                created_at=row.created_at, result=row.result) for row in s.scalars(select(TrainingAttempt).where(
+                    TrainingAttempt.task_id == task_id).order_by(TrainingAttempt.created_at))]}
+
+    @app.post("/v1/training/tasks/{task_id}/exposure")
+    def training_exposure(task_id: str, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            task = training_owned(s, task_id, user["id"])
+            task.hint_level = 3
+            study.inherit_help(s, user["id"], task, 3)
+            return {"solution_exposed": True}
+
+    @app.post("/v1/training/tasks/{task_id}/threats")
+    def training_threats(task_id: str, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            task = training_owned(s, task_id, user["id"])
+            result = training.threats(task)
+            study.inherit_help(s, user["id"], task, task.hint_level)
+            return result
+
+    @app.post("/v1/training/tasks/{task_id}/hint")
+    def training_hint(task_id: str, request: Request, user=Depends(current_user)):
+        with db.transaction(immediate=True) as s:
+            task = training_owned(s, task_id, user["id"])
+            def action():
+                result = training.hint(task)
+                study.inherit_help(s, user["id"], task, task.hint_level)
+                return result
+            return idempotent(s, user["id"], request, {}, action)
+
+    @app.post("/v1/training/tasks/{task_id}/attempts")
+    def training_attempt(task_id: str, body: AttemptInput, user=Depends(current_user)):
+        if body.session_item_id:
+            try:
+                return study.attempt(db, user["id"], body.session_item_id, body.request_id, body.move, body.reflection,
+                    app.state.training_engine_factory, expected_task_id=task_id)
+            except ValueError:
+                raise ApiError(422, 'illegal_move', 'Dieser Zug ist nicht legal.') from None
+            except EngineError as error:
+                raise ApiError(503, error.code, error.message) from None
+        with db.transaction() as s:
+            task = training_owned(s, task_id, user["id"])
+            previous = s.scalar(select(TrainingAttempt).where(TrainingAttempt.task_id == task_id, TrainingAttempt.request_id == body.request_id))
+            if previous:
+                if previous.move != body.move or previous.reflection != body.reflection:
+                    raise ApiError(409, "idempotency_conflict", "Dieser Versuchsschlüssel gehört zu anderen Eingaben.")
+                return previous.result
+            try:
+                result = training.assess(s, task, body.move, app.state.training_engine_factory)
+                if s.scalar(select(TrainingAttempt.id).where(TrainingAttempt.task_id == task_id).limit(1)):
+                    result["independent"] = False
+            except ValueError:
+                raise ApiError(422, "illegal_move", "Dieser Zug ist nicht legal.") from None
+            except EngineError as error:
+                raise ApiError(503, error.code, error.message) from None
+            attempt = TrainingAttempt(task_id=task_id, request_id=body.request_id, move=body.move, reflection=body.reflection,
+                hint_level=task.hint_level, result=result)
+            s.add(attempt)
+            s.flush()
+            result = dict(result, attempt_id=attempt.id)
+            attempt.result = result
+            return result
+
     @app.get("/v1/games/{game_id}/pgn", response_class=PlainTextResponse)
     def export_pgn(game_id: str, user=Depends(current_user)):
         with db.transaction() as s:
             game = game_owned(s, game_id, user["id"])
             return PlainTextResponse(game.pgn, media_type="application/x-chess-pgn", headers={"Content-Disposition": f'attachment; filename="{game.id}.pgn"'})
+
+    from .knowledge_api import install as install_knowledge
+    install_knowledge(app, db, current_user, idempotent)
 
     dist = Path(os.getenv("WEB_DIST", str(Path(__file__).resolve().parents[2] / "web" / "dist"))).resolve()
 

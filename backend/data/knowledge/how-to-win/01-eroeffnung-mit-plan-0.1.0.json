@@ -1,0 +1,1226 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "htw-eroeffnung-mit-plan",
+    "version": "0.1.0",
+    "title": "Eröffnung: Zentrum, Entwicklung und Königssicherheit",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Spieler mit Kenntnis der legalen Züge, von Schach, Matt und algebraischer Brettnotation; Grundlagen bis frühes Mittelstufenniveau.",
+    "scope": "Abgegrenzte Lerneinheit mit eigenen deutschen Erklärungen, legalen Lehrbeispielen und sechs Aufgaben. Zentrum, Figurenentwicklung und Königssicherheit als zusammenhängende Eröffnungsziele erklären.",
+    "exclusions": [
+      "Keine vollständige Buchzusammenfassung und kein offizieller Kurs des Autors.",
+      "Keine übernommenen Buchdiagramme oder Textpassagen; Lehrstellungen sind eigens ausgewählte Konstruktionen und allgemein bekannte Zugfolgen.",
+      "Keine empirisch nachgewiesene Trainingswirkung, keine Behauptung über persönliche Schwächen oder wiederkehrende Motive.",
+      "Nur Einzelzug- und Auswahlantworten; keine mehrzügige interaktive Prüfung.",
+      "Entwurf: keine Systemfreigabe, kein abgeschlossenes unabhängiges fachliches oder didaktisches Review."
+    ]
+  },
+  "catalog_mappings": [],
+  "sources": [
+    {
+      "id": "S_BOOK",
+      "uri": "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "title": "How to Win at Chess: The Ultimate Guide for Beginners and Beyond",
+      "author": "Levy Rozman",
+      "locator": "Ten Speed Press, 2023; E-Book ISBN 9781984862082; PDF-Seiten 72–78; 113–120 (1-basiert, nicht Druckseiten). SHA-256 4b8d2564a6cbf25daff52719b93a2b53a8098cfec484756c61ceddb9940c6489",
+      "accessed_at": "2026-12-08",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "open",
+      "usage_note": "Vom Nutzer bereitgestellte PDF als Themenquelle. Nur eigene Erläuterungen und ausgewählte allgemeine Schachkonzepte; keine Text-/Bildübernahme. Redaktionelle Nutzungsentscheidung für Veröffentlichung noch offen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Zentrum, Figurenentwicklung und Königssicherheit als zusammenhängende Eröffnungsziele erklären.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C2",
+      "text": "Vor einem Entwicklungszug eine unmittelbare gegnerische Mattdrohung prüfen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C3",
+      "text": "Eine Eröffnungsregel von einer konkret begründeten Ausnahme unterscheiden.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Zentrum, Figurenentwicklung und Königssicherheit als zusammenhängende Eröffnungsziele erklären.",
+      "prerequisites": []
+    },
+    {
+      "id": "O2",
+      "text": "Vor einem Entwicklungszug eine unmittelbare gegnerische Mattdrohung prüfen.",
+      "prerequisites": [
+        "O1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Eine Eröffnungsregel von einer konkret begründeten Ausnahme unterscheiden.",
+      "prerequisites": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH1",
+      "title": "Drei Ziele statt langer Zuglisten",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "path_ids": [
+        "P01",
+        "P02"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Besetze oder kontrolliere das Zentrum, bringe Leichtfiguren ins Spiel und bereite einen sicheren Königsstand vor. Die folgenden kurzen Zugfolgen zeigen unterschiedliche Umsetzungen. Sie sind keine vollständigen Repertoires. Frage nach jedem Halbzug: Welche Figur wird aktiv, welches zentrale Feld wird beeinflusst und was droht die Gegenseite?"
+    },
+    {
+      "id": "CH2",
+      "title": "Konkrete Drohung vor Faustregel",
+      "objective_ids": [
+        "O3"
+      ],
+      "path_ids": [
+        "P03",
+        "P04"
+      ],
+      "prerequisite_ids": [
+        "CH1"
+      ],
+      "introduction": "Ein nützlicher Entwicklungszug kann einen Angriff übersehen. Prüfe vor dem Ziehen gegnerische Schachgebote und direkte Schlagdrohungen. Auch wiederholte Figurenbewegungen oder frühe Damenbewegungen können konkret begründet sein. Die Stellung entscheidet; aus einem Lehrbeispiel folgt kein allgemeines Zugverbot."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": []
+    },
+    {
+      "id": "R02",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": []
+    },
+    {
+      "id": "R03",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "d1h5",
+        "b8c6",
+        "f1c4"
+      ]
+    },
+    {
+      "id": "R04",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6"
+      ]
+    },
+    {
+      "id": "R05",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "d1h5",
+        "b8c6",
+        "f1c4"
+      ]
+    },
+    {
+      "id": "R06",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "f2f3",
+        "e7e5",
+        "g2g4"
+      ]
+    },
+    {
+      "id": "R07",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6"
+      ]
+    },
+    {
+      "id": "R08",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "d2d3",
+        "f8c5"
+      ]
+    },
+    {
+      "id": "R09",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "d1h5",
+        "b8c6",
+        "f1c4"
+      ]
+    },
+    {
+      "id": "R10",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6"
+      ]
+    },
+    {
+      "id": "R11",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "d1h5",
+        "b8c6",
+        "f1c4"
+      ]
+    },
+    {
+      "id": "R12",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "f2f3",
+        "e7e5"
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "id": "N01_0",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_1",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_2",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N01_3",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "position_key": null
+    },
+    {
+      "id": "N01_4",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "position_key": null
+    },
+    {
+      "id": "N01_5",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "position_key": null
+    },
+    {
+      "id": "N01_6",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "position_key": null
+    },
+    {
+      "id": "N01_7",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "position_key": null
+    },
+    {
+      "id": "N01_8",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+      "position_key": null
+    },
+    {
+      "id": "N01_9",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 2 5",
+      "position_key": null
+    },
+    {
+      "id": "N02_0",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_1",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_2",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N02_3",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N02_4",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "position_key": null
+    },
+    {
+      "id": "N02_5",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+      "position_key": null
+    },
+    {
+      "id": "N02_6",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "position_key": null
+    },
+    {
+      "id": "N03_0",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "position_key": null
+    },
+    {
+      "id": "N03_1",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+      "position_key": null
+    },
+    {
+      "id": "N03_2",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+      "position_key": null
+    },
+    {
+      "id": "N03_3",
+      "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+      "position_key": null
+    },
+    {
+      "id": "N04_0",
+      "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "position_key": null
+    },
+    {
+      "id": "N04_1",
+      "fen": "r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "position_key": null
+    },
+    {
+      "id": "N04_2",
+      "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+      "position_key": null
+    },
+    {
+      "id": "N05_0",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "position_key": null
+    },
+    {
+      "id": "N06_0",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N07_0",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+      "position_key": null
+    },
+    {
+      "id": "N08_0",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+      "position_key": null
+    },
+    {
+      "id": "N09_0",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "position_key": null
+    },
+    {
+      "id": "N10_0",
+      "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "position_key": null
+    },
+    {
+      "id": "N11_0",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "position_key": null
+    },
+    {
+      "id": "N12_0",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+      "position_key": null
+    }
+  ],
+  "moves": [
+    {
+      "id": "M01_1",
+      "from_node": "N01_0",
+      "to_node": "N01_1",
+      "uci": "e2e4",
+      "san": "e4",
+      "purpose": "Der Bauer beansprucht e4 und öffnet Dame und Läufer f1.",
+      "change": "e4: Weiß zieht von e2 nach e4.",
+      "attention": "Schwarz erhält einen eigenen Zentralzug.",
+      "counterplay": "Im Beispiel folgt e5; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh3, Nf3, Nc3. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Schwarz erhält einen eigenen Zentralzug. Der Bauer beansprucht e4 und öffnet Dame und Läufer f1.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Zentralraum braucht Entwicklung.",
+      "rule": "Zentralraum braucht Entwicklung.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_2",
+      "from_node": "N01_1",
+      "to_node": "N01_2",
+      "uci": "e7e5",
+      "san": "e5",
+      "purpose": "Schwarz besetzt ebenfalls das Zentrum.",
+      "change": "e5: Schwarz zieht von e7 nach e5.",
+      "attention": "Der Bauer e5 wird ein mögliches Angriffsziel.",
+      "counterplay": "Im Beispiel folgt Nf3; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh6, Nf6, Nc6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Bauer e5 wird ein mögliches Angriffsziel. Schwarz besetzt ebenfalls das Zentrum.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Den gegnerischen Aufbau mitdenken.",
+      "rule": "Den gegnerischen Aufbau mitdenken.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_3",
+      "from_node": "N01_2",
+      "to_node": "N01_3",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Der Springer entwickelt sich mit Angriff auf e5.",
+      "change": "Nf3: Weiß zieht von g1 nach f3.",
+      "attention": "Der Angriff verpflichtet nicht sofort zum Schlagen.",
+      "counterplay": "Im Beispiel folgt Nc6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh3, Ne2, Ba6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Angriff verpflichtet nicht sofort zum Schlagen. Der Springer entwickelt sich mit Angriff auf e5.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Entwicklung mit konkreter Wirkung verbinden.",
+      "rule": "Entwicklung mit konkreter Wirkung verbinden.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_4",
+      "from_node": "N01_3",
+      "to_node": "N01_4",
+      "uci": "b8c6",
+      "san": "Nc6",
+      "purpose": "Der Springer deckt e5 und entwickelt sich.",
+      "change": "Nc6: Schwarz zieht von b8 nach c6.",
+      "attention": "c6 ist nun durch eine Figur besetzt.",
+      "counterplay": "Im Beispiel folgt Bc4; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ne7, Nh6, Nf6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "c6 ist nun durch eine Figur besetzt. Der Springer deckt e5 und entwickelt sich.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Verteidigen kann Entwicklung unterstützen.",
+      "rule": "Verteidigen kann Entwicklung unterstützen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_5",
+      "from_node": "N01_4",
+      "to_node": "N01_5",
+      "uci": "f1c4",
+      "san": "Bc4",
+      "purpose": "Der Läufer wird aktiv und blickt auf f7.",
+      "change": "Bc4: Weiß zieht von f1 nach c4.",
+      "attention": "Ein angegriffenes Feld ist noch kein erzwungener Gewinn.",
+      "counterplay": "Im Beispiel folgt Nf6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ng5, Nxe5, Nh4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Ein angegriffenes Feld ist noch kein erzwungener Gewinn. Der Läufer wird aktiv und blickt auf f7.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Angriffe mit gegnerischen Antworten prüfen.",
+      "rule": "Angriffe mit gegnerischen Antworten prüfen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_6",
+      "from_node": "N01_5",
+      "to_node": "N01_6",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Schwarz entwickelt den Königsspringer und greift e4 an.",
+      "change": "Nf6: Schwarz zieht von g8 nach f6.",
+      "attention": "Weiß muss den eigenen Zentralbauern beachten.",
+      "counterplay": "Im Beispiel folgt d3; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nge7, Nh6, Be7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Weiß muss den eigenen Zentralbauern beachten. Schwarz entwickelt den Königsspringer und greift e4 an.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eigene Entwicklung und Gegenspiel zusammen betrachten.",
+      "rule": "Eigene Entwicklung und Gegenspiel zusammen betrachten.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_7",
+      "from_node": "N01_6",
+      "to_node": "N01_7",
+      "uci": "d2d3",
+      "san": "d3",
+      "purpose": "Weiß deckt e4 mit einem Bauern.",
+      "change": "d3: Weiß zieht von d2 nach d3.",
+      "attention": "Der Läufer c1 bekommt eine Diagonale.",
+      "counterplay": "Im Beispiel folgt Bc5; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Bxf7+, Be6, Ba6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Läufer c1 bekommt eine Diagonale. Weiß deckt e4 mit einem Bauern.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Das Zentrum vor der Rochade stabilisieren.",
+      "rule": "Das Zentrum vor der Rochade stabilisieren.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_8",
+      "from_node": "N01_7",
+      "to_node": "N01_8",
+      "uci": "f8c5",
+      "san": "Bc5",
+      "purpose": "Schwarz entwickelt den Königsläufer.",
+      "change": "Bc5: Schwarz zieht von f8 nach c5.",
+      "attention": "Beide Königsflügel sind nun beweglich.",
+      "counterplay": "Im Beispiel folgt O-O; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Rg8, Be7, Bd6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Beide Königsflügel sind nun beweglich. Schwarz entwickelt den Königsläufer.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Die Rochade vorbereiten, ohne Drohungen zu übersehen.",
+      "rule": "Die Rochade vorbereiten, ohne Drohungen zu übersehen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M01_9",
+      "from_node": "N01_8",
+      "to_node": "N01_9",
+      "uci": "e1g1",
+      "san": "O-O",
+      "purpose": "Weiß bringt den König nach g1 und den Turm nach f1.",
+      "change": "O-O: Weiß zieht von e1 nach g1. Der König und der zugehörige Turm führen die Rochade aus.",
+      "attention": "Rochade ist nur bei erfüllten Legalitätsbedingungen möglich.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Bxf7+, Be6, Ba6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Rochade ist nur bei erfüllten Legalitätsbedingungen möglich. Weiß bringt den König nach g1 und den Turm nach f1.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Königssicherheit ist ein Ziel, kein automatischer Zwang.",
+      "rule": "Königssicherheit ist ein Ziel, kein automatischer Zwang.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_1",
+      "from_node": "N02_0",
+      "to_node": "N02_1",
+      "uci": "d2d4",
+      "san": "d4",
+      "purpose": "Weiß beansprucht d4.",
+      "change": "d4: Weiß zieht von d2 nach d4.",
+      "attention": "Der eigene König bleibt zunächst im Zentrum.",
+      "counterplay": "Im Beispiel folgt d5; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh3, Nf3, Nc3. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der eigene König bleibt zunächst im Zentrum. Weiß beansprucht d4.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Raum mit Entwicklung ergänzen.",
+      "rule": "Raum mit Entwicklung ergänzen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_2",
+      "from_node": "N02_1",
+      "to_node": "N02_2",
+      "uci": "d7d5",
+      "san": "d5",
+      "purpose": "Schwarz stellt einen Bauern ins Zentrum.",
+      "change": "d5: Schwarz zieht von d7 nach d5.",
+      "attention": "c4 kann diesen Bauern angreifen.",
+      "counterplay": "Im Beispiel folgt c4; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh6, Nf6, Nc6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "c4 kann diesen Bauern angreifen. Schwarz stellt einen Bauern ins Zentrum.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Zentralspannung zulassen.",
+      "rule": "Zentralspannung zulassen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_3",
+      "from_node": "N02_2",
+      "to_node": "N02_3",
+      "uci": "c2c4",
+      "san": "c4",
+      "purpose": "Der c-Bauer greift d5 an.",
+      "change": "c4: Weiß zieht von c2 nach c4.",
+      "attention": "c4 ist kein unmittelbarer Mattangriff.",
+      "counterplay": "Im Beispiel folgt e6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh3, Nf3, Kd2. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "c4 ist kein unmittelbarer Mattangriff. Der c-Bauer greift d5 an.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Ein Flankenbauer kann dem Zentrum dienen.",
+      "rule": "Ein Flankenbauer kann dem Zentrum dienen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_4",
+      "from_node": "N02_3",
+      "to_node": "N02_4",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "Schwarz deckt d5 mit e6.",
+      "change": "e6: Schwarz zieht von e7 nach e6.",
+      "attention": "Der Läufer c8 wird vorübergehend eingeschränkt.",
+      "counterplay": "Im Beispiel folgt Nc3; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh6, Nf6, Kd7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Läufer c8 wird vorübergehend eingeschränkt. Schwarz deckt d5 mit e6.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Jeder Aufbau hat Folgekosten.",
+      "rule": "Jeder Aufbau hat Folgekosten.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_5",
+      "from_node": "N02_4",
+      "to_node": "N02_5",
+      "uci": "b1c3",
+      "san": "Nc3",
+      "purpose": "Der Springer erhöht die Kontrolle über d5 und e4.",
+      "change": "Nc3: Weiß zieht von b1 nach c3.",
+      "attention": "Der c-Bauer steht bereits vor dem Springer.",
+      "counterplay": "Im Beispiel folgt Nf6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nh3, Nf3, Kd2. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der c-Bauer steht bereits vor dem Springer. Der Springer erhöht die Kontrolle über d5 und e4.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Zugfolgen an der Bauernstruktur ausrichten.",
+      "rule": "Zugfolgen an der Bauernstruktur ausrichten.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_6",
+      "from_node": "N02_5",
+      "to_node": "N02_6",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Schwarz entwickelt und kontrolliert e4.",
+      "change": "Nf6: Schwarz zieht von g8 nach f6.",
+      "attention": "Die Entwicklung ist noch nicht abgeschlossen.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Ne7, Nh6, Be7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Entwicklung ist noch nicht abgeschlossen. Schwarz entwickelt und kontrolliert e4.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Nicht nur Bauern ziehen.",
+      "rule": "Nicht nur Bauern ziehen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_1",
+      "from_node": "N03_0",
+      "to_node": "N03_1",
+      "uci": "g7g6",
+      "san": "g6",
+      "purpose": "g6 unterbricht die Diagonale h5–f7 und greift die Dame an.",
+      "change": "g6: Schwarz zieht von g7 nach g6.",
+      "attention": "Weiß kann die Mattdrohung durch Qf3 erneuern.",
+      "counterplay": "Im Beispiel folgt Qf3; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nge7, Nh6, Nf6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Weiß kann die Mattdrohung durch Qf3 erneuern. g6 unterbricht die Diagonale h5–f7 und greift die Dame an.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eine direkte Drohung zuerst beantworten.",
+      "rule": "Eine direkte Drohung zuerst beantworten.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_2",
+      "from_node": "N03_1",
+      "to_node": "N03_2",
+      "uci": "h5f3",
+      "san": "Qf3",
+      "purpose": "Die Dame stellt die Batterie gegen f7 wieder her.",
+      "change": "Qf3: Weiß zieht von h5 nach f3.",
+      "attention": "Die Entwicklung des Königsflügels kostet ein weiteres Tempo.",
+      "counterplay": "Im Beispiel folgt Nf6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Qxh7, Qh6, Qxg6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Entwicklung des Königsflügels kostet ein weiteres Tempo. Die Dame stellt die Batterie gegen f7 wieder her.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eine erneuerte Drohung erneut prüfen.",
+      "rule": "Eine erneuerte Drohung erneut prüfen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_3",
+      "from_node": "N03_2",
+      "to_node": "N03_3",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Der Springer unterbricht die f-Linie zwischen Dame und f7.",
+      "change": "Nf6: Schwarz zieht von g8 nach f6.",
+      "attention": "Die konkrete Stellung macht Entwicklung hier gleichzeitig zur Verteidigung.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Nge7, Nh6, Bg7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die konkrete Stellung macht Entwicklung hier gleichzeitig zur Verteidigung. Der Springer unterbricht die f-Linie zwischen Dame und f7.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Verteidigung und Entwicklung verbinden.",
+      "rule": "Verteidigung und Entwicklung verbinden.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_1",
+      "from_node": "N04_0",
+      "to_node": "N04_1",
+      "uci": "b5c6",
+      "san": "Bxc6",
+      "purpose": "Weiß tauscht den bereits entwickelten Läufer gegen den Springer.",
+      "change": "Bxc6: Weiß zieht von b5 nach c6. Dabei wird ein Springer geschlagen.",
+      "attention": "Der Läufer zieht erneut, aber mit konkretem Abtausch.",
+      "counterplay": "Im Beispiel folgt dxc6; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Bxa6, Bc4, Ba4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Läufer zieht erneut, aber mit konkretem Abtausch. Weiß tauscht den bereits entwickelten Läufer gegen den Springer.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eine Faustregel ist kein absolutes Verbot.",
+      "rule": "Eine Faustregel ist kein absolutes Verbot.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_2",
+      "from_node": "N04_1",
+      "to_node": "N04_2",
+      "uci": "d7c6",
+      "san": "dxc6",
+      "purpose": "Schwarz schlägt zurück und verändert die Bauernstruktur.",
+      "change": "dxc6: Schwarz zieht von d7 nach c6. Dabei wird ein Läufer geschlagen.",
+      "attention": "Die Doppelbauern allein beweisen keinen weißen Vorteil.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Ne7, Nh6, Nf6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Doppelbauern allein beweisen keinen weißen Vorteil. Schwarz schlägt zurück und verändert die Bauernstruktur.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Abtausch nach Stellung und Aktivität beurteilen.",
+      "rule": "Abtausch nach Stellung und Aktivität beurteilen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N01_0",
+      "move_ids": [
+        "M01_1",
+        "M01_2",
+        "M01_3",
+        "M01_4",
+        "M01_5",
+        "M01_6",
+        "M01_7",
+        "M01_8",
+        "M01_9"
+      ],
+      "role": "mainline",
+      "selection_reason": "Allgemein bekannte ruhige Entwicklungsfolge als selbst kommentiertes Lehrbeispiel.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P02",
+      "root_id": "R02",
+      "start_node": "N02_0",
+      "move_ids": [
+        "M02_1",
+        "M02_2",
+        "M02_3",
+        "M02_4",
+        "M02_5",
+        "M02_6"
+      ],
+      "role": "branch",
+      "selection_reason": "Vergleich mit einem Damenbauernzentrum; kein spezielles ECO-Mapping.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P03",
+      "root_id": "R03",
+      "start_node": "N03_0",
+      "move_ids": [
+        "M03_1",
+        "M03_2",
+        "M03_3"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigene Darstellung eines allgemein bekannten Mattmotivs; gegnerische Beispielantworten sind nicht optimalitätsbestätigt.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P04",
+      "root_id": "R04",
+      "start_node": "N04_0",
+      "move_ids": [
+        "M04_1",
+        "M04_2"
+      ],
+      "role": "branch",
+      "selection_reason": "Grenze der Regel, dieselbe Figur nicht mehrfach zu ziehen.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P05",
+      "root_id": "R05",
+      "start_node": "N05_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P06",
+      "root_id": "R06",
+      "start_node": "N06_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P07",
+      "root_id": "R07",
+      "start_node": "N07_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P08",
+      "root_id": "R08",
+      "start_node": "N08_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P09",
+      "root_id": "R09",
+      "start_node": "N09_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P10",
+      "root_id": "R10",
+      "start_node": "N10_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P11",
+      "root_id": "R11",
+      "start_node": "N11_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P12",
+      "root_id": "R12",
+      "start_node": "N12_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E1",
+      "node_id": "N11_0",
+      "path_id": "P11",
+      "ply": 0,
+      "move": "g8f6",
+      "better_moves": [
+        "g7g6"
+      ],
+      "refutation": [
+        "h5f7"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Der Entwicklungszug beantwortet die Mattdrohung nicht; g6 unterbricht zunächst die Angriffslinie."
+    },
+    {
+      "id": "E2",
+      "node_id": "N12_0",
+      "path_id": "P12",
+      "ply": 0,
+      "move": "g2g4",
+      "better_moves": [
+        "e2e3"
+      ],
+      "refutation": [
+        "d8h4"
+      ],
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C3"
+      ],
+      "explanation": "Der zweite Königsflügelbauernzug lässt ein unmittelbares Matt zu. e3 erhält den Bauern g2 als mögliche Sperre der Diagonale; damit ist f3 nicht allgemein empfohlen."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X1",
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "node_id": "N05_0",
+      "path_id": "P05",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Schwarz am Zug: Verhindere die unmittelbare Mattdrohung gegen f7.",
+      "solutions": [
+        "g7g6"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Untersuche den gemeinsamen Angriff von Dame und Läufer.",
+        "f7 ist das Ziel; ein Tempo gegen die Dame kann helfen.",
+        "Ziehe den Bauern g7 nach g6."
+      ],
+      "explanation": "g6 greift die Dame an und unterbricht h5–g6–f7. Ein beliebiger Entwicklungszug wie Nf6 übersieht Qxf7#. Weitere legale Verteidigungen sind gesondert nachzuprüfen.",
+      "claim_ids": [
+        "C2"
+      ],
+      "transfer": "original",
+      "family": "htw-eroeffnung-mit-plan_X1"
+    },
+    {
+      "id": "X2",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N06_0",
+      "path_id": "P06",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Schwarz am Zug: Nutze die ungeschützte Diagonale zum weißen König.",
+      "solutions": [
+        "d8h4"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Prüfe zuerst Schachgebote.",
+        "Die Diagonale h4–e1 ist geöffnet.",
+        "Die Dame zieht von d8 nach h4."
+      ],
+      "explanation": "Qh4# ist Matt. Der f-Bauer hat f2 geräumt, der g-Bauer kann den Angriff nicht mehr auf g3 blockieren. Königssicherheit hat hier Vorrang vor weiterer Entwicklung.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "near_transfer",
+      "family": "htw-eroeffnung-mit-plan_X2"
+    },
+    {
+      "id": "X3",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N07_0",
+      "path_id": "P07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welche Aussage über c4 ist hier richtig?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "c4 kontrolliert d5 und kann einem Zentralplan dienen."
+        },
+        {
+          "id": "B",
+          "text": "c4 kontrolliert e5."
+        },
+        {
+          "id": "C",
+          "text": "Jeder c-Bauernzug widerspricht dem Zentralprinzip."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Untersuche Bauernangriffe.",
+        "Ein weißer Bauer greift schräg nach vorn.",
+        "c4 kontrolliert b5 und d5."
+      ],
+      "explanation": "Der Bauer c4 kontrolliert d5. Ein Zug mit einem Flankenbauern kann also ein Zentralziel erfüllen; die konkrete Feldkontrolle ist entscheidend.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-eroeffnung-mit-plan_X3"
+    },
+    {
+      "id": "X4",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N08_0",
+      "path_id": "P08",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche Aussagen sind richtig? Wähle alle zutreffenden.",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Die kurze weiße Rochade ist legal."
+        },
+        {
+          "id": "B",
+          "text": "Der weiße König steht bereits auf g1."
+        },
+        {
+          "id": "C",
+          "text": "Nf3 und Bc4 sind bereits entwickelte Leichtfiguren."
+        },
+        {
+          "id": "D",
+          "text": "Jeder legale Rochadezug ist zwingend der beste Zug."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "hints": [
+        "Betrachte den weißen Königsflügel.",
+        "Prüfe freie Felder, Rochaderechte und Angriffe.",
+        "O-O ist legal; ein Qualitätsurteil benötigt mehr als Legalität."
+      ],
+      "explanation": "Weiß hat Springer g1 und Läufer f1 entwickelt; e1 ist aktuell nicht angegriffen, f1 und g1 sind frei und die Rochaderechte bestehen. Daher ist O-O legal. Das allein beweist keinen eindeutigen Bestzug.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-eroeffnung-mit-plan_X4"
+    },
+    {
+      "id": "X5",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N09_0",
+      "path_id": "P09",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Weshalb reicht 3...Nf6 in dieser Stellung nicht als Verteidigung?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil Nf6 illegal ist."
+        },
+        {
+          "id": "B",
+          "text": "Weil Weiß mit Qxf7# mattsetzt."
+        },
+        {
+          "id": "C",
+          "text": "Weil Springer in der Eröffnung grundsätzlich nicht entwickelt werden dürfen."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Vergleiche Angriff und sofortiges Matt.",
+        "Eine angegriffene Dame darf noch einen stärkeren Zug ausführen.",
+        "Nach Nf6 folgt Qxf7#."
+      ],
+      "explanation": "Nf6 greift zwar Qh5 an, doch Qxf7# beendet das Spiel sofort. Eine eigene Drohung löst eine gegnerische Mattdrohung nur, wenn sie diese konkret verhindert.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "counterexample",
+      "family": "htw-eroeffnung-mit-plan_X5"
+    },
+    {
+      "id": "X6",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N10_0",
+      "path_id": "P10",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum kann Bxc6 trotz eines erneuten Läuferzuges sinnvoll zu untersuchen sein?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil nach Bxc6 bereits Matt vorliegt."
+        },
+        {
+          "id": "B",
+          "text": "Weil wiederholte Figurenbewegungen immer gut sind."
+        },
+        {
+          "id": "C",
+          "text": "Weil der Zug einen konkreten Abtausch mit strukturellen Folgen ausführt."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "hints": [
+        "Eine Regel beschreibt häufig nützliches Verhalten.",
+        "Unterscheide zielloses Umherziehen von einem konkreten Abtausch.",
+        "Bxc6 tauscht den Läufer gegen den Springer."
+      ],
+      "explanation": "Bxc6 ist ein konkreter Abtausch und verändert nach dxc6 die Bauernstruktur. Die allgemeine Tempoheuristik ersetzt die stellungsbezogene Abwägung nicht. Ein Vorteil wird hier nicht behauptet.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "original",
+      "family": "htw-eroeffnung-mit-plan_X6"
+    }
+  ],
+  "structures": [],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "module_order": 1,
+    "recommended_module_prerequisites": [],
+    "source_pdf_pages": "72–78; 113–120",
+    "source_page_system": "1-based PDF page index",
+    "material": "Eigenständige Auswahl; kein Ersatz für das Buch.",
+    "positions": "Eigene Lehrkonstruktionen / allgemeine legale Eröffnungsfolgen; keine aus der PDF extrahierten Diagramme.",
+    "theory": "Vier begrenzte illustrative Lernpfade; keine Behauptung einer erzwungenen Hauptvariante.",
+    "exercises": "Sechs Aufgaben; near_transfer bezeichnet nur eine in diesem Modul vorher nicht erklärte Vergleichsstellung, keinen empirischen Transfernachweis.",
+    "choice_review": "Antwortschlüssel redaktionell entworfen; unabhängiges Fachreview ausstehend.",
+    "engine_evidence": "Separater lokaler Vorprüfbericht; validations bleibt leer. Die Freigabepipeline führt ihre eigene Prüfung aus.",
+    "recognition": "Kein ECO-Mapping und kein automatisches Matching allgemeiner Strukturähnlichkeit auf Nutzerpartien."
+  },
+  "open_questions": [
+    "Unabhängiges fachliches und didaktisches Review einschließlich Auswahlantworten, Hinweise und Anfängerverständlichkeit durchführen.",
+    "Nutzungsentscheidung dokumentieren und den geltenden Quellenumfang für Veröffentlichung ergänzen; das Buch zählt als eine Quelle.",
+    "Aktuelle Freigabepipeline mit tatsächlicher Engineprüfung nach Abschluss der redaktionellen Arbeit ausführen."
+  ],
+  "review_checklist": [
+    "Sind Ziele, Voraussetzungen und Grenzen in jedem Kapitel verständlich?",
+    "Passen Quellenfundstellen zu den Ideen, ohne fremde Darstellung zu übernehmen?",
+    "Sind Lösung, stärkste Gegenantwort und akzeptierte Alternativen geprüft?",
+    "Bleiben Antworten und Hilfen vor dem Versuch im Aufgabenmodus verborgen?",
+    "Sind Versionsnummer, Quellhash und tatsächliche Prüfart dokumentiert?"
+  ]
+}

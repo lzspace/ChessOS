@@ -1,0 +1,830 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "htw-figurensicherheit",
+    "version": "0.1.0",
+    "title": "Figurensicherheit: Angreifer, Verteidiger und Abtausch",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Spieler mit Kenntnis der legalen Züge, von Schach, Matt und algebraischer Brettnotation; Grundlagen bis frühes Mittelstufenniveau.",
+    "scope": "Abgegrenzte Lerneinheit mit eigenen deutschen Erklärungen, legalen Lehrbeispielen und sechs Aufgaben. Angriffe und Verteidigungen aus der tatsächlichen Brettgeometrie bestimmen.",
+    "exclusions": [
+      "Keine vollständige Buchzusammenfassung und kein offizieller Kurs des Autors.",
+      "Keine übernommenen Buchdiagramme oder Textpassagen; Lehrstellungen sind eigens ausgewählte Konstruktionen und allgemein bekannte Zugfolgen.",
+      "Keine empirisch nachgewiesene Trainingswirkung, keine Behauptung über persönliche Schwächen oder wiederkehrende Motive.",
+      "Nur Einzelzug- und Auswahlantworten; keine mehrzügige interaktive Prüfung.",
+      "Entwurf: keine Systemfreigabe, kein abgeschlossenes unabhängiges fachliches oder didaktisches Review."
+    ]
+  },
+  "catalog_mappings": [],
+  "sources": [
+    {
+      "id": "S_BOOK",
+      "uri": "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "title": "How to Win at Chess: The Ultimate Guide for Beginners and Beyond",
+      "author": "Levy Rozman",
+      "locator": "Ten Speed Press, 2023; E-Book ISBN 9781984862082; PDF-Seiten 232–246; 283–285 (1-basiert, nicht Druckseiten). SHA-256 4b8d2564a6cbf25daff52719b93a2b53a8098cfec484756c61ceddb9940c6489",
+      "accessed_at": "2026-12-08",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "open",
+      "usage_note": "Vom Nutzer bereitgestellte PDF als Themenquelle. Nur eigene Erläuterungen und ausgewählte allgemeine Schachkonzepte; keine Text-/Bildübernahme. Redaktionelle Nutzungsentscheidung für Veröffentlichung noch offen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Angriffe und Verteidigungen aus der tatsächlichen Brettgeometrie bestimmen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C2",
+      "text": "Eine ungeschützte gegnerische Figur legal und ohne unmittelbaren Materialrückverlust schlagen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C3",
+      "text": "Den Unterschied zwischen angegriffen, gedeckt und gefesselt an konkreten Stellungen erklären.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Angriffe und Verteidigungen aus der tatsächlichen Brettgeometrie bestimmen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O2",
+      "text": "Eine ungeschützte gegnerische Figur legal und ohne unmittelbaren Materialrückverlust schlagen.",
+      "prerequisites": [
+        "O1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Den Unterschied zwischen angegriffen, gedeckt und gefesselt an konkreten Stellungen erklären.",
+      "prerequisites": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH1",
+      "title": "Vor dem Zug: Was hängt?",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "path_ids": [
+        "P01",
+        "P02"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Suche zunächst ungedeckte Figuren beider Seiten. Ziehe jede beabsichtigte Schlagfolge auf dem Brett gedanklich nach und prüfe das Rückschlagen. Materialwerte sind nur eine Orientierung; Matt, Fesselung und Zwischenzüge können einen einfachen Zählvergleich überlagern."
+    },
+    {
+      "id": "CH2",
+      "title": "Zählen reicht nicht immer",
+      "objective_ids": [
+        "O3"
+      ],
+      "path_ids": [
+        "P03",
+        "P04"
+      ],
+      "prerequisite_ids": [
+        "CH1"
+      ],
+      "introduction": "Eine scheinbar vorhandene Verteidigung kann wegen einer Fesselung nicht ausführbar sein. Umgekehrt bedeutet eine Fesselung nicht automatisch Materialgewinn. Unterscheide absolute Fesselung an den König von relativer Fesselung an eine wertvolle Figur."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R02",
+      "initial_fen": "6k1/5ppp/8/1r6/3N4/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R03",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ]
+    },
+    {
+      "id": "R04",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6"
+      ]
+    },
+    {
+      "id": "R05",
+      "initial_fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R06",
+      "initial_fen": "6k1/5ppp/8/3n4/1R6/8/5PPP/6K1 b - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R07",
+      "initial_fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R08",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ]
+    },
+    {
+      "id": "R09",
+      "initial_fen": "4k3/4n3/8/8/8/8/5PPP/4R1K1 b - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R10",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5"
+      ]
+    },
+    {
+      "id": "R11",
+      "initial_fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R12",
+      "initial_fen": "6k1/5ppp/8/1r6/3N4/8/5PPP/6K1 w - - 0 1",
+      "history": []
+    }
+  ],
+  "positions": [
+    {
+      "id": "N01_0",
+      "fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_1",
+      "fen": "6k1/5ppp/8/3R4/8/8/5PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_0",
+      "fen": "6k1/5ppp/8/1r6/3N4/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_1",
+      "fen": "6k1/5ppp/8/1N6/8/8/5PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_0",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "position_key": null
+    },
+    {
+      "id": "N03_1",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+      "position_key": null
+    },
+    {
+      "id": "N03_2",
+      "fen": "r1bqkbnr/pppp1ppp/8/4n3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+      "position_key": null
+    },
+    {
+      "id": "N04_0",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "position_key": null
+    },
+    {
+      "id": "N04_1",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+      "position_key": null
+    },
+    {
+      "id": "N04_2",
+      "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+      "position_key": null
+    },
+    {
+      "id": "N05_0",
+      "fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N06_0",
+      "fen": "6k1/5ppp/8/3n4/1R6/8/5PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N07_0",
+      "fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N08_0",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "position_key": null
+    },
+    {
+      "id": "N09_0",
+      "fen": "4k3/4n3/8/8/8/8/5PPP/4R1K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N10_0",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+      "position_key": null
+    },
+    {
+      "id": "N11_0",
+      "fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N12_0",
+      "fen": "6k1/5ppp/8/1r6/3N4/8/5PPP/6K1 w - - 0 1",
+      "position_key": null
+    }
+  ],
+  "moves": [
+    {
+      "id": "M01_1",
+      "from_node": "N01_0",
+      "to_node": "N01_1",
+      "uci": "d1d5",
+      "san": "Rxd5",
+      "purpose": "Der Turm schlägt die ungedeckte Dame.",
+      "change": "Rxd5: Weiß zieht von d1 nach d5. Dabei wird eine Dame geschlagen.",
+      "attention": "Der schwarze König g8 kann d5 nicht in einem Zug erreichen.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kh1, Kf1, Rd4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der schwarze König g8 kann d5 nicht in einem Zug erreichen. Der Turm schlägt die ungedeckte Dame.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Vor einem Schlagzug das mögliche Rückschlagen prüfen.",
+      "rule": "Vor einem Schlagzug das mögliche Rückschlagen prüfen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_1",
+      "from_node": "N02_0",
+      "to_node": "N02_1",
+      "uci": "d4b5",
+      "san": "Nxb5",
+      "purpose": "Der Springer schlägt den ungedeckten Turm.",
+      "change": "Nxb5: Weiß zieht von d4 nach b5. Dabei wird ein Turm geschlagen.",
+      "attention": "Der schwarze König g8 ist zu weit vom Zielfeld entfernt.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Ne6, Nc6, Nf5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der schwarze König g8 ist zu weit vom Zielfeld entfernt. Der Springer schlägt den ungedeckten Turm.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Springerangriffe überspringen Zwischenfelder.",
+      "rule": "Springerangriffe überspringen Zwischenfelder.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_1",
+      "from_node": "N03_0",
+      "to_node": "N03_1",
+      "uci": "f3e5",
+      "san": "Nxe5",
+      "purpose": "Weiß schlägt absichtlich einen gedeckten Bauern.",
+      "change": "Nxe5: Weiß zieht von f3 nach e5. Dabei wird ein Bauer geschlagen.",
+      "attention": "Der Springer c6 kann auf e5 zurückschlagen.",
+      "counterplay": "Im Beispiel folgt Nxe5; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ng5, Nh4, Nd4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Springer c6 kann auf e5 zurückschlagen. Weiß schlägt absichtlich einen gedeckten Bauern.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Vor dem Materialgewinn alle gegnerischen Verteidiger prüfen.",
+      "rule": "Vor dem Materialgewinn alle gegnerischen Verteidiger prüfen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_2",
+      "from_node": "N03_1",
+      "to_node": "N03_2",
+      "uci": "c6e5",
+      "san": "Nxe5",
+      "purpose": "Schwarz schlägt den weißen Springer und erhält eine Figur für einen Bauern.",
+      "change": "Nxe5: Schwarz zieht von c6 nach e5. Dabei wird ein Springer geschlagen.",
+      "attention": "Die Antwort ist hier legal; es besteht keine Fesselung an den schwarzen König.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Nge7, Nh6, Nf6. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Antwort ist hier legal; es besteht keine Fesselung an den schwarzen König. Schwarz schlägt den weißen Springer und erhält eine Figur für einen Bauern.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Den Verteidiger nicht bloß übersehen.",
+      "rule": "Den Verteidiger nicht bloß übersehen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_1",
+      "from_node": "N04_0",
+      "to_node": "N04_1",
+      "uci": "c1g5",
+      "san": "Bg5",
+      "purpose": "Der Läufer stellt eine relative Fesselung des Springers gegen die Dame her.",
+      "change": "Bg5: Weiß zieht von c1 nach g5.",
+      "attention": "Der Springer f6 steht nicht zwischen Läufer und König.",
+      "counterplay": "Im Beispiel folgt Be7; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Nxd5, Nb5, Ne4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Springer f6 steht nicht zwischen Läufer und König. Der Läufer stellt eine relative Fesselung des Springers gegen die Dame her.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eine relative Fesselung macht einen Springerzug nicht automatisch illegal.",
+      "rule": "Eine relative Fesselung macht einen Springerzug nicht automatisch illegal.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_2",
+      "from_node": "N04_1",
+      "to_node": "N04_2",
+      "uci": "f8e7",
+      "san": "Be7",
+      "purpose": "Schwarz entwickelt den Läufer und unterbricht die Linie zur Dame.",
+      "change": "Be7: Schwarz zieht von f8 nach e7.",
+      "attention": "Der Springer ist danach nicht mehr in derselben relativen Fesselung.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Rg8, Bd6, Bc5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Springer ist danach nicht mehr in derselben relativen Fesselung. Schwarz entwickelt den Läufer und unterbricht die Linie zur Dame.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Brettbeziehungen nach jedem Zug neu prüfen.",
+      "rule": "Brettbeziehungen nach jedem Zug neu prüfen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N01_0",
+      "move_ids": [
+        "M01_1"
+      ],
+      "role": "mainline",
+      "selection_reason": "Eigene reduzierte Stellung für eine klare Angreifer-Verteidiger-Beziehung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P02",
+      "root_id": "R02",
+      "start_node": "N02_0",
+      "move_ids": [
+        "M02_1"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigene Vergleichsstellung: andere Figur, dieselbe Sicherheitsprüfung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P03",
+      "root_id": "R03",
+      "start_node": "N03_0",
+      "move_ids": [
+        "M03_1",
+        "M03_2"
+      ],
+      "role": "branch",
+      "selection_reason": "Absichtliches Fehlerbeispiel, keine Empfehlung für Weiß.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P04",
+      "root_id": "R04",
+      "start_node": "N04_0",
+      "move_ids": [
+        "M04_1",
+        "M04_2"
+      ],
+      "role": "branch",
+      "selection_reason": "Allgemein bekannte Zugfolge als Kontrast zwischen absoluter und relativer Fesselung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P05",
+      "root_id": "R05",
+      "start_node": "N05_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P06",
+      "root_id": "R06",
+      "start_node": "N06_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P07",
+      "root_id": "R07",
+      "start_node": "N07_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P08",
+      "root_id": "R08",
+      "start_node": "N08_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P09",
+      "root_id": "R09",
+      "start_node": "N09_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P10",
+      "root_id": "R10",
+      "start_node": "N10_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P11",
+      "root_id": "R11",
+      "start_node": "N11_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P12",
+      "root_id": "R12",
+      "start_node": "N12_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E1",
+      "node_id": "N11_0",
+      "path_id": "P11",
+      "ply": 0,
+      "move": "h2h3",
+      "better_moves": [
+        "d1d5"
+      ],
+      "refutation": [
+        "d5d1"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Der Wartezug lässt die eigene Schwerfigur auf d1 fallen, statt die ungedeckte Dame zu gewinnen."
+    },
+    {
+      "id": "E2",
+      "node_id": "N12_0",
+      "path_id": "P12",
+      "ply": 0,
+      "move": "d4b3",
+      "better_moves": [
+        "d4b5"
+      ],
+      "refutation": [
+        "b5b3"
+      ],
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C2"
+      ],
+      "explanation": "Der Springer zieht auf die offene Linie des gegnerischen Turms und wird dort ungeschützt geschlagen."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X1",
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "node_id": "N05_0",
+      "path_id": "P05",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Weiß am Zug: Gewinne die ungeschützte Dame.",
+      "solutions": [
+        "d1d5"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Suche nach einer gegnerischen Schwerfigur ohne Verteidiger.",
+        "Der Turm auf d1 hat eine freie d-Linie bis d5.",
+        "Spiele Rd1xd5."
+      ],
+      "explanation": "Rxd5 gewinnt die Dame. Auf d5 kann keine schwarze Figur den Turm unmittelbar zurückschlagen. Erst das konkrete Brettbild macht den Schlagzug sicher.",
+      "claim_ids": [
+        "C2"
+      ],
+      "transfer": "original",
+      "family": "htw-figurensicherheit_X1"
+    },
+    {
+      "id": "X2",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N06_0",
+      "path_id": "P06",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Schwarz am Zug: Gewinne die ungeschützte weiße Schwerfigur.",
+      "solutions": [
+        "d5b4"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Suche einen Springerschlagzug.",
+        "Der schwarze Springer d5 erreicht b4.",
+        "Spiele Nd5xb4."
+      ],
+      "explanation": "Nxb4 schlägt den ungedeckten weißen Turm. Die umgekehrte Brettorientierung verändert die Springerbewegung nicht.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "near_transfer",
+      "family": "htw-figurensicherheit_X2"
+    },
+    {
+      "id": "X3",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N07_0",
+      "path_id": "P07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Wer verteidigt die schwarze Dame auf d5 unmittelbar?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Der König g8."
+        },
+        {
+          "id": "B",
+          "text": "Der Bauer f7."
+        },
+        {
+          "id": "C",
+          "text": "Keine schwarze Figur."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "hints": [
+        "Verfolge schwarze Angriffe auf d5.",
+        "Bauern schützen nur ihre diagonalen Schlagfelder.",
+        "Es gibt hier keinen schwarzen Verteidiger von d5."
+      ],
+      "explanation": "Keine schwarze Figur verteidigt d5. Der König g8 und die Bauern f7, g7, h7 greifen d5 nicht an.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-figurensicherheit_X3"
+    },
+    {
+      "id": "X4",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N08_0",
+      "path_id": "P08",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche Aussagen über e5 sind richtig?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Der weiße Springer f3 greift e5 an."
+        },
+        {
+          "id": "B",
+          "text": "Der schwarze Springer c6 verteidigt e5."
+        },
+        {
+          "id": "C",
+          "text": "Der schwarze Bauer e5 ist ungedeckt."
+        },
+        {
+          "id": "D",
+          "text": "Der weiße Bauer e4 deckt e5."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "hints": [
+        "Prüfe Springerangriffe beider Farben.",
+        "f3–e5 und c6–e5 sind Springersprünge.",
+        "Angreifer und Verteidiger sind jeweils ein Springer."
+      ],
+      "explanation": "Der Springer f3 greift e5 an, und der Springer c6 verteidigt e5. Nach Nxe5 Nxe5 verliert Weiß daher einen Springer für einen Bauern.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-figurensicherheit_X4"
+    },
+    {
+      "id": "X5",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N09_0",
+      "path_id": "P09",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Darf der schwarze Springer e7 nach c6 ziehen?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Ja, weil Springer andere Figuren überspringen."
+        },
+        {
+          "id": "B",
+          "text": "Nein, weil der Zug den eigenen König dem Turm aussetzt."
+        },
+        {
+          "id": "C",
+          "text": "Nein, weil Springer nie rückwärts ziehen dürfen."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Betrachte die e-Linie.",
+        "Der König steht hinter dem Springer.",
+        "Ein Zug darf den eigenen König nicht im Schach lassen."
+      ],
+      "explanation": "Nein. Ne7–c6 würde die e-Linie zwischen Re1 und Ke8 öffnen und den eigenen König im Schach lassen. Das ist eine absolute Fesselung.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "counterexample",
+      "family": "htw-figurensicherheit_X5"
+    },
+    {
+      "id": "X6",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N10_0",
+      "path_id": "P10",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welche Fesselung liegt auf f6 vor?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Eine absolute Fesselung an den König."
+        },
+        {
+          "id": "B",
+          "text": "Eine relative Fesselung an die Dame."
+        },
+        {
+          "id": "C",
+          "text": "Eine Fesselung an den Turm a8."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Verfolge die Diagonale g5–d8.",
+        "Hinter dem Springer steht eine Dame.",
+        "Der König steht auf e8 und nicht auf dieser Diagonale."
+      ],
+      "explanation": "Der Läufer g5 blickt über f6 und e7 auf die Dame d8. Ein Springerzug ist rechtlich möglich, kann aber die Dame angreifbar machen. Das ist eine relative Fesselung.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "original",
+      "family": "htw-figurensicherheit_X6"
+    }
+  ],
+  "structures": [],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "module_order": 2,
+    "recommended_module_prerequisites": [
+      "htw-eroeffnung-mit-plan"
+    ],
+    "source_pdf_pages": "232–246; 283–285",
+    "source_page_system": "1-based PDF page index",
+    "material": "Eigenständige Auswahl; kein Ersatz für das Buch.",
+    "positions": "Eigene Lehrkonstruktionen / allgemeine legale Eröffnungsfolgen; keine aus der PDF extrahierten Diagramme.",
+    "theory": "Vier begrenzte illustrative Lernpfade; keine Behauptung einer erzwungenen Hauptvariante.",
+    "exercises": "Sechs Aufgaben; near_transfer bezeichnet nur eine in diesem Modul vorher nicht erklärte Vergleichsstellung, keinen empirischen Transfernachweis.",
+    "choice_review": "Antwortschlüssel redaktionell entworfen; unabhängiges Fachreview ausstehend.",
+    "engine_evidence": "Separater lokaler Vorprüfbericht; validations bleibt leer. Die Freigabepipeline führt ihre eigene Prüfung aus.",
+    "recognition": "Kein ECO-Mapping und kein automatisches Matching allgemeiner Strukturähnlichkeit auf Nutzerpartien."
+  },
+  "open_questions": [
+    "Unabhängiges fachliches und didaktisches Review einschließlich Auswahlantworten, Hinweise und Anfängerverständlichkeit durchführen.",
+    "Nutzungsentscheidung dokumentieren und den geltenden Quellenumfang für Veröffentlichung ergänzen; das Buch zählt als eine Quelle.",
+    "Aktuelle Freigabepipeline mit tatsächlicher Engineprüfung nach Abschluss der redaktionellen Arbeit ausführen."
+  ],
+  "review_checklist": [
+    "Sind Ziele, Voraussetzungen und Grenzen in jedem Kapitel verständlich?",
+    "Passen Quellenfundstellen zu den Ideen, ohne fremde Darstellung zu übernehmen?",
+    "Sind Lösung, stärkste Gegenantwort und akzeptierte Alternativen geprüft?",
+    "Bleiben Antworten und Hilfen vor dem Versuch im Aufgabenmodus verborgen?",
+    "Sind Versionsnummer, Quellhash und tatsächliche Prüfart dokumentiert?"
+  ]
+}

@@ -1,0 +1,2447 @@
+{
+  "schema_version": "ap02-editorial-exchange-v1",
+  "version": "0.1.0",
+  "audited_at": "2026-12-08",
+  "baseline_sha256": "70373c19786bbcc02929eb7007d08c493595100b728199b204d675de4b6a5a9a",
+  "status": "editorial_extraction_with_open_questions",
+  "production_import": false,
+  "items": [
+    {
+      "id": "UE001",
+      "existing_chapter_id": "CH01",
+      "reference_position_id": "R001",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M08",
+        "M11"
+      ],
+      "learning_objective": "orientation: ...c6 stützt d5 und lässt dem Läufer zunächst die Diagonale offen.",
+      "prompt": "Was unterscheidet ...c6 von ...e6 in Bezug auf den Läufer c8?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Beide Züge sperren den Läufer auf genau dieselbe Weise ein.",
+          "correct": false,
+          "feedback": "c6 besetzt nicht e6; die Entwicklungswege unterscheiden sich."
+        },
+        {
+          "id": "B",
+          "text": "...c6 gewinnt den Bauern c4 sofort mit Schach.",
+          "correct": false,
+          "feedback": "c6 ist ein Deckungszug, kein Schlag und kein Schach."
+        },
+        {
+          "id": "C",
+          "text": "...c6 stützt d5 und lässt dem Läufer zunächst die Diagonale offen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "...c6 stützt d5 und lässt dem Läufer zunächst die Diagonale offen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "CH01/P15",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "book_pages": "14–15",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O01"
+    },
+    {
+      "id": "UE002",
+      "existing_chapter_id": "CH01",
+      "reference_position_id": "R001",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M11"
+      ],
+      "learning_objective": "opponent_plan: Bauernrückgewinn, Entwicklung und gegnerischen Zentraldruck.",
+      "prompt": "Was muss Weiß nach ...dxc4 gemeinsam beurteilen?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Das Gambit ist immer ein dauerhaftes Opfer ohne Rückgewinnchance.",
+          "correct": false,
+          "feedback": "Die normalen Rückgewinnwege hängen von der schwarzen Antwort ab."
+        },
+        {
+          "id": "B",
+          "text": "Bauernrückgewinn, Entwicklung und gegnerischen Zentraldruck.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Nur den schnellsten Rückgewinn; die Entwicklung kann immer warten.",
+          "correct": false,
+          "feedback": "Der Rückgewinn kann Tempi und Königssicherheit kosten."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Bauernrückgewinn, Entwicklung und gegnerischen Zentraldruck."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "CH01/P15",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "book_pages": "14–15",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O01"
+    },
+    {
+      "id": "UE003",
+      "existing_chapter_id": "CH01",
+      "reference_position_id": "R032",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M13"
+      ],
+      "learning_objective": "threat_type: Hinter dem Springer steht die Dame, nicht der König.",
+      "prompt": "Warum ist die Fesselung des Springers f6 relativ?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Hinter dem Springer steht die Dame, nicht der König.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Der Springer darf nach den Regeln überhaupt nicht ziehen.",
+          "correct": false,
+          "feedback": "Eine relative Fesselung ist kein legales Zugverbot."
+        },
+        {
+          "id": "C",
+          "text": "Der Läufer greift den König unmittelbar auf e8 an.",
+          "correct": false,
+          "feedback": "Die dargestellte Diagonale führt über f6 nach e7/d8, nicht zum König e8."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Hinter dem Springer steht die Dame, nicht der König."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            20
+          ],
+          "book_pages": "20",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P01",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O01"
+    },
+    {
+      "id": "UE004",
+      "existing_chapter_id": "CH02",
+      "reference_position_id": "R002",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M01"
+      ],
+      "learning_objective": "plan_selection: Das Zentrum und gegnerisches Gegenspiel müssen ausreichend kontrolliert sein.",
+      "prompt": "Welche Bedingung gehört vor einen Minderheitsangriff?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Schwarz darf keine Bauernmehrheit am Damenflügel besitzen.",
+          "correct": false,
+          "feedback": "Gerade die kleinere weiße Bauernzahl gibt dem Plan seinen Namen."
+        },
+        {
+          "id": "B",
+          "text": "Der Zug b4 ist unabhängig von der Figurenstellung immer vorrangig.",
+          "correct": false,
+          "feedback": "Drohungen und Zeitfaktoren können den Flügelplan unterbrechen."
+        },
+        {
+          "id": "C",
+          "text": "Das Zentrum und gegnerisches Gegenspiel müssen ausreichend kontrolliert sein.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Das Zentrum und gegnerisches Gegenspiel müssen ausreichend kontrolliert sein."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "CH02/P01/BS01",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            10
+          ],
+          "book_pages": "13",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O02"
+    },
+    {
+      "id": "UE005",
+      "existing_chapter_id": "CH02",
+      "reference_position_id": "R004",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M02"
+      ],
+      "learning_objective": "piece_maneuver: Der Springer lässt f3 für den f-Bauern frei.",
+      "prompt": "Welche konkrete Funktion hat Ne2 für einen f3/e4-Aufbau?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Nach Ne2 kann Weiß ohne Zeitverlust sofort zwei Bauernzüge gleichzeitig spielen.",
+          "correct": false,
+          "feedback": "f3 und e4 brauchen getrennte Züge und gegnerische Antworten."
+        },
+        {
+          "id": "B",
+          "text": "Der Springer lässt f3 für den f-Bauern frei.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Ne2 garantiert unabhängig von Schwarz einen Königsangriff.",
+          "correct": false,
+          "feedback": "Ein Entwicklungsfeld garantiert keinen Angriff; die Bedingungen bleiben zu prüfen."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Der Springer lässt f3 für den f-Bauern frei."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "knight on E2",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            9,
+            19
+          ],
+          "book_pages": "9,19",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ1NPPP/R4RK1 b - - 7 10",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O02"
+    },
+    {
+      "id": "UE006",
+      "existing_chapter_id": "CH02",
+      "reference_position_id": "R028",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M01",
+        "M18"
+      ],
+      "learning_objective": "counterplay: Die Hebelbedingungen verändern sich; Weiß muss die Strukturfolgen neu bewerten.",
+      "prompt": "Was zeigt der schwarze Aufbau ...b5/...a5 gegen den Flügelplan?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Die Hebelbedingungen verändern sich; Weiß muss die Strukturfolgen neu bewerten.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Ein Minderheitsangriff gewinnt immer zwangsläufig einen Bauern c6.",
+          "correct": false,
+          "feedback": "Die Quelle zeigt aktive schwarze Gegenmaßnahmen und mögliche Freibauern."
+        },
+        {
+          "id": "C",
+          "text": "Die Bauernkontakte bleiben unverändert, deshalb ist keine Neubewertung nötig.",
+          "correct": false,
+          "feedback": "Die schwarzen Vorstöße verändern gerade die Hebel- und Abtauschbedingungen."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Die Hebelbedingungen verändern sich; Weiß muss die Strukturfolgen neu bewerten."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            24,
+            25
+          ],
+          "book_pages": "24–25",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r4rk1/3n1ppp/2pq1n2/pp1p4/PP1P4/2NQPN2/5PPP/R4RK1 w - - 0 14",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O02"
+    },
+    {
+      "id": "UE007",
+      "existing_chapter_id": "CH02",
+      "reference_position_id": "R029",
+      "comparison_reference_ids": [
+        "R002"
+      ],
+      "mechanism_ids": [
+        "M01",
+        "M10"
+      ],
+      "learning_objective": "variant_comparison: Hier ist die Bauernstruktur symmetrisch und die c-Linie offen.",
+      "prompt": "Warum darf der Karlsbader Minderheitsangriff nicht unverändert kopiert werden?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Alle Abtauschvarianten besitzen dieselbe Minderheitenverteilung.",
+          "correct": false,
+          "feedback": "QGD und Slawisch nehmen mit unterschiedlichen Bauern zurück."
+        },
+        {
+          "id": "B",
+          "text": "In dieser Stellung gibt es überhaupt keine Türme mehr.",
+          "correct": false,
+          "feedback": "Die Türme sind noch vorhanden und können um die offene Linie kämpfen."
+        },
+        {
+          "id": "C",
+          "text": "Hier ist die Bauernstruktur symmetrisch und die c-Linie offen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Hier ist die Bauernstruktur symmetrisch und die c-Linie offen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            19
+          ],
+          "book_pages": "19",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            3
+          ],
+          "book_pages": "5",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 6",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O02"
+    },
+    {
+      "id": "UE008",
+      "existing_chapter_id": "CH02",
+      "reference_position_id": "R003",
+      "comparison_reference_ids": [
+        "R002"
+      ],
+      "mechanism_ids": [
+        "M01"
+      ],
+      "learning_objective": "transposition: Die gleiche Stellung einschließlich Zugrecht und Rochaderechten.",
+      "prompt": "Welche Grundlage entscheidet über denselben strategischen Plan wie in R002?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Die Bauernstellung allein genügt, unabhängig von Figuren und Zugrecht.",
+          "correct": false,
+          "feedback": "Figuren, Rechte und Zeitfaktoren können denselben Bauernplan verändern."
+        },
+        {
+          "id": "B",
+          "text": "Die gleiche Stellung einschließlich Zugrecht und Rochaderechten.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Die bloße Tatsache, dass beide Partien mit d4 beginnen.",
+          "correct": false,
+          "feedback": "Ein gemeinsamer Anfangszug belegt weder Struktur noch Plan."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Die gleiche Stellung einschließlich Zugrecht und Rochaderechten."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P11",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "Carlsbad structure",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O02"
+    },
+    {
+      "id": "UE009",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R005",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M18"
+      ],
+      "learning_objective": "opponent_threat: Raum am Damenflügel und Tempo gegen den Läufer c4.",
+      "prompt": "Welche Absicht kann Schwarz nach ...a6 mit ...b5 verbinden?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Raum am Damenflügel und Tempo gegen den Läufer c4.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Sofortiges Schach durch den b-Bauern gegen g1.",
+          "correct": false,
+          "feedback": "Ein Bauer b5 greift a4/c4 an, nicht den König g1."
+        },
+        {
+          "id": "C",
+          "text": "Automatische Blockade des weißen Bauern d4 auf d5 durch einen Bauern b5.",
+          "correct": false,
+          "feedback": "Der Hebel wirkt zunächst am Flügel; die zentrale Spannung ist gesondert zu prüfen."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Raum am Damenflügel und Tempo gegen den Läufer c4."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P02",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            6,
+            50
+          ],
+          "book_pages": "8–9,96–97",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE010",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R007",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M05",
+        "M06"
+      ],
+      "learning_objective": "pawn_structure: d5: das Feld unmittelbar vor d4.",
+      "prompt": "Welches Feld ist das zentrale Blockadefeld gegen den weißen Isolani?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "d3: das Feld hinter dem weißen Bauern.",
+          "correct": false,
+          "feedback": "Die Blockade gegen dessen Vorstoß liegt vor dem Bauern."
+        },
+        {
+          "id": "B",
+          "text": "e5: jeder zentrale Springerstützpunkt blockiert dadurch automatisch d4.",
+          "correct": false,
+          "feedback": "Ein aktiver Stützpunkt ist nicht dasselbe wie die Blockade unmittelbar vor dem Bauern."
+        },
+        {
+          "id": "C",
+          "text": "d5: das Feld unmittelbar vor d4.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "d5: das Feld unmittelbar vor d4."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            48,
+            52
+          ],
+          "book_pages": "92–93,100",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bq1rk1/pp2bppp/4pn2/3nN3/2BP4/2N5/PP2QPPP/R1BR2K1 w - - 9 12",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE011",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R008",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M05"
+      ],
+      "learning_objective": "pawn_break: Er kann Linien für aktive Figuren öffnen, muss aber konkret berechnet werden.",
+      "prompt": "Welche Aussage zum Kandidaten d5 ist fachlich angemessen?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "d5 ist in jeder Isolanistellung automatisch der einzige richtige Zug.",
+          "correct": false,
+          "feedback": "Blockade, Figurenstellung und Rückschläge entscheiden."
+        },
+        {
+          "id": "B",
+          "text": "Er kann Linien für aktive Figuren öffnen, muss aber konkret berechnet werden.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Ein Isolani darf nie vorziehen.",
+          "correct": false,
+          "feedback": "Dynamische Durchbrüche sind eine zentrale Ressource."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Er kann Linien für aktive Figuren öffnen, muss aber konkret berechnet werden."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            51
+          ],
+          "book_pages": "98",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r2q1rk1/1b2bppp/p3pn2/np4B1/3P4/2N2N2/PPB1QPPP/R2R2K1 w - - 4 14",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE012",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R009",
+      "comparison_reference_ids": [
+        "R034"
+      ],
+      "mechanism_ids": [
+        "M05",
+        "M06"
+      ],
+      "learning_objective": "knowledge_transfer: Schwarz hat hier einen c-Bauern statt eines e-Bauern.",
+      "prompt": "Was unterscheidet diese Stellung von R034 trotz des weißen Isolani d4?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Schwarz hat hier einen c-Bauern statt eines e-Bauern.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Die übrigen Bauern und Abtauschmöglichkeiten spielen keine Rolle.",
+          "correct": false,
+          "feedback": "Die Restbauern verändern Hebel und Diagonalen."
+        },
+        {
+          "id": "C",
+          "text": "Der weiße d-Bauer ist in beiden Stellungen durch einen weißen e-Bauern gedeckt.",
+          "correct": false,
+          "feedback": "Gerade das Fehlen eigener Nachbarbauern macht ihn zum Isolani."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Schwarz hat hier einen c-Bauern statt eines e-Bauern."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N03",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "book_pages": "79–80",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            61
+          ],
+          "book_pages": "118–119",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbq1rk1/ppp2ppp/3b1n2/8/2BP4/5N2/PP3PPP/RNBQ1RK1 w - - 5 8",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE013",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R033",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M15"
+      ],
+      "learning_objective": "piece_exchange: Er hält die schwarze Rochade als Entwicklungsoption verfügbar.",
+      "prompt": "Warum ist der Läuferrückschlag nach dem Damentausch in der Quelle wichtig?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Ein Damentausch beendet alle taktischen Möglichkeiten.",
+          "correct": false,
+          "feedback": "Auch ohne Damen bleiben Figuren, Linien und Königslage relevant."
+        },
+        {
+          "id": "B",
+          "text": "Der König darf nach einem eigenen Königszug trotzdem normal rochieren.",
+          "correct": false,
+          "feedback": "Nach einem Königszug ist das Rochaderecht verloren."
+        },
+        {
+          "id": "C",
+          "text": "Er hält die schwarze Rochade als Entwicklungsoption verfügbar.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Er hält die schwarze Rochade als Entwicklungsoption verfügbar."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N03",
+          "pdf_pages": [
+            15
+          ],
+          "book_pages": "81",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnb2rk1/ppp1bppp/5n2/8/2BP4/5N2/PP3PPP/RNB2RK1 w - - 2 10",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE014",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R025",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M11"
+      ],
+      "learning_objective": "development: Es entwickelt eine Figur für das Zentrum; e4 blockiert die andere Diagonale.",
+      "prompt": "Warum wird hier Nc3 gegenüber einem kopierten Qf3-Motiv begründet?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Qf3 hat trotz des Bauern e4 dieselbe unmittelbare Wirkung wie im e3-Beispiel.",
+          "correct": false,
+          "feedback": "Der Bauer e4 unterbricht genau diese Linie."
+        },
+        {
+          "id": "B",
+          "text": "Es entwickelt eine Figur für das Zentrum; e4 blockiert die andere Diagonale.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Nc3 greift den Turm a8 unmittelbar entlang f3-a8 an.",
+          "correct": false,
+          "feedback": "Ein Springer auf c3 erzeugt diesen Damenstrahl nicht."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Es entwickelt eine Figur für das Zentrum; e4 blockiert die andere Diagonale."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            6
+          ],
+          "book_pages": "135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/2N5/1P3PPP/R1BQKBNR b KQkq - 1 6",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE015",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R040",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M12"
+      ],
+      "learning_objective": "practical_plan: Die konkrete Berechnung der gegnerischen Verteidigungen.",
+      "prompt": "Was fehlt noch, bevor ein Opfer gegen h7 als richtig gilt?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Die konkrete Berechnung der gegnerischen Verteidigungen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Nichts: Ein Turm auf h3 beweist immer ein erzwungenes Matt.",
+          "correct": false,
+          "feedback": "Die schwarze Verteidigung und alle Rückschläge bleiben relevant."
+        },
+        {
+          "id": "C",
+          "text": "Das Vorhandensein des Isolani reicht als Beweis jedes Opfers.",
+          "correct": false,
+          "feedback": "Eine Strukturbezeichnung ersetzt weder Angriffskräfte noch konkrete Berechnung."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Die konkrete Berechnung der gegnerischen Verteidigungen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            53,
+            54
+          ],
+          "book_pages": "103–104",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r2q1rk1/1b2bppp/pp2pn2/3nN1N1/P1BP4/7R/1P2QPPP/2BR2K1 w - - 6 17",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE016",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R014",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M08"
+      ],
+      "learning_objective": "piece_development: Der schwarze Damenläufer steht schon außerhalb der Bauernkette.",
+      "prompt": "Welcher Unterschied zum frühen ...e6-Aufbau ist bereits sichtbar?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Der Läufer c8 steht immer noch unverändert auf c8.",
+          "correct": false,
+          "feedback": "Er steht hier auf f5."
+        },
+        {
+          "id": "B",
+          "text": "Der Läufer auf f5 kann durch spätere Zentralbauern niemals eingeschränkt werden.",
+          "correct": false,
+          "feedback": "Aktivität ist stellungsabhängig und kann sich verändern."
+        },
+        {
+          "id": "C",
+          "text": "Der schwarze Damenläufer steht schon außerhalb der Bauernkette.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Der schwarze Damenläufer steht schon außerhalb der Bauernkette."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P03",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            5,
+            10
+          ],
+          "book_pages": "126,131",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1BP4/2N1PN2/1P3PPP/R1BQK2R b KQkq - 0 7",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE017",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R015",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M02"
+      ],
+      "learning_objective": "central_plan: Aktive schwarze Figuren und spätere Zentralhebel.",
+      "prompt": "Was muss Weiß bei der Zentralbesetzung e4 berücksichtigen?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Der Raumgewinn entscheidet die Partie sofort.",
+          "correct": false,
+          "feedback": "Die folgende Modellpartie zeigt umfangreiches beiderseitiges Spiel."
+        },
+        {
+          "id": "B",
+          "text": "Aktive schwarze Figuren und spätere Zentralhebel.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Schwarz kann nach e4 keine Zentralzüge mehr spielen.",
+          "correct": false,
+          "feedback": "Bauernbesetzung verbietet gegnerische Hebel nicht."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Aktive schwarze Figuren und spätere Zentralhebel."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            10
+          ],
+          "book_pages": "131",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r2q1rk1/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 w - - 5 10",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE018",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R016",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M04"
+      ],
+      "learning_objective": "opponent_intention: Die Vorbereitung des zentralen Hebels ...e5.",
+      "prompt": "Welche Absicht nennt die Quelle hinter ...Qe7?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Die Vorbereitung des zentralen Hebels ...e5.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Nur einen Damentausch; schwarze Zentralhebel spielen bei diesem Zug keine Rolle.",
+          "correct": false,
+          "feedback": "Die Quelle nennt ausdrücklich die zentrale Befreiung als Absicht."
+        },
+        {
+          "id": "C",
+          "text": "Die Dame greift d4 unmittelbar an und gewinnt den Bauern sofort.",
+          "correct": false,
+          "feedback": "e7 und d4 liegen nicht auf derselben Damenlinie; die Vorbereitung ist von einer Sofortdrohung zu trennen."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Die Vorbereitung des zentralen Hebels ...e5."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            11
+          ],
+          "book_pages": "132",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r4rk1/pp1nqppp/2p1pn2/7b/Pb1PPB2/2NB1N2/1P2QPPP/R4RK1 w - - 5 13",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE019",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R017",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M16",
+        "M18"
+      ],
+      "learning_objective": "counterplay: ...Nc5 mit anschließender aktiver Turmnutzung nach dxc5.",
+      "prompt": "Welche Reaktion muss Weiß nach seinem h-Bauernvorstoß konkret beachten?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "h5 sperrt das Zentrum dauerhaft gegen jede weitere Linienöffnung.",
+          "correct": false,
+          "feedback": "Zentrale Schläge und Figurenzüge können gerade jetzt die Wirkung der Türme verändern."
+        },
+        {
+          "id": "B",
+          "text": "Der schwarze Turm bleibt unabhängig von jedem Zentralabtausch wirkungslos.",
+          "correct": false,
+          "feedback": "Gerade Abtäusche können seine Linie öffnen."
+        },
+        {
+          "id": "C",
+          "text": "...Nc5 mit anschließender aktiver Turmnutzung nach dxc5.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "...Nc5 mit anschließender aktiver Turmnutzung nach dxc5."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            12
+          ],
+          "book_pages": "133",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r5k1/pp1nqpp1/4p2p/P2pP2P/RbrP1B2/3Q1N2/1P3PP1/5RK1 b - - 0 20",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE020",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R018",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M08",
+        "M18"
+      ],
+      "learning_objective": "plan_change: Den Turm f8 und den Läufer h7.",
+      "prompt": "Welche Figuren aktiviert der Quellenzug ...f5 besonders?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Nur den weißen Läufer, Schwarz erhält dabei keinerlei Aktivität.",
+          "correct": false,
+          "feedback": "Die Quelle erklärt den schwarzen Aktivitätsumschwung."
+        },
+        {
+          "id": "B",
+          "text": "Den Turm f8 und den Läufer h7.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Den bereits verschwundenen schwarzen Damenflügelbauern auf b7.",
+          "correct": false,
+          "feedback": "Es geht um die konkret genannten Figuren und geöffneten Linien."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Den Turm f8 und den Läufer h7."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            9
+          ],
+          "book_pages": "130",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rq3rk1/3n1ppb/3b3p/3Pp3/4P2P/nP1NBP2/4N1P1/2RQKB1R b - - 0 27",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE021",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R019",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M09"
+      ],
+      "learning_objective": "key_square: b4, das durch a4 an Bedeutung gewinnt.",
+      "prompt": "Welches Zielfeld begründet hier ...Na6?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "b4, das durch a4 an Bedeutung gewinnt.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Na6 verhindert e4 sofort durch direkten Angriff auf e4.",
+          "correct": false,
+          "feedback": "Der Springer a6 kontrolliert e4 nicht."
+        },
+        {
+          "id": "C",
+          "text": "c6 ist hier das Blockadefeld unmittelbar vor dem weißen Bauern d4.",
+          "correct": false,
+          "feedback": "Das Feld unmittelbar vor d4 ist d5; die Quellenidee betrifft das durch a4 geschwächte b4."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "b4, das durch a4 an Bedeutung gewinnt."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            13
+          ],
+          "book_pages": "134",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqkb1r/pp2pppp/n1p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq - 1 6",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE022",
+      "existing_chapter_id": "CH05",
+      "reference_position_id": "R023",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M17"
+      ],
+      "learning_objective": "tactical_move: Qf3.",
+      "prompt": "Welcher bekannte Zug nutzt die freie Diagonale?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Nf3 erfüllt genau dieselbe taktische Aufgabe.",
+          "correct": false,
+          "feedback": "Der Springer greift a8 nicht auf einer langen Diagonale an."
+        },
+        {
+          "id": "B",
+          "text": "Qf3 gewinnt gegen jede Antwort zwingend denselben Turm ohne weitere Rechnung.",
+          "correct": false,
+          "feedback": "Verteidigungen und materielle Abwicklungen unterscheiden sich."
+        },
+        {
+          "id": "C",
+          "text": "Qf3.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Qf3."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P05/E01/C05",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "Queen F3",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "existing_exercise_id": "X02",
+      "decision": "reuse_and_contextualize",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O06"
+    },
+    {
+      "id": "UE023",
+      "existing_chapter_id": "CH05",
+      "reference_position_id": "R024",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M17"
+      ],
+      "learning_objective": "counterexample: Der eigene Bauer auf e4 blockiert die Diagonale.",
+      "prompt": "Welches konkrete Detail widerlegt den unmittelbaren Angriff Qf3–a8?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Qf3 ist hier regeltechnisch illegal, weil e4 besetzt ist.",
+          "correct": false,
+          "feedback": "Qf3 ist legal; seine behauptete Diagonalwirkung fehlt."
+        },
+        {
+          "id": "B",
+          "text": "Der eigene Bauer auf e4 blockiert die Diagonale.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Der eigene Bauer d4 liegt auf der Diagonale f3-e4-d5-c6-b7-a8.",
+          "correct": false,
+          "feedback": "d4 liegt nicht auf diesem Strahl."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Der eigene Bauer auf e4 blockiert die Diagonale."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P10/C08",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            6
+          ],
+          "book_pages": "135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/8/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "existing_exercise_id": "X07",
+      "decision": "reuse_and_contextualize",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O09"
+    },
+    {
+      "id": "UE024",
+      "existing_chapter_id": "CH05",
+      "reference_position_id": "R025",
+      "comparison_reference_ids": [
+        "R024"
+      ],
+      "mechanism_ids": [
+        "M11",
+        "M17"
+      ],
+      "learning_objective": "positive_transfer: Mit Nc3 entwickeln und den zentralen Raum nutzen.",
+      "prompt": "Welche Reaktion zeigt einen sinnvollen Wechsel nach dem gesperrten Motiv?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Mit Nc3 entwickeln und den zentralen Raum nutzen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Die Damenidee unverändert kopieren, weil beide Eröffnungen QGA heißen.",
+          "correct": false,
+          "feedback": "Der andere e-Bauernstand verändert die Taktik."
+        },
+        {
+          "id": "C",
+          "text": "Die Dame muss weiter auf derselben gesperrten Diagonale nach einem unmittelbaren Turmgewinn suchen.",
+          "correct": false,
+          "feedback": "Das fehlende Linienmotiv wird durch das Verharren beim alten Plan nicht wiederhergestellt."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Mit Nc3 entwickeln und den zentralen Raum nutzen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            6
+          ],
+          "book_pages": "135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/2N5/1P3PPP/R1BQKBNR b KQkq - 1 6",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O06"
+    },
+    {
+      "id": "UE025",
+      "existing_chapter_id": "CH05",
+      "reference_position_id": "R026",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M16"
+      ],
+      "learning_objective": "time_vs_material: Der Entwicklungsvorsprung und der noch nicht gesicherte schwarze König.",
+      "prompt": "Welcher Faktor begründet den taktischen Versuch Bxc4 in der Quelle?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Das bloße Zählen des angebotenen Bauern beweist die Qualität.",
+          "correct": false,
+          "feedback": "Materielle Bilanz allein erfasst die Tempi nicht."
+        },
+        {
+          "id": "B",
+          "text": "Jedes Läuferopfer auf c4 ist unabhängig vom Brett gut.",
+          "correct": false,
+          "feedback": "Der konkrete König und die legalen Antworten sind entscheidend."
+        },
+        {
+          "id": "C",
+          "text": "Der Entwicklungsvorsprung und der noch nicht gesicherte schwarze König.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Der Entwicklungsvorsprung und der noch nicht gesicherte schwarze König."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            8
+          ],
+          "book_pages": "137",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rn2k2r/p2b1ppp/1q3n2/1pbP4/2p2B2/2N2N2/1P2BPPP/R2Q1RK1 w kq - 3 13",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "hold_for_editorial_review_due_to_EV06",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O06"
+    },
+    {
+      "id": "UE026",
+      "existing_chapter_id": "CH06",
+      "reference_position_id": "R020",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M14",
+        "M18"
+      ],
+      "learning_objective": "pawn_chain: c3 und e3.",
+      "prompt": "Welche weißen Entwicklungsfelder beeinflusst der schwarze Keil d4 direkt?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "c4 und e4, weil ein Zentralbauer zunächst seine eigene Reihe kontrolliert.",
+          "correct": false,
+          "feedback": "Bauern kontrollieren die beiden diagonal davorliegenden Felder."
+        },
+        {
+          "id": "B",
+          "text": "c3 und e3.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "c5 und e5.",
+          "correct": false,
+          "feedback": "Das wären die Angriffsrichtungen eines weißen Bauern d4, nicht eines schwarzen."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "c3 und e3."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P04/BS03",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 6",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O05"
+    },
+    {
+      "id": "UE027",
+      "existing_chapter_id": "CH06",
+      "reference_position_id": "R021",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M16"
+      ],
+      "learning_objective": "threat_response: fxe3 statt Bxb4.",
+      "prompt": "Welche bekannte Korrektur entfernt den gefährlichen Bauern?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "fxe3 statt Bxb4.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Bxb4 ist allein wegen des Läuferwerts zwingend richtig.",
+          "correct": false,
+          "feedback": "Das ignoriert ...exf2+."
+        },
+        {
+          "id": "C",
+          "text": "Ein Bauernschach ist grundsätzlich weniger dringend als Materialgewinn.",
+          "correct": false,
+          "feedback": "Schachgebote erzwingen konkrete Reaktionen."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "fxe3 statt Bxb4."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P06/E02/C06",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq - 0 6",
+      "existing_exercise_id": "X03",
+      "decision": "reuse_and_contextualize",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "white",
+      "existing_objective_id": "O07"
+    },
+    {
+      "id": "UE028",
+      "existing_chapter_id": "CH06",
+      "reference_position_id": "R022",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M16"
+      ],
+      "learning_objective": "promotion: fxg1=N+.",
+      "prompt": "Welche Umwandlung gibt hier gegen Ke2 Schach?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "fxg1=Q gibt hier dasselbe Schach gegen e2.",
+          "correct": false,
+          "feedback": "Die Dame g1 greift e2 in dieser Stellung nicht an."
+        },
+        {
+          "id": "B",
+          "text": "fxg1=R+ hat hier dieselbe Schachwirkung wie die Springerumwandlung.",
+          "correct": false,
+          "feedback": "Ein Turm auf g1 greift den König e2 nicht an."
+        },
+        {
+          "id": "C",
+          "text": "fxg1=N+.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "fxg1=N+."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P06/C07/X04",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7",
+      "existing_exercise_id": "X04",
+      "decision": "reuse_and_contextualize",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "black",
+      "existing_objective_id": "O07"
+    },
+    {
+      "id": "UE029",
+      "existing_chapter_id": "CH06",
+      "reference_position_id": "R035",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M16"
+      ],
+      "learning_objective": "forcing_tempo: Bg4+.",
+      "prompt": "Welcher bereits vorhandene Vergleichszug verbindet Schach mit Damenangriff?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Ein ruhiger Läuferzug ohne Schach erzwingt dieselbe Königsreaktion.",
+          "correct": false,
+          "feedback": "Ohne Schach besteht die gleiche Reaktionspflicht nicht."
+        },
+        {
+          "id": "B",
+          "text": "Bg4+.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Bg4+ ist nur Schach und kann nach einer Königsreaktion keinen Angriff auf d1 erzeugen.",
+          "correct": false,
+          "feedback": "Der Königsrückzug kann gerade die Diagonale zur Dame freigeben."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Bg4+."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P09/X06",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq - 0 8",
+      "existing_exercise_id": "X06",
+      "decision": "reuse_and_contextualize",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "black",
+      "existing_objective_id": "O08"
+    },
+    {
+      "id": "UE030",
+      "existing_chapter_id": "CH06",
+      "reference_position_id": "R022",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M16",
+        "M17"
+      ],
+      "learning_objective": "counterexample_sequence: Mit Qxd8+ ein eigenes Schach spielen, weil die neue Dame kein Schach gibt.",
+      "prompt": "Was darf Weiß nach der Damenumwandlung im Unterschied zur Springerumwandlung tun?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Mit Qxd8+ ein eigenes Schach spielen, weil die neue Dame kein Schach gibt.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Nach der Springerumwandlung das Schach durch einen sachfremden Damenraub ignorieren.",
+          "correct": false,
+          "feedback": "Ein bestehendes Schach muss abgewehrt werden."
+        },
+        {
+          "id": "C",
+          "text": "Qxd8+ ist nach beiden Umwandlungen legal, weil Gegenschach jedes andere Schach automatisch aufhebt.",
+          "correct": false,
+          "feedback": "Der Damenzug entfernt das Schach des Springers g1 gegen e2 nicht."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Mit Qxd8+ ein eigenes Schach spielen, weil die neue Dame kein Schach gibt."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P06/C07/X04",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "white",
+      "existing_objective_id": "O07"
+    },
+    {
+      "id": "UE031",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R011",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M07"
+      ],
+      "learning_objective": "hanging_pawns: Es besitzt Dynamik und Deckungsbedarf; Vorstoß und Vereinfachung sind konkret zu beurteilen.",
+      "prompt": "Welche Bewertung des schwarzen c5/d5-Paares ist angemessen?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Zwei Bauern nebeneinander sind immer hängende Bauern und immer verloren.",
+          "correct": false,
+          "feedback": "Verbindung zu anderen Bauern und konkrete Stellung unterscheiden die Strukturen."
+        },
+        {
+          "id": "B",
+          "text": "Ein Bauernvorstoß kann niemals ein schwaches Feld hinterlassen.",
+          "correct": false,
+          "feedback": "Die zuvor kontrollierten Felder können nach dem Vorstoß nutzbar werden."
+        },
+        {
+          "id": "C",
+          "text": "Es besitzt Dynamik und Deckungsbedarf; Vorstoß und Vereinfachung sind konkret zu beurteilen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Es besitzt Dynamik und Deckungsbedarf; Vorstoß und Vereinfachung sind konkret zu beurteilen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            8
+          ],
+          "book_pages": "11",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T05",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "hanging pawns",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r2q1rk1/pb1nbpp1/5n1p/2pp4/7B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 13",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "white",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE032",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R037",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M15"
+      ],
+      "learning_objective": "structure_transition: Ein eigener c3-Bauer stützt d4; die Struktur ist neu zu beurteilen.",
+      "prompt": "Was hat bxc3 an der bisherigen Isolanistellung verändert?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Erst c4 verändert die Definition; ein Bauer auf c3 zählt noch nicht als benachbarter Bauer.",
+          "correct": false,
+          "feedback": "Bereits der Bauer c3 liegt auf der Nachbarlinie und kontrolliert d4."
+        },
+        {
+          "id": "B",
+          "text": "Ein eigener c3-Bauer stützt d4; die Struktur ist neu zu beurteilen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "d4 bleibt definitionsgemäß isoliert, weil die Eröffnung denselben Namen trägt.",
+          "correct": false,
+          "feedback": "Die Definition hängt vom aktuellen Bauernbestand ab."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Ein eigener c3-Bauer stützt d4; die Struktur ist neu zu beurteilen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            48,
+            50
+          ],
+          "book_pages": "92,97",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "5rk1/qp3pp1/p3pn1p/1b2N3/3P4/2P4Q/P4PPP/1B1R2K1 b - - 0 22",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE033",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R038",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M10",
+        "M15"
+      ],
+      "learning_objective": "static_dynamic: Doppelbauern, Läuferaktivität, offene Linien und Königssicherheit zusammen prüfen.",
+      "prompt": "Welche gemeinsame Bewertung ist hier erforderlich?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Doppelbauern, Läuferaktivität, offene Linien und Königssicherheit zusammen prüfen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "B",
+          "text": "Doppelbauern beweisen ohne weitere Betrachtung einen verlorenen Stand.",
+          "correct": false,
+          "feedback": "Die Quelle behandelt aktive Gegenwerte und konkrete Figuren."
+        },
+        {
+          "id": "C",
+          "text": "Eine halboffene Linie bedeutet, dass es keine Bauern dieser Datei mehr gibt.",
+          "correct": false,
+          "feedback": "Bei einer halboffenen Linie fehlt nur auf einer Seite ein eigener Bauer."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "A"
+        ],
+        "rationale": "Doppelbauern, Läuferaktivität, offene Linien und Königssicherheit zusammen prüfen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "book_pages": "134–135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r2qkb1r/pp2pppp/n1p2n2/8/P1BPP3/2N2P2/1P3P1P/R1BQK2R b KQkq - 0 8",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE034",
+      "existing_chapter_id": "CH06",
+      "reference_position_id": "R020",
+      "comparison_reference_ids": [],
+      "mechanism_ids": [
+        "M18"
+      ],
+      "learning_objective": "piece_coordination: Der eigene Springer f3 steht auf seiner Diagonale.",
+      "prompt": "Warum ist die Wirkung des Läufers g2 auf der langen Diagonale noch teilweise latent?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Der schwarze Bauer d4 blockiert unmittelbar die Diagonale g2–a8.",
+          "correct": false,
+          "feedback": "d4 liegt nicht auf der Diagonale g2–f3–e4–d5–c6–b7–a8."
+        },
+        {
+          "id": "B",
+          "text": "Bg2 greift d5 bereits unmittelbar an; der eigene Springer f3 spielt dabei keine Rolle.",
+          "correct": false,
+          "feedback": "Die eigene Figur f3 unterbricht die tatsächliche Wirkung des Läufers."
+        },
+        {
+          "id": "C",
+          "text": "Der eigene Springer f3 steht auf seiner Diagonale.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "C"
+        ],
+        "rationale": "Der eigene Springer f3 steht auf seiner Diagonale."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P04/BS03",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 6",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "known_position_retrieval",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O05"
+    },
+    {
+      "id": "UE035",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R012",
+      "comparison_reference_ids": [
+        "R007"
+      ],
+      "mechanism_ids": [
+        "M05",
+        "M06"
+      ],
+      "learning_objective": "colour_reversed_transfer: Aktivität gegen Blockade als Strukturfrage übertragen, konkrete Züge und Tempi neu prüfen.",
+      "prompt": "Welche Übertragung vom weißen zum schwarzen Isolani ist zulässig?",
+      "format": "single_choice",
+      "free_text_required": false,
+      "options": [
+        {
+          "id": "A",
+          "text": "Ein schwarzer isolierter d-Bauer kann prinzipiell keine dynamische Wirkung haben.",
+          "correct": false,
+          "feedback": "Raum und mögliche Durchbrüche sind farbunabhängige Grundideen mit konkreten Grenzen."
+        },
+        {
+          "id": "B",
+          "text": "Aktivität gegen Blockade als Strukturfrage übertragen, konkrete Züge und Tempi neu prüfen.",
+          "correct": true,
+          "feedback": "Die Aussage folgt aus der angegebenen Stellung und Quellenpassage."
+        },
+        {
+          "id": "C",
+          "text": "Die komplette weiße Zugfolge unverändert mit Schwarz ausführen.",
+          "correct": false,
+          "feedback": "Farben, Zugrecht, Felder und konkrete Gegnerzüge unterscheiden sich."
+        }
+      ],
+      "solution": {
+        "correct_option_ids": [
+          "B"
+        ],
+        "rationale": "Aktivität gegen Blockade als Strukturfrage übertragen, konkrete Züge und Tempi neu prüfen."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "This is an assertion-selection task, not a claim that all other legal chess moves are wrong.",
+      "source_refs": [
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "book_pages": "10–11",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N07",
+          "pdf_pages": [
+            5
+          ],
+          "book_pages": "5",
+          "anchor": "Tarrasch chapter listing only",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bq1rk1/pp2bppp/2n2n2/3p2B1/3N4/2N3P1/PP2PPBP/R2Q1RK1 b - - 0 10",
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations and solutions during assessment; never reuse an explained position as evidence of unknown-position transfer.",
+      "implementation_status": "not_implemented_ap02_editorial_candidate",
+      "validation_status": "source_linked_legal_position_answer_semantics_need_release_review",
+      "side_to_move": "black",
+      "learner_perspective": "both",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE036",
+      "existing_chapter_id": "CH03",
+      "reference_position_id": "R045",
+      "format": "guided_board_sequence",
+      "mechanism_ids": [
+        "M10",
+        "M12"
+      ],
+      "learning_objective": "Eine belegte Turmüberführung mit vorgegebenen gegnerischen Antworten ausführen.",
+      "prompt": "Führe die gezeigte Quellenroute Ra3–h3 aus. Die gegnerischen Antworten sind vorgegeben.",
+      "solution": {
+        "accepted_sequence_uci": [
+          "a1a3",
+          "c8b7",
+          "a3h3",
+          "d5f6"
+        ],
+        "learner_move_indices": [
+          0,
+          2
+        ],
+        "rationale": "Der Turm erreicht die dritte Reihe und dann die h-Linie; Schwarz führt einen Springer zur Verteidigung zurück."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "Sequenzabruf mit vorgegebener Route; keine Bestzugaufgabe und keine Ablehnung anderer spielbarer Pläne.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            53,
+            54
+          ],
+          "book_pages": "103–104",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bq1rk1/4bppp/pp2p3/3nN3/PnBPN3/8/1P2QPPP/R1BR2K1 w - - 0 14",
+      "free_text_required": false,
+      "comparison_reference_ids": [],
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations before answer; this position is not intrinsically unknown.",
+      "implementation_status": "requires_future_ap03_assessment_contract_not_implemented",
+      "validation_status": "legal_reference_source_linked_release_review_pending",
+      "side_to_move": "white",
+      "learner_perspective": "white",
+      "existing_objective_id": "O03"
+    },
+    {
+      "id": "UE037",
+      "existing_chapter_id": "CH04",
+      "reference_position_id": "R019",
+      "format": "square_select",
+      "mechanism_ids": [
+        "M09"
+      ],
+      "learning_objective": "Ein strategisches Springerzielfeld an der konkreten Stellung markieren.",
+      "prompt": "Markiere das in der Quelle begründete Zielfeld für den Springer a6.",
+      "solution": {
+        "accepted_squares": [
+          "b4"
+        ],
+        "rationale": "a4 hat b4 als mögliches Einbruchsfeld freigegeben."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "Ein Quellenzielfeld, keine Behauptung, dass alle anderen Springerzüge schlecht sind.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            13
+          ],
+          "book_pages": "134",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "r1bqkb1r/pp2pppp/n1p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq - 1 6",
+      "free_text_required": false,
+      "comparison_reference_ids": [],
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations before answer; this position is not intrinsically unknown.",
+      "implementation_status": "requires_future_ap03_assessment_contract_not_implemented",
+      "validation_status": "legal_reference_source_linked_release_review_pending",
+      "side_to_move": "white",
+      "learner_perspective": "black",
+      "existing_objective_id": "O04"
+    },
+    {
+      "id": "UE038",
+      "existing_chapter_id": "CH01",
+      "reference_position_id": "R032",
+      "format": "arrow_select",
+      "mechanism_ids": [
+        "M13"
+      ],
+      "learning_objective": "Die relative Fesselung geometrisch korrekt am Brett identifizieren.",
+      "prompt": "Wähle den Pfeil des Läufers zur gebundenen Figur.",
+      "solution": {
+        "accepted_arrows": [
+          {
+            "from_square": "g5",
+            "to_square": "f6"
+          }
+        ],
+        "rationale": "Der Springer f6 steht vor der Dame d8 auf der Läuferdiagonale."
+      },
+      "alternative_solutions": [],
+      "alternative_solution_scope": "Geometrische Markierung, keine Zugabgabe.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            20
+          ],
+          "book_pages": "20",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P01",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+      "free_text_required": false,
+      "comparison_reference_ids": [],
+      "existing_exercise_id": null,
+      "decision": "new_candidate",
+      "transfer_status": "candidate_only_not_unseen_by_default",
+      "exposure_rule": "Hide annotations before answer; this position is not intrinsically unknown.",
+      "implementation_status": "requires_future_ap03_assessment_contract_not_implemented",
+      "validation_status": "legal_reference_source_linked_release_review_pending",
+      "side_to_move": "black",
+      "learner_perspective": "white",
+      "existing_objective_id": "O01"
+    }
+  ]
+}

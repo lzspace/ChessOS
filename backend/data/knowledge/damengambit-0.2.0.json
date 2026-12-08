@@ -1,0 +1,4056 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "damengambit-basis-both",
+    "version": "0.2.0",
+    "title": "Damengambit: Zentrum, Strukturen und konkrete Entscheidungen",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Ambitionierte Anfänger mit Regelkenntnis; keine bestimmte Ratingzahl vorausgesetzt.",
+    "scope": "Abgelehntes Damengambit mit Abtauschstruktur als Kern; angenommenes Damengambit, Slawisch und Albin als abgegrenzte Antworten; Fehler-, Gegenbeispiel- und Zugumstellungspfade.",
+    "exclusions": [
+      "Kein vollständiges Damengambitrepertoire.",
+      "Keine vertiefte Behandlung von Halbslawisch, Tarrasch, Halb-Tarrasch, Wiener Variante, Ragosin, Tartakower, Lasker-System oder Chigorin.",
+      "Keine Nutzerdaten oder persönlichen Bedarfsaussagen.",
+      "Explorerstatistiken und externer ECO-Feinabgleich sind nicht enthalten; es werden keine Häufigkeiten behauptet.",
+      "Illustrative gegnerische Fortsetzungen und Fehlerbeispiele sind entsprechend gekennzeichnet und keine Bestzugempfehlungen.",
+      "Transkriptideen sind eigenständig paraphrasiert und stellungsbezogen eingegrenzt; keine vollständige Video-/Kursübernahme."
+    ]
+  },
+  "catalog_mappings": [
+    {
+      "catalog_version": "chess-starter-1.0.0",
+      "opening_id": "chess-starter-1.0.0/queens-gambit",
+      "relation": "includes",
+      "recognition_nodes": [
+        "Nb929327763ea"
+      ]
+    },
+    {
+      "catalog_version": "chess-starter-1.0.0",
+      "opening_id": "chess-starter-1.0.0/queens-gambit-declined",
+      "relation": "includes",
+      "recognition_nodes": [
+        "N93e73acc9a7f"
+      ]
+    },
+    {
+      "catalog_version": "chess-starter-1.0.0",
+      "opening_id": "chess-starter-1.0.0/queens-gambit-accepted",
+      "relation": "includes",
+      "recognition_nodes": [
+        "N5eceee1fda40"
+      ]
+    },
+    {
+      "catalog_version": "chess-starter-1.0.0",
+      "opening_id": "chess-starter-1.0.0/slav",
+      "relation": "includes",
+      "recognition_nodes": [
+        "N3b3f12a57ece"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "uri": "backend/data/openings/starter-1.0.0.json",
+      "title": "Chess-Startkatalog chess-starter-1.0.0",
+      "author": "Chess-Projekt",
+      "locator": "Einträge queens-gambit, queens-gambit-declined, queens-gambit-accepted, slav",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S02",
+      "uri": "https://www.chess.com/article/view/your-questions-answered-by-andrew-martin---nov-24-2008",
+      "title": "Your Questions Answered By Andrew Martin",
+      "author": "IM Andrew Martin",
+      "locator": "Frage von Eric Raunig: Minderheitsangriff; Anfangslinie bis 10.O-O",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S03",
+      "uri": "https://www.chess.com/openings/Slav-defense",
+      "title": "Slav Defense",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Starting Position; Main Line bis 7.Bxc4",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S04",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Accepted",
+      "title": "Queen's Gambit Accepted",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Grundstellung und Beschreibung des freien Figurenspiels",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S05",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Declined-Albin-Countergambit",
+      "title": "Queen's Gambit Declined: Albin Countergambit",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Beschreibung des d4-Raumgewinns und der Fianchettoidee",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S06",
+      "uri": "https://shop.chessbase.com/en/products/albins_countergambit",
+      "title": "Albin’s Countergambit",
+      "author": "GM Rustam Kasimdzhanov; Verlagsbeschreibung ChessBase",
+      "locator": "Öffentlich abgedruckte Lasker-Sequenz bis fxg1=N+",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S07",
+      "uri": "docs/openings/damengambit/Damengambit_Pruefprotokoll.json",
+      "title": "Eigene Legalitäts- und Engineprüfung",
+      "author": "Chess Trainer research run",
+      "locator": "Validations und Engineidentität",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "engine",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S08",
+      "uri": "https://www.chess.com/terms/carlsbad-pawn-structure-chess",
+      "title": "Carlsbad Pawn Structure",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Definition, halboffene Linien und Bauernmehrheiten",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S09",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Accepted-Old-Variation",
+      "title": "Queen's Gambit Accepted: Old Variation",
+      "author": "Chess.com",
+      "locator": "Zugfolge bis 3.e3",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S10",
+      "uri": "https://www.chess.com/openings/Queens-Gambit",
+      "title": "Queen's Gambit",
+      "author": "Chess.com",
+      "locator": "Starting Position und Variations",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "S11",
+      "uri": "https://github.com/lichess-org/chess-openings",
+      "title": "Chess opening names",
+      "author": "lichess-org",
+      "locator": "Felder und CC0-Hinweis",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen."
+    },
+    {
+      "id": "T01",
+      "uri": "Das Damengambit Schacheröffnungen erklärt.md",
+      "title": "Das Damengambit Schacheröffnungen erklärt",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 9611; Suchanker: Carlsbad structure; SHA-256 581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz."
+    },
+    {
+      "id": "T02",
+      "uri": "How To Play The Queen's Gambit.md",
+      "title": "How To Play The Queen's Gambit",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 3411; Suchanker: solid foundation; SHA-256 1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz."
+    },
+    {
+      "id": "T03",
+      "uri": "Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+      "title": "Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 302; Suchanker: control e5 square; SHA-256 b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz."
+    },
+    {
+      "id": "T04",
+      "uri": "Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+      "title": "Queen's Gambit Accepted - Mainlines without 3.Nf3",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 120; Suchanker: focus on the lines without; SHA-256 567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz."
+    },
+    {
+      "id": "T05",
+      "uri": "Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+      "title": "Queen’s Gambit - Basic Ideas, Plans & Strategies",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 419; Suchanker: undermine; SHA-256 467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "text": "Damengambit nach 1.d4 d5 2.c4; Antworten e6, dxc4, c6 und e5 führen zu unterschiedlichen Aufbauten.",
+      "context": "Identifikation; keine Häufigkeitsrangfolge.",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S10"
+      ],
+      "kind": "source_fact",
+      "status": "supported"
+    },
+    {
+      "id": "C02",
+      "text": "Die Kommentare beschreiben legal nachgespielte Brettveränderungen und bedingte Prüfroutinen; sie behaupten keine allgemeinen Zugpflichten.",
+      "context": "Alle Move-Kommentare; Legalität bestätigt nicht automatisch strategische Qualität.",
+      "source_ids": [
+        "S07",
+        "T01",
+        "T02",
+        "T05"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C03",
+      "text": "Im Karlsbader Aufbau können b4-b5 und Druck gegen c6 sinnvoll sein; Vorbereitung und Gegenspiel bestimmen den Zeitpunkt.",
+      "context": "Karlsbader Struktur, insbesondere Endstellung P01; keine konkrete b4-Pflicht.",
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C04",
+      "text": "Die Stellung des weißen Königsspringers beeinflusst die Vorbereitung zentraler Hebel; ein f3/e4-Aufbau mit Ne2 ist von der hier gewählten Nf3-Linie zu unterscheiden.",
+      "context": "Weiterführender Plan, keine ausanalysierte Fortsetzung.",
+      "source_ids": [
+        "T01",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C05",
+      "text": "Nach dem e3-Aufbau und 5...cxb5 erzielt Qf3 einen klaren Vorteil; Nf3 lässt die Gelegenheit weitgehend aus.",
+      "context": "Exakte Ausgangsstellung P05 nach 10 Halbzügen.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "engine_supported",
+      "status": "supported"
+    },
+    {
+      "id": "C06",
+      "text": "Nach Albins 5...dxe3 ist 6.Bxb4 gegenüber 6.fxe3 schwer nachteilig.",
+      "context": "Exakte Stellung P06 nach 10 Halbzügen.",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "kind": "engine_supported",
+      "status": "supported"
+    },
+    {
+      "id": "C07",
+      "text": "Nach 7.Ke2 ist fxg1=N+ stark, während fxg1=Q Qxd8+ erlaubt und den Gewinn auslässt.",
+      "context": "Exakte Stellung P06 nach 13 Halbzügen.",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "kind": "engine_supported",
+      "status": "supported"
+    },
+    {
+      "id": "C08",
+      "text": "Im e4-Gegenbeispiel blockiert der eigene Bauer e4 die Diagonale von f3 nach a8; Qf3 ist hier taktisch ungünstig.",
+      "context": "P10 nach 10 beziehungsweise 11 Halbzügen.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C09",
+      "text": "Die Slawische Hauptlinie nutzt a4 gegen die stabile Bauernstütze b5 und entwickelt Bf5 vor e6.",
+      "context": "P03; a4 macht b5 nicht illegal und andere spielbare weiße Züge existieren.",
+      "source_ids": [
+        "S03"
+      ],
+      "kind": "source_fact",
+      "status": "supported"
+    },
+    {
+      "id": "C10",
+      "text": "Nach 8.Rxg1 ist Bg4+ ein konkret starkes Schach mit anschließendem Angriff auf d1.",
+      "context": "P09 nach 15 Halbzügen; keine Behauptung einer einzigen guten Fortsetzung.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C11",
+      "text": "P01 und P11 erreichen nach je sechs Halbzügen dieselbe Stellung bei verschiedener Zugreihenfolge.",
+      "context": "Stellungsschlüssel gleich, Historien verschieden.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT01",
+      "text": "Abtauschstruktur, Entwicklungsfolge, Ne2 gegenüber Nf3 und Zentralhebel.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T01",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT02",
+      "text": "Grundlagen zuerst, Varianten nach Voraussetzungen lernen; keine pauschalen Angriffsgarantien.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T02",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT03",
+      "text": "Nf3 gegen den Hebel e5; schwarzer Zentraldruck mit c5; a6 und Isolani als bedingte Ideen.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T03",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT04",
+      "text": "Unterschiede von e3 und e4 sowie schwarzes Gegenspiel gegen d4.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T04",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT05",
+      "text": "Zentralspannung, Läufer c8, Isolani und hängende Bauern als Strukturfragen.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T05",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O01",
+      "text": "Zentralspannung im Damengambit erklären und Antworten unterscheiden.",
+      "prerequisites": []
+    },
+    {
+      "id": "O02",
+      "text": "Karlsbader Struktur und bedingte Mittelspielpläne erkennen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O03",
+      "text": "Im angenommenen Damengambit Entwicklung und Rückgewinn koordinieren.",
+      "prerequisites": []
+    },
+    {
+      "id": "O04",
+      "text": "In der Slawischen Hauptlinie die Stütze b5 vor Bxc4 berücksichtigen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O05",
+      "text": "Gegen Albins d4-Keil entwickeln und konkrete Zwischenzüge prüfen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O06",
+      "text": "Eine geöffnete Diagonale erkennen und eine konkrete Gelegenheit vor Routineentwicklung prüfen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O07",
+      "text": "Vor Materialgewinn gegnerische Schachgebote und bei Umwandlung alle Figuren prüfen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O08",
+      "text": "Das Prinzip forcierter Tempi an einer anderen Stellung anwenden.",
+      "prerequisites": []
+    },
+    {
+      "id": "O09",
+      "text": "Ein vertrautes Motiv auf seine tatsächlichen Linienvoraussetzungen prüfen.",
+      "prerequisites": []
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH01",
+      "title": "Zentrum und Varianten unterscheiden",
+      "objective_ids": [
+        "O01"
+      ],
+      "path_ids": [],
+      "prerequisite_ids": [],
+      "introduction": "Mit 1.d4 d5 2.c4 greifst du den Zentralbauern d5 an. Vergleiche anschließend, ob Schwarz auf c4 schlägt, d5 mit e6 oder c6 stützt oder mit e5 Gegenspiel sucht. Prüfe Zentrum, Entwicklung und Königssicherheit gemeinsam. Ein angenommener Bauer ist weder ein Beweis für schwarzen Vorteil noch automatisch zurückgewonnen."
+    },
+    {
+      "id": "CH02",
+      "title": "Abgelehntes Damengambit und Karlsbader Struktur",
+      "objective_ids": [
+        "O02"
+      ],
+      "path_ids": [
+        "P01",
+        "P11"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Die Abtauschlinie cxd5 exd5 schafft die Karlsbader Struktur und halboffene Linien. Erkläre zunächst beide Entwicklungspläne. Ein vorbereiteter Minderheitsangriff kann c6 zum Ziel machen; schwarzes Zentral- und Königsflügelspiel bleibt zu beachten. Nf3 und Ne2 sind verschiedene Aufbauten. Das Transkript nennt f3/e4 besonders für Ne2; das ist keine Aufforderung, denselben Plan ungeprüft mit Nf3 zu kopieren."
+    },
+    {
+      "id": "CH03",
+      "title": "Angenommenes Damengambit",
+      "objective_ids": [
+        "O03"
+      ],
+      "path_ids": [
+        "P02",
+        "P14"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Im angenommenen Damengambit darf der Bauernrückgewinn mit Entwicklung verbunden werden. 3.Nf3 unterstützt d4 und kontrolliert e5; 3.e3 öffnet die Läuferdiagonale zum Bauern c4, während 3.e4 sofort mehr Raum beansprucht und andere konkrete Antworten zulässt. Unser Lernpfad zeigt e3 und eine Zugumstellung mit Nf3. Schwarz plant Aktivität gegen d4, oft mit c5. Ein Isolani entsteht erst durch die passenden Abtäusche, nicht allein durch den Eröffnungsnamen."
+    },
+    {
+      "id": "CH04",
+      "title": "Slawische Verteidigung",
+      "objective_ids": [
+        "O04"
+      ],
+      "path_ids": [
+        "P03"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Slawisch stützt d5 mit c6 und hält dem Läufer c8 zunächst seinen Weg frei. In der gezeigten Hauptlinie erschwert a4 eine stabile Bauernstütze b5; b5 ist dadurch nicht illegal. Vergleiche das mit dem angenommenen Damengambit und beachte, dass dieselbe Idee bei anderer Figurenentwicklung andere Folgen haben kann."
+    },
+    {
+      "id": "CH05",
+      "title": "Konkrete Gelegenheit statt Routinezug",
+      "objective_ids": [
+        "O06",
+        "O09"
+      ],
+      "path_ids": [
+        "P05",
+        "P12",
+        "P13",
+        "P10"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Lerne eine konkrete geöffnete Diagonale zu erkennen, bevor du routinemäßig entwickelst. Die Lehrbeispiele enthalten absichtlich ungünstige gegnerische Antworten. Qf3 erzielt hier einen materiellen Vorteil; es gibt aber mehrere Verteidigungen, sodass nicht pauschal immer derselbe Turmgewinn erzwungen ist. Das e4-Gegenbeispiel prüft die Grenze des Musters: Ein eigener Bauer kann die Diagonale blockieren."
+    },
+    {
+      "id": "CH06",
+      "title": "Albin: Entwicklung, Bauernschach und Umwandlung",
+      "objective_ids": [
+        "O05",
+        "O07",
+        "O08"
+      ],
+      "path_ids": [
+        "P04",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Albins Gegengambit schafft nach dxe5 d4 einen Raumkeil. Prüfe vor einem Materialgewinn zuerst gegnerische Schachgebote. Die klassische Lasker-Sequenz ist eine taktische Lehrfolge, keine durchgehend optimale Verteidigungsvariante. Vergleiche fxe3 mit Bxb4 und bei der Umwandlung das Tempo: Ein Springer gibt gegen Ke2 Schach, eine Dame auf g1 hier nicht. Ein weiterführender Vergleichspfad bleibt bis zum Test verborgen."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": []
+    }
+  ],
+  "positions": [
+    {
+      "id": "N05bd4852088c",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "position_key": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N0781db79a8a7",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "position_key": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N56ba6a6f7efc",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+      "position_key": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nb929327763ea",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "position_key": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N93e73acc9a7f",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N3eab956961e3",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+      "position_key": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -"
+    },
+    {
+      "id": "N73ac263c3784",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "position_key": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -"
+    },
+    {
+      "id": "N179e52883056",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+      "position_key": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq -"
+    },
+    {
+      "id": "N654ce5f5fbee",
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+      "position_key": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq -"
+    },
+    {
+      "id": "N6dc444430094",
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+      "position_key": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq -"
+    },
+    {
+      "id": "N23e99649b7c0",
+      "fen": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 2 6",
+      "position_key": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq -"
+    },
+    {
+      "id": "Nc1c743c4fe01",
+      "fen": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 6",
+      "position_key": "rnbqk2r/ppp1bppp/5n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq -"
+    },
+    {
+      "id": "N7dc65926398f",
+      "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq - 0 7",
+      "position_key": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2N1P3/PP3PPP/R2QKBNR w KQkq -"
+    },
+    {
+      "id": "N2e92d5512044",
+      "fen": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR b KQkq - 1 7",
+      "position_key": "rnbqk2r/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR b KQkq -"
+    },
+    {
+      "id": "N6a9f7f973370",
+      "fen": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR w KQ - 2 8",
+      "position_key": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PP3PPP/R2QK1NR w KQ -"
+    },
+    {
+      "id": "N69a307453b76",
+      "fen": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR b KQ - 3 8",
+      "position_key": "rnbq1rk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR b KQ -"
+    },
+    {
+      "id": "N6a93eaeae140",
+      "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR w KQ - 4 9",
+      "position_key": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR w KQ -"
+    },
+    {
+      "id": "N24dcefba1f75",
+      "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R b KQ - 5 9",
+      "position_key": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R b KQ -"
+    },
+    {
+      "id": "N5726b2ee730c",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R w KQ - 6 10",
+      "position_key": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R w KQ -"
+    },
+    {
+      "id": "N883ce3ca7f21",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "position_key": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - -"
+    },
+    {
+      "id": "N5eceee1fda40",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N0ba8713f9985",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N0b08e7c41e4e",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 4",
+      "position_key": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nc186833d4acc",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/8/2BP4/4P3/PP3PPP/RNBQK1NR b KQkq - 0 4",
+      "position_key": "rnbqkb1r/ppp1pppp/5n2/8/2BP4/4P3/PP3PPP/RNBQK1NR b KQkq -"
+    },
+    {
+      "id": "N97ee65cb75e3",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4P3/PP3PPP/RNBQK1NR w KQkq - 0 5",
+      "position_key": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4P3/PP3PPP/RNBQK1NR w KQkq -"
+    },
+    {
+      "id": "N8ebf11d9edc8",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4PN2/PP3PPP/RNBQK2R b KQkq - 1 5",
+      "position_key": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4PN2/PP3PPP/RNBQK2R b KQkq -"
+    },
+    {
+      "id": "N1663f7630e66",
+      "fen": "rnbqkb1r/pp3ppp/4pn2/2p5/2BP4/4PN2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "position_key": "rnbqkb1r/pp3ppp/4pn2/2p5/2BP4/4PN2/PP3PPP/RNBQK2R w KQkq -"
+    },
+    {
+      "id": "Nf98b1bd20927",
+      "fen": "rnbqkb1r/pp3ppp/4pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+      "position_key": "rnbqkb1r/pp3ppp/4pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 b kq -"
+    },
+    {
+      "id": "N508e15656749",
+      "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "position_key": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq -"
+    },
+    {
+      "id": "N3b3f12a57ece",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "position_key": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N3736565f2096",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+      "position_key": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -"
+    },
+    {
+      "id": "N43a242834c11",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+      "position_key": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq -"
+    },
+    {
+      "id": "Nb0c844a21f80",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+      "position_key": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq -"
+    },
+    {
+      "id": "Nfaded1ff5724",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+      "position_key": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -"
+    },
+    {
+      "id": "Nd64e6e2fc93a",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5",
+      "position_key": "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq -"
+    },
+    {
+      "id": "Nb6201c4b40ed",
+      "fen": "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq - 1 6",
+      "position_key": "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq -"
+    },
+    {
+      "id": "Nd74c04395086",
+      "fen": "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N1PN2/1P3PPP/R1BQKB1R b KQkq - 0 6",
+      "position_key": "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N1PN2/1P3PPP/R1BQKB1R b KQkq -"
+    },
+    {
+      "id": "N56ee05d0d82c",
+      "fen": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1pP4/2N1PN2/1P3PPP/R1BQKB1R w KQkq - 0 7",
+      "position_key": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1pP4/2N1PN2/1P3PPP/R1BQKB1R w KQkq -"
+    },
+    {
+      "id": "N344f9d89e5c9",
+      "fen": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1BP4/2N1PN2/1P3PPP/R1BQK2R b KQkq - 0 7",
+      "position_key": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1BP4/2N1PN2/1P3PPP/R1BQK2R b KQkq -"
+    },
+    {
+      "id": "Na31410ebe304",
+      "fen": "rnbqkbnr/ppp2ppp/8/3pp3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp2ppp/8/3pp3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N89baf02ba4ad",
+      "fen": "rnbqkbnr/ppp2ppp/8/3pP3/2P5/8/PP2PPPP/RNBQKBNR b KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp2ppp/8/3pP3/2P5/8/PP2PPPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "Ne61c2cba8f32",
+      "fen": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
+      "position_key": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/8/PP2PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nfe9d41172e90",
+      "fen": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 4",
+      "position_key": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/5N2/PP2PPPP/RNBQKB1R b KQkq -"
+    },
+    {
+      "id": "N26c231b428f9",
+      "fen": "r1bqkbnr/ppp2ppp/2n5/4P3/2Pp4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 5",
+      "position_key": "r1bqkbnr/ppp2ppp/2n5/4P3/2Pp4/5N2/PP2PPPP/RNBQKB1R w KQkq -"
+    },
+    {
+      "id": "N6431795d5898",
+      "fen": "r1bqkbnr/ppp2ppp/2n5/4P3/2Pp4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 5",
+      "position_key": "r1bqkbnr/ppp2ppp/2n5/4P3/2Pp4/5NP1/PP2PP1P/RNBQKB1R b KQkq -"
+    },
+    {
+      "id": "Nb078e1f9b2f8",
+      "fen": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 1 6",
+      "position_key": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PP1P/RNBQKB1R w KQkq -"
+    },
+    {
+      "id": "Nfaa43d630b23",
+      "fen": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 6",
+      "position_key": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq -"
+    },
+    {
+      "id": "Na8c1ec8de551",
+      "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 0 4",
+      "position_key": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N4be7f548a41c",
+      "fen": "rnbqkbnr/p1p1pppp/8/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR b KQkq - 0 4",
+      "position_key": "rnbqkbnr/p1p1pppp/8/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N50b0b3ef0333",
+      "fen": "rnbqkbnr/p3pppp/2p5/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 5",
+      "position_key": "rnbqkbnr/p3pppp/2p5/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nee6a30296ed8",
+      "fen": "rnbqkbnr/p3pppp/2p5/1P6/2pP4/4P3/1P3PPP/RNBQKBNR b KQkq - 0 5",
+      "position_key": "rnbqkbnr/p3pppp/2p5/1P6/2pP4/4P3/1P3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "Nb6ecde8cd1e3",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nf38b1241dcfc",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR b KQkq - 1 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR b KQkq -"
+    },
+    {
+      "id": "Nae8d5c063515",
+      "fen": "r1bqkbnr/p3pppp/2n5/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq - 2 7",
+      "position_key": "r1bqkbnr/p3pppp/2n5/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq -"
+    },
+    {
+      "id": "N61a08fc45cb5",
+      "fen": "r1bqkbnr/p3pppp/2Q5/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQkq - 0 7",
+      "position_key": "r1bqkbnr/p3pppp/2Q5/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQkq -"
+    },
+    {
+      "id": "Nb045777062b1",
+      "fen": "r2qkbnr/p2bpppp/2Q5/1p6/2pP4/4P3/1P3PPP/RNB1KBNR w KQkq - 1 8",
+      "position_key": "r2qkbnr/p2bpppp/2Q5/1p6/2pP4/4P3/1P3PPP/RNB1KBNR w KQkq -"
+    },
+    {
+      "id": "N3101dd3a23a1",
+      "fen": "r2qkbnr/p2bpppp/Q7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQkq - 2 8",
+      "position_key": "r2qkbnr/p2bpppp/Q7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQkq -"
+    },
+    {
+      "id": "N62887500204a",
+      "fen": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "position_key": "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/4P3/PP3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N83c864303aff",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bPp4/4P3/PP3PPP/RNBQKBNR w KQkq - 1 5",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bPp4/4P3/PP3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nbc2d05c56d6f",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bPp4/4P3/PP1B1PPP/RN1QKBNR b KQkq - 2 5",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bPp4/4P3/PP1B1PPP/RN1QKBNR b KQkq -"
+    },
+    {
+      "id": "N2e41bc9b84c0",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq - 0 6",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq -"
+    },
+    {
+      "id": "Naadcbd75860b",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq -"
+    },
+    {
+      "id": "N7b8f2dad0aba",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP3pPP/RN1QKBNR w KQkq - 0 7",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP3pPP/RN1QKBNR w KQkq -"
+    },
+    {
+      "id": "N3387dbd730d1",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq -"
+    },
+    {
+      "id": "Nb64a748e8fce",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BnR w kq - 0 8",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BnR w kq -"
+    },
+    {
+      "id": "N8671a317812c",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4P3/PP1B2PP/RN1QKBNR b KQkq - 0 6",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4P3/PP1B2PP/RN1QKBNR b KQkq -"
+    },
+    {
+      "id": "N69e39862e018",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BqR w kq - 0 8",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BqR w kq -"
+    },
+    {
+      "id": "Ncf5f7e3f25b6",
+      "fen": "rnbQk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BqR b kq - 0 8",
+      "position_key": "rnbQk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BqR b kq -"
+    },
+    {
+      "id": "N8c2828209ea5",
+      "fen": "rnbk2nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BqR w - - 0 9",
+      "position_key": "rnbk2nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BqR w - -"
+    },
+    {
+      "id": "N9eb4f2ff3581",
+      "fen": "rnbk2nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BR1 b - - 0 9",
+      "position_key": "rnbk2nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BR1 b - -"
+    },
+    {
+      "id": "N99934fee7bf6",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq - 0 8",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq -"
+    },
+    {
+      "id": "Ncab32e832854",
+      "fen": "rn1qk1nr/ppp2ppp/8/4P3/1BP3b1/8/PP2K1PP/RN1Q1BR1 w kq - 1 9",
+      "position_key": "rn1qk1nr/ppp2ppp/8/4P3/1BP3b1/8/PP2K1PP/RN1Q1BR1 w kq -"
+    },
+    {
+      "id": "N0ea6195a3208",
+      "fen": "rn1qk1nr/ppp2ppp/8/4P3/1BP3b1/8/PP4PP/RN1QKBR1 b kq - 2 9",
+      "position_key": "rn1qk1nr/ppp2ppp/8/4P3/1BP3b1/8/PP4PP/RN1QKBR1 b kq -"
+    },
+    {
+      "id": "N03dccbc37eff",
+      "fen": "rn1qk1nr/ppp2ppp/8/4P3/1BP5/8/PP4PP/RN1bKBR1 w kq - 0 10",
+      "position_key": "rn1qk1nr/ppp2ppp/8/4P3/1BP5/8/PP4PP/RN1bKBR1 w kq -"
+    },
+    {
+      "id": "N6470b706bdb9",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pPP3/8/PP3PPP/RNBQKBNR b KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp1pppp/8/8/2pPP3/8/PP3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "Ndcf6b186222c",
+      "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pPP3/8/PP3PPP/RNBQKBNR w KQkq - 0 4",
+      "position_key": "rnbqkbnr/p1p1pppp/8/1p6/2pPP3/8/PP3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N3ac9ede8b1d3",
+      "fen": "rnbqkbnr/p1p1pppp/8/1p6/P1pPP3/8/1P3PPP/RNBQKBNR b KQkq - 0 4",
+      "position_key": "rnbqkbnr/p1p1pppp/8/1p6/P1pPP3/8/1P3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N00112993a834",
+      "fen": "rnbqkbnr/p3pppp/2p5/1p6/P1pPP3/8/1P3PPP/RNBQKBNR w KQkq - 0 5",
+      "position_key": "rnbqkbnr/p3pppp/2p5/1p6/P1pPP3/8/1P3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Nd8a50c934e0d",
+      "fen": "rnbqkbnr/p3pppp/2p5/1P6/2pPP3/8/1P3PPP/RNBQKBNR b KQkq - 0 5",
+      "position_key": "rnbqkbnr/p3pppp/2p5/1P6/2pPP3/8/1P3PPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "N01a9e24cee42",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/8/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pPP3/8/1P3PPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N61291406e53e",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/5Q2/1P3PPP/RNB1KBNR b KQkq - 1 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pPP3/5Q2/1P3PPP/RNB1KBNR b KQkq -"
+    },
+    {
+      "id": "Nd0ae5ea8806a",
+      "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+      "position_key": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "Ne50fe10532ca",
+      "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "position_key": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -"
+    },
+    {
+      "id": "Nd23691b4dcfa",
+      "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "position_key": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -"
+    },
+    {
+      "id": "N7b5cd18d5721",
+      "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+      "position_key": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -"
+    },
+    {
+      "id": "N3be97b9ef094",
+      "fen": "rnbqkbnr/4pppp/p7/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq - 0 7",
+      "position_key": "rnbqkbnr/4pppp/p7/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR w KQkq -"
+    },
+    {
+      "id": "Neef359cc696e",
+      "fen": "Qnbqkbnr/4pppp/p7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQk - 0 7",
+      "position_key": "Qnbqkbnr/4pppp/p7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQk -"
+    },
+    {
+      "id": "N15c5ab52187c",
+      "fen": "Qnb1kbnr/2q1pppp/p7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR w KQk - 1 8",
+      "position_key": "Qnb1kbnr/2q1pppp/p7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR w KQk -"
+    },
+    {
+      "id": "N48b83bffa3df",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4PN2/1P3PPP/RNBQKB1R b KQkq - 1 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pP4/4PN2/1P3PPP/RNBQKB1R b KQkq -"
+    },
+    {
+      "id": "Na33acbee9f7d",
+      "fen": "rnbqkbnr/p4ppp/4p3/1p6/2pP4/4PN2/1P3PPP/RNBQKB1R w KQkq - 0 7",
+      "position_key": "rnbqkbnr/p4ppp/4p3/1p6/2pP4/4PN2/1P3PPP/RNBQKB1R w KQkq -"
+    },
+    {
+      "id": "N9ef99229b629",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+      "position_key": "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq -"
+    },
+    {
+      "id": "Ne560039d040a",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+      "position_key": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/5N2/PP2PPPP/RNBQKB1R w KQkq -"
+    },
+    {
+      "id": "N88b9005508ce",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+      "position_key": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4PN2/PP3PPP/RNBQKB1R b KQkq -"
+    },
+    {
+      "id": "N5687735e58a2",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2pP4/4PN2/PP3PPP/RNBQKB1R w KQkq - 0 5",
+      "position_key": "rnbqkb1r/ppp2ppp/4pn2/8/2pP4/4PN2/PP3PPP/RNBQKB1R w KQkq -"
+    }
+  ],
+  "moves": [
+    {
+      "id": "M61fdad1e48e9",
+      "from_node": "N05bd4852088c",
+      "to_node": "N0781db79a8a7",
+      "uci": "d2d4",
+      "san": "d4",
+      "purpose": "Weiß besetzt d4 und kontrolliert c5 sowie e5.",
+      "change": "P: d2 → d4.",
+      "attention": "Vor dem nächsten Bauernzug die schwarze Zentralantwort ansehen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: d5: Schwarz stellt einen Bauern auf d5 und kontrolliert c4 sowie e4. / Nf6: Nf6 entwickelt eine Figur und kontrolliert e4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Vor dem nächsten Bauernzug die schwarze Zentralantwort ansehen. Ein Zentrum gewinnt an Wert durch Entwicklung und Schutz.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Zentrum gewinnt an Wert durch Entwicklung und Schutz.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M8b1fd93a369c",
+      "from_node": "N0781db79a8a7",
+      "to_node": "N56ba6a6f7efc",
+      "uci": "d7d5",
+      "san": "d5",
+      "purpose": "Schwarz stellt einen Bauern auf d5 und kontrolliert c4 sowie e4.",
+      "change": "p: d7 → d5.",
+      "attention": "Der Bauer kann mit c4 angegriffen werden.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: c4: Der c-Bauer greift d5 an; Weiß bietet Flügelmaterial gegen Zentralspiel an.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Bauer kann mit c4 angegriffen werden. Eine Zentralspannung muss nicht sofort aufgelöst werden.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine Zentralspannung muss nicht sofort aufgelöst werden.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M888ec5dac474",
+      "from_node": "N56ba6a6f7efc",
+      "to_node": "Nb929327763ea",
+      "uci": "c2c4",
+      "san": "c4",
+      "purpose": "Der c-Bauer greift d5 an; Weiß bietet Flügelmaterial gegen Zentralspiel an.",
+      "change": "P: c2 → c4.",
+      "attention": "Nach dxc4 den Rückgewinn und die Entwicklung zusammen planen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e6: Der e-Bauer deckt d5 und gibt dem Läufer f8 eine Diagonale. / dxc4: Schwarz schlägt auf c4 und gibt den Zentralbauern d5 für den c-Bauern ab. / c6: c6 deckt d5, ohne die Diagonale des Läufers c8 durch e6 zu schließen. / e5: Schwarz bietet mit e5 einen eigenen Zentralbauern an.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nach dxc4 den Rückgewinn und die Entwicklung zusammen planen. Bauernangebot und dauerhafter Materialverlust sind getrennt zu prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bauernangebot und dauerhafter Materialverlust sind getrennt zu prüfen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Me6eba4d1ef22",
+      "from_node": "Nb929327763ea",
+      "to_node": "N93e73acc9a7f",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "Der e-Bauer deckt d5 und gibt dem Läufer f8 eine Diagonale.",
+      "change": "p: e7 → e6.",
+      "attention": "Der Läufer c8 bleibt zunächst durch e6 eingeschränkt.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nc3: Der Springer entwickelt sich nach c3 und verstärkt d5 sowie e4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Läufer c8 bleibt zunächst durch e6 eingeschränkt. Solide Deckung hat einen Entwicklungsgegenwert.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Solide Deckung hat einen Entwicklungsgegenwert.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M3f89db9ec139",
+      "from_node": "N93e73acc9a7f",
+      "to_node": "N3eab956961e3",
+      "uci": "b1c3",
+      "san": "Nc3",
+      "purpose": "Der Springer entwickelt sich nach c3 und verstärkt d5 sowie e4.",
+      "change": "N: b1 → c3.",
+      "attention": "Sein möglicher weiterer Weg hängt von der Bauernstruktur ab.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf6: Der Springer entwickelt sich nach f6 und kontrolliert e4 sowie d5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Sein möglicher weiterer Weg hängt von der Bauernstruktur ab. Entwickle Figuren auf Felder mit konkretem Zentralbezug.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Entwickle Figuren auf Felder mit konkretem Zentralbezug.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M91f8bc95f3bb",
+      "from_node": "N3eab956961e3",
+      "to_node": "N73ac263c3784",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Der Springer entwickelt sich nach f6 und kontrolliert e4 sowie d5.",
+      "change": "n: g8 → f6.",
+      "attention": "Ein späterer Läufer auf g5 kann ihn an die Dame binden.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: cxd5: Weiß tauscht den c-Bauern gegen den schwarzen d-Bauern.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Ein späterer Läufer auf g5 kann ihn an die Dame binden. Vor einem Schlagzug auch Fesselungen und Linien prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Vor einem Schlagzug auch Fesselungen und Linien prüfen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mfe04987ff80f",
+      "from_node": "N73ac263c3784",
+      "to_node": "N179e52883056",
+      "uci": "c4d5",
+      "san": "cxd5",
+      "purpose": "Weiß tauscht den c-Bauern gegen den schwarzen d-Bauern.",
+      "change": "P: c4 → d5. Geschlagen: p.",
+      "attention": "Die Rücknahme entscheidet über die entstehende Struktur.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: exd5: Der e-Bauer nimmt auf d5 zurück; die e-Linie wird für Schwarz halboffen.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Rücknahme entscheidet über die entstehende Struktur. Ein Abtausch ist eine Strukturentscheidung, keine allgemeine Verbesserung.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Abtausch ist eine Strukturentscheidung, keine allgemeine Verbesserung.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mc89e24c61aee",
+      "from_node": "N179e52883056",
+      "to_node": "N654ce5f5fbee",
+      "uci": "e6d5",
+      "san": "exd5",
+      "purpose": "Der e-Bauer nimmt auf d5 zurück; die e-Linie wird für Schwarz halboffen.",
+      "change": "p: e6 → d5. Geschlagen: P.",
+      "attention": "Weiß besitzt nun eine halboffene c-Linie.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bg5: Der Läufer entwickelt sich nach g5 und bindet den Springer f6 relativ an die Dame d8.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß besitzt nun eine halboffene c-Linie. Bestimme nach Bauernabtauschen neu die offenen Linien.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bestimme nach Bauernabtauschen neu die offenen Linien.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mb54493d78245",
+      "from_node": "N654ce5f5fbee",
+      "to_node": "N6dc444430094",
+      "uci": "c1g5",
+      "san": "Bg5",
+      "purpose": "Der Läufer entwickelt sich nach g5 und bindet den Springer f6 relativ an die Dame d8.",
+      "change": "B: c1 → g5.",
+      "attention": "Der König steht nicht hinter dem Springer; es ist keine absolute Fesselung.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Be7: Der Läufer f8 entwickelt sich nach e7 und unterbricht die Bindung an die Dame.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Damenläufer kommt vor e3 heraus. Dadurch wird er in diesem Aufbau nicht durch den eigenen Bauern eingeschränkt. Die relative Fesselung muss nach jeder schwarzen Entfesselung neu beurteilt werden.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine relative Fesselung macht gegnerische Züge nicht illegal.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mc5099d023766",
+      "from_node": "N6dc444430094",
+      "to_node": "N23e99649b7c0",
+      "uci": "f8e7",
+      "san": "Be7",
+      "purpose": "Der Läufer f8 entwickelt sich nach e7 und unterbricht die Bindung an die Dame.",
+      "change": "b: f8 → e7.",
+      "attention": "Ein späteres Bxf6 wäre ein bewusster Abtausch, kein kostenloser Figurengewinn.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e3: e3 deckt d4 und öffnet dem Läufer f1 den Weg nach d3.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Ein späteres Bxf6 wäre ein bewusster Abtausch, kein kostenloser Figurengewinn. Nach einer Entfesselung die alte taktische Annahme neu prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach einer Entfesselung die alte taktische Annahme neu prüfen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mc3f3aed824f2",
+      "from_node": "N23e99649b7c0",
+      "to_node": "Nc1c743c4fe01",
+      "uci": "e2e3",
+      "san": "e3",
+      "purpose": "e3 deckt d4 und öffnet dem Läufer f1 den Weg nach d3.",
+      "change": "P: e2 → e3.",
+      "attention": "Der Läufer c1 ist hier schon entwickelt; e3 sperrt ihn nicht ein.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: c6: c6 stützt d5 und bildet die Karlsbader Bauernstruktur mit a7, b7 und c6.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Läufer c1 ist hier schon entwickelt; e3 sperrt ihn nicht ein. Zugreihenfolge kann Entwicklungsnachteile vermeiden.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Zugreihenfolge kann Entwicklungsnachteile vermeiden.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M9a1ac7576b88",
+      "from_node": "Nc1c743c4fe01",
+      "to_node": "N7dc65926398f",
+      "uci": "c7c6",
+      "san": "c6",
+      "purpose": "c6 stützt d5 und bildet die Karlsbader Bauernstruktur mit a7, b7 und c6.",
+      "change": "p: c7 → c6.",
+      "attention": "Ein späteres c5 verändert das Zentrum und muss vorbereitet werden.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bd3: Der Läufer entwickelt sich nach d3 und blickt über e4 und f5 nach h7.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Ein späteres c5 verändert das Zentrum und muss vorbereitet werden. Bauernketten nach ihren Hebeln und möglichen Zielen beurteilen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bauernketten nach ihren Hebeln und möglichen Zielen beurteilen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Ma456330916cf",
+      "from_node": "N7dc65926398f",
+      "to_node": "N2e92d5512044",
+      "uci": "f1d3",
+      "san": "Bd3",
+      "purpose": "Der Läufer entwickelt sich nach d3 und blickt über e4 und f5 nach h7.",
+      "change": "B: f1 → d3.",
+      "attention": "Die Diagonale ist noch kein Beweis für einen Mattangriff.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: O-O: Die kurze Rochade bringt den König nach g8 und den Turm nach f8.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Diagonale ist noch kein Beweis für einen Mattangriff. Angriffsideen brauchen Figuren, offene Linien und konkrete Berechnung.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Angriffsideen brauchen Figuren, offene Linien und konkrete Berechnung.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mab67930f1176",
+      "from_node": "N2e92d5512044",
+      "to_node": "N6a9f7f973370",
+      "uci": "e8g8",
+      "san": "O-O",
+      "purpose": "Die kurze Rochade bringt den König nach g8 und den Turm nach f8.",
+      "change": "k: e8 → g8. Rochade mit König und Turm.",
+      "attention": "Taktische Möglichkeiten bleiben trotz vollzogener Rochade zu prüfen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qc2: Die Dame unterstützt auf c2 den Läufer d3 und die spätere Turmkoordination.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Taktische Möglichkeiten bleiben trotz vollzogener Rochade zu prüfen. Königssicherheit erleichtert aktives Gegenspiel.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Königssicherheit erleichtert aktives Gegenspiel.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M5425c3677cda",
+      "from_node": "N6a9f7f973370",
+      "to_node": "N69a307453b76",
+      "uci": "d1c2",
+      "san": "Qc2",
+      "purpose": "Die Dame unterstützt auf c2 den Läufer d3 und die spätere Turmkoordination.",
+      "change": "Q: d1 → c2.",
+      "attention": "Eine Batterie Richtung h7 ist ein Motiv, keine sofortige Gewinnkombination.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nbd7: Der Springer b8 entwickelt sich nach d7 und deckt unter anderem f6.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Eine Batterie Richtung h7 ist ein Motiv, keine sofortige Gewinnkombination. Dame und Läufer koordinieren, ohne einen Angriff zu erzwingen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Dame und Läufer koordinieren, ohne einen Angriff zu erzwingen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Md8d7054798e1",
+      "from_node": "N69a307453b76",
+      "to_node": "N6a93eaeae140",
+      "uci": "b8d7",
+      "san": "Nbd7",
+      "purpose": "Der Springer b8 entwickelt sich nach d7 und deckt unter anderem f6.",
+      "change": "n: b8 → d7.",
+      "attention": "Der Läufer c8 braucht weiterhin einen Entwicklungsplan.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf3: Der Springer g1 entwickelt sich nach f3, kontrolliert e5 und ermöglicht die Rochade.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Läufer c8 braucht weiterhin einen Entwicklungsplan. Die Entwicklung einer Figur löst nicht automatisch alle Figurenprobleme.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die Entwicklung einer Figur löst nicht automatisch alle Figurenprobleme.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M15f33b7eb490",
+      "from_node": "N6a93eaeae140",
+      "to_node": "N24dcefba1f75",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Der Springer g1 entwickelt sich nach f3, kontrolliert e5 und ermöglicht die Rochade.",
+      "change": "N: g1 → f3.",
+      "attention": "Die Route Ne2 wäre in anderen Aufbauten eine eigenständige Wahl.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Re8: Der Turm besetzt e8 auf der halboffenen e-Linie und räumt f8 für Manöver.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Springer kontrolliert wichtige Zentralfelder und bereitet kurze Rochade vor. Die andere Route Ne2 erfordert einen eigenen, damit abgestimmten Aufbau; f3/e4 wird nicht blind übertragen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Wähle einen zusammenhängenden Aufbau und kenne Alternativen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M355d279e580a",
+      "from_node": "N24dcefba1f75",
+      "to_node": "N5726b2ee730c",
+      "uci": "f8e8",
+      "san": "Re8",
+      "purpose": "Der Turm besetzt e8 auf der halboffenen e-Linie und räumt f8 für Manöver.",
+      "change": "r: f8 → e8.",
+      "attention": "Ein späteres Nf8 ist möglich, aber nicht erzwungen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: O-O: Weiß rochiert kurz und verbindet Entwicklung mit Königssicherheit.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Ein späteres Nf8 ist möglich, aber nicht erzwungen. Linienbesetzung und Figurenmanöver gemeinsam planen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Linienbesetzung und Figurenmanöver gemeinsam planen.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M2ddce920a481",
+      "from_node": "N5726b2ee730c",
+      "to_node": "N883ce3ca7f21",
+      "uci": "e1g1",
+      "san": "O-O",
+      "purpose": "Weiß rochiert kurz und verbindet Entwicklung mit Königssicherheit.",
+      "change": "K: e1 → g1. Rochade mit König und Turm.",
+      "attention": "Vor dem Minderheitsangriff auch schwarzes Zentral- und Königsflügelspiel beachten.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Vor dem Minderheitsangriff auch schwarzes Zentral- und Königsflügelspiel beachten. Nach der Entwicklung folgt ein stellungsgerechter Plan, kein Automatismus.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach der Entwicklung folgt ein stellungsgerechter Plan, kein Automatismus.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M62bf949366d9",
+      "from_node": "Nb929327763ea",
+      "to_node": "N5eceee1fda40",
+      "uci": "d5c4",
+      "san": "dxc4",
+      "purpose": "Schwarz schlägt auf c4 und gibt den Zentralbauern d5 für den c-Bauern ab.",
+      "change": "p: d5 → c4. Geschlagen: P.",
+      "attention": "Das Mehrmaterial ist zunächst vorübergehend; Entwicklung bleibt wichtig.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e3: e3 öffnet die Diagonale f1-e2-d3-c4 zum Bauernrückgewinn. / e4: e4 besetzt ein zweites Zentralfeld und deckt d5 sowie f5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Das Mehrmaterial ist zunächst vorübergehend; Entwicklung bleibt wichtig. Beim Annehmen des Gambits den Entwicklungsvorsprung des Gegners berücksichtigen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Beim Annehmen des Gambits den Entwicklungsvorsprung des Gegners berücksichtigen.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M9af96c452e80",
+      "from_node": "N5eceee1fda40",
+      "to_node": "N0ba8713f9985",
+      "uci": "e2e3",
+      "san": "e3",
+      "purpose": "e3 öffnet die Diagonale f1-e2-d3-c4 zum Bauernrückgewinn.",
+      "change": "P: e2 → e3.",
+      "attention": "Vor dem Schlagen prüfen, ob der c4-Bauer gedeckt wurde.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf6: Der Springer entwickelt sich nach f6 und kontrolliert e4. / b5: b5 deckt den Bauern c4 mit einem weiteren Bauern.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Vor dem Schlagen prüfen, ob der c4-Bauer gedeckt wurde. Eine geöffnete Diagonale schafft eine Möglichkeit, keine Pflicht zum sofortigen Schlag.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine geöffnete Diagonale schafft eine Möglichkeit, keine Pflicht zum sofortigen Schlag.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M271b281243be",
+      "from_node": "N0ba8713f9985",
+      "to_node": "N0b08e7c41e4e",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Der Springer entwickelt sich nach f6 und kontrolliert e4.",
+      "change": "n: g8 → f6.",
+      "attention": "Schwarz gibt dem c4-Bauern damit keine zusätzliche Deckung.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bxc4: Der Läufer nimmt den ungedeckten Bauern auf c4; die Materialbilanz ist ausgeglichen.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: b7b5, c7c5, e7e5. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Schwarz gibt dem c4-Bauern damit keine zusätzliche Deckung. Entwicklung kann sinnvoller sein als Materialfesthalten.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Entwicklung kann sinnvoller sein als Materialfesthalten.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M8228da56b9e3",
+      "from_node": "N0b08e7c41e4e",
+      "to_node": "Nc186833d4acc",
+      "uci": "f1c4",
+      "san": "Bxc4",
+      "purpose": "Der Läufer nimmt den ungedeckten Bauern auf c4; die Materialbilanz ist ausgeglichen.",
+      "change": "B: f1 → c4. Geschlagen: p.",
+      "attention": "Die Dame d8 und der c-Bauer ermöglichen später Druck gegen d4.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e6: e6 öffnet den Läufer f8 und kontrolliert d5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Dame d8 und der c-Bauer ermöglichen später Druck gegen d4. Nach dem Rückgewinn den Entwicklungsplan fortsetzen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach dem Rückgewinn den Entwicklungsplan fortsetzen.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M36a0a9ae1ab5",
+      "from_node": "Nc186833d4acc",
+      "to_node": "N97ee65cb75e3",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "e6 öffnet den Läufer f8 und kontrolliert d5.",
+      "change": "p: e7 → e6.",
+      "attention": "Der Läufer c8 braucht danach eine andere Route als direkt über e6.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf3: Nf3 entwickelt den Springer und deckt d4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Läufer c8 braucht danach eine andere Route als direkt über e6. Deckung, Entwicklung und Figurenwege zusammen betrachten.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Deckung, Entwicklung und Figurenwege zusammen betrachten.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M57af2b81caa4",
+      "from_node": "N97ee65cb75e3",
+      "to_node": "N8ebf11d9edc8",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Nf3 entwickelt den Springer und deckt d4.",
+      "change": "N: g1 → f3.",
+      "attention": "Ein Zentrum bleibt auch nach Materialausgleich angreifbar.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: c5: c5 greift d4 an und schafft eine neue Zentralspannung.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Springer kontrolliert wichtige Zentralfelder und bereitet kurze Rochade vor. Die andere Route Ne2 erfordert einen eigenen, damit abgestimmten Aufbau; f3/e4 wird nicht blind übertragen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Zentrale Bauern mit Figuren unterstützen.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Ma81cf98c65fb",
+      "from_node": "N8ebf11d9edc8",
+      "to_node": "N1663f7630e66",
+      "uci": "c7c5",
+      "san": "c5",
+      "purpose": "c5 greift d4 an und schafft eine neue Zentralspannung.",
+      "change": "p: c7 → c5.",
+      "attention": "cxd4 kann abhängig von der Rücknahme einen isolierten d-Bauern ergeben.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: O-O: Weiß rochiert kurz, bevor die Spannung im Zentrum weiter verändert wird.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "cxd4 kann abhängig von der Rücknahme einen isolierten d-Bauern ergeben. Eine strukturelle Schwäche entsteht erst nach den konkreten Abtäuschen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine strukturelle Schwäche entsteht erst nach den konkreten Abtäuschen.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M86b1c32303f4",
+      "from_node": "N1663f7630e66",
+      "to_node": "Nf98b1bd20927",
+      "uci": "e1g1",
+      "san": "O-O",
+      "purpose": "Weiß rochiert kurz, bevor die Spannung im Zentrum weiter verändert wird.",
+      "change": "K: e1 → g1. Rochade mit König und Turm.",
+      "attention": "Nicht jeder Bauernzug verdient Vorrang vor Königssicherheit.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: a6: a6 kontrolliert b5 und schafft die Möglichkeit b5 mit Tempo gegen den Läufer c4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nicht jeder Bauernzug verdient Vorrang vor Königssicherheit. Wenn keine konkrete Drohung besteht, die Entwicklung abschließen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Wenn keine konkrete Drohung besteht, die Entwicklung abschließen.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mf3fd32c1f275",
+      "from_node": "Nf98b1bd20927",
+      "to_node": "N508e15656749",
+      "uci": "a7a6",
+      "san": "a6",
+      "purpose": "a6 kontrolliert b5 und schafft die Möglichkeit b5 mit Tempo gegen den Läufer c4.",
+      "change": "p: a7 → a6.",
+      "attention": "b5 ist hier eine vorbereitete Idee; seine konkrete Ausführung bleibt zu prüfen. Anders als im frühen Bauernklammern ist hier bereits entwickelt; trotzdem muss ein späteres b5 konkret berechnet werden.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "b5 ist hier eine vorbereitete Idee; seine konkrete Ausführung bleibt zu prüfen. Derselbe Bauernzug kann bei anderer Entwicklung anders bewertet werden.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Derselbe Bauernzug kann bei anderer Entwicklung anders bewertet werden.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mb4afd14bd14c",
+      "from_node": "Nb929327763ea",
+      "to_node": "N3b3f12a57ece",
+      "uci": "c7c6",
+      "san": "c6",
+      "purpose": "c6 deckt d5, ohne die Diagonale des Läufers c8 durch e6 zu schließen.",
+      "change": "p: c7 → c6.",
+      "attention": "Der Springer b8 kann zunächst nicht nach c6.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf3: Nf3 entwickelt sich und verstärkt d4 sowie e5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Springer b8 kann zunächst nicht nach c6. Die Wahl eines Deckungsbauern verändert die Entwicklung.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die Wahl eines Deckungsbauern verändert die Entwicklung.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mab262958e6d2",
+      "from_node": "N3b3f12a57ece",
+      "to_node": "N3736565f2096",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Nf3 entwickelt sich und verstärkt d4 sowie e5.",
+      "change": "N: g1 → f3.",
+      "attention": "Schwarz kann Spannung erhalten oder später auf c4 schlagen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf6: Nf6 kontrolliert e4 und unterstützt die Zentralstellung.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Springer kontrolliert wichtige Zentralfelder und bereitet kurze Rochade vor. Die andere Route Ne2 erfordert einen eigenen, damit abgestimmten Aufbau; f3/e4 wird nicht blind übertragen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nicht ausschließlich mit der eigenen Wunschvariante rechnen.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M653896554ba4",
+      "from_node": "N3736565f2096",
+      "to_node": "N43a242834c11",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Nf6 kontrolliert e4 und unterstützt die Zentralstellung.",
+      "change": "n: g8 → f6.",
+      "attention": "Weiß kann Nc3 anschließen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nc3: Nc3 entwickelt die zweite weiße Leichtfigur und kontrolliert d5 sowie e4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß kann Nc3 anschließen. Figurenkontrolle kann einen Zentralvorstoß erschweren.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Figurenkontrolle kann einen Zentralvorstoß erschweren.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M070ffdf5d86c",
+      "from_node": "N43a242834c11",
+      "to_node": "Nb0c844a21f80",
+      "uci": "b1c3",
+      "san": "Nc3",
+      "purpose": "Nc3 entwickelt die zweite weiße Leichtfigur und kontrolliert d5 sowie e4.",
+      "change": "N: b1 → c3.",
+      "attention": "Nach dxc4 unterscheiden sich Rückgewinn und Bauernexpansion von der Abtauschvariante.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: dxc4: Schwarz nimmt auf c4 und gibt zunächst den Zentralstützpunkt d5 auf.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nach dxc4 unterscheiden sich Rückgewinn und Bauernexpansion von der Abtauschvariante. Auf die aktuelle Antwort reagieren statt die Zugfolge blind fortzusetzen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Auf die aktuelle Antwort reagieren statt die Zugfolge blind fortzusetzen.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M0ea372a97f9c",
+      "from_node": "Nb0c844a21f80",
+      "to_node": "Nfaded1ff5724",
+      "uci": "d5c4",
+      "san": "dxc4",
+      "purpose": "Schwarz nimmt auf c4 und gibt zunächst den Zentralstützpunkt d5 auf.",
+      "change": "p: d5 → c4. Geschlagen: P.",
+      "attention": "b5 könnte den Mehrbauern stützen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: a4: a4 kontrolliert b5 und erschwert die stabile Verteidigung des c4-Bauern mit b5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "b5 könnte den Mehrbauern stützen. Beim Bauernrückgewinn die gegnerische Bauernstütze berücksichtigen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Beim Bauernrückgewinn die gegnerische Bauernstütze berücksichtigen.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M386d7f2b1f17",
+      "from_node": "Nfaded1ff5724",
+      "to_node": "Nd64e6e2fc93a",
+      "uci": "a2a4",
+      "san": "a4",
+      "purpose": "a4 kontrolliert b5 und erschwert die stabile Verteidigung des c4-Bauern mit b5.",
+      "change": "P: a2 → a4.",
+      "attention": "a4 macht b5 nicht illegal; die anschließende Schlagmöglichkeit ist der Punkt.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bf5: Der Läufer c8 entwickelt sich nach f5, bevor e6 seinen Weg einschränkt.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: e2e3, e2e4. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "a4 macht b5 nicht illegal; die anschließende Schlagmöglichkeit ist der Punkt. Eine gegnerische Stütze kann vor dem eigentlichen Rückgewinn angegriffen werden.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine gegnerische Stütze kann vor dem eigentlichen Rückgewinn angegriffen werden.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M8073ee7afbe5",
+      "from_node": "Nd64e6e2fc93a",
+      "to_node": "Nb6201c4b40ed",
+      "uci": "c8f5",
+      "san": "Bf5",
+      "purpose": "Der Läufer c8 entwickelt sich nach f5, bevor e6 seinen Weg einschränkt.",
+      "change": "b: c8 → f5.",
+      "attention": "Weiß kann e3 und Bxc4 vorbereiten.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e3: e3 öffnet f1-e2-d3-c4 und stützt d4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß kann e3 und Bxc4 vorbereiten. Den Läufer außerhalb der Bauernkette entwickeln, wenn es konkret möglich ist.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Den Läufer außerhalb der Bauernkette entwickeln, wenn es konkret möglich ist.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M168c17fa375c",
+      "from_node": "Nb6201c4b40ed",
+      "to_node": "Nd74c04395086",
+      "uci": "e2e3",
+      "san": "e3",
+      "purpose": "e3 öffnet f1-e2-d3-c4 und stützt d4.",
+      "change": "P: e2 → e3.",
+      "attention": "Der Bauer c4 ist in dieser konkreten Stellung noch zurückzugewinnen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e6: e6 öffnet den Läufer f8; der Läufer c8 ist bereits aktiv entwickelt.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Bauer c4 ist in dieser konkreten Stellung noch zurückzugewinnen. Vor jedem Rückschlag Deckung und Zwischenzüge prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Vor jedem Rückschlag Deckung und Zwischenzüge prüfen.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M82ea83b29a6d",
+      "from_node": "Nd74c04395086",
+      "to_node": "N56ee05d0d82c",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "e6 öffnet den Läufer f8; der Läufer c8 ist bereits aktiv entwickelt.",
+      "change": "p: e7 → e6.",
+      "attention": "Andere schwarze Entwicklungszüge bleiben möglich.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bxc4: Bxc4 gewinnt den Bauern zurück und entwickelt den Läufer.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Andere schwarze Entwicklungszüge bleiben möglich. Die richtige Reihenfolge kann eine sonst eingeschlossene Figur aktiv halten.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die richtige Reihenfolge kann eine sonst eingeschlossene Figur aktiv halten.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M723101ed3bbc",
+      "from_node": "N56ee05d0d82c",
+      "to_node": "N344f9d89e5c9",
+      "uci": "f1c4",
+      "san": "Bxc4",
+      "purpose": "Bxc4 gewinnt den Bauern zurück und entwickelt den Läufer.",
+      "change": "B: f1 → c4. Geschlagen: p.",
+      "attention": "Für Schwarz folgen Figurenentwicklung und Königssicherheit.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Für Schwarz folgen Figurenentwicklung und Königssicherheit. Materialrückgewinn ist ein Zwischenziel, kein Abschluss der Partie.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Materialrückgewinn ist ein Zwischenziel, kein Abschluss der Partie.",
+      "objective_id": "O04",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M4066c8d133bc",
+      "from_node": "Nb929327763ea",
+      "to_node": "Na31410ebe304",
+      "uci": "e7e5",
+      "san": "e5",
+      "purpose": "Schwarz bietet mit e5 einen eigenen Zentralbauern an.",
+      "change": "p: e7 → e5.",
+      "attention": "Nach dxe5 ist d4 als Raumgewinn möglich.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: dxe5: Weiß nimmt den e-Bauern und verlagert den d-Bauern nach e5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nach dxe5 ist d4 als Raumgewinn möglich. Ein Gegengambit verlangt eine neue konkrete Prüfung.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Gegengambit verlangt eine neue konkrete Prüfung.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Me82a92ddf70b",
+      "from_node": "Na31410ebe304",
+      "to_node": "N89baf02ba4ad",
+      "uci": "d4e5",
+      "san": "dxe5",
+      "purpose": "Weiß nimmt den e-Bauern und verlagert den d-Bauern nach e5.",
+      "change": "P: d4 → e5. Geschlagen: p.",
+      "attention": "Der Weg d5-d4 wird frei.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: d4: d4 besetzt Raum und kontrolliert c3 sowie e3.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Weg d5-d4 wird frei. Materialgewinn gegen gegnerische Aktivität abwägen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Materialgewinn gegen gegnerische Aktivität abwägen.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Me5873e6042f6",
+      "from_node": "N89baf02ba4ad",
+      "to_node": "Ne61c2cba8f32",
+      "uci": "d5d4",
+      "san": "d4",
+      "purpose": "d4 besetzt Raum und kontrolliert c3 sowie e3.",
+      "change": "p: d5 → d4.",
+      "attention": "Der Springer b1 kann nicht ohne Weiteres auf sein übliche Feld c3.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nf3: Nf3 entwickelt eine Figur und kontrolliert d4. / e3: e3 stellt den e-Bauern zum Abtausch des Keils bereit.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Springer b1 kann nicht ohne Weiteres auf sein übliche Feld c3. Bauernkeile nach ihren kontrollierten Feldern beurteilen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bauernkeile nach ihren kontrollierten Feldern beurteilen.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mc1b579503289",
+      "from_node": "Ne61c2cba8f32",
+      "to_node": "Nfe9d41172e90",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Nf3 entwickelt eine Figur und kontrolliert d4.",
+      "change": "N: g1 → f3.",
+      "attention": "Ein vorschnelles e3 kann die Diagonale für Bb4+ öffnen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nc6: Nc6 entwickelt und deckt d4; außerdem wird e5 angegriffen.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: a2a3, e2e3. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Ein vorschnelles e3 kann die Diagonale für Bb4+ öffnen. Gegen einen Keil erst Entwicklung und konkrete Zwischenzüge prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Gegen einen Keil erst Entwicklung und konkrete Zwischenzüge prüfen.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M5dc776215c03",
+      "from_node": "Nfe9d41172e90",
+      "to_node": "N26c231b428f9",
+      "uci": "b8c6",
+      "san": "Nc6",
+      "purpose": "Nc6 entwickelt und deckt d4; außerdem wird e5 angegriffen.",
+      "change": "n: b8 → c6.",
+      "attention": "Weiß muss den e5-Bauern nicht um jeden Preis halten.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: g3: g3 bereitet das Fianchetto vor und lässt den e-Bauern zunächst auf e2.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß muss den e5-Bauern nicht um jeden Preis halten. Kompensation kann wichtiger sein als ein einzelner Mehrbauer.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Kompensation kann wichtiger sein als ein einzelner Mehrbauer.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M211dfd0252a8",
+      "from_node": "N26c231b428f9",
+      "to_node": "N6431795d5898",
+      "uci": "g2g3",
+      "san": "g3",
+      "purpose": "g3 bereitet das Fianchetto vor und lässt den e-Bauern zunächst auf e2.",
+      "change": "P: g2 → g3.",
+      "attention": "d4 bleibt ein Hemmnis, das nicht sofort geschlagen werden muss.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nge7: Nge7 entwickelt den Springer g8 und schafft eine mögliche Route nach g6.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "d4 bleibt ein Hemmnis, das nicht sofort geschlagen werden muss. Einen gegnerischen Vorposten mit Koordination statt reflexartigem Angriff behandeln.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Einen gegnerischen Vorposten mit Koordination statt reflexartigem Angriff behandeln.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M34315126bb75",
+      "from_node": "N6431795d5898",
+      "to_node": "Nb078e1f9b2f8",
+      "uci": "g8e7",
+      "san": "Nge7",
+      "purpose": "Nge7 entwickelt den Springer g8 und schafft eine mögliche Route nach g6.",
+      "change": "n: g8 → e7.",
+      "attention": "Der Läufer f8 braucht nun gegebenenfalls weitere Vorbereitung.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bg2: Bg2 vollendet das Fianchetto; die lange Diagonale wirkt über f3 und e4.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Läufer f8 braucht nun gegebenenfalls weitere Vorbereitung. Auch weniger natürliche Entwicklungsfelder können einem konkreten Plan dienen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Auch weniger natürliche Entwicklungsfelder können einem konkreten Plan dienen.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M6fcbc079858a",
+      "from_node": "Nb078e1f9b2f8",
+      "to_node": "Nfaa43d630b23",
+      "uci": "f1g2",
+      "san": "Bg2",
+      "purpose": "Bg2 vollendet das Fianchetto; die lange Diagonale wirkt über f3 und e4.",
+      "change": "B: f1 → g2.",
+      "attention": "Der Springer f3 steht vor dem Läufer; Wirkung ist teilweise latent.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Springer f3 steht vor dem Läufer; Wirkung ist teilweise latent. Eine langfristige Linie ist noch kein unmittelbarer Figurengewinn.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine langfristige Linie ist noch kein unmittelbarer Figurengewinn.",
+      "objective_id": "O05",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Ma1a322f2f7c1",
+      "from_node": "N0ba8713f9985",
+      "to_node": "Na8c1ec8de551",
+      "uci": "b7b5",
+      "san": "b5",
+      "purpose": "b5 deckt den Bauern c4 mit einem weiteren Bauern.",
+      "change": "p: b7 → b5.",
+      "attention": "Die Bauernkette kann durch a4 angegriffen werden.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: a4: a4 greift die Deckung auf b5 an.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: c7c5, e7e5, g8f6. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Die Bauernkette kann durch a4 angegriffen werden. Das Festhalten von Mehrmaterial kostet Züge und schafft Angriffspunkte.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Das Festhalten von Mehrmaterial kostet Züge und schafft Angriffspunkte.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M4ba6003e7b3c",
+      "from_node": "Na8c1ec8de551",
+      "to_node": "N4be7f548a41c",
+      "uci": "a2a4",
+      "san": "a4",
+      "purpose": "a4 greift die Deckung auf b5 an.",
+      "change": "P: a2 → a4.",
+      "attention": "Vor jeder Rücknahme die entstehenden Diagonalen ansehen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: c6: c6 deckt b5 erneut, verstellt aber c6 auf der langen Diagonale.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Vor jeder Rücknahme die entstehenden Diagonalen ansehen. Die Basis einer Bauernkette kann taktisch empfindlich sein.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die Basis einer Bauernkette kann taktisch empfindlich sein.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mc81d432cedc1",
+      "from_node": "N4be7f548a41c",
+      "to_node": "N50b0b3ef0333",
+      "uci": "c7c6",
+      "san": "c6",
+      "purpose": "c6 deckt b5 erneut, verstellt aber c6 auf der langen Diagonale.",
+      "change": "p: c7 → c6.",
+      "attention": "Nach cxb5 sind c6 und das bereits geräumte b7 beide frei.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: axb5: axb5 entfernt den schwarzen b-Bauern.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nach cxb5 sind c6 und das bereits geräumte b7 beide frei. Nicht nur gedeckte Felder, sondern nachfolgend geräumte Linien prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nicht nur gedeckte Felder, sondern nachfolgend geräumte Linien prüfen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M9261d7a746da",
+      "from_node": "N50b0b3ef0333",
+      "to_node": "Nee6a30296ed8",
+      "uci": "a4b5",
+      "san": "axb5",
+      "purpose": "axb5 entfernt den schwarzen b-Bauern.",
+      "change": "P: a4 → b5. Geschlagen: p.",
+      "attention": "Ein cxb5 öffnet f3-e4-d5-c6-b7-a8.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: cxb5: cxb5 nimmt zurück, öffnet aber die lange Diagonale zum Turm a8.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Ein cxb5 öffnet f3-e4-d5-c6-b7-a8. Ein vorbereitender Abtausch kann eine Linie öffnen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein vorbereitender Abtausch kann eine Linie öffnen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M036055a2e248",
+      "from_node": "Nee6a30296ed8",
+      "to_node": "Nb6ecde8cd1e3",
+      "uci": "c6b5",
+      "san": "cxb5",
+      "purpose": "cxb5 nimmt zurück, öffnet aber die lange Diagonale zum Turm a8.",
+      "change": "p: c6 → b5. Geschlagen: P.",
+      "attention": "Weiß kann Qf3 spielen; beste Verteidigung muss trotzdem berücksichtigt werden.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qf3: Qf3 nutzt die jetzt freie lange Diagonale und greift a8 an. / Nf3: Nf3 entwickelt eine Figur, lässt aber die konkrete Gelegenheit Qf3 aus.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: c6c5, e7e5. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Weiß kann Qf3 spielen; beste Verteidigung muss trotzdem berücksichtigt werden. Vor einer Rücknahme die Folgen der geräumten Felder prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Vor einer Rücknahme die Folgen der geräumten Felder prüfen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mb25d6accbfd3",
+      "from_node": "Nb6ecde8cd1e3",
+      "to_node": "Nf38b1241dcfc",
+      "uci": "d1f3",
+      "san": "Qf3",
+      "purpose": "Qf3 nutzt die jetzt freie lange Diagonale und greift a8 an.",
+      "change": "Q: d1 → f3.",
+      "attention": "Nicht jede Verteidigung verliert denselben Materialtyp.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nc6: Nc6 blockiert die Diagonale mit einem Springer. / a6: Die Beispielantwort a6 lässt Qxa8 zu; Schwarz erhält danach Gelegenheit zur Damenaktivität.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: g1f3. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Nicht jede Verteidigung verliert denselben Materialtyp. Ein konkretes Linienmotiv berechnen statt pauschal einen Turmgewinn behaupten.",
+      "typical_error": "Beispielhaft belegt: E01; keine Populationshäufigkeit gemessen.",
+      "rule": "Ein konkretes Linienmotiv berechnen statt pauschal einen Turmgewinn behaupten.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M450a6116dee6",
+      "from_node": "Nf38b1241dcfc",
+      "to_node": "Nae8d5c063515",
+      "uci": "b8c6",
+      "san": "Nc6",
+      "purpose": "Nc6 blockiert die Diagonale mit einem Springer.",
+      "change": "n: b8 → c6.",
+      "attention": "Die blockierende Figur ist von der Dame schlagbar.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qxc6+: Qxc6+ nimmt den Springer und gibt Schach auf der Diagonale c6-d7-e8.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: a7a6. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Die blockierende Figur ist von der Dame schlagbar. Auch eine blockierte Drohung kann Material kosten.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Auch eine blockierte Drohung kann Material kosten.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M9c7782b52bc3",
+      "from_node": "Nae8d5c063515",
+      "to_node": "N61a08fc45cb5",
+      "uci": "f3c6",
+      "san": "Qxc6+",
+      "purpose": "Qxc6+ nimmt den Springer und gibt Schach auf der Diagonale c6-d7-e8.",
+      "change": "Q: f3 → c6. Geschlagen: n. Die erreichte Stellung ist Schach.",
+      "attention": "Schwarz hat verschiedene Schachabwehren; Bd7 ist die dargestellte Beispielantwort.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bd7: Bd7 stellt einen Läufer zwischen Dame und König und greift zugleich die Dame c6 an.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Schwarz hat verschiedene Schachabwehren; Bd7 ist die dargestellte Beispielantwort. Nach dem Gewinn einer Figur zuerst gegnerische Tempi prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach dem Gewinn einer Figur zuerst gegnerische Tempi prüfen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M3615e0d5e07a",
+      "from_node": "N61a08fc45cb5",
+      "to_node": "Nb045777062b1",
+      "uci": "c8d7",
+      "san": "Bd7",
+      "purpose": "Bd7 stellt einen Läufer zwischen Dame und König und greift zugleich die Dame c6 an.",
+      "change": "b: c8 → d7.",
+      "attention": "Weiß muss auf den Damenangriff reagieren.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qa6: Qa6 weicht dem Läuferangriff aus und sichert zunächst den Springergewinn.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß muss auf den Damenangriff reagieren. Eine Schachabwehr kann gleichzeitig eine Drohung sein.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Eine Schachabwehr kann gleichzeitig eine Drohung sein.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mbfd286508921",
+      "from_node": "Nb045777062b1",
+      "to_node": "N3101dd3a23a1",
+      "uci": "c6a6",
+      "san": "Qa6",
+      "purpose": "Qa6 weicht dem Läuferangriff aus und sichert zunächst den Springergewinn.",
+      "change": "Q: c6 → a6.",
+      "attention": "Qxb5 wäre hier keine sichere Flucht, weil der Läufer d7 auch b5 angreift.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Qxb5 wäre hier keine sichere Flucht, weil der Läufer d7 auch b5 angreift. Nach taktischem Gewinn eine tatsächlich sichere Rückzugsstellung berechnen; dies ist keine Behauptung des einzigen besten Zugs.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach taktischem Gewinn eine tatsächlich sichere Rückzugsstellung berechnen; dies ist keine Behauptung des einzigen besten Zugs.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M4656e506542a",
+      "from_node": "Ne61c2cba8f32",
+      "to_node": "N62887500204a",
+      "uci": "e2e3",
+      "san": "e3",
+      "purpose": "e3 stellt den e-Bauern zum Abtausch des Keils bereit.",
+      "change": "P: e2 → e3.",
+      "attention": "Der Zug räumt e2 und öffnet die Diagonale b4-c3-d2-e1.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bb4+: Bb4+ entwickelt den Läufer mit Schach auf den König e1.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: a2a3, g1f3. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Der Zug räumt e2 und öffnet die Diagonale b4-c3-d2-e1. Vor einem thematischen Hebel alle Schachgebote prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Vor einem thematischen Hebel alle Schachgebote prüfen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M5d4a9ab603ed",
+      "from_node": "N62887500204a",
+      "to_node": "N83c864303aff",
+      "uci": "f8b4",
+      "san": "Bb4+",
+      "purpose": "Bb4+ entwickelt den Läufer mit Schach auf den König e1.",
+      "change": "b: f8 → b4. Die erreichte Stellung ist Schach.",
+      "attention": "d2 ist frei und c3 unbesetzt; die Diagonale ist tatsächlich offen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bd2: Bd2 blockiert die Schachlinie und entwickelt den Läufer c1.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "d2 ist frei und c3 unbesetzt; die Diagonale ist tatsächlich offen. Konkrete offene Linien gehen allgemeinen Entwicklungsregeln voraus.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Konkrete offene Linien gehen allgemeinen Entwicklungsregeln voraus.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M2f625041a096",
+      "from_node": "N83c864303aff",
+      "to_node": "Nbc2d05c56d6f",
+      "uci": "c1d2",
+      "san": "Bd2",
+      "purpose": "Bd2 blockiert die Schachlinie und entwickelt den Läufer c1.",
+      "change": "B: c1 → d2.",
+      "attention": "Der Bauer d4 kann nun auf e3 schlagen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: dxe3: dxe3 nimmt den e-Bauern und greift von e3 aus f2 an.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Bauer d4 kann nun auf e3 schlagen. Nach der Schachabwehr die nächste gegnerische Drohung prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach der Schachabwehr die nächste gegnerische Drohung prüfen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M7f6b96836ce6",
+      "from_node": "Nbc2d05c56d6f",
+      "to_node": "N2e41bc9b84c0",
+      "uci": "d4e3",
+      "san": "dxe3",
+      "purpose": "dxe3 nimmt den e-Bauern und greift von e3 aus f2 an.",
+      "change": "p: d4 → e3. Geschlagen: P.",
+      "attention": "Der Läufer b4 kann geschlagen werden, aber f2 wird zum taktischen Hebel.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bxb4: Bxb4 nimmt den Läufer, lässt aber die Bauernkette e3-f2-g1 taktisch wirken. / fxe3: fxe3 entfernt den gefährlichen Bauern e3 und deckt d4 mit dem f-Bauern.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Läufer b4 kann geschlagen werden, aber f2 wird zum taktischen Hebel. Ein angebotener Läufer ist kein sicherer Gewinn, wenn ein Bauernschach folgt.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein angebotener Läufer ist kein sicherer Gewinn, wenn ein Bauernschach folgt.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M0679069568e4",
+      "from_node": "N2e41bc9b84c0",
+      "to_node": "Naadcbd75860b",
+      "uci": "d2b4",
+      "san": "Bxb4",
+      "purpose": "Bxb4 nimmt den Läufer, lässt aber die Bauernkette e3-f2-g1 taktisch wirken.",
+      "change": "B: d2 → b4. Geschlagen: b.",
+      "attention": "exf2+ erzwingt eine Königsreaktion und bereitet eine Umwandlung vor.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: exf2+: exf2+ nimmt auf f2 mit Schach gegen e1.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: f2e3. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "exf2+ erzwingt eine Königsreaktion und bereitet eine Umwandlung vor. Vor einem Materialgewinn zuerst gegnerische Schachgebote berechnen.",
+      "typical_error": "Beispielhaft belegt: E02; keine Populationshäufigkeit gemessen.",
+      "rule": "Vor einem Materialgewinn zuerst gegnerische Schachgebote berechnen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "example_error"
+    },
+    {
+      "id": "M0b16ef466209",
+      "from_node": "Naadcbd75860b",
+      "to_node": "N7b8f2dad0aba",
+      "uci": "e3f2",
+      "san": "exf2+",
+      "purpose": "exf2+ nimmt auf f2 mit Schach gegen e1.",
+      "change": "p: e3 → f2. Geschlagen: P. Die erreichte Stellung ist Schach.",
+      "attention": "Der Bauer kontrolliert e1 und g1; die weiße Dame steht auf der offenen d-Linie.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Ke2: Ke2 weicht dem Bauernschach aus und hält zunächst die Dame auf d1.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Bauer kontrolliert e1 und g1; die weiße Dame steht auf der offenen d-Linie. Bauernschachs können eine forcierte Zugreihenfolge erzeugen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bauernschachs können eine forcierte Zugreihenfolge erzeugen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Maa72c27a0944",
+      "from_node": "N7b8f2dad0aba",
+      "to_node": "N3387dbd730d1",
+      "uci": "e1e2",
+      "san": "Ke2",
+      "purpose": "Ke2 weicht dem Bauernschach aus und hält zunächst die Dame auf d1.",
+      "change": "K: e1 → e2.",
+      "attention": "Kxf2 ist ebenfalls legal; diese historische Beispielroute ist nicht die einzige Königsreaktion.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: fxg1=N+: fxg1=N+ nimmt den Springer und wandelt mit Schach in einen Springer um. / fxg1=Q: Die Umwandlung in eine Dame nimmt den Springer, gibt aber gegen Ke2 kein Schach.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Kxf2 ist ebenfalls legal; diese historische Beispielroute ist nicht die einzige Königsreaktion. Legal, erzwungen und optimal sind unterschiedliche Aussagen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Legal, erzwungen und optimal sind unterschiedliche Aussagen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Ma6381231124f",
+      "from_node": "N3387dbd730d1",
+      "to_node": "Nb64a748e8fce",
+      "uci": "f2g1n",
+      "san": "fxg1=N+",
+      "purpose": "fxg1=N+ nimmt den Springer und wandelt mit Schach in einen Springer um.",
+      "change": "p: f2 → g1. Geschlagen: N. Umwandlung: n. Die erreichte Stellung ist Schach.",
+      "attention": "Eine Damenumwandlung gäbe hier kein Schach und erlaubte Qxd8+.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Rxg1: Rxg1 beseitigt den Umwandlungsspringer und beendet das Schach, verschärft aber im Suchvergleich den weißen Nachteil.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: f2g1q. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Eine Damenumwandlung gäbe hier kein Schach und erlaubte Qxd8+. Bei einer Umwandlung alle Figuren und die Reihenfolge der Schachgebote prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bei einer Umwandlung alle Figuren und die Reihenfolge der Schachgebote prüfen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M8a2336a9c408",
+      "from_node": "N2e41bc9b84c0",
+      "to_node": "N8671a317812c",
+      "uci": "f2e3",
+      "san": "fxe3",
+      "purpose": "fxe3 entfernt den gefährlichen Bauern e3 und deckt d4 mit dem f-Bauern.",
+      "change": "P: f2 → e3. Geschlagen: p.",
+      "attention": "Der Läufer b4 bleibt vorerst stehen; die e-Bauern sind nun verdoppelt.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: d2b4. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Der Läufer b4 bleibt vorerst stehen; die e-Bauern sind nun verdoppelt. Eine strukturelle Konzession kann einen konkreten taktischen Verlust vermeiden.",
+      "typical_error": "Beispielhaft belegt: E02; keine Populationshäufigkeit gemessen.",
+      "rule": "Eine strukturelle Konzession kann einen konkreten taktischen Verlust vermeiden.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mcdb50b8c15a5",
+      "from_node": "N3387dbd730d1",
+      "to_node": "N69e39862e018",
+      "uci": "f2g1q",
+      "san": "fxg1=Q",
+      "purpose": "Die Umwandlung in eine Dame nimmt den Springer, gibt aber gegen Ke2 kein Schach.",
+      "change": "p: f2 → g1. Geschlagen: N. Umwandlung: q.",
+      "attention": "Weiß kann zuerst die schwarze Dame auf d8 mit Schach nehmen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qxd8+: Qxd8+ nimmt die schwarze Dame und erzwingt eine Schachabwehr.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: f2g1n. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Weiß kann zuerst die schwarze Dame auf d8 mit Schach nehmen. Die stärkste neue Figur ersetzt nicht das entscheidende Tempo.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die stärkste neue Figur ersetzt nicht das entscheidende Tempo.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mb3aea730e3ff",
+      "from_node": "N69e39862e018",
+      "to_node": "Ncf5f7e3f25b6",
+      "uci": "d1d8",
+      "san": "Qxd8+",
+      "purpose": "Qxd8+ nimmt die schwarze Dame und erzwingt eine Schachabwehr.",
+      "change": "Q: d1 → d8. Geschlagen: q. Die erreichte Stellung ist Schach.",
+      "attention": "Erst danach kann Weiß die Umwandlungsfigur schlagen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Kxd8: Kxd8 nimmt die weiße Dame zurück und verliert das Rochaderecht.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Erst danach kann Weiß die Umwandlungsfigur schlagen. Bei zwei bedrohten Damen zuerst den forcierten Zwischenzug prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Bei zwei bedrohten Damen zuerst den forcierten Zwischenzug prüfen.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M701825fbc93d",
+      "from_node": "Ncf5f7e3f25b6",
+      "to_node": "N8c2828209ea5",
+      "uci": "e8d8",
+      "san": "Kxd8",
+      "purpose": "Kxd8 nimmt die weiße Dame zurück und verliert das Rochaderecht.",
+      "change": "k: e8 → d8. Geschlagen: Q.",
+      "attention": "Die neue schwarze Dame auf g1 bleibt angreifbar.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Rxg1: Rxg1 nimmt die umgewandelte Dame; die gezeigte Umwandlung hat den Gewinn verdorben.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die neue schwarze Dame auf g1 bleibt angreifbar. Ein Abtausch kann dem Gegner ein weiteres Tempo für Materialgewinn geben.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Abtausch kann dem Gegner ein weiteres Tempo für Materialgewinn geben.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M2c70af89eae3",
+      "from_node": "N8c2828209ea5",
+      "to_node": "N9eb4f2ff3581",
+      "uci": "h1g1",
+      "san": "Rxg1",
+      "purpose": "Rxg1 nimmt die umgewandelte Dame; die gezeigte Umwandlung hat den Gewinn verdorben.",
+      "change": "R: h1 → g1. Geschlagen: q.",
+      "attention": "Die Könige müssen weiter sicher geführt werden; es folgt keine automatische Remisbehauptung.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Könige müssen weiter sicher geführt werden; es folgt keine automatische Remisbehauptung. Berechne die vollständige Tauschfolge und bilanziere danach neu.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Berechne die vollständige Tauschfolge und bilanziere danach neu.",
+      "objective_id": "O07",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Md006a8ebe4b1",
+      "from_node": "Nb64a748e8fce",
+      "to_node": "N99934fee7bf6",
+      "uci": "h1g1",
+      "san": "Rxg1",
+      "purpose": "Rxg1 beseitigt den Umwandlungsspringer und beendet das Schach, verschärft aber im Suchvergleich den weißen Nachteil.",
+      "change": "R: h1 → g1. Geschlagen: n.",
+      "attention": "Die Diagonale c8-d7-e6-f5-g4 und die weiße Dame d1 sind entscheidend.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bg4+: Bg4+ entwickelt den Läufer mit Schach auf der Linie g4-f3-e2-d1.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Diagonale c8-d7-e6-f5-g4 und die weiße Dame d1 sind entscheidend. Nach einem Rückschlag alle neu verfügbaren Schachgebote prüfen; dieser Zug ist Teil eines Fehlerbeispiels.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach einem Rückschlag alle neu verfügbaren Schachgebote prüfen; dieser Zug ist Teil eines Fehlerbeispiels.",
+      "objective_id": "O08",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M7dde27408bb6",
+      "from_node": "N99934fee7bf6",
+      "to_node": "Ncab32e832854",
+      "uci": "c8g4",
+      "san": "Bg4+",
+      "purpose": "Bg4+ entwickelt den Läufer mit Schach auf der Linie g4-f3-e2-d1.",
+      "change": "b: c8 → g4. Die erreichte Stellung ist Schach.",
+      "attention": "Nach dem Wegzug des Königs ist die Dame d1 angegriffen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Ke1: Ke1 verlässt die Schachlinie, stellt den König aber auf e1.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nach dem Wegzug des Königs ist die Dame d1 angegriffen. Ein Schach kann einen dahinterstehenden wertvollen Stein freilegen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Schach kann einen dahinterstehenden wertvollen Stein freilegen.",
+      "objective_id": "O08",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M81698b34ce1a",
+      "from_node": "Ncab32e832854",
+      "to_node": "N0ea6195a3208",
+      "uci": "e2e1",
+      "san": "Ke1",
+      "purpose": "Ke1 verlässt die Schachlinie, stellt den König aber auf e1.",
+      "change": "K: e2 → e1.",
+      "attention": "Die Dame d1 bleibt angegriffen; andere Königsreaktionen sind möglich.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Bxd1: Bxd1 nimmt die weiße Dame mit dem Läufer und erhält die eigene Dame d8.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Dame d1 bleibt angegriffen; andere Königsreaktionen sind möglich. Ein taktischer Verlust verschwindet nicht durch jede legale Schachabwehr.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein taktischer Verlust verschwindet nicht durch jede legale Schachabwehr.",
+      "objective_id": "O08",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M7834bd6753d4",
+      "from_node": "N0ea6195a3208",
+      "to_node": "N03dccbc37eff",
+      "uci": "g4d1",
+      "san": "Bxd1",
+      "purpose": "Bxd1 nimmt die weiße Dame mit dem Läufer und erhält die eigene Dame d8.",
+      "change": "b: g4 → d1. Geschlagen: Q.",
+      "attention": "Kxd1 ist illegal, weil die schwarze Dame d8 den Läufer entlang der offenen d-Linie schützt.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Kxd1 ist illegal, weil die schwarze Dame d8 den Läufer entlang der offenen d-Linie schützt. Vor einem Rückschlag die Deckung der schlagenden Figur prüfen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Vor einem Rückschlag die Deckung der schlagenden Figur prüfen.",
+      "objective_id": "O08",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mb03e72de7e7c",
+      "from_node": "N5eceee1fda40",
+      "to_node": "N6470b706bdb9",
+      "uci": "e2e4",
+      "san": "e4",
+      "purpose": "e4 besetzt ein zweites Zentralfeld und deckt d5 sowie f5.",
+      "change": "P: e2 → e4.",
+      "attention": "Der eigene Bauer steht nun auf der Diagonale f3-e4-d5-c6-b7-a8.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: b5: b5 stützt c4; Weiß hat diesmal bereits e4 gespielt.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der eigene Bauer steht nun auf der Diagonale f3-e4-d5-c6-b7-a8. Die gleiche Dame auf f3 kann bei anderer Bauernstellung etwas anderes leisten.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die gleiche Dame auf f3 kann bei anderer Bauernstellung etwas anderes leisten.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M9b2067344eae",
+      "from_node": "N6470b706bdb9",
+      "to_node": "Ndcf6b186222c",
+      "uci": "b7b5",
+      "san": "b5",
+      "purpose": "b5 stützt c4; Weiß hat diesmal bereits e4 gespielt.",
+      "change": "p: b7 → b5.",
+      "attention": "Die frühere Qf3-Idee darf nicht unverändert übertragen werden.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: a4: a4 greift b5 an und erzeugt eine konkrete Bauernspannung.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die frühere Qf3-Idee darf nicht unverändert übertragen werden. Prüfe bei einem bekannten Motiv jedes Feld der Linie.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Prüfe bei einem bekannten Motiv jedes Feld der Linie.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Md9baed1cbfbb",
+      "from_node": "Ndcf6b186222c",
+      "to_node": "N3ac9ede8b1d3",
+      "uci": "a2a4",
+      "san": "a4",
+      "purpose": "a4 greift b5 an und erzeugt eine konkrete Bauernspannung.",
+      "change": "P: a2 → a4.",
+      "attention": "Ein geöffneter Damenflügel allein räumt den eigenen e4-Bauern nicht weg.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: c6: c6 deckt den Bauern b5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Ein geöffneter Damenflügel allein räumt den eigenen e4-Bauern nicht weg. Ein Vorbereitungsmotiv funktioniert nur mit vollständigen Voraussetzungen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Vorbereitungsmotiv funktioniert nur mit vollständigen Voraussetzungen.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M09a09743ec51",
+      "from_node": "N3ac9ede8b1d3",
+      "to_node": "N00112993a834",
+      "uci": "c7c6",
+      "san": "c6",
+      "purpose": "c6 deckt den Bauern b5.",
+      "change": "p: c7 → c6.",
+      "attention": "Nach dem Abtausch bleibt e4 weiterhin besetzt.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: axb5: axb5 entfernt den b-Bauern und verlagert den eigenen a-Bauern.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Nach dem Abtausch bleibt e4 weiterhin besetzt. Auch bei ähnlicher Bauernkette alle Blockaden beachten.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Auch bei ähnlicher Bauernkette alle Blockaden beachten.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M8270d61b3f61",
+      "from_node": "N00112993a834",
+      "to_node": "Nd8a50c934e0d",
+      "uci": "a4b5",
+      "san": "axb5",
+      "purpose": "axb5 entfernt den b-Bauern und verlagert den eigenen a-Bauern.",
+      "change": "P: a4 → b5. Geschlagen: p.",
+      "attention": "Der Gegner kann mit dem c-Bauern zurücknehmen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: cxb5: cxb5 nimmt zurück und räumt c6 sowie b7.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der Gegner kann mit dem c-Bauern zurücknehmen. Ein bekannt aussehender Abtausch garantiert kein identisches Taktikmotiv.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein bekannt aussehender Abtausch garantiert kein identisches Taktikmotiv.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M787787d8a418",
+      "from_node": "Nd8a50c934e0d",
+      "to_node": "N01a9e24cee42",
+      "uci": "c6b5",
+      "san": "cxb5",
+      "purpose": "cxb5 nimmt zurück und räumt c6 sowie b7.",
+      "change": "p: c6 → b5. Geschlagen: P.",
+      "attention": "Der weiße Bauer e4 versperrt weiterhin die lange Diagonale.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qf3: Qf3 stellt die Dame auf das bekannte Feld, greift aber a8 wegen e4 nicht an.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Der weiße Bauer e4 versperrt weiterhin die lange Diagonale. Die eigene Figur oder der eigene Bauer kann eine scheinbar offene Linie blockieren.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die eigene Figur oder der eigene Bauer kann eine scheinbar offene Linie blockieren.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M97bf5775b847",
+      "from_node": "N01a9e24cee42",
+      "to_node": "N61291406e53e",
+      "uci": "d1f3",
+      "san": "Qf3",
+      "purpose": "Qf3 stellt die Dame auf das bekannte Feld, greift aber a8 wegen e4 nicht an.",
+      "change": "Q: d1 → f3.",
+      "attention": "Nc6 kann mit Entwicklung und Druck auf d4 antworten.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: b1c3, g1f3. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Nc6 kann mit Entwicklung und Druck auf d4 antworten. Ein Muster erst anwenden, wenn seine Linien tatsächlich frei sind.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Muster erst anwenden, wenn seine Linien tatsächlich frei sind.",
+      "objective_id": "O09",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M8e4691a57387",
+      "from_node": "N0781db79a8a7",
+      "to_node": "Nd0ae5ea8806a",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Nf6 entwickelt eine Figur und kontrolliert e4.",
+      "change": "n: g8 → f6.",
+      "attention": "d5 ist eine mögliche, keine bereits gespielte Antwort.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: c4: c4 kontrolliert d5 und schafft Raum.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "d5 ist eine mögliche, keine bereits gespielte Antwort. Die frühe Zugfolge legt noch nicht die Verteidigung fest.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Die frühe Zugfolge legt noch nicht die Verteidigung fest.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M67769dd5fbfc",
+      "from_node": "Nd0ae5ea8806a",
+      "to_node": "Ne50fe10532ca",
+      "uci": "c2c4",
+      "san": "c4",
+      "purpose": "c4 kontrolliert d5 und schafft Raum.",
+      "change": "P: c2 → c4.",
+      "attention": "Auf d5 steht noch kein gegnerischer Bauer.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e6: e6 öffnet den Läufer f8 und bereitet verschiedene Aufbauten vor.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Auf d5 steht noch kein gegnerischer Bauer. Zugzweck aus der aktuellen Stellung erklären.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Zugzweck aus der aktuellen Stellung erklären.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mf03be2f08b20",
+      "from_node": "Ne50fe10532ca",
+      "to_node": "Nd23691b4dcfa",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "e6 öffnet den Läufer f8 und bereitet verschiedene Aufbauten vor.",
+      "change": "p: e7 → e6.",
+      "attention": "d5 und andere Verteidigungen bleiben möglich.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Nc3: Nc3 entwickelt die Figur und kontrolliert e4 sowie d5.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "d5 und andere Verteidigungen bleiben möglich. Mögliche Zugumstellungen sind noch keine erfolgten Übergänge.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Mögliche Zugumstellungen sind noch keine erfolgten Übergänge.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mf46f96766d14",
+      "from_node": "Nd23691b4dcfa",
+      "to_node": "N7b5cd18d5721",
+      "uci": "b1c3",
+      "san": "Nc3",
+      "purpose": "Nc3 entwickelt die Figur und kontrolliert e4 sowie d5.",
+      "change": "N: b1 → c3.",
+      "attention": "d5 und Bb4 würden zu unterschiedlichen Eröffnungsstellungen führen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: d5: d5 erreicht dieselbe Stellung wie P01 nach 3...Nf6.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "d5 und Bb4 würden zu unterschiedlichen Eröffnungsstellungen führen. Auf den tatsächlichen Aufbau reagieren.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Auf den tatsächlichen Aufbau reagieren.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M7bf9e22d99b0",
+      "from_node": "N7b5cd18d5721",
+      "to_node": "N73ac263c3784",
+      "uci": "d7d5",
+      "san": "d5",
+      "purpose": "d5 erreicht dieselbe Stellung wie P01 nach 3...Nf6.",
+      "change": "p: d7 → d5.",
+      "attention": "Die Stellung stimmt überein; die Vorgeschichte bleibt unterschiedlich.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: cxd5: Weiß tauscht den c-Bauern gegen den schwarzen d-Bauern.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die Stellung stimmt überein; die Vorgeschichte bleibt unterschiedlich. Stellungserkennung und Analysehistorie getrennt behandeln.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Stellungserkennung und Analysehistorie getrennt behandeln.",
+      "objective_id": "O02",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M6cf86c89b3e5",
+      "from_node": "Nf38b1241dcfc",
+      "to_node": "N3be97b9ef094",
+      "uci": "a7a6",
+      "san": "a6",
+      "purpose": "Die Beispielantwort a6 lässt Qxa8 zu; Schwarz erhält danach Gelegenheit zur Damenaktivität.",
+      "change": "p: a7 → a6.",
+      "attention": "Weiß muss nach dem Turmschlag auch den Rückweg der Dame beachten.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qxa8: Qxa8 nimmt den ungeschützten Turm.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: b8c6. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Weiß muss nach dem Turmschlag auch den Rückweg der Dame beachten. Materialgewinn und sichere Rückführung gemeinsam berechnen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Materialgewinn und sichere Rückführung gemeinsam berechnen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mc8ed79c1d3e3",
+      "from_node": "N3be97b9ef094",
+      "to_node": "Neef359cc696e",
+      "uci": "f3a8",
+      "san": "Qxa8",
+      "purpose": "Qxa8 nimmt den ungeschützten Turm.",
+      "change": "Q: f3 → a8. Geschlagen: r.",
+      "attention": "Die schwarze Dame kann mit Qc7 Spiel gegen die weit vorgedrungene Dame organisieren.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: Qc7: Qc7 aktiviert die Dame und erhält Entwicklungsmöglichkeiten am Damenflügel.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Die schwarze Dame kann mit Qc7 Spiel gegen die weit vorgedrungene Dame organisieren. Nach einem großen Materialgewinn den gegnerischen Aktivitätsgewinn berücksichtigen.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Nach einem großen Materialgewinn den gegnerischen Aktivitätsgewinn berücksichtigen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mdda109026413",
+      "from_node": "Neef359cc696e",
+      "to_node": "N15c5ab52187c",
+      "uci": "d8c7",
+      "san": "Qc7",
+      "purpose": "Qc7 aktiviert die Dame und erhält Entwicklungsmöglichkeiten am Damenflügel.",
+      "change": "q: d8 → c7.",
+      "attention": "Weiß muss den Damenrückzug und die Entwicklung koordinieren.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß muss den Damenrückzug und die Entwicklung koordinieren. Ein gewonnener Turm beendet die Berechnung nicht.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein gewonnener Turm beendet die Berechnung nicht.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M13872e3fcd0e",
+      "from_node": "Nb6ecde8cd1e3",
+      "to_node": "N48b83bffa3df",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Nf3 entwickelt eine Figur, lässt aber die konkrete Gelegenheit Qf3 aus.",
+      "change": "N: g1 → f3.",
+      "attention": "Der Springer steht nun selbst auf f3; die Dame kann nicht gleichzeitig dort stehen.",
+      "counterplay": " Gezeigte Antwortmöglichkeiten: e6: e6 entwickelt den Aufbau und öffnet den Läufer f8.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet. Separat untersuchte Kandidaten: d1f3. Ihre Gleichwertigkeit wird nicht allein aus Legalität abgeleitet.",
+      "why_now": "Der Springer steht nun selbst auf f3; die Dame kann nicht gleichzeitig dort stehen. Vor einem Routinezug auf neu entstandene konkrete Chancen prüfen.",
+      "typical_error": "Beispielhaft belegt: E01; keine Populationshäufigkeit gemessen.",
+      "rule": "Vor einem Routinezug auf neu entstandene konkrete Chancen prüfen.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "example_error"
+    },
+    {
+      "id": "Me9f74acbdd49",
+      "from_node": "N48b83bffa3df",
+      "to_node": "Na33acbee9f7d",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "e6 entwickelt den Aufbau und öffnet den Läufer f8.",
+      "change": "p: e7 → e6.",
+      "attention": "Weiß hat den klaren taktischen Vorteil der Ausgangsstellung nicht genutzt.",
+      "counterplay": "Der Lernpfad endet hier. Beide Seiten müssen anschließend Entwicklung, Königssicherheit und aktuelle Zentralspannung neu beurteilen; eine forcierte Fortsetzung wird nicht behauptet.",
+      "alternatives": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+      "why_now": "Weiß hat den klaren taktischen Vorteil der Ausgangsstellung nicht genutzt. Ein Entwicklungstempo kann eine zuvor verfügbare Gelegenheit verändern.",
+      "typical_error": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+      "rule": "Ein Entwicklungstempo kann eine zuvor verfügbare Gelegenheit verändern.",
+      "objective_id": "O06",
+      "claim_ids": [
+        "C02",
+        "CT01",
+        "CT02",
+        "CT05",
+        "CT03",
+        "CT04"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "Mef1859eda474",
+      "from_node": "N5eceee1fda40",
+      "to_node": "N9ef99229b629",
+      "uci": "g1f3",
+      "san": "Nf3",
+      "purpose": "Nf3 entwickelt den Springer, deckt d4 und kontrolliert e5; der Bauernrückgewinn wird kurz aufgeschoben.",
+      "change": "N: g1 → f3.",
+      "attention": "Vor dem Rückgewinn Deckung, gegnerische Zentralhebel und Schachgebote prüfen.",
+      "counterplay": "Schwarz kann nach passender Entwicklung c5 gegen d4 vorbereiten; Weiß verbindet Rückgewinn mit Entwicklung.",
+      "alternatives": "e3 und Nf3 können zu diesem Aufbau führen; ein sofortiges e4 schafft andere konkrete Bedingungen und gehört nicht zu dieser Pfadfortsetzung.",
+      "why_now": "Nf3 kontrolliert e5 vor dem Bauernrückgewinn; die gezeigte Zugreihenfolge ist keine einzige legale Möglichkeit.",
+      "typical_error": "Keine allgemeine Fehlerhäufigkeit behauptet. Ein Bauernschlag ist erst nach Prüfung der konkreten Deckung sinnvoll.",
+      "rule": "Erst den aktuellen Zentralhebel prüfen, dann Rückgewinn und Entwicklung koordinieren.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "CT03",
+        "CT04",
+        "C02"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mefaace1f2ebd",
+      "from_node": "N9ef99229b629",
+      "to_node": "Ne560039d040a",
+      "uci": "g8f6",
+      "san": "Nf6",
+      "purpose": "Nf6 entwickelt eine Figur und kontrolliert e4; Schwarz plant eigenes Zentralspiel.",
+      "change": "n: g8 → f6.",
+      "attention": "Vor dem Rückgewinn Deckung, gegnerische Zentralhebel und Schachgebote prüfen.",
+      "counterplay": "Schwarz kann nach passender Entwicklung c5 gegen d4 vorbereiten; Weiß verbindet Rückgewinn mit Entwicklung.",
+      "alternatives": "e3 und Nf3 können zu diesem Aufbau führen; ein sofortiges e4 schafft andere konkrete Bedingungen und gehört nicht zu dieser Pfadfortsetzung.",
+      "why_now": "Nf3 kontrolliert e5 vor dem Bauernrückgewinn; die gezeigte Zugreihenfolge ist keine einzige legale Möglichkeit.",
+      "typical_error": "Keine allgemeine Fehlerhäufigkeit behauptet. Ein Bauernschlag ist erst nach Prüfung der konkreten Deckung sinnvoll.",
+      "rule": "Erst den aktuellen Zentralhebel prüfen, dann Rückgewinn und Entwicklung koordinieren.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "CT03",
+        "CT04",
+        "C02"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M5c30f78399b2",
+      "from_node": "Ne560039d040a",
+      "to_node": "N88b9005508ce",
+      "uci": "e2e3",
+      "san": "e3",
+      "purpose": "e3 öffnet die Läuferdiagonale nach c4 und stützt d4.",
+      "change": "P: e2 → e3.",
+      "attention": "Vor dem Rückgewinn Deckung, gegnerische Zentralhebel und Schachgebote prüfen.",
+      "counterplay": "Schwarz kann nach passender Entwicklung c5 gegen d4 vorbereiten; Weiß verbindet Rückgewinn mit Entwicklung.",
+      "alternatives": "e3 und Nf3 können zu diesem Aufbau führen; ein sofortiges e4 schafft andere konkrete Bedingungen und gehört nicht zu dieser Pfadfortsetzung.",
+      "why_now": "Nf3 kontrolliert e5 vor dem Bauernrückgewinn; die gezeigte Zugreihenfolge ist keine einzige legale Möglichkeit.",
+      "typical_error": "Keine allgemeine Fehlerhäufigkeit behauptet. Ein Bauernschlag ist erst nach Prüfung der konkreten Deckung sinnvoll.",
+      "rule": "Erst den aktuellen Zentralhebel prüfen, dann Rückgewinn und Entwicklung koordinieren.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "CT03",
+        "CT04",
+        "C02"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "Mfbcbe8c52d09",
+      "from_node": "N88b9005508ce",
+      "to_node": "N5687735e58a2",
+      "uci": "e7e6",
+      "san": "e6",
+      "purpose": "e6 öffnet den Läufer f8 und kontrolliert d5; der Läufer c8 braucht später eine passende Route.",
+      "change": "p: e7 → e6.",
+      "attention": "Vor dem Rückgewinn Deckung, gegnerische Zentralhebel und Schachgebote prüfen.",
+      "counterplay": "Schwarz kann nach passender Entwicklung c5 gegen d4 vorbereiten; Weiß verbindet Rückgewinn mit Entwicklung.",
+      "alternatives": "e3 und Nf3 können zu diesem Aufbau führen; ein sofortiges e4 schafft andere konkrete Bedingungen und gehört nicht zu dieser Pfadfortsetzung.",
+      "why_now": "Nf3 kontrolliert e5 vor dem Bauernrückgewinn; die gezeigte Zugreihenfolge ist keine einzige legale Möglichkeit.",
+      "typical_error": "Keine allgemeine Fehlerhäufigkeit behauptet. Ein Bauernschlag ist erst nach Prüfung der konkreten Deckung sinnvoll.",
+      "rule": "Erst den aktuellen Zentralhebel prüfen, dann Rückgewinn und Entwicklung koordinieren.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "CT03",
+        "CT04",
+        "C02"
+      ],
+      "role": "repertoire"
+    },
+    {
+      "id": "M51bdd4387b2d",
+      "from_node": "N5687735e58a2",
+      "to_node": "N8ebf11d9edc8",
+      "uci": "f1c4",
+      "san": "Bxc4",
+      "purpose": "Bxc4 gewinnt den ungedeckten Bauern zurück und entwickelt den Läufer.",
+      "change": "B: f1 → c4.",
+      "attention": "Vor dem Rückgewinn Deckung, gegnerische Zentralhebel und Schachgebote prüfen.",
+      "counterplay": "Schwarz kann nach passender Entwicklung c5 gegen d4 vorbereiten; Weiß verbindet Rückgewinn mit Entwicklung.",
+      "alternatives": "e3 und Nf3 können zu diesem Aufbau führen; ein sofortiges e4 schafft andere konkrete Bedingungen und gehört nicht zu dieser Pfadfortsetzung.",
+      "why_now": "Nf3 kontrolliert e5 vor dem Bauernrückgewinn; die gezeigte Zugreihenfolge ist keine einzige legale Möglichkeit.",
+      "typical_error": "Keine allgemeine Fehlerhäufigkeit behauptet. Ein Bauernschlag ist erst nach Prüfung der konkreten Deckung sinnvoll.",
+      "rule": "Erst den aktuellen Zentralhebel prüfen, dann Rückgewinn und Entwicklung koordinieren.",
+      "objective_id": "O03",
+      "claim_ids": [
+        "CT03",
+        "CT04",
+        "C02"
+      ],
+      "role": "repertoire"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "Me6eba4d1ef22",
+        "M3f89db9ec139",
+        "M91f8bc95f3bb",
+        "Mfe04987ff80f",
+        "Mc89e24c61aee",
+        "Mb54493d78245",
+        "Mc5099d023766",
+        "Mc3f3aed824f2",
+        "M9a1ac7576b88",
+        "Ma456330916cf",
+        "Mab67930f1176",
+        "M5425c3677cda",
+        "Md8d7054798e1",
+        "M15f33b7eb490",
+        "M355d279e580a",
+        "M2ddce920a481"
+      ],
+      "role": "mainline",
+      "selection_reason": "Kernlinie: Abgelehntes Damengambit, Abtauschstruktur",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P02",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "M271b281243be",
+        "M8228da56b9e3",
+        "M36a0a9ae1ab5",
+        "M57af2b81caa4",
+        "Ma81cf98c65fb",
+        "M86b1c32303f4",
+        "Mf3fd32c1f275"
+      ],
+      "role": "branch",
+      "selection_reason": "Angenommenes Damengambit: ruhige Entwicklung",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P03",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "Mb4afd14bd14c",
+        "Mab262958e6d2",
+        "M653896554ba4",
+        "M070ffdf5d86c",
+        "M0ea372a97f9c",
+        "M386d7f2b1f17",
+        "M8073ee7afbe5",
+        "M168c17fa375c",
+        "M82ea83b29a6d",
+        "M723101ed3bbc"
+      ],
+      "role": "branch",
+      "selection_reason": "Slawische Verteidigung: Entwicklung vor Bauernrückgewinn",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P04",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "Mc1b579503289",
+        "M5dc776215c03",
+        "M211dfd0252a8",
+        "M34315126bb75",
+        "M6fcbc079858a"
+      ],
+      "role": "branch",
+      "selection_reason": "Albins Gegengambit: mit Entwicklung gegen den d4-Keil",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P05",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "Ma1a322f2f7c1",
+        "M4ba6003e7b3c",
+        "Mc81d432cedc1",
+        "M9261d7a746da",
+        "M036055a2e248",
+        "Mb25d6accbfd3",
+        "M450a6116dee6",
+        "M9c7782b52bc3",
+        "M3615e0d5e07a",
+        "Mbfd286508921"
+      ],
+      "role": "branch",
+      "selection_reason": "Beispielverteidigung im angenommenen Damengambit",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P06",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M0679069568e4",
+        "M0b16ef466209",
+        "Maa72c27a0944",
+        "Ma6381231124f"
+      ],
+      "role": "branch",
+      "selection_reason": "Lasker-Motiv: das erzwungene Tempo prüfen",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P07",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M8a2336a9c408"
+      ],
+      "role": "branch",
+      "selection_reason": "Korrektur: nach dxe3 zuerst den Bauern nehmen",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P08",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M0679069568e4",
+        "M0b16ef466209",
+        "Maa72c27a0944",
+        "Mcdb50b8c15a5",
+        "Mb3aea730e3ff",
+        "M701825fbc93d",
+        "M2c70af89eae3"
+      ],
+      "role": "branch",
+      "selection_reason": "Gegenbeispiel zur automatischen Damenumwandlung",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P09",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M0679069568e4",
+        "M0b16ef466209",
+        "Maa72c27a0944",
+        "Ma6381231124f",
+        "Md006a8ebe4b1",
+        "M7dde27408bb6",
+        "M81698b34ce1a",
+        "M7834bd6753d4"
+      ],
+      "role": "exercise",
+      "selection_reason": "Reservierte Vergleichsaufgabe: nach dem Rückschlag aktiv werden",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P10",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "Mb03e72de7e7c",
+        "M9b2067344eae",
+        "Md9baed1cbfbb",
+        "M09a09743ec51",
+        "M8270d61b3f61",
+        "M787787d8a418",
+        "M97bf5775b847"
+      ],
+      "role": "branch",
+      "selection_reason": "Gegenbeispiel: mit einem Bauern auf e4 ist die Diagonale gesperrt",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P11",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8e4691a57387",
+        "M67769dd5fbfc",
+        "Mf03be2f08b20",
+        "Mf46f96766d14",
+        "M7bf9e22d99b0",
+        "Mfe04987ff80f",
+        "Mc89e24c61aee",
+        "Mb54493d78245",
+        "Mc5099d023766",
+        "Mc3f3aed824f2",
+        "M9a1ac7576b88",
+        "Ma456330916cf",
+        "Mab67930f1176",
+        "M5425c3677cda",
+        "Md8d7054798e1",
+        "M15f33b7eb490",
+        "M355d279e580a",
+        "M2ddce920a481"
+      ],
+      "role": "branch",
+      "selection_reason": "Zugumstellung zur Kernlinie",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P12",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "Ma1a322f2f7c1",
+        "M4ba6003e7b3c",
+        "Mc81d432cedc1",
+        "M9261d7a746da",
+        "M036055a2e248",
+        "Mb25d6accbfd3",
+        "M6cf86c89b3e5",
+        "Mc8ed79c1d3e3",
+        "Mdda109026413"
+      ],
+      "role": "branch",
+      "selection_reason": "Andere Verteidigung: Turm gegen Kompensation",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P13",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "Ma1a322f2f7c1",
+        "M4ba6003e7b3c",
+        "Mc81d432cedc1",
+        "M9261d7a746da",
+        "M036055a2e248",
+        "M13872e3fcd0e",
+        "Me9f74acbdd49"
+      ],
+      "role": "branch",
+      "selection_reason": "Verpasste Gelegenheit: routinemäßige Entwicklung reicht hier nicht",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire."
+    },
+    {
+      "id": "P14",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "Mef1859eda474",
+        "Mefaace1f2ebd",
+        "M5c30f78399b2",
+        "Mfbcbe8c52d09",
+        "M51bdd4387b2d",
+        "Ma81cf98c65fb",
+        "M86b1c32303f4",
+        "Mf3fd32c1f275"
+      ],
+      "role": "branch",
+      "selection_reason": "Angenommenes Damengambit mit 3.Nf3: eigenständig formulierte Zugumstellung nach T03.",
+      "end_condition": "Entwicklung und zentrale Spannung im selben Aufbau wie P02 erreicht."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E01",
+      "node_id": "Nb6ecde8cd1e3",
+      "path_id": "P05",
+      "ply": 10,
+      "move": "g1f3",
+      "better_moves": [
+        "d1f3"
+      ],
+      "refutation": [
+        "e7e6"
+      ],
+      "objective_id": "O06",
+      "chapter_id": "CH05",
+      "relationship": "opening_specific",
+      "claim_ids": [
+        "C05"
+      ],
+      "explanation": "Der Springerzug ist legal, nutzt aber die frei gewordene Diagonale nicht. Prüfe Qf3 vor der routinemäßigen Entwicklung."
+    },
+    {
+      "id": "E02",
+      "node_id": "N2e41bc9b84c0",
+      "path_id": "P06",
+      "ply": 10,
+      "move": "d2b4",
+      "better_moves": [
+        "f2e3"
+      ],
+      "refutation": [
+        "e3f2"
+      ],
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "relationship": "opening_specific",
+      "claim_ids": [
+        "C06"
+      ],
+      "explanation": "Nach Bxb4 folgt exf2+ mit einer Umwandlungsidee. fxe3 beseitigt den gefährlichen Bauern, auch wenn dadurch Doppelbauern entstehen. Die klassische Weiterführung mit Ke2 wird separat als Beispiel gezeigt; andere legale Königsreaktionen bleiben möglich."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X01",
+      "objective_id": "O01",
+      "chapter_id": "CH01",
+      "node_id": "N56ba6a6f7efc",
+      "path_id": "P01",
+      "ply": 2,
+      "type": "single_choice",
+      "prompt": "Welche Aussage beschreibt den Zweck von 2.c4 am genauesten?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Den Bauern d5 angreifen und nach einem Schlag auf c4 Zentralspiel gewinnen."
+        },
+        {
+          "id": "B",
+          "text": "Ein unmittelbares Matt drohen."
+        },
+        {
+          "id": "C",
+          "text": "Den Bauern c4 ohne jede Gegenleistung verschenken."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Sieh dir an, welches Feld c4 kontrolliert.",
+        "Vergleiche c4 und d5.",
+        "Der schwarze d-Bauer ist das Angriffsziel."
+      ],
+      "explanation": "Das Angebot richtet sich gegen den schwarzen Zentralbauern. Der Rückgewinn hängt von der konkreten Antwort ab.",
+      "claim_ids": [
+        "C01"
+      ],
+      "transfer": "original",
+      "family": "X01"
+    },
+    {
+      "id": "X02",
+      "objective_id": "O06",
+      "chapter_id": "CH05",
+      "node_id": "Nb6ecde8cd1e3",
+      "path_id": "P05",
+      "ply": 10,
+      "type": "move_choice",
+      "prompt": "Wähle einen Zug, der die soeben entstandene konkrete Gelegenheit nutzt.",
+      "solutions": [
+        "d1f3"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Welche Linien hat der letzte Bauernzug geöffnet?",
+        "Verfolge die Diagonale zwischen a8 und dem Königsflügel.",
+        "Qf3 greift den Turm a8 an."
+      ],
+      "explanation": "Qf3 greift a8 entlang der frei gewordenen Diagonale an. Rechne auch Verteidigungen; ein Turmverlust ist nicht für jede Antwort identisch erzwungen.",
+      "claim_ids": [
+        "C05"
+      ],
+      "transfer": "original",
+      "family": "AF_QGA_OPEN_DIAGONAL"
+    },
+    {
+      "id": "X03",
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "node_id": "N2e41bc9b84c0",
+      "path_id": "P06",
+      "ply": 10,
+      "type": "move_choice",
+      "prompt": "Wie behandelst du die gegnerische Aktivität, bevor du weiteres Material nimmst?",
+      "solutions": [
+        "f2e3"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Welche gegnerischen Züge gäben nach deinem Schlagzug Schach?",
+        "Der Bauer e3 kann auf f2 schlagen.",
+        "Mit fxe3 entfernst du den Bauern."
+      ],
+      "explanation": "fxe3 entfernt den gefährlichen Bauern. Bxb4 erlaubt dagegen exf2+ und die weitere taktische Folge.",
+      "claim_ids": [
+        "C06"
+      ],
+      "transfer": "original",
+      "family": "AF_ALBIN_FORCING"
+    },
+    {
+      "id": "X04",
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "node_id": "N3387dbd730d1",
+      "path_id": "P06",
+      "ply": 13,
+      "type": "move_choice",
+      "prompt": "Wähle eine konkrete Fortsetzung für Schwarz und prüfe dabei die gegnerische Antwort.",
+      "solutions": [
+        "f2g1n"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Du kannst auf g1 schlagen und umwandeln.",
+        "Welche Umwandlungsfigur gibt dem König e2 Schach?",
+        "fxg1=N+ erhält das entscheidende Tempo."
+      ],
+      "explanation": "Die Springerumwandlung gibt Schach auf e2. Eine neue Dame gäbe kein Schach und erlaubte Qxd8+.",
+      "claim_ids": [
+        "C07"
+      ],
+      "transfer": "original",
+      "family": "AF_ALBIN_FORCING"
+    },
+    {
+      "id": "X05",
+      "objective_id": "O04",
+      "chapter_id": "CH04",
+      "node_id": "Nfaded1ff5724",
+      "path_id": "P03",
+      "ply": 8,
+      "type": "single_choice",
+      "prompt": "Was ist in dieser Stellung der Zweck von a4 vor dem Bauernrückgewinn?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "b5 kontrollieren und die stabile Unterstützung des Bauern c4 erschweren."
+        },
+        {
+          "id": "B",
+          "text": "b5 zu einem illegalen Zug machen."
+        },
+        {
+          "id": "C",
+          "text": "Sofort ein Matt auf der a-Linie drohen."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Wie könnte Schwarz c4 mit einem Bauern decken?",
+        "Betrachte das Feld b5.",
+        "Der Bauer a4 kann auf b5 schlagen."
+      ],
+      "explanation": "a4 erlaubt einen Schlag auf b5, falls Schwarz den Bauern dorthin zieht. Der Zug verhindert b5 nicht regeltechnisch.",
+      "claim_ids": [
+        "C09"
+      ],
+      "transfer": "original",
+      "family": "X05"
+    },
+    {
+      "id": "X06",
+      "objective_id": "O08",
+      "chapter_id": "CH06",
+      "node_id": "N99934fee7bf6",
+      "path_id": "P09",
+      "ply": 15,
+      "type": "move_choice",
+      "prompt": "Finde für Schwarz eine aktive Antwort, die den weißen König zu einer Reaktion zwingt.",
+      "solutions": [
+        "c8g4"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Prüfe alle legalen Schachgebote.",
+        "Welcher schwarze Läufer kann mit Tempo ins Spiel kommen?",
+        "Bg4+ öffnet nach dem Königszug den Angriff auf d1."
+      ],
+      "explanation": "Bg4+ nutzt die freie Diagonale. Nach einem Königszug bleibt die Dame d1 angegriffen. Andere gute Züge werden nicht ohne Prüfung ausgeschlossen.",
+      "claim_ids": [
+        "C10"
+      ],
+      "transfer": "near_transfer",
+      "family": "AF_ALBIN_FORCING"
+    },
+    {
+      "id": "X07",
+      "objective_id": "O09",
+      "chapter_id": "CH05",
+      "node_id": "N01a9e24cee42",
+      "path_id": "P10",
+      "ply": 10,
+      "type": "single_choice",
+      "prompt": "Würde Qf3 hier den Turm a8 unmittelbar angreifen?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Ja, die bekannte Diagonale ist vollständig frei."
+        },
+        {
+          "id": "B",
+          "text": "Nein, der eigene Bauer auf e4 blockiert die Diagonale."
+        },
+        {
+          "id": "C",
+          "text": "Nein, weil eine Dame nicht diagonal ziehen darf."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Gehe die Felder von f3 nach a8 einzeln durch.",
+        "Was steht auf e4?",
+        "Der weiße e-Bauer ist ein Hindernis."
+      ],
+      "explanation": "e4 ist der entscheidende Unterschied zum e3-Beispiel. Die Engineprüfung zeigt zusätzlich, dass Qf3 hier nachteilig ist.",
+      "claim_ids": [
+        "C08"
+      ],
+      "transfer": "counterexample",
+      "family": "AF_QGA_OPEN_DIAGONAL"
+    },
+    {
+      "id": "X08",
+      "objective_id": "O02",
+      "chapter_id": "CH02",
+      "node_id": "N883ce3ca7f21",
+      "path_id": "P01",
+      "ply": 19,
+      "type": "multiple_choice",
+      "prompt": "Welche Aussagen beschreiben mögliche Pläne und deren Bedingungen sinnvoll?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weiß kann einen vorbereiteten Minderheitsangriff anstreben und dabei schwarzes Gegenspiel prüfen."
+        },
+        {
+          "id": "B",
+          "text": "Schwarz kann die e-Linie und vorbereitete zentrale Befreiung als Gegenplan berücksichtigen."
+        },
+        {
+          "id": "C",
+          "text": "Weiß muss sofort b4 spielen, unabhängig von schwarzen Drohungen."
+        },
+        {
+          "id": "D",
+          "text": "Die Bauernstruktur beweist bereits einen weißen Sieg."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "hints": [
+        "Betrachte die halboffenen c- und e-Linien.",
+        "Welche Schwäche könnte nach b4-b5 entstehen?",
+        "Ein Plan gilt nur unter passenden taktischen Bedingungen."
+      ],
+      "explanation": "Die Struktur liefert Orientierungen. Die konkrete Stellung entscheidet über Reihenfolge und Durchführbarkeit. Kein einzelner Zug wird aus dem Plannamen erzwungen.",
+      "claim_ids": [
+        "C03",
+        "C04"
+      ],
+      "transfer": "original",
+      "family": "X08"
+    }
+  ],
+  "structures": [
+    {
+      "id": "BS01",
+      "position_id": "N883ce3ca7f21",
+      "label": "Karlsbader Struktur",
+      "white_plan": "Vorbereiteter Minderheitsangriff und Druck über die halboffene c-Linie.",
+      "black_plan": "Aktivität auf der halboffenen e-Linie, Figurenkoordination und konkret vorbereitete Befreiung.",
+      "conditions": "Königssicherheit, konkrete Drohungen und Zentralreaktionen vor jedem Flügelvorstoß prüfen.",
+      "claim_ids": [
+        "C03",
+        "C04"
+      ],
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "id": "BS02",
+      "position_id": "N508e15656749",
+      "label": "Zentralspannung nach dem angenommenen Gambit",
+      "white_plan": "Entwicklung abschließen und die Spannung c5-d4 passend behandeln.",
+      "black_plan": "Zentraldruck mit c5 und flexible Entwicklung.",
+      "conditions": "Ein isolierter d-Bauer entsteht erst nach weiteren konkreten Abtäuschen.",
+      "claim_ids": [
+        "C02"
+      ],
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "id": "BS03",
+      "position_id": "Nfaa43d630b23",
+      "label": "Albins d4-Keil",
+      "white_plan": "Entwicklung um den Keil und spätere gezielte Unterminierung.",
+      "black_plan": "Entwicklung und aktive Nutzung des Raumgewinns.",
+      "conditions": "Kein mechanisches e3 ohne Prüfung von Bb4+.",
+      "claim_ids": [
+        "C02"
+      ],
+      "source_ids": [
+        "S05"
+      ]
+    }
+  ],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [
+    {
+      "id": "MR01",
+      "error_pattern_id": "E01",
+      "side": "white",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq -",
+      "played_uci": "g1f3",
+      "objective_id": "O06",
+      "chapter_id": "CH05",
+      "required_analysis_status": "confirmed_and_current",
+      "required_expected_loss": 0.1,
+      "requires_full_history_for_engine": true,
+      "similar_structure_behavior": "topic_suggestion_only",
+      "no_psychological_diagnosis": true
+    },
+    {
+      "id": "MR02",
+      "error_pattern_id": "E02",
+      "side": "white",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq -",
+      "played_uci": "d2b4",
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "required_analysis_status": "confirmed_and_current",
+      "required_expected_loss": 0.1,
+      "requires_full_history_for_engine": true,
+      "similar_structure_behavior": "topic_suggestion_only",
+      "no_psychological_diagnosis": true
+    }
+  ],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "research_status": "complete_for_bounded_baseline_partial_for_opening_family",
+    "core_path_id": "P01",
+    "reply_path_ids": [
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "path_count": 13,
+    "unique_positions": 90,
+    "unique_annotated_moves": 90,
+    "halfmove_occurrences": 186,
+    "exercise_count": 8,
+    "all_content_moves_legally_replayed": true,
+    "all_content_moves_explained": true,
+    "unannotated_engine_pvs_are_evidence_not_lesson_paths": true,
+    "frequency_data_status": "unavailable",
+    "catalog_status": "local_starter_verified_external_full_catalog_not_downloaded",
+    "validation_status": "legal_paths_passed_selected_engine_comparisons_executed_full_review_pending",
+    "alternative_coverage": "Bekannte Aufgabenlösungen und Korrekturen werden geprüft; andere legale Antworten bei Bedarf nachprüfen.",
+    "engine_search_count": 246,
+    "content_version": "0.2.0",
+    "transcript_sources": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05"
+    ],
+    "statistics_status": "Bewusste Umfangsgrenze: keine gefilterten Häufigkeitsbehauptungen.",
+    "human_review": "pending"
+  },
+  "open_questions": [],
+  "review_checklist": [
+    "Quellen und Transkript-Fundstellen in der Inhaltsfassung dokumentiert.",
+    "Engineprüfung wird ausschließlich durch den aktuellen Worker vergeben.",
+    "Unabhängiges menschliches Fach-/Didaktikreview steht vor reviewed/published weiterhin aus.",
+    "Statistik/ECO sind bewusste Umfangsgrenzen und keine verdeckten Recherchebehauptungen."
+  ]
+}

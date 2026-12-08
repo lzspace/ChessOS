@@ -7,7 +7,7 @@ from app.db import Database
 from app.main import create_app
 from app.worker import work_once
 from app.analysis_worker import work_once as analyze_once
-from tests.test_slice3 import FixtureEngine
+from tests.test_training import LessonEngine
 from app.db import AnalysisRun, Game, Move
 from sqlalchemy import select
 from tests.fakes import fixture_provider
@@ -34,7 +34,7 @@ async def lifespan(app):
                 else:
                     moves, own_color = [], True
             if queued:
-                analyze_once(db, lambda: FixtureEngine(moves, own_color))
+                analyze_once(db, lambda: LessonEngine(moves, own_color))
             stop.wait(0.1)
     thread = threading.Thread(target=run, daemon=True)
     thread.start()
@@ -45,4 +45,5 @@ async def lifespan(app):
 
 
 app = create_app(db)
+app.state.training_engine_factory = lambda: LessonEngine(['e2e4', 'e7e6', 'd2d4', 'd7d5', 'e4e5'])
 app.router.lifespan_context = lifespan

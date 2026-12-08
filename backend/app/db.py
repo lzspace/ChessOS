@@ -5,7 +5,7 @@ import uuid
 from contextlib import contextmanager
 
 from sqlalchemy import (JSON, Float, ForeignKey, Index, Integer, String,
-                        Text, UniqueConstraint, create_engine, event)
+                        Text, UniqueConstraint, create_engine, event, text)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -231,6 +231,31 @@ class MistakeEvent(Base):
     evidence: Mapped[list] = mapped_column(JSON)
 
 
+class MoveClassification(Base):
+    __tablename__ = "move_classifications"
+    __table_args__ = (UniqueConstraint("run_id", "ply", "classification_policy_version"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.id", ondelete="CASCADE"))
+    ply: Mapped[int] = mapped_column(Integer)
+    classification_policy_version: Mapped[str] = mapped_column(String(50))
+    status: Mapped[str] = mapped_column(String(20))
+    base_class: Mapped[str | None] = mapped_column(String(20))
+    display_class: Mapped[str | None] = mapped_column(String(20))
+    features: Mapped[dict] = mapped_column(JSON)
+    expected_best: Mapped[float | None] = mapped_column(Float)
+    expected_played: Mapped[float | None] = mapped_column(Float)
+    expected_loss_raw: Mapped[float | None] = mapped_column(Float)
+    expected_loss: Mapped[float | None] = mapped_column(Float)
+    cp_loss: Mapped[int | None] = mapped_column(Integer)
+    best_move_uci: Mapped[str | None] = mapped_column(String(5))
+    reason_codes: Mapped[list] = mapped_column(JSON)
+    evidence_ids: Mapped[list] = mapped_column(JSON)
+    model_version: Mapped[str] = mapped_column(String(80))
+    catalog_version: Mapped[str | None] = mapped_column(String(64))
+    detector_version: Mapped[str | None] = mapped_column(String(50))
+    comparisons: Mapped[dict] = mapped_column(JSON)
+
+
 class Idempotency(Base):
     __tablename__ = "idempotency"
     __table_args__ = (UniqueConstraint("user_id", "scope", "key"),)
@@ -257,8 +282,10 @@ class Database:
         self.sessions = sessionmaker(self.engine, expire_on_commit=False)
 
     @contextmanager
-    def transaction(self):
+    def transaction(self, immediate=False):
         with self.sessions.begin() as session:
+            if immediate and self.engine.dialect.name == "sqlite":
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
             yield session
 
     def create_schema_for_tests(self):
@@ -266,3 +293,236 @@ class Database:
         with self.transaction() as s:
             if not s.get(ProviderLease, "chess.com"):
                 s.add(ProviderLease(name="chess.com"))
+
+
+class TrainingTask(Base):
+    __tablename__ = "training_tasks"
+    __table_args__ = (UniqueConstraint("run_id", "ply"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.id", ondelete="CASCADE"))
+    game_id: Mapped[str] = mapped_column(ForeignKey("games.id", ondelete="CASCADE"))
+    ply: Mapped[int] = mapped_column(Integer)
+    fen: Mapped[str] = mapped_column(Text)
+    evidence: Mapped[dict] = mapped_column(JSON)
+    hint_level: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class TrainingAttempt(Base):
+    __tablename__ = "training_attempts"
+    __table_args__ = (UniqueConstraint("task_id", "request_id"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    task_id: Mapped[str] = mapped_column(ForeignKey("training_tasks.id", ondelete="CASCADE"))
+    request_id: Mapped[str] = mapped_column(String(80))
+    move: Mapped[str] = mapped_column(String(5))
+    hint_level: Mapped[int] = mapped_column(Integer)
+    reflection: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+    result: Mapped[dict] = mapped_column(JSON)
+
+
+class MotifScan(Base):
+    __tablename__ = 'motif_scans'
+    __table_args__ = (UniqueConstraint('run_id', 'detector_version'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    run_id: Mapped[str] = mapped_column(ForeignKey('analysis_runs.id', ondelete='CASCADE'))
+    detector_version: Mapped[str] = mapped_column(String(50))
+    inspected: Mapped[int] = mapped_column(Integer)
+    covered: Mapped[int] = mapped_column(Integer)
+
+
+class MotifOpportunity(Base):
+    __tablename__ = 'motif_opportunities'
+    __table_args__ = (UniqueConstraint('run_id', 'ply', 'motif', 'direction', 'detector_version'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    run_id: Mapped[str] = mapped_column(ForeignKey('analysis_runs.id', ondelete='CASCADE'))
+    ply: Mapped[int] = mapped_column(Integer)
+    motif: Mapped[str] = mapped_column(String(30))
+    direction: Mapped[str] = mapped_column(String(20))
+    detector_version: Mapped[str] = mapped_column(String(50))
+    missed: Mapped[bool] = mapped_column()
+    evidence: Mapped[dict] = mapped_column(JSON)
+
+
+class ReviewState(Base):
+    __tablename__ = 'review_states'
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    family: Mapped[str] = mapped_column(String(64), primary_key=True)
+    stage: Mapped[int] = mapped_column(Integer, default=0)
+    due_at: Mapped[float] = mapped_column(Float)
+    version: Mapped[int] = mapped_column(Integer, default=0)
+    reviewed_at: Mapped[float | None] = mapped_column(Float)
+    policy_version: Mapped[str] = mapped_column(String(40), default='spaced-review-v1')
+
+
+class StudySession(Base):
+    __tablename__ = 'study_sessions'
+    __table_args__ = (Index('one_active_study_session', 'user_id', unique=True,
+        sqlite_where=text("status = 'active'"),
+        postgresql_where=text("status = 'active'")),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
+    timezone: Mapped[str] = mapped_column(String(80))
+    local_date: Mapped[str] = mapped_column(String(10))
+    budget_seconds: Mapped[int] = mapped_column(Integer)
+    spent_seconds: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default='active')
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class StudyItem(Base):
+    __tablename__ = 'study_items'
+    __table_args__ = (UniqueConstraint('session_id', 'family'), UniqueConstraint('session_id', 'ordinal'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    session_id: Mapped[str] = mapped_column(ForeignKey('study_sessions.id', ondelete='CASCADE'))
+    task_id: Mapped[str] = mapped_column(ForeignKey('training_tasks.id', ondelete='CASCADE'))
+    family: Mapped[str] = mapped_column(String(64))
+    ordinal: Mapped[int] = mapped_column(Integer)
+    review_version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20), default='pending')
+    hint_level: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[float | None] = mapped_column(Float)
+    elapsed_seconds: Mapped[int] = mapped_column(Integer, default=0)
+    attempt_id: Mapped[str | None] = mapped_column(ForeignKey('training_attempts.id', ondelete='SET NULL'))
+
+
+class KnowledgeEditor(Base):
+    __tablename__ = 'knowledge_editors'
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+
+
+class OpeningKnowledgeModule(Base):
+    __tablename__ = 'opening_knowledge_modules'
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+
+
+class OpeningModuleVersion(Base):
+    __tablename__ = 'opening_module_versions'
+    __table_args__ = (UniqueConstraint('module_id', 'content_version'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    module_id: Mapped[str] = mapped_column(ForeignKey('opening_knowledge_modules.id', ondelete='CASCADE'))
+    content_version: Mapped[str] = mapped_column(String(30))
+    content_hash: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(20), default='draft')
+    payload: Mapped[dict] = mapped_column(JSON)
+    source_package: Mapped[dict] = mapped_column(JSON)
+    compiled: Mapped[dict] = mapped_column(JSON)
+    validation: Mapped[dict] = mapped_column(JSON, default=dict)
+    audit: Mapped[list] = mapped_column(JSON, default=list)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class OpeningModulePosition(Base):
+    __tablename__ = 'opening_module_positions'
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'), primary_key=True)
+    node_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    position_key: Mapped[str] = mapped_column(String(150), index=True)
+    fen: Mapped[str] = mapped_column(Text)
+
+
+class ModuleExercise(Base):
+    __tablename__ = 'module_exercises'
+    __table_args__ = (UniqueConstraint('version_id', 'local_id'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    local_id: Mapped[str] = mapped_column(String(80))
+    data: Mapped[dict] = mapped_column(JSON)
+
+
+class ModuleValidationJob(Base):
+    __tablename__ = 'module_validation_jobs'
+    __table_args__ = (UniqueConstraint('version_id'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    status: Mapped[str] = mapped_column(String(20), default='queued')
+    lease_token: Mapped[str | None] = mapped_column(String(36))
+    lease_until: Mapped[float] = mapped_column(Float, default=0)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    message: Mapped[str | None] = mapped_column(Text)
+
+
+class ModuleLearningSession(Base):
+    __tablename__ = 'module_learning_sessions'
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    hints: Mapped[dict] = mapped_column(JSON, default=dict)
+    exposed: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class ModuleLearningAttempt(Base):
+    __tablename__ = 'module_learning_attempts'
+    __table_args__ = (UniqueConstraint('session_id', 'request_id'), UniqueConstraint('session_id', 'exercise_id'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    session_id: Mapped[str] = mapped_column(ForeignKey('module_learning_sessions.id', ondelete='CASCADE'))
+    exercise_id: Mapped[str] = mapped_column(ForeignKey('module_exercises.id', ondelete='CASCADE'))
+    request_id: Mapped[str] = mapped_column(String(80))
+    move: Mapped[str | None] = mapped_column(String(5))
+    selected_options: Mapped[list] = mapped_column(JSON, default=list)
+    hint_level: Mapped[int] = mapped_column(Integer)
+    result: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class LearningRecommendationPause(Base):
+    __tablename__ = 'learning_recommendation_pauses'
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    module_id: Mapped[str] = mapped_column(ForeignKey('opening_knowledge_modules.id', ondelete='CASCADE'), primary_key=True)
+    until: Mapped[float] = mapped_column(Float)
+    severe_games: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class PersonalOpeningMatch(Base):
+    __tablename__ = 'personal_opening_matches'
+    __table_args__ = (UniqueConstraint('user_id', 'version_id', 'run_id', 'ply'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    game_id: Mapped[str] = mapped_column(ForeignKey('games.id', ondelete='CASCADE'))
+    run_id: Mapped[str] = mapped_column(ForeignKey('analysis_runs.id', ondelete='CASCADE'))
+    ply: Mapped[int] = mapped_column(Integer)
+    evidence: Mapped[dict] = mapped_column(JSON)
+
+
+class LearningRecommendationRecord(Base):
+    __tablename__ = 'learning_recommendation_records'
+    __table_args__ = (UniqueConstraint('user_id', 'digest'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    digest: Mapped[str] = mapped_column(String(64))
+    payload: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class ModuleLearningProgress(Base):
+    __tablename__ = 'module_learning_progress'
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'), primary_key=True)
+    state: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class LearningEvidenceSnapshot(Base):
+    __tablename__ = 'learning_evidence_snapshots'
+    __table_args__ = (UniqueConstraint('user_id', 'version_id', 'digest'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    digest: Mapped[str] = mapped_column(String(64))
+    data: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class PersonalLessonPlan(Base):
+    __tablename__ = 'personal_lesson_plans'
+    __table_args__ = (UniqueConstraint('user_id', 'snapshot_id', 'policy'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    version_id: Mapped[str] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='CASCADE'))
+    snapshot_id: Mapped[str] = mapped_column(ForeignKey('learning_evidence_snapshots.id', ondelete='CASCADE'))
+    policy: Mapped[str] = mapped_column(String(60))
+    content_hash: Mapped[str] = mapped_column(String(64))
+    data: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)

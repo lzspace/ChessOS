@@ -9,7 +9,7 @@ type Repertoire = { catalog: { title: string; version: string; license: string; 
 const percentage = (value: number | null) => value === null ? '—' : new Intl.NumberFormat('de-DE', { style: 'percent', maximumFractionDigits: 1 }).format(value);
 const colorName = (color: string) => color === 'white' ? 'Weiß' : 'Schwarz';
 
-export function Openings({ query, refresh, onSelect }: { query: string; refresh: number; onSelect: (selection: OpeningSelection) => void }) {
+export function Openings({ query, refresh, onSelect, onLessons, onKnowledge }: { onKnowledge?: () => void; onLessons?: () => void; query: string; refresh: number; onSelect: (selection: OpeningSelection) => void }) {
   const [level, setLevel] = useState('family');
   const [focused, setFocused] = useState<OpeningSelection | null>(null);
   const [data, setData] = useState<Repertoire | null>(null);
@@ -31,6 +31,8 @@ export function Openings({ query, refresh, onSelect }: { query: string; refresh:
     onSelect({ id: row.id, name: row.id === 'unknown' ? row.name : row.family + (data?.level === 'variation' ? ' · ' + row.name : ''), color: row.color });
   }
   return <section className="openings-section" aria-label="Eröffnungsrepertoire">
+    {onKnowledge && <button className="secondary" onClick={onKnowledge}>Eröffnungen lernen →</button>}
+    {onLessons && <button className="secondary" onClick={onLessons}>Persönliche Eröffnungslektionen →</button>}
     <div className="section-heading"><div><h2>{focused ? focused.name : 'Dein Eröffnungsrepertoire'}</h2><p className="section-description">{focused ? 'Varianten mit ' + colorName(focused.color) + ' · dieselben Partie- und Datumsfilter' : 'Häufigkeit und Ergebnisse deiner importierten Partien, getrennt nach eigener Farbe.'}</p></div>
       {focused ? <button className="secondary" onClick={() => setFocused(null)}>← Alle Eröffnungen</button> : <div className="level-switch" aria-label="Gruppierung"><button aria-pressed={level === 'family'} onClick={() => setLevel('family')}>Familien</button><button aria-pressed={level === 'variation'} onClick={() => setLevel('variation')}>Varianten</button></div>}
     </div>

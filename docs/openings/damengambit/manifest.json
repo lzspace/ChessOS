@@ -1,0 +1,42 @@
+{
+  "module_id": "damengambit-basis-both",
+  "version": "0.1.0",
+  "status": "draft",
+  "checks": {
+    "status": "passed",
+    "scope": "Artifact structure, references, legal replay, PV replay, known solution legality and selected board facts; not expert review or product import validation.",
+    "path_count": 13,
+    "unique_move_count": 90,
+    "halfmove_occurrences": 186,
+    "exercise_count": 8,
+    "engine_searches": 246,
+    "pgn_games": 13
+  },
+  "files": [
+    {
+      "name": "Damengambit_Recherche.md",
+      "bytes": 79480,
+      "sha256": "b18e6fd51333351f8c6461cfab83e07c89f27f5104443d19580d67f966e42101"
+    },
+    {
+      "name": "Damengambit.draft.json",
+      "bytes": 1078383,
+      "sha256": "cfbe0a1096227dcc825be3d38d4fe5986004d0ea681205e197573c7ee6c05c67"
+    },
+    {
+      "name": "Damengambit_Varianten.pgn",
+      "bytes": 41655,
+      "sha256": "938058dc10b716b0118093ff488413df5bd0b9015e1711eea1b4cbba7286848a"
+    },
+    {
+      "name": "Damengambit_Pruefprotokoll.json",
+      "bytes": 704563,
+      "sha256": "2a95f23cc567048426cab2e15360c5746beb4b63515dad55ce1243cf2d89b012"
+    },
+    {
+      "name": "README.md",
+      "bytes": 1447,
+      "sha256": "5a276b924dbee6db708f5af64ab9bc2b39371828743eda8fe463bff1227cd50d"
+    }
+  ]
+}

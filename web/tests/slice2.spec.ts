@@ -44,4 +44,13 @@ test('Repertoire → Varianten → passende Partien und konsistente Filter', asy
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole('button', { name: 'Eröffnungen', exact: false })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+  await page.getByRole('button', { name: 'Persönliche Eröffnungslektionen' }).click();
+  await expect(page.getByRole('heading', { name: 'Meine Eröffnungslektionen.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Lektionen vorbereiten', exact: true }).click();
+  const train = page.getByRole('button', { name: /Lektion trainieren/ }).first();
+  await expect(train).toBeEnabled();
+  await train.click();
+  await expect(page.getByLabel('Aufgabenbrett')).toBeVisible();
+  await expect(page.locator('.exercise-progress')).toContainText('Übung 1');
+
 });

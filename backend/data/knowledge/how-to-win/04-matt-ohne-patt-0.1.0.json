@@ -1,0 +1,751 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "htw-matt-ohne-patt",
+    "version": "0.1.0",
+    "title": "Gewinn abschließen: Matt geben, Patt vermeiden",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Spieler mit Kenntnis der legalen Züge, von Schach, Matt und algebraischer Brettnotation; Grundlagen bis frühes Mittelstufenniveau.",
+    "scope": "Abgegrenzte Lerneinheit mit eigenen deutschen Erklärungen, legalen Lehrbeispielen und sechs Aufgaben. Schachmatt und Patt anhand von Schachstatus und legalen Zügen unterscheiden.",
+    "exclusions": [
+      "Keine vollständige Buchzusammenfassung und kein offizieller Kurs des Autors.",
+      "Keine übernommenen Buchdiagramme oder Textpassagen; Lehrstellungen sind eigens ausgewählte Konstruktionen und allgemein bekannte Zugfolgen.",
+      "Keine empirisch nachgewiesene Trainingswirkung, keine Behauptung über persönliche Schwächen oder wiederkehrende Motive.",
+      "Nur Einzelzug- und Auswahlantworten; keine mehrzügige interaktive Prüfung.",
+      "Entwurf: keine Systemfreigabe, kein abgeschlossenes unabhängiges fachliches oder didaktisches Review."
+    ]
+  },
+  "catalog_mappings": [],
+  "sources": [
+    {
+      "id": "S_BOOK",
+      "uri": "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "title": "How to Win at Chess: The Ultimate Guide for Beginners and Beyond",
+      "author": "Levy Rozman",
+      "locator": "Ten Speed Press, 2023; E-Book ISBN 9781984862082; PDF-Seiten 138–140; 149–156; 158–166; 219–223 (1-basiert, nicht Druckseiten). SHA-256 4b8d2564a6cbf25daff52719b93a2b53a8098cfec484756c61ceddb9940c6489",
+      "accessed_at": "2026-12-08",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "open",
+      "usage_note": "Vom Nutzer bereitgestellte PDF als Themenquelle. Nur eigene Erläuterungen und ausgewählte allgemeine Schachkonzepte; keine Text-/Bildübernahme. Redaktionelle Nutzungsentscheidung für Veröffentlichung noch offen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Schachmatt und Patt anhand von Schachstatus und legalen Zügen unterscheiden.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C2",
+      "text": "Ein unmittelbares Matt mit Schwerfiguren legal ausführen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C3",
+      "text": "Vor einem scheinbar einschränkenden Zug die gegnerischen Restzüge kontrollieren.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Schachmatt und Patt anhand von Schachstatus und legalen Zügen unterscheiden.",
+      "prerequisites": []
+    },
+    {
+      "id": "O2",
+      "text": "Ein unmittelbares Matt mit Schwerfiguren legal ausführen.",
+      "prerequisites": [
+        "O1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Vor einem scheinbar einschränkenden Zug die gegnerischen Restzüge kontrollieren.",
+      "prerequisites": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH1",
+      "title": "Schach und Fluchtfelder gemeinsam prüfen",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "path_ids": [
+        "P01",
+        "P02"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Matt verlangt Schach und das Fehlen jeder legalen Abwehr. Ein König kann nicht nur fliehen; auch Schlagen und Dazwischenziehen sind zu prüfen. Zwei Schwerfiguren können Fluchtreihen abschneiden, während eine Figur das letzte Schach gibt."
+    },
+    {
+      "id": "CH2",
+      "title": "Den letzten gegnerischen Zug nicht versehentlich nehmen",
+      "objective_ids": [
+        "O3"
+      ],
+      "path_ids": [
+        "P03",
+        "P04"
+      ],
+      "prerequisite_ids": [
+        "CH1"
+      ],
+      "introduction": "Patt ist remis: Die Seite am Zug steht nicht im Schach und hat keinen legalen Zug. Gerade bei großem Materialvorteil prüfst du deshalb vor jedem ruhigen Damenzug die gesamte gegnerische Zugmenge. Die reduzierten Beispiele isolieren diesen Unterschied."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R02",
+      "initial_fen": "7k/R7/8/8/8/8/8/5RK1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R03",
+      "initial_fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R04",
+      "initial_fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R05",
+      "initial_fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R06",
+      "initial_fen": "5rk1/8/8/8/8/8/r7/7K b - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R07",
+      "initial_fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "history": [
+        "c7b6"
+      ]
+    },
+    {
+      "id": "R08",
+      "initial_fen": "7k/R7/8/8/8/8/8/5RK1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R09",
+      "initial_fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R10",
+      "initial_fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R11",
+      "initial_fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R12",
+      "initial_fen": "8/8/8/8/8/2k5/2q5/K7 b - - 0 1",
+      "history": []
+    }
+  ],
+  "positions": [
+    {
+      "id": "N01_0",
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_1",
+      "fen": "k7/1Q6/2K5/8/8/8/8/8 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_0",
+      "fen": "7k/R7/8/8/8/8/8/5RK1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_1",
+      "fen": "5R1k/R7/8/8/8/8/8/6K1 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_0",
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_1",
+      "fen": "k7/8/1QK5/8/8/8/8/8 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_0",
+      "fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_1",
+      "fen": "4k2R/8/4K3/8/8/8/8/8 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N05_0",
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N06_0",
+      "fen": "5rk1/8/8/8/8/8/r7/7K b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N07_0",
+      "fen": "k7/8/1QK5/8/8/8/8/8 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N08_0",
+      "fen": "7k/R7/8/8/8/8/8/5RK1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N09_0",
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N10_0",
+      "fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N11_0",
+      "fen": "k7/2Q5/2K5/8/8/8/8/8 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N12_0",
+      "fen": "8/8/8/8/8/2k5/2q5/K7 b - - 0 1",
+      "position_key": null
+    }
+  ],
+  "moves": [
+    {
+      "id": "M01_1",
+      "from_node": "N01_0",
+      "to_node": "N01_1",
+      "uci": "c7b7",
+      "san": "Qb7#",
+      "purpose": "Die gedeckte Dame setzt auf b7 matt.",
+      "change": "Qb7#: Weiß zieht von c7 nach b7. Die resultierende Stellung ist Schachmatt.",
+      "attention": "Der König c6 schützt b7; a7 und b8 sind ebenfalls kontrolliert.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Qd8+, Qc8+, Qb8+. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der König c6 schützt b7; a7 und b8 sind ebenfalls kontrolliert. Die gedeckte Dame setzt auf b7 matt.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Matt vollständig prüfen: Schach und keine legale Abwehr.",
+      "rule": "Matt vollständig prüfen: Schach und keine legale Abwehr.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_1",
+      "from_node": "N02_0",
+      "to_node": "N02_1",
+      "uci": "f1f8",
+      "san": "Rf8#",
+      "purpose": "Der Turm f1 setzt auf f8 matt.",
+      "change": "Rf8#: Weiß zieht von f1 nach f8. Die resultierende Stellung ist Schachmatt.",
+      "attention": "Der Turm a7 kontrolliert die gesamte siebte Reihe.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Ra8+, Rh7+, Rg7. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der Turm a7 kontrolliert die gesamte siebte Reihe. Der Turm f1 setzt auf f8 matt.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Beim Treppenmotiv teilen die Türme Schach und Fluchtabschnitt auf.",
+      "rule": "Beim Treppenmotiv teilen die Türme Schach und Fluchtabschnitt auf.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_1",
+      "from_node": "N03_0",
+      "to_node": "N03_1",
+      "uci": "c7b6",
+      "san": "Qb6",
+      "purpose": "Die Dame nimmt dem König absichtlich alle Restzüge ohne Schach.",
+      "change": "Qb6: Weiß zieht von c7 nach b6. Die resultierende Stellung ist Patt.",
+      "attention": "Ka8 ist nicht im Schach, aber Schwarz hat keinen legalen Zug.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Qd8+, Qc8+, Qb8+. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Ka8 ist nicht im Schach, aber Schwarz hat keinen legalen Zug. Die Dame nimmt dem König absichtlich alle Restzüge ohne Schach.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Keine legalen Züge ohne Schach bedeutet Patt, nicht Matt.",
+      "rule": "Keine legalen Züge ohne Schach bedeutet Patt, nicht Matt.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_1",
+      "from_node": "N04_0",
+      "to_node": "N04_1",
+      "uci": "h1h8",
+      "san": "Rh8#",
+      "purpose": "Der Turm gibt Matt auf der achten Reihe.",
+      "change": "Rh8#: Weiß zieht von h1 nach h8. Die resultierende Stellung ist Schachmatt.",
+      "attention": "Der eigene König e6 kontrolliert d7, e7 und f7.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Kf6, Kd6, Kf5. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der eigene König e6 kontrolliert d7, e7 und f7. Der Turm gibt Matt auf der achten Reihe.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Auch beim Turmmatt ist die Unterstützung des Königs entscheidend.",
+      "rule": "Auch beim Turmmatt ist die Unterstützung des Königs entscheidend.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N01_0",
+      "move_ids": [
+        "M01_1"
+      ],
+      "role": "mainline",
+      "selection_reason": "Eigene reduzierte Damenmattstellung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P02",
+      "root_id": "R02",
+      "start_node": "N02_0",
+      "move_ids": [
+        "M02_1"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigene Treppenmattstellung, keine übernommene Buchgrafik.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P03",
+      "root_id": "R03",
+      "start_node": "N03_0",
+      "move_ids": [
+        "M03_1"
+      ],
+      "role": "branch",
+      "selection_reason": "Absichtliches Pattgegenbeispiel zur Mattstellung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P04",
+      "root_id": "R04",
+      "start_node": "N04_0",
+      "move_ids": [
+        "M04_1"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigener Vergleich: König und einzelner Turm statt zweier Türme.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P05",
+      "root_id": "R05",
+      "start_node": "N05_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P06",
+      "root_id": "R06",
+      "start_node": "N06_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P07",
+      "root_id": "R07",
+      "start_node": "N07_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P08",
+      "root_id": "R08",
+      "start_node": "N08_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P09",
+      "root_id": "R09",
+      "start_node": "N09_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P10",
+      "root_id": "R10",
+      "start_node": "N10_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P11",
+      "root_id": "R11",
+      "start_node": "N11_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P12",
+      "root_id": "R12",
+      "start_node": "N12_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E1",
+      "node_id": "N11_0",
+      "path_id": "P11",
+      "ply": 0,
+      "move": "c7b6",
+      "better_moves": [
+        "c7b7"
+      ],
+      "refutation": [],
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C3"
+      ],
+      "explanation": "Qb6 ist sofort Patt und verschenkt den Gewinn. Qb7# beendet die Partie stattdessen durch Matt."
+    },
+    {
+      "id": "E2",
+      "node_id": "N12_0",
+      "path_id": "P12",
+      "ply": 0,
+      "move": "c2b3",
+      "better_moves": [
+        "c2b2"
+      ],
+      "refutation": [],
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C3"
+      ],
+      "explanation": "Auch mit Schwarz muss vor dem Damenzug geprüft werden: Qb3 ist Patt, Qb2# ist Matt."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X1",
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "node_id": "N05_0",
+      "path_id": "P05",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Weiß am Zug: Setze sofort matt.",
+      "solutions": [
+        "c7b7"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Prüfe ein Schach aus unmittelbarer Nähe.",
+        "Die Dame muss gegen Kxb7 gedeckt sein.",
+        "Spiele Qc7–b7#."
+      ],
+      "explanation": "Qb7# setzt matt, weil die Dame Schach gibt, vom König c6 gedeckt ist und die Fluchtfelder kontrolliert. Alle hier vorhandenen Mattzüge werden als Lösung aufgenommen.",
+      "claim_ids": [
+        "C2"
+      ],
+      "transfer": "original",
+      "family": "htw-matt-ohne-patt_X1"
+    },
+    {
+      "id": "X2",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N06_0",
+      "path_id": "P06",
+      "ply": 0,
+      "type": "move_choice",
+      "prompt": "Schwarz am Zug: Setze mit den beiden Türmen sofort matt.",
+      "solutions": [
+        "f8f1"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Ein Turm sperrt die Fluchtreihe.",
+        "Der Turm f8 kann auf die erste Reihe ziehen.",
+        "Spiele Rf8–f1#."
+      ],
+      "explanation": "Rf1# setzt matt. Der Turm a2 sperrt die zweite Reihe, während der andere Turm auf der ersten Reihe Schach gibt.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "near_transfer",
+      "family": "htw-matt-ohne-patt_X2"
+    },
+    {
+      "id": "X3",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N07_0",
+      "path_id": "P07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Schwarz am Zug: Wie endet diese Stellung?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weiß gewinnt durch Schachmatt."
+        },
+        {
+          "id": "B",
+          "text": "Remis durch Patt."
+        },
+        {
+          "id": "C",
+          "text": "Schwarz muss einen Bauern ziehen."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Steht der schwarze König im Schach?",
+        "Gibt es einen legalen schwarzen Zug?",
+        "Kein Schach und keine legalen Züge: Patt."
+      ],
+      "explanation": "Patt: Ka8 ist nicht im Schach und Schwarz hat keine legale Bewegung. Der Materialvorteil von Weiß ändert dieses Ergebnis nicht.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "counterexample",
+      "family": "htw-matt-ohne-patt_X3"
+    },
+    {
+      "id": "X4",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N08_0",
+      "path_id": "P08",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche Aufgaben übernehmen die Türme bei Rf8#?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Ra7 kontrolliert die siebte Reihe."
+        },
+        {
+          "id": "B",
+          "text": "Rf8 gibt Schach auf der achten Reihe."
+        },
+        {
+          "id": "C",
+          "text": "Ra7 greift den eigenen König an."
+        },
+        {
+          "id": "D",
+          "text": "Beide Türme müssen auf derselben Linie stehen."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "hints": [
+        "Betrachte die siebte und achte Reihe.",
+        "Ein Turm sperrt, der andere gibt Schach.",
+        "Ra7 sperrt Reihe 7; Rf8 gibt das letzte Schach."
+      ],
+      "explanation": "Ra7 kontrolliert die Fluchtreihe, Rf8 gibt Schach. Das Zusammenspiel verhindert die Flucht nach g7 oder h7 und auf die Nachbarfelder der achten Reihe.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-matt-ohne-patt_X4"
+    },
+    {
+      "id": "X5",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N09_0",
+      "path_id": "P09",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum darf Schwarz die Dame nach Qb7+ nicht einfach schlagen?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil Könige grundsätzlich nicht schlagen dürfen."
+        },
+        {
+          "id": "B",
+          "text": "Weil der weiße König c6 das Feld b7 kontrolliert."
+        },
+        {
+          "id": "C",
+          "text": "Weil die Dame auf b7 unantastbar ist, unabhängig vom Brett."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Untersuche den weißen König.",
+        "c6 und b7 liegen diagonal nebeneinander.",
+        "Kc6 schützt b7."
+      ],
+      "explanation": "Der weiße König c6 greift b7 an. Kxb7 wäre ein Zug auf ein angegriffenes Feld und ist illegal.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-matt-ohne-patt_X5"
+    },
+    {
+      "id": "X6",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N10_0",
+      "path_id": "P10",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Was macht Rh8 in dieser Stellung zum Matt?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Nur der materielle Turmvorteil."
+        },
+        {
+          "id": "B",
+          "text": "Der schwarze König steht nach Rh8 nicht im Schach."
+        },
+        {
+          "id": "C",
+          "text": "Turmschach plus Kontrolle der Fluchtfelder durch den König."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "hints": [
+        "Prüfe Schach und alle drei möglichen Felder auf Reihe 7.",
+        "Der weiße König deckt d7, e7 und f7.",
+        "Es bleibt keine legale Abwehr."
+      ],
+      "explanation": "Rh8 gibt Schach auf der achten Reihe. Der weiße König e6 deckt alle erreichbaren Ausweichfelder auf der siebten Reihe; der schwarze König kann weder den Turm schlagen noch das Schach blockieren.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "original",
+      "family": "htw-matt-ohne-patt_X6"
+    }
+  ],
+  "structures": [],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "module_order": 4,
+    "recommended_module_prerequisites": [
+      "htw-kandidaten-und-antworten"
+    ],
+    "source_pdf_pages": "138–140; 149–156; 158–166; 219–223",
+    "source_page_system": "1-based PDF page index",
+    "material": "Eigenständige Auswahl; kein Ersatz für das Buch.",
+    "positions": "Eigene Lehrkonstruktionen / allgemeine legale Eröffnungsfolgen; keine aus der PDF extrahierten Diagramme.",
+    "theory": "Vier begrenzte illustrative Lernpfade; keine Behauptung einer erzwungenen Hauptvariante.",
+    "exercises": "Sechs Aufgaben; near_transfer bezeichnet nur eine in diesem Modul vorher nicht erklärte Vergleichsstellung, keinen empirischen Transfernachweis.",
+    "choice_review": "Antwortschlüssel redaktionell entworfen; unabhängiges Fachreview ausstehend.",
+    "engine_evidence": "Separater lokaler Vorprüfbericht; validations bleibt leer. Die Freigabepipeline führt ihre eigene Prüfung aus.",
+    "recognition": "Kein ECO-Mapping und kein automatisches Matching allgemeiner Strukturähnlichkeit auf Nutzerpartien."
+  },
+  "open_questions": [
+    "Unabhängiges fachliches und didaktisches Review einschließlich Auswahlantworten, Hinweise und Anfängerverständlichkeit durchführen.",
+    "Nutzungsentscheidung dokumentieren und den geltenden Quellenumfang für Veröffentlichung ergänzen; das Buch zählt als eine Quelle.",
+    "Aktuelle Freigabepipeline mit tatsächlicher Engineprüfung nach Abschluss der redaktionellen Arbeit ausführen."
+  ],
+  "review_checklist": [
+    "Sind Ziele, Voraussetzungen und Grenzen in jedem Kapitel verständlich?",
+    "Passen Quellenfundstellen zu den Ideen, ohne fremde Darstellung zu übernehmen?",
+    "Sind Lösung, stärkste Gegenantwort und akzeptierte Alternativen geprüft?",
+    "Bleiben Antworten und Hilfen vor dem Versuch im Aufgabenmodus verborgen?",
+    "Sind Versionsnummer, Quellhash und tatsächliche Prüfart dokumentiert?"
+  ]
+}

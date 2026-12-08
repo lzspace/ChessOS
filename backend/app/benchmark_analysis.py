@@ -12,7 +12,7 @@ from sqlalchemy import select
 
 from .analysis import enqueue, source_hash
 from .analysis_worker import work_once
-from .db import AnalysisRun, Database, Game, Move, Profile, User
+from .db import AnalysisRun, Database, Game, Move, MoveClassification, Profile, User
 from .engine import EngineError
 
 
@@ -51,8 +51,12 @@ def benchmark(source, user_id, size, description):
                 work_once(db)
             with db.transaction() as s:
                 runs = list(s.scalars(select(AnalysisRun).order_by(AnalysisRun.created_at)))
+                classifications = list(s.scalars(select(MoveClassification)))
                 samples = [dict(source_hash=source_hash(s.get(Game, run.game_id)), status=run.status,
-                                own_decisions=run.total_positions, processed=run.processed_positions, cpu_seconds=run.cpu_seconds,
+                                decisions=run.total_positions, coverage_unit="halfmoves" if run.policy.get("review_both") else "own_decisions",
+                                classification_counts={status: sum(row.run_id == run.id and row.status == status for row in classifications)
+                                                       for status in ("pending", "provisional", "confirmed", "uncertain")},
+                                processed=run.processed_positions, cpu_seconds=run.cpu_seconds,
                                 wall_seconds=run.wall_seconds, error_code=run.error_code) for run in runs]
                 completed = all(run.status == "succeeded" for run in runs) and len(runs) == size
                 cpu = [run.cpu_seconds for run in runs if run.status == "succeeded"]

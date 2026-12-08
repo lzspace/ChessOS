@@ -1,0 +1,910 @@
+{
+  "schema_version": "opening-knowledge-draft-v1",
+  "module": {
+    "id": "htw-stellungsplan",
+    "version": "0.1.0",
+    "title": "Stellungsplanung: offene Linien, Hebel und Gegenplan",
+    "locale": "de-DE",
+    "perspective": "both",
+    "status": "draft",
+    "target_group": "Spieler mit Kenntnis der legalen Züge, von Schach, Matt und algebraischer Brettnotation; Grundlagen bis frühes Mittelstufenniveau.",
+    "scope": "Abgegrenzte Lerneinheit mit eigenen deutschen Erklärungen, legalen Lehrbeispielen und sechs Aufgaben. Ein konkretes Stellungsmerkmal statt eines allgemeinen Angriffswunsches benennen.",
+    "exclusions": [
+      "Keine vollständige Buchzusammenfassung und kein offizieller Kurs des Autors.",
+      "Keine übernommenen Buchdiagramme oder Textpassagen; Lehrstellungen sind eigens ausgewählte Konstruktionen und allgemein bekannte Zugfolgen.",
+      "Keine empirisch nachgewiesene Trainingswirkung, keine Behauptung über persönliche Schwächen oder wiederkehrende Motive.",
+      "Nur Einzelzug- und Auswahlantworten; keine mehrzügige interaktive Prüfung.",
+      "Entwurf: keine Systemfreigabe, kein abgeschlossenes unabhängiges fachliches oder didaktisches Review."
+    ]
+  },
+  "catalog_mappings": [],
+  "sources": [
+    {
+      "id": "S_BOOK",
+      "uri": "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "title": "How to Win at Chess: The Ultimate Guide for Beginners and Beyond",
+      "author": "Levy Rozman",
+      "locator": "Ten Speed Press, 2023; E-Book ISBN 9781984862082; PDF-Seiten 283–285; 557–559; 590–592; 640–641 (1-basiert, nicht Druckseiten). SHA-256 4b8d2564a6cbf25daff52719b93a2b53a8098cfec484756c61ceddb9940c6489",
+      "accessed_at": "2026-12-08",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "open",
+      "usage_note": "Vom Nutzer bereitgestellte PDF als Themenquelle. Nur eigene Erläuterungen und ausgewählte allgemeine Schachkonzepte; keine Text-/Bildübernahme. Redaktionelle Nutzungsentscheidung für Veröffentlichung noch offen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Ein konkretes Stellungsmerkmal statt eines allgemeinen Angriffswunsches benennen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C2",
+      "text": "Eine offene Linie oder einen Bauernhebel als bedingten Plankandidaten begründen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    },
+    {
+      "id": "C3",
+      "text": "Vor einer strategischen Verbesserung gegnerische Drohungen und taktische Folgen prüfen.",
+      "context": "Didaktisch eingegrenzte Eigenformulierung; Bezug zum oben lokalisierten Buchabschnitt. Die konkreten eigenen Zugbeispiele werden getrennt geprüft.",
+      "source_ids": [
+        "S_BOOK"
+      ],
+      "kind": "editorial_judgment",
+      "status": "pending"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Ein konkretes Stellungsmerkmal statt eines allgemeinen Angriffswunsches benennen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O2",
+      "text": "Eine offene Linie oder einen Bauernhebel als bedingten Plankandidaten begründen.",
+      "prerequisites": [
+        "O1"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Vor einer strategischen Verbesserung gegnerische Drohungen und taktische Folgen prüfen.",
+      "prerequisites": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "CH1",
+      "title": "Vom Merkmal zum Plan",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "path_ids": [
+        "P01",
+        "P02"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Beginne mit etwas Sichtbarem: eine offene Linie, eine blockierte Figur oder eine Bauernspannung. Nenne dann die beabsichtigte Verbesserung und die gegnerische Antwort. Das ist eine Planhypothese, kein gesicherter Vorteil. Die Aufgaben verwenden Auswahlantworten, weil mehrere Züge denselben sinnvollen Plan verfolgen können."
+    },
+    {
+      "id": "CH2",
+      "title": "Der Gegenplan gehört zur Entscheidung",
+      "objective_ids": [
+        "O3"
+      ],
+      "path_ids": [
+        "P03",
+        "P04"
+      ],
+      "prerequisite_ids": [
+        "CH1"
+      ],
+      "introduction": "Eine offene Linie ist wertlos, wenn ein taktischer Einbruch den eigenen König mattsetzt. Prüfe vor der Umsetzung jede forcierte gegnerische Antwort. Ein Bauernhebel verändert dauerhaft die Struktur; beurteile danach auch neu geöffnete Linien für den Gegner."
+    }
+  ],
+  "roots": [
+    {
+      "id": "R01",
+      "initial_fen": "6k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R02",
+      "initial_fen": "r4rk1/pp3ppp/2p1pn2/3p4/3P4/2PBPN2/PP3PPP/R4RK1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R03",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R04",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R05",
+      "initial_fen": "6k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R06",
+      "initial_fen": "r4rk1/pp3ppp/2p1pn2/3p4/3P4/2PBPN2/PP3PPP/R4RK1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R07",
+      "initial_fen": "r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/6K1 b - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R08",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R09",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R10",
+      "initial_fen": "r4rk1/pp3ppp/2p1pn2/3p4/3P4/2PBPN2/PP3PPP/R4RK1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R11",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "history": []
+    },
+    {
+      "id": "R12",
+      "initial_fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "history": []
+    }
+  ],
+  "positions": [
+    {
+      "id": "N01_0",
+      "fen": "6k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N01_1",
+      "fen": "6k1/pp3ppp/2p5/8/8/2P5/PP3PPP/4R1K1 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_0",
+      "fen": "r4rk1/pp3ppp/2p1pn2/3p4/3P4/2PBPN2/PP3PPP/R4RK1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_1",
+      "fen": "r4rk1/pp3ppp/2p1pn2/3p4/2PP4/3BPN2/PP3PPP/R4RK1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N02_2",
+      "fen": "r4rk1/pp3ppp/2p1pn2/8/2pP4/3BPN2/PP3PPP/R4RK1 w - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N02_3",
+      "fen": "r4rk1/pp3ppp/2p1pn2/8/2BP4/4PN2/PP3PPP/R4RK1 b - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N03_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_1",
+      "fen": "4r1k1/R4ppp/8/8/8/8/5PPP/6K1 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N03_2",
+      "fen": "6k1/R4ppp/8/8/8/8/5PPP/4r1K1 w - - 2 2",
+      "position_key": null
+    },
+    {
+      "id": "N04_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_1",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/2R3K1 b - - 1 1",
+      "position_key": null
+    },
+    {
+      "id": "N04_2",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/2R1r1K1 w - - 2 2",
+      "position_key": null
+    },
+    {
+      "id": "N04_3",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 b - - 0 2",
+      "position_key": null
+    },
+    {
+      "id": "N05_0",
+      "fen": "6k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N06_0",
+      "fen": "r4rk1/pp3ppp/2p1pn2/3p4/3P4/2PBPN2/PP3PPP/R4RK1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N07_0",
+      "fen": "r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/6K1 b - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N08_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N09_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N10_0",
+      "fen": "r4rk1/pp3ppp/2p1pn2/3p4/3P4/2PBPN2/PP3PPP/R4RK1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N11_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "position_key": null
+    },
+    {
+      "id": "N12_0",
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "position_key": null
+    }
+  ],
+  "moves": [
+    {
+      "id": "M01_1",
+      "from_node": "N01_0",
+      "to_node": "N01_1",
+      "uci": "a1e1",
+      "san": "Re1",
+      "purpose": "Der Turm gelangt auf eine offene Linie.",
+      "change": "Re1: Weiß zieht von a1 nach e1.",
+      "attention": "Die e-Linie enthält keinen Bauern beider Farben; der Nutzen eines Einbruchs muss noch geprüft werden.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Kh1, Kf1, Rf1. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die e-Linie enthält keinen Bauern beider Farben; der Nutzen eines Einbruchs muss noch geprüft werden. Der Turm gelangt auf eine offene Linie.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Ein Stellungsmerkmal begründet einen Kandidaten, keinen garantierten Vorteil.",
+      "rule": "Ein Stellungsmerkmal begründet einen Kandidaten, keinen garantierten Vorteil.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_1",
+      "from_node": "N02_0",
+      "to_node": "N02_1",
+      "uci": "c3c4",
+      "san": "c4",
+      "purpose": "Weiß stellt die Bauernspannung im Zentrum her.",
+      "change": "c4: Weiß zieht von c3 nach c4.",
+      "attention": "Schwarz muss nicht automatisch schlagen; dxc4 ist eine Beispielantwort.",
+      "counterplay": "Im Beispiel folgt dxc4; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Ng5, Ne5, Nh4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Schwarz muss nicht automatisch schlagen; dxc4 ist eine Beispielantwort. Weiß stellt die Bauernspannung im Zentrum her.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Vor einem Hebel Struktur und Rückschläge ansehen.",
+      "rule": "Vor einem Hebel Struktur und Rückschläge ansehen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_2",
+      "from_node": "N02_1",
+      "to_node": "N02_2",
+      "uci": "d5c4",
+      "san": "dxc4",
+      "purpose": "Schwarz löst die Spannung durch einen Schlagzug auf.",
+      "change": "dxc4: Schwarz zieht von d5 nach c4. Dabei wird ein Bauer geschlagen.",
+      "attention": "Die d-Linie verliert dadurch ihren schwarzen Bauern.",
+      "counterplay": "Im Beispiel folgt Bxc4; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kh8, Rfe8, Rfd8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die d-Linie verliert dadurch ihren schwarzen Bauern. Schwarz löst die Spannung durch einen Schlagzug auf.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Auch der Gegner entscheidet über die Struktur.",
+      "rule": "Auch der Gegner entscheidet über die Struktur.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M02_3",
+      "from_node": "N02_2",
+      "to_node": "N02_3",
+      "uci": "d3c4",
+      "san": "Bxc4",
+      "purpose": "Der Läufer schlägt zurück und wird auf der Diagonale aktiver.",
+      "change": "Bxc4: Weiß zieht von d3 nach c4. Dabei wird ein Bauer geschlagen.",
+      "attention": "Die neue Stellung muss einschließlich gegnerischer Türme neu beurteilt werden.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Andere legale Kandidaten: Ng5, Ne5, Nh4. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die neue Stellung muss einschließlich gegnerischer Türme neu beurteilt werden. Der Läufer schlägt zurück und wird auf der Diagonale aktiver.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Ein Hebel kann Figuren aktivieren und zugleich gegnerische Linien öffnen.",
+      "rule": "Ein Hebel kann Figuren aktivieren und zugleich gegnerische Linien öffnen.",
+      "objective_id": "O2",
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_1",
+      "from_node": "N03_0",
+      "to_node": "N03_1",
+      "uci": "a1a7",
+      "san": "Ra7",
+      "purpose": "Weiß verfolgt absichtlich den aktiven Einbruch auf die siebte Reihe.",
+      "change": "Ra7: Weiß zieht von a1 nach a7.",
+      "attention": "Der eigene König hat kein Fluchtfeld; die erste Reihe wird verlassen.",
+      "counterplay": "Im Beispiel folgt Re1#; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kh1, Kf1, Ra8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Der eigene König hat kein Fluchtfeld; die erste Reihe wird verlassen. Weiß verfolgt absichtlich den aktiven Einbruch auf die siebte Reihe.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Aktivität rechtfertigt das Übersehen eines Matts nicht.",
+      "rule": "Aktivität rechtfertigt das Übersehen eines Matts nicht.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M03_2",
+      "from_node": "N03_1",
+      "to_node": "N03_2",
+      "uci": "e8e1",
+      "san": "Re1#",
+      "purpose": "Schwarz nutzt die geschwächte Grundreihe zum Matt.",
+      "change": "Re1#: Schwarz zieht von e8 nach e1. Die resultierende Stellung ist Schachmatt.",
+      "attention": "f2, g2 und h2 nehmen dem König die Flucht.",
+      "counterplay": "Das Spiel endet hier durch Matt oder Patt.",
+      "alternatives": "Andere legale Kandidaten: Kh8, Kf8, Rf8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "f2, g2 und h2 nehmen dem König die Flucht. Schwarz nutzt die geschwächte Grundreihe zum Matt.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Den stärksten gegnerischen Zug vor dem eigenen Plan berechnen.",
+      "rule": "Den stärksten gegnerischen Zug vor dem eigenen Plan berechnen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_1",
+      "from_node": "N04_0",
+      "to_node": "N04_1",
+      "uci": "a1c1",
+      "san": "Rc1",
+      "purpose": "Der Turm bleibt so auf der ersten Reihe, dass er einen Einbruch auf e1 schlagen kann.",
+      "change": "Rc1: Weiß zieht von a1 nach c1.",
+      "attention": "Die Stellung wird dadurch nicht automatisch gewonnen.",
+      "counterplay": "Im Beispiel folgt Re1+; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kh1, Kf1, Ra8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Die Stellung wird dadurch nicht automatisch gewonnen. Der Turm bleibt so auf der ersten Reihe, dass er einen Einbruch auf e1 schlagen kann.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Aktivität und Schutz der Grundreihe zusammen planen.",
+      "rule": "Aktivität und Schutz der Grundreihe zusammen planen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_2",
+      "from_node": "N04_1",
+      "to_node": "N04_2",
+      "uci": "e8e1",
+      "san": "Re1+",
+      "purpose": "Schwarz versucht den Einbruch auf e1 als Lehrbeispiel.",
+      "change": "Re1+: Schwarz zieht von e8 nach e1. Die Gegenseite steht im Schach.",
+      "attention": "Dies ist nicht dieselbe Mattstellung wie nach Ra7.",
+      "counterplay": "Im Beispiel folgt Rxe1; diese Antwort wird veranschaulicht, nicht als einzig mögliche Verteidigung behauptet.",
+      "alternatives": "Andere legale Kandidaten: Kh8, Kf8, Rf8. Ihre Legalität bedeutet keine Gleichwertigkeit.",
+      "why_now": "Dies ist nicht dieselbe Mattstellung wie nach Ra7. Schwarz versucht den Einbruch auf e1 als Lehrbeispiel.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Den Unterschied an der tatsächlich verbleibenden Verteidigung prüfen.",
+      "rule": "Den Unterschied an der tatsächlich verbleibenden Verteidigung prüfen.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    },
+    {
+      "id": "M04_3",
+      "from_node": "N04_2",
+      "to_node": "N04_3",
+      "uci": "c1e1",
+      "san": "Rxe1",
+      "purpose": "Weiß schlägt den eingedrungenen Turm.",
+      "change": "Rxe1: Weiß zieht von c1 nach e1. Dabei wird ein Turm geschlagen.",
+      "attention": "Das Schach wird durch einen legalen Schlagzug abgewehrt.",
+      "counterplay": "Hier endet das Lehrbeispiel. Die Gegenseite kann weiterziehen; Drohungen und legale Antworten müssen neu geprüft werden.",
+      "alternatives": "Es gibt hier keinen weiteren legalen Kandidaten.",
+      "why_now": "Das Schach wird durch einen legalen Schlagzug abgewehrt. Weiß schlägt den eingedrungenen Turm.",
+      "typical_error": "Nur den eigenen Plan betrachten und die konkrete Antwort übersehen. Eine Verteidigung muss nach der gegnerischen Antwort noch vorhanden sein.",
+      "rule": "Eine Verteidigung muss nach der gegnerischen Antwort noch vorhanden sein.",
+      "objective_id": "O3",
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "illustration"
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N01_0",
+      "move_ids": [
+        "M01_1"
+      ],
+      "role": "mainline",
+      "selection_reason": "Eigene reduzierte Stellung mit mehreren offenen Linien.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P02",
+      "root_id": "R02",
+      "start_node": "N02_0",
+      "move_ids": [
+        "M02_1",
+        "M02_2",
+        "M02_3"
+      ],
+      "role": "branch",
+      "selection_reason": "Eigene einfache Zentralstellung zur Verbindung von Hebel und Figurenaktivität.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P03",
+      "root_id": "R03",
+      "start_node": "N03_0",
+      "move_ids": [
+        "M03_1",
+        "M03_2"
+      ],
+      "role": "branch",
+      "selection_reason": "Konkretes Gegenbeispiel: aktiver Turmplan scheitert an einer Mattdrohung.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P04",
+      "root_id": "R04",
+      "start_node": "N04_0",
+      "move_ids": [
+        "M04_1",
+        "M04_2",
+        "M04_3"
+      ],
+      "role": "branch",
+      "selection_reason": "Vergleichspfad: Rc1 erhält eine konkrete Abwehr gegen das vorgestellte Re1-Schach.",
+      "end_condition": "Nach der letzten dargestellten Brettveränderung endet das Beispiel; keine vollständige Variante oder allgemeine Ergebnissicherung."
+    },
+    {
+      "id": "P05",
+      "root_id": "R05",
+      "start_node": "N05_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P06",
+      "root_id": "R06",
+      "start_node": "N06_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P07",
+      "root_id": "R07",
+      "start_node": "N07_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P08",
+      "root_id": "R08",
+      "start_node": "N08_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P09",
+      "root_id": "R09",
+      "start_node": "N09_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P10",
+      "root_id": "R10",
+      "start_node": "N10_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P11",
+      "root_id": "R11",
+      "start_node": "N11_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    },
+    {
+      "id": "P12",
+      "root_id": "R12",
+      "start_node": "N12_0",
+      "move_ids": [],
+      "role": "exercise",
+      "selection_reason": "Eigenes begrenztes Lehrbeispiel.",
+      "end_condition": "Nur die Aufgabenstellung; Lösung bleibt im Aufgabenmodus verborgen."
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E1",
+      "node_id": "N11_0",
+      "path_id": "P11",
+      "ply": 0,
+      "move": "a1a7",
+      "better_moves": [
+        "a1c1"
+      ],
+      "refutation": [
+        "e8e1"
+      ],
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C3"
+      ],
+      "explanation": "Aktivität auf der siebten Reihe wird vor der konkreten Königssicherheit priorisiert und erlaubt Matt."
+    },
+    {
+      "id": "E2",
+      "node_id": "N12_0",
+      "path_id": "P12",
+      "ply": 0,
+      "move": "a1e1",
+      "better_moves": [
+        "a1c1"
+      ],
+      "refutation": [
+        "e8e1"
+      ],
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "relationship": "general_skill",
+      "claim_ids": [
+        "C3"
+      ],
+      "explanation": "Die offene e-Linie wird mechanisch besetzt; der gegnerische Turm schlägt mit Matt. Rc1 erhält gegen ...Re1 dagegen eine Schlagabwehr."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X1",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N05_0",
+      "path_id": "P05",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum ist die e-Linie ein nachvollziehbarer Plankandidat für den Turm?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil auf der e-Linie keine Bauern stehen."
+        },
+        {
+          "id": "B",
+          "text": "Weil Re1 sofort mattsetzt."
+        },
+        {
+          "id": "C",
+          "text": "Weil nur die e-Linie offen ist."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Untersuche die e-Linie auf Bauern.",
+        "Eine offene Linie enthält keinen Bauern beider Farben.",
+        "Re1 ist ein begründbarer Kandidat, dessen Folgen noch zu prüfen sind."
+      ],
+      "explanation": "Auf der e-Linie stehen keine Bauern. Ein Turm könnte dort freie Felder kontrollieren. Das ist eine Begründung zur Untersuchung von Re1, kein Nachweis eines erzwungenen Einbruchs oder eindeutigen Bestzugs.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-stellungsplan_X1"
+    },
+    {
+      "id": "X2",
+      "objective_id": "O2",
+      "chapter_id": "CH1",
+      "node_id": "N06_0",
+      "path_id": "P06",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche konkrete Veränderung kann c4 dxc4 Bxc4 bewirken?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Der weiße Läufer wird nach c4 gebracht."
+        },
+        {
+          "id": "B",
+          "text": "Schwarz ist nach c4 zu dxc4 gezwungen."
+        },
+        {
+          "id": "C",
+          "text": "Die d-Linie verliert ihren schwarzen Bauern."
+        },
+        {
+          "id": "D",
+          "text": "Die Struktur bleibt vollständig unverändert."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "hints": [
+        "Verfolge Bauer c3 und Läufer d3.",
+        "Nach dem Abtausch gelangt der Läufer nach c4.",
+        "Die Bauernstruktur und die Läuferstellung ändern sich gleichzeitig."
+      ],
+      "explanation": "Der weiße Läufer gelangt von d3 nach c4, während der schwarze d-Bauer die d-Linie verlässt und geschlagen wird. Schwarz hätte auch andere Antworten; die Folge ist ein Beispiel, keine erzwungene Reaktion.",
+      "claim_ids": [
+        "C2"
+      ],
+      "transfer": "original",
+      "family": "htw-stellungsplan_X2"
+    },
+    {
+      "id": "X3",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N07_0",
+      "path_id": "P07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Schwarz am Zug: Welche Aussage zu ...Re8 ist als Planbegründung korrekt?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "...Re8 ist wegen der offenen e-Linie ein untersuchbarer Aktivierungsplan."
+        },
+        {
+          "id": "B",
+          "text": "...Re8 gewinnt zwangsläufig die Dame."
+        },
+        {
+          "id": "C",
+          "text": "Schwarz besitzt keinen Turm."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Betrachte die Bauern auf der e-Linie.",
+        "Es steht dort kein Bauer.",
+        "Eine offene Linie ist ein Merkmal, noch kein Gewinnbeweis."
+      ],
+      "explanation": "Die e-Linie ist bauernfrei. Daher ist ein Turmzug dorthin als Aktivierungsidee untersuchbar. Mehrere offene Linien und gegnerische Antworten schließen einen automatischen Bestzugschluss aus.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "near_transfer",
+      "family": "htw-stellungsplan_X3"
+    },
+    {
+      "id": "X4",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N08_0",
+      "path_id": "P08",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum scheitert der scheinbar aktive Zug Ra7?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weil Türme nie die siebte Reihe betreten dürfen."
+        },
+        {
+          "id": "B",
+          "text": "Weil Schwarz mit Re1# mattsetzt."
+        },
+        {
+          "id": "C",
+          "text": "Weil Ra7 illegal ist."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Prüfe das stärkste gegnerische Schach.",
+        "Die weiße erste Reihe wird verlassen.",
+        "Schwarz spielt Re1#."
+      ],
+      "explanation": "Nach Ra7 folgt Re1#. Der weiße Turm kann das Grundreihenschach nicht mehr abwehren, und der König hat kein Fluchtfeld. Ein aktiver Einbruch ist hier taktisch unzureichend.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "counterexample",
+      "family": "htw-stellungsplan_X4"
+    },
+    {
+      "id": "X5",
+      "objective_id": "O3",
+      "chapter_id": "CH2",
+      "node_id": "N09_0",
+      "path_id": "P09",
+      "ply": 0,
+      "type": "multiple_choice",
+      "prompt": "Welche Fragen gehören vor einen Turmplan in dieser Stellung?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Hat der weiße König ein Fluchtfeld?"
+        },
+        {
+          "id": "B",
+          "text": "Kann der eigene Turm nach einem Einbruch auf e1 noch schlagen?"
+        },
+        {
+          "id": "C",
+          "text": "Darf ich gegnerische Schachgebote ignorieren, wenn ich aktiv spiele?"
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "hints": [
+        "Prüfe den König vor dem Raumgewinn.",
+        "Untersuche ...Re1 und eine mögliche Abwehr.",
+        "Gegnerischer Einbruch und eigene Antwort gehören zusammen."
+      ],
+      "explanation": "Die gegnerische Grundreihendrohung und die vorhandene Antwort auf ...Re1 sind konkret zu prüfen. Ein allgemeines Aktivitätsprinzip ersetzt diese Rechnung nicht.",
+      "claim_ids": [
+        "C3"
+      ],
+      "transfer": "original",
+      "family": "htw-stellungsplan_X5"
+    },
+    {
+      "id": "X6",
+      "objective_id": "O1",
+      "chapter_id": "CH1",
+      "node_id": "N10_0",
+      "path_id": "P10",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welche Aussage beschreibt einen Bauernhebel sachlich?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Jeder Bauernhebel gewinnt Material."
+        },
+        {
+          "id": "B",
+          "text": "Ein Hebel ist eine bedingte Strukturänderung, deren Folgen für beide Seiten zu prüfen sind."
+        },
+        {
+          "id": "C",
+          "text": "Ein Bauernhebel lässt die Bauernstruktur unverändert."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Ein Bauernzug verändert Linien dauerhaft.",
+        "Auch der Gegner kann geöffnete Linien nutzen.",
+        "Der Plan braucht eine konkrete stellungsbezogene Begründung."
+      ],
+      "explanation": "Ein Bauernhebel stellt Bauernspannung her oder löst sie auf und kann Linien öffnen. Ob das günstig ist, hängt von Figurenstellung und gegnerischen Antworten ab. Die bloße Legalität oder das Wort Hebel genügt nicht.",
+      "claim_ids": [
+        "C1"
+      ],
+      "transfer": "original",
+      "family": "htw-stellungsplan_X6"
+    }
+  ],
+  "structures": [],
+  "statistics": [],
+  "validations": [],
+  "matching_rules": [],
+  "personalization_status": "not_evaluated",
+  "coverage": {
+    "module_order": 6,
+    "recommended_module_prerequisites": [
+      "htw-kandidaten-und-antworten"
+    ],
+    "source_pdf_pages": "283–285; 557–559; 590–592; 640–641",
+    "source_page_system": "1-based PDF page index",
+    "material": "Eigenständige Auswahl; kein Ersatz für das Buch.",
+    "positions": "Eigene Lehrkonstruktionen / allgemeine legale Eröffnungsfolgen; keine aus der PDF extrahierten Diagramme.",
+    "theory": "Vier begrenzte illustrative Lernpfade; keine Behauptung einer erzwungenen Hauptvariante.",
+    "exercises": "Sechs Aufgaben; near_transfer bezeichnet nur eine in diesem Modul vorher nicht erklärte Vergleichsstellung, keinen empirischen Transfernachweis.",
+    "choice_review": "Antwortschlüssel redaktionell entworfen; unabhängiges Fachreview ausstehend.",
+    "engine_evidence": "Separater lokaler Vorprüfbericht; validations bleibt leer. Die Freigabepipeline führt ihre eigene Prüfung aus.",
+    "recognition": "Kein ECO-Mapping und kein automatisches Matching allgemeiner Strukturähnlichkeit auf Nutzerpartien."
+  },
+  "open_questions": [
+    "Unabhängiges fachliches und didaktisches Review einschließlich Auswahlantworten, Hinweise und Anfängerverständlichkeit durchführen.",
+    "Nutzungsentscheidung dokumentieren und den geltenden Quellenumfang für Veröffentlichung ergänzen; das Buch zählt als eine Quelle.",
+    "Aktuelle Freigabepipeline mit tatsächlicher Engineprüfung nach Abschluss der redaktionellen Arbeit ausführen."
+  ],
+  "review_checklist": [
+    "Sind Ziele, Voraussetzungen und Grenzen in jedem Kapitel verständlich?",
+    "Passen Quellenfundstellen zu den Ideen, ohne fremde Darstellung zu übernehmen?",
+    "Sind Lösung, stärkste Gegenantwort und akzeptierte Alternativen geprüft?",
+    "Bleiben Antworten und Hilfen vor dem Versuch im Aufgabenmodus verborgen?",
+    "Sind Versionsnummer, Quellhash und tatsächliche Prüfart dokumentiert?"
+  ]
+}

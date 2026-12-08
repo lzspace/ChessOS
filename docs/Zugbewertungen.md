@@ -1,6 +1,8 @@
 # Konzept: Nachvollziehbare Zugbewertungen
 
-Stand: 30. November 2026. Status: Entwurf für Chess; noch nicht implementiert. Ergänzung zum [technischen Konzept](../Chess.md), insbesondere Abschnitt 6 und Slice 3.
+Stand: 30. November 2026. Status: Konzept; Stufen A und B implementiert, Stufe C (Brillant) noch offen. Ergänzung zum [technischen Konzept](../Chess.md), insbesondere Abschnitt 6 und Slice 3.
+
+Implementierungsstand: `expected-points-v1` und `move-review-v1` klassifizieren beide Farben mit nativen WDL-Werten, Bestätigung und gezielter Vertiefung. Die Oberfläche zeigt die Klasse am zuletzt gespielten Originalzug und in der Notation. Großartig, Buch, erzwungen und verpasste Chance werden getrennt belegt. Ein validierter Opferdetektor fehlt weiterhin; Brillant wird nicht automatisch vergeben. Historische `decision-loss-v1`-Läufe bleiben unverändert. Technische Tests ersetzen weder den repräsentativen 100-Partien-Benchmark noch die fachliche Kalibrierung.
 
 ## 1. Ziel und fachliche Entscheidung
 
@@ -147,14 +149,14 @@ Engine-/NNUE-Version, Optionen, CPU-Architektur, Suchbudget, Verlauf und Policy 
 
 ## 7. Einbindung in den vorhandenen Stand
 
-Im Arbeitsstand sind Stockfish 17.1, WDL aus Weißsicht, eingeschränkte Wurzelsuche, Scan/Bestätigung und versionierte Analyseläufe bereits angelegt. Die bisherige Policy `decision-loss-v1` dient der Auswahl von Trainingsfehlern anhand von cp-/Mattverlusten. Sie wird durch eine Zugklassifikation fachlich ergänzt.
+Ausgangsstand des Entwurfs waren Stockfish 17.1, WDL aus Weißsicht, eingeschränkte Wurzelsuche, Scan/Bestätigung und versionierte Analyseläufe. Die bisherige Policy `decision-loss-v1` dient der Auswahl von Trainingsfehlern anhand von cp-/Mattverlusten. Sie wird durch eine Zugklassifikation fachlich ergänzt.
 
-Konkreter Erweiterungsbedarf:
+Im Konzept vorgesehene Erweiterungen (Punkte 1–6 sind für Stufen A/B inzwischen umgesetzt):
 
 1. Eigenes Modul `backend/app/classification.py`: Perspektivumrechnung, Erwartungswerte, Basisklassen und Sonderregeln, ohne externe Dienste.
 2. Eigene Entität `MoveClassification`, eindeutig je `run_id`, `ply` und `classification_policy_version`. Felder: `base_class`, `display_class`, `features`, `status`, `expected_best`, `expected_played`, `expected_loss_raw`, `expected_loss`, `cp_loss`, `best_move_uci`, `reason_codes`, `evidence_ids`, Modell-/Katalog-/Detektorversion und optionale Vergleichsvariantenevidenz.
 3. Engineadapter um mehrere erlaubte Wurzelzüge erweitern, damit die beste Alternative ohne den gespielten Zug direkt gesucht werden kann. Zusätzliche Suchen brauchen eigene gespeicherte Identitäten; das bisherige Schema mit vier Standardphasen genügt für Opferbäume nicht.
-4. Worker optional auf beide Farben erweitern. Der aktuelle Stand analysiert nur eigene Entscheidungen. Für Bewertungen des Gegners und „Verpasste Chance“ ist das ausdrücklich erforderlich. Coverage nennt dann Halbzüge beziehungsweise Entscheidungen pro Farbe, statt alte Nenner weiterzuverwenden.
+4. Worker für neue Reviews auf beide Farben erweitern (umgesetzt); historische Läufe analysieren weiterhin nur eigene Entscheidungen. Für Bewertungen des Gegners und „Verpasste Chance“ ist das ausdrücklich erforderlich. Coverage nennt dann Halbzüge beziehungsweise Entscheidungen pro Farbe, statt alte Nenner weiterzuverwenden.
 5. API pro Zug um die Klassifikation erweitern. Statistiken nennen bestätigte, vorläufige, unsichere und ungeprüfte Züge getrennt. Auszeichnungen für beide Spieler beziehen sich jeweils auf deren Perspektive.
 6. Historische Analysen behalten ihre Policy und ihre Werte. Aus vorhandenen Bewertungen kann eine neue Klasse abgeleitet werden, wenn die Evidenz vollständig ist; fehlende Prüfungen führen zu einem neuen Lauf oder einem offenen Status.
 
@@ -172,7 +174,7 @@ Ratingabhängigkeit bleibt zunächst ausgeschaltet. Später können menschliche 
 
 **Stufe A:** Erwartungswerte, sechs Basisklassen, Status, Datenmodell, API und Anzeige. **Stufe B:** beste Alternative, Großartig, Buch und verpasste Chance. **Stufe C:** konservativer Opferdetektor und Brillant.
 
-Abnahmekriterien für die spätere Implementierung:
+Fachliche Abnahmekriterien (Kalibrierung, repräsentativer Benchmark und Opferprüfung stehen noch aus):
 
 - Grenztests exakt bei 0,02 / 0,05 / 0,10 / 0,20 sowie Bestzugtoleranz, fehlende WDL und negative Suchdifferenzen.
 - Identische fachliche Ergebnisse bei korrekt umgerechneten Weiß-/Schwarzreferenzen; kein Wechsel der Perspektive im Vergleich.

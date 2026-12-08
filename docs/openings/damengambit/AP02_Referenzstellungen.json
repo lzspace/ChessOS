@@ -1,0 +1,4108 @@
+{
+  "schema_version": "ap02-editorial-exchange-v1",
+  "version": "0.1.0",
+  "audited_at": "2026-12-08",
+  "baseline_sha256": "70373c19786bbcc02929eb7007d08c493595100b728199b204d675de4b6a5a9a",
+  "status": "editorial_extraction_with_open_questions",
+  "production_import": false,
+  "items": [
+    {
+      "id": "R001",
+      "title": "Damengambit: Antworten verändern die Stellung",
+      "variant_id": "QG_START",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "position_key": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R001\"]\n\n1. d4 d5 2. c4 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 2,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P15",
+      "model_game_id": null,
+      "ply": 3,
+      "description": "Weiß greift mit c4 d5 an. Antworten ...e6, ...c6, ...dxc4 und ...e5 erfüllen unterschiedliche Funktionen.",
+      "mechanism_ids": [
+        "M02",
+        "M08",
+        "M11"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M08, M11 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "CH01/P15",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "book_pages": "14–15",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R002",
+      "title": "Karlsbad mit Nf3: Planbedingungen",
+      "variant_id": "QGD_EXCHANGE_NF3",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "position_key": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R002\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 c6 7. Bd3 O-O 8. Qc2\nNbd7 9. Nf3 Re8 10. O-O *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "c7c6",
+        "f1d3",
+        "e8g8",
+        "d1c2",
+        "b8d7",
+        "g1f3",
+        "f8e8",
+        "e1g1"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 10,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P01",
+      "model_game_id": null,
+      "ply": 19,
+      "description": "Halboffene c-Linie für Weiß, e-Linie für Schwarz; der Minderheitsangriff ist ein bedingter Plan.",
+      "mechanism_ids": [
+        "M01",
+        "M03",
+        "M10",
+        "M14"
+      ],
+      "objective": "Die Funktion der Mechanismen M01, M03, M10, M14 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "CH02/P01/BS01",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            10
+          ],
+          "book_pages": "13",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A001",
+          "kind": "strategic_direction",
+          "from_square": "b2",
+          "to_square": "b4",
+          "mechanism_id": "M01",
+          "label": "Vorbereitung des Minderheitsangriffs; b5 erst in späterer Stellung.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        },
+        {
+          "id": "A002",
+          "kind": "target",
+          "from_square": null,
+          "to_square": "c6",
+          "mechanism_id": "M01",
+          "label": "Mögliches späteres Angriffsziel, kein unmittelbarer Gewinn.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R003",
+      "title": "Gleiche Karlsbader Stellung über andere Reihenfolge",
+      "variant_id": "QGD_EXCHANGE_NF3",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "position_key": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R003\"]\n\n1. d4 Nf6 2. c4 e6 3. Nc3 d5 4. cxd5 exd5 5. Bg5 Be7 6. e3 c6 7. Bd3 O-O 8. Qc2\nNbd7 9. Nf3 Re8 10. O-O *",
+      "history_uci": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "c7c6",
+        "f1d3",
+        "e8g8",
+        "d1c2",
+        "b8d7",
+        "g1f3",
+        "f8e8",
+        "e1g1"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 10,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P11",
+      "model_game_id": null,
+      "ply": 19,
+      "description": "P01 und P11 erreichen dieselbe Position; die vollständigen Historien bleiben separat.",
+      "mechanism_ids": [
+        "M01",
+        "M10"
+      ],
+      "objective": "Die Funktion der Mechanismen M01, M10 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P11",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "Carlsbad structure",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R004",
+      "title": "Ne2 hält f3 für einen zentralen Aufbau frei",
+      "variant_id": "QGD_EXCHANGE_NE2",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ1NPPP/R4RK1 b - - 7 10",
+      "position_key": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ1NPPP/R4RK1 b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R004\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 c6 7. Bd3 O-O 8. Qc2\nNbd7 9. Nge2 Re8 10. O-O *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "c7c6",
+        "f1d3",
+        "e8g8",
+        "d1c2",
+        "b8d7",
+        "g1e2",
+        "f8e8",
+        "e1g1"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 10,
+      "side_to_move": "black",
+      "origin": "editorial_reconstruction",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 19,
+      "description": "Didaktische legale Rekonstruktion des beschriebenen Aufbaus, keine transkribierte Autorvariante und keine Pflichtzugfolge.",
+      "mechanism_ids": [
+        "M02",
+        "M10"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M10 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "knight on E2",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            9,
+            19
+          ],
+          "book_pages": "9,19",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A003",
+          "kind": "strategic_direction",
+          "from_square": "f2",
+          "to_square": "f3",
+          "mechanism_id": "M02",
+          "label": "Bedingte Vorbereitung von e4; erst Zugrecht und Gegenspiel prüfen.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R005",
+      "title": "QGA: ...c5 gegen d4 und Entwicklung",
+      "variant_id": "QGA_CLASSICAL",
+      "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "position_key": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R005\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 Nf6 4. Bxc4 e6 5. Nf3 c5 6. O-O a6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "g8f6",
+        "f1c4",
+        "e7e6",
+        "g1f3",
+        "c7c5",
+        "e1g1",
+        "a7a6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 7,
+      "side_to_move": "white",
+      "origin": "existing_course_position",
+      "existing_path_id": "P02",
+      "model_game_id": null,
+      "ply": 12,
+      "description": "Druck gegen d4; ...a6 bereitet eventuell ...b5 vor. Weiß kann unterschiedlich auf die Spannung reagieren.",
+      "mechanism_ids": [
+        "M03",
+        "M11",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M03, M11, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P02",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            6,
+            50
+          ],
+          "book_pages": "8–9,96–97",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R006",
+      "title": "QGA: 3.Nf3 transponiert in denselben Aufbau",
+      "variant_id": "QGA_NF3_ORDER",
+      "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "position_key": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R006\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 7,
+      "side_to_move": "white",
+      "origin": "existing_course_position",
+      "existing_path_id": "P14",
+      "model_game_id": null,
+      "ply": 12,
+      "description": "Gleiche Position wie R005, jedoch andere frühe Möglichkeiten.",
+      "mechanism_ids": [
+        "M03",
+        "M11"
+      ],
+      "objective": "Die Funktion der Mechanismen M03, M11 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P14",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            6
+          ],
+          "book_pages": "8",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R007",
+      "title": "Isolani und die Blockade auf d5",
+      "variant_id": "QGA_IQP_EPAWN",
+      "fen": "r1bq1rk1/pp2bppp/4pn2/3nN3/2BP4/2N5/PP2QPPP/R1BR2K1 w - - 9 12",
+      "position_key": "r1bq1rk1/pp2bppp/4pn2/3nN3/2BP4/2N5/PP2QPPP/R1BR2K1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R007\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O cxd4 7. exd4 Be7 8.\nQe2 O-O 9. Nc3 Nc6 10. Rd1 Nb4 11. Ne5 Nbd5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "c5d4",
+        "e3d4",
+        "f8e7",
+        "d1e2",
+        "e8g8",
+        "b1c3",
+        "b8c6",
+        "f1d1",
+        "c6b4",
+        "f3e5",
+        "b4d5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 12,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 22,
+      "description": "Weiß besitzt einen isolierten Bauern d4. Schwarz hat den Springer über b4 nach d5 umgruppiert.",
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M09",
+        "M15"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M06, M09, M15 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            48,
+            52
+          ],
+          "book_pages": "92–93,100",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A004",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "d5",
+          "mechanism_id": "M06",
+          "label": "Tatsächlich besetztes Blockadefeld vor d4.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        },
+        {
+          "id": "A005",
+          "kind": "weak_pawn",
+          "from_square": null,
+          "to_square": "d4",
+          "mechanism_id": "M06",
+          "label": "Isolani: statische Schwäche und dynamische Funktionen gemeinsam beurteilen.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R008",
+      "title": "Isolani: Durchbruch als Kandidat, kein Automatismus",
+      "variant_id": "QGA_IQP_EPAWN",
+      "fen": "r2q1rk1/1b2bppp/p3pn2/np4B1/3P4/2N2N2/PPB1QPPP/R2R2K1 w - - 4 14",
+      "position_key": "r2q1rk1/1b2bppp/p3pn2/np4B1/3P4/2N2N2/PPB1QPPP/R2R2K1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R008\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. Bb3 Nc6 8. Qe2\ncxd4 9. Rd1 Be7 10. exd4 Na5 11. Bc2 b5 12. Nc3 Bb7 13. Bg5 O-O *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6",
+        "c4b3",
+        "b8c6",
+        "d1e2",
+        "c5d4",
+        "f1d1",
+        "f8e7",
+        "e3d4",
+        "c6a5",
+        "b3c2",
+        "b7b5",
+        "b1c3",
+        "c8b7",
+        "c1g5",
+        "e8g8"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 14,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 26,
+      "description": "d5 ist hier ein in der Quelle diskutierter dynamischer Versuch; seine konkreten Folgen müssen gerechnet werden.",
+      "mechanism_ids": [
+        "M05",
+        "M09",
+        "M12",
+        "M15"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M09, M12, M15 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            51
+          ],
+          "book_pages": "98",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A006",
+          "kind": "pawn_break",
+          "from_square": "d4",
+          "to_square": "d5",
+          "mechanism_id": "M05",
+          "label": "Kandidat, keine Garantie des besten Zuges.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R009",
+      "title": "Frühes ...e5: anderer schwarzer Restbauer",
+      "variant_id": "QGA_E3_E5",
+      "fen": "rnbq1rk1/ppp2ppp/3b1n2/8/2BP4/5N2/PP3PPP/RNBQ1RK1 w - - 5 8",
+      "position_key": "rnbq1rk1/ppp2ppp/3b1n2/8/2BP4/5N2/PP3PPP/RNBQ1RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R009\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 e5 4. Bxc4 exd4 5. exd4 Bd6 6. Nf3 Nf6 7. O-O O-O *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "e7e5",
+        "f1c4",
+        "e5d4",
+        "e3d4",
+        "f8d6",
+        "g1f3",
+        "g8f6",
+        "e1g1",
+        "e8g8"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 8,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 14,
+      "description": "Nach ...exd4 exd4 bleibt Schwarz ein c-Bauer, kein e-Bauer. Der Isolani auf d4 allein macht diese Stellung nicht identisch mit R007.",
+      "mechanism_ids": [
+        "M04",
+        "M05",
+        "M06",
+        "M10",
+        "M15"
+      ],
+      "objective": "Die Funktion der Mechanismen M04, M05, M06, M10, M15 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N03",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "book_pages": "79–80",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            61
+          ],
+          "book_pages": "118–119",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A007",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "d4",
+          "mechanism_id": "M05",
+          "label": "Isolierter Bauer; Schwarz behält einen c-Bauern.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R010",
+      "title": "QGA: zentral symmetrisierte Stellung ohne Damen",
+      "variant_id": "QGA_SYMMETRIC",
+      "fen": "r1b1k2r/5ppp/p1n1pn2/1pb5/8/1BN1PN2/PP3PPP/R1BR2K1 w kq - 0 11",
+      "position_key": "r1b1k2r/5ppp/p1n1pn2/1pb5/8/1BN1PN2/PP3PPP/R1BR2K1 w kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R010\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 e6 4. Bxc4 a6 5. Nf3 c5 6. O-O Nf6 7. Bb3 Nc6 8. Nc3\nb5 9. dxc5 Qxd1 10. Rxd1 Bxc5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "a7a6",
+        "g1f3",
+        "c7c5",
+        "e1g1",
+        "g8f6",
+        "c4b3",
+        "b8c6",
+        "b1c3",
+        "b7b5",
+        "d4c5",
+        "d8d1",
+        "f1d1",
+        "f8c5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 11,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G06",
+      "ply": 20,
+      "description": "Zentraler Abtausch führt zu einer weitgehend symmetrischen Struktur; Flügelbauern und Figuren bleiben konkret zu bewerten.",
+      "mechanism_ids": [
+        "M10",
+        "M15"
+      ],
+      "objective": "Die Funktion der Mechanismen M10, M15 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            45
+          ],
+          "book_pages": "87",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R011",
+      "title": "Hängende schwarze Bauern c5/d5",
+      "variant_id": "QGD_TARTAKOWER",
+      "fen": "r2q1rk1/pb1nbpp1/5n1p/2pp4/7B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 13",
+      "position_key": "r2q1rk1/pb1nbpp1/5n1p/2pp4/7B/2NBPN2/PP3PPP/2RQ1RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R011\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. Bd3\nBb7 9. O-O Nbd7 10. Rc1 c5 11. cxd5 exd5 12. dxc5 bxc5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6",
+        "g5h4",
+        "b7b6",
+        "f1d3",
+        "c8b7",
+        "e1g1",
+        "b8d7",
+        "a1c1",
+        "c7c5",
+        "c4d5",
+        "e6d5",
+        "d4c5",
+        "b6c5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 13,
+      "side_to_move": "white",
+      "origin": "editorial_reconstruction",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 24,
+      "description": "Legale didaktische Entstehungsfolge; keine aus dem Buch übernommene Repertoireempfehlung. Die c-/d-Bauern sind von anderen eigenen Bauern getrennt.",
+      "mechanism_ids": [
+        "M03",
+        "M07",
+        "M08",
+        "M10"
+      ],
+      "objective": "Die Funktion der Mechanismen M03, M07, M08, M10 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            8
+          ],
+          "book_pages": "11",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T05",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "hanging pawns",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A008",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "c5",
+          "mechanism_id": "M07",
+          "label": "Ein Teil des hängenden Bauernpaares.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        },
+        {
+          "id": "A009",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "d5",
+          "mechanism_id": "M07",
+          "label": "Zweiter Teil des Paares; Vorstoß verändert Deckungsfelder.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R012",
+      "title": "Farbvergleich: schwarzer Isolani in Tarrasch",
+      "variant_id": "TARRASCH",
+      "fen": "r1bq1rk1/pp2bppp/2n2n2/3p2B1/3N4/2N3P1/PP2PPBP/R2Q1RK1 b - - 0 10",
+      "position_key": "r1bq1rk1/pp2bppp/2n2n2/3p2B1/3N4/2N3P1/PP2PPBP/R2Q1RK1 b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R012\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 c5 4. cxd5 exd5 5. Nf3 Nc6 6. g3 Nf6 7. Bg2 Be7 8. O-O\nO-O 9. Bg5 cxd4 10. Nxd4 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "c7c5",
+        "c4d5",
+        "e6d5",
+        "g1f3",
+        "b8c6",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "f8e7",
+        "e1g1",
+        "e8g8",
+        "c1g5",
+        "c5d4",
+        "f3d4"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 10,
+      "side_to_move": "black",
+      "origin": "editorial_reconstruction",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 19,
+      "description": "Didaktische Rekonstruktion einer schwarzen Isolani-Struktur; der Katalogtitel allein bestätigt keinen konkreten Repertoirezug.",
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M10"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M06, M10 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "book_pages": "10–11",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N07",
+          "pdf_pages": [
+            5
+          ],
+          "book_pages": "5",
+          "anchor": "Tarrasch chapter listing only",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R013",
+      "title": "Isolani im Halb-Tarrasch: Strukturtransfer",
+      "variant_id": "SEMI_TARRASCH",
+      "fen": "r1bqkb1r/pp3ppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8",
+      "position_key": "r1bqkb1r/pp3ppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQK2R b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R013\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 c5 5. cxd5 Nxd5 6. e3 Nc6 7. Bd3 cxd4 8.\nexd4 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "c7c5",
+        "c4d5",
+        "f6d5",
+        "e2e3",
+        "b8c6",
+        "f1d3",
+        "c5d4",
+        "e3d4"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 8,
+      "side_to_move": "black",
+      "origin": "editorial_reconstruction",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 15,
+      "description": "Eigene legale Rekonstruktion der in Buckley ausdrücklich genannten Strukturverwandtschaft. Kein vollständig analysiertes Halb-Tarraschrepertoire.",
+      "mechanism_ids": [
+        "M05",
+        "M06"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M06 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            48
+          ],
+          "book_pages": "92–93",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N07",
+          "pdf_pages": [
+            5
+          ],
+          "book_pages": "5",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R014",
+      "title": "Slawisch: Läufer vor ...e6 entwickelt",
+      "variant_id": "SLAV_E3",
+      "fen": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1BP4/2N1PN2/1P3PPP/R1BQK2R b KQkq - 0 7",
+      "position_key": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1BP4/2N1PN2/1P3PPP/R1BQK2R b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R014\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 7,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P03",
+      "model_game_id": null,
+      "ply": 13,
+      "description": "a4 erschwert die stabile Stütze ...b5; der Läufer ist bereits auf f5 außerhalb der Kette.",
+      "mechanism_ids": [
+        "M08",
+        "M11",
+        "M14",
+        "M19"
+      ],
+      "objective": "Die Funktion der Mechanismen M08, M11, M14, M19 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P03",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            5,
+            10
+          ],
+          "book_pages": "126,131",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A010",
+          "kind": "piece_target",
+          "from_square": null,
+          "to_square": "f5",
+          "mechanism_id": "M08",
+          "label": "Der Läufer ist bereits vor der Bauernkette entwickelt.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R015",
+      "title": "Slawisch: e4 vorbereiten und beantworten",
+      "variant_id": "SLAV_E3",
+      "fen": "r2q1rk1/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 w - - 5 10",
+      "position_key": "r2q1rk1/pp1n1ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P2QPPP/R1B2RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R015\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O\nNbd7 9. Qe2 O-O *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "f8b4",
+        "e1g1",
+        "b8d7",
+        "d1e2",
+        "e8g8"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 10,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G02",
+      "ply": 18,
+      "description": "Weiß kann e4 spielen; Schwarz reagiert mit Läufererhalt und aktiven Figuren, statt jede Zentralbesetzung verhindern zu wollen.",
+      "mechanism_ids": [
+        "M02",
+        "M08"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M08 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            10
+          ],
+          "book_pages": "131",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A011",
+          "kind": "pawn_break",
+          "from_square": "e3",
+          "to_square": "e4",
+          "mechanism_id": "M02",
+          "label": "Weiße Zentralbesetzung als zu prüfender Zug.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R016",
+      "title": "Slawisch: ...e5 als beabsichtigter Befreiungszug",
+      "variant_id": "SLAV_E3",
+      "fen": "r4rk1/pp1nqppp/2p1pn2/7b/Pb1PPB2/2NB1N2/1P2QPPP/R4RK1 w - - 5 13",
+      "position_key": "r4rk1/pp1nqppp/2p1pn2/7b/Pb1PPB2/2NB1N2/1P2QPPP/R4RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R016\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O\nNbd7 9. Qe2 O-O 10. e4 Bg6 11. Bd3 Bh5 12. Bf4 Qe7 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "f8b4",
+        "e1g1",
+        "b8d7",
+        "d1e2",
+        "e8g8",
+        "e3e4",
+        "f5g6",
+        "c4d3",
+        "g6h5",
+        "c1f4",
+        "d8e7"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 13,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G02",
+      "ply": 24,
+      "description": "...Qe7 bereitet ...e5 vor; Weiß reagiert in der Partie mit e5. Absicht und bereits bestehende Drohung sind getrennt zu kennzeichnen.",
+      "mechanism_ids": [
+        "M02",
+        "M04",
+        "M08"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M04, M08 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            11
+          ],
+          "book_pages": "132",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A012",
+          "kind": "potential_threat",
+          "from_square": "e6",
+          "to_square": "e5",
+          "mechanism_id": "M04",
+          "label": "Schwarze Absicht nach ...Qe7; kein sofortiger schwarzer Zug, da Weiß am Zug ist.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R017",
+      "title": "Slawisch: Gegenspiel statt einseitigem h-Bauernplan",
+      "variant_id": "SLAV_E3",
+      "fen": "r5k1/pp1nqpp1/4p2p/P2pP2P/RbrP1B2/3Q1N2/1P3PP1/5RK1 b - - 0 20",
+      "position_key": "r5k1/pp1nqpp1/4p2p/P2pP2P/RbrP1B2/3Q1N2/1P3PP1/5RK1 b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R017\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O\nNbd7 9. Qe2 O-O 10. e4 Bg6 11. Bd3 Bh5 12. Bf4 Qe7 13. e5 Nd5 14. Nxd5 cxd5 15.\nQe3 Rfc8 16. a5 Bg6 17. Ra4 Bxd3 18. Qxd3 Rc4 19. h4 h6 20. h5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "f8b4",
+        "e1g1",
+        "b8d7",
+        "d1e2",
+        "e8g8",
+        "e3e4",
+        "f5g6",
+        "c4d3",
+        "g6h5",
+        "c1f4",
+        "d8e7",
+        "e4e5",
+        "f6d5",
+        "c3d5",
+        "c6d5",
+        "e2e3",
+        "f8c8",
+        "a4a5",
+        "h5g6",
+        "a1a4",
+        "g6d3",
+        "e3d3",
+        "c8c4",
+        "h2h4",
+        "h7h6",
+        "h4h5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 20,
+      "side_to_move": "black",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G02",
+      "ply": 39,
+      "description": "Nach h5 ist ...Nc5 ein konkret diskutierter Gegenstoß; die schwarze Turmaktivität wird entscheidend.",
+      "mechanism_ids": [
+        "M09",
+        "M10",
+        "M15",
+        "M16",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M09, M10, M15, M16, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            12
+          ],
+          "book_pages": "133",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R018",
+      "title": "Slawisch: ...f5 aktiviert einen bislang beschränkten Läufer",
+      "variant_id": "SLAV_NE5",
+      "fen": "rq3rk1/3n1ppb/3b3p/3Pp3/4P2P/nP1NBP2/4N1P1/2RQKB1R b - - 0 27",
+      "position_key": "rq3rk1/3n1ppb/3b3p/3Pp3/4P2P/nP1NBP2/4N1P1/2RQKB1R b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R018\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. Ne5 Nbd7 7. Nxc4 Nb6 8.\nNe5 a5 9. h4 e6 10. f3 h6 11. e4 Bh7 12. Be3 Nfd7 13. Nd3 Bd6 14. Ne2 Nc4 15.\nBg1 O-O 16. Qb3 b5 17. axb5 cxb5 18. Qxb5 Ndb6 19. Rc1 Rc8 20. b3 Na3 21. Qxa5\nNc2+ 22. Kd1 Ra8 23. Qd2 Na3 24. Be3 Qb8 25. Ke1 Nd7 26. Qd1 e5 27. d5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "f3e5",
+        "b8d7",
+        "e5c4",
+        "d7b6",
+        "c4e5",
+        "a7a5",
+        "h2h4",
+        "e7e6",
+        "f2f3",
+        "h7h6",
+        "e2e4",
+        "f5h7",
+        "c1e3",
+        "f6d7",
+        "e5d3",
+        "f8d6",
+        "c3e2",
+        "b6c4",
+        "e3g1",
+        "e8g8",
+        "d1b3",
+        "b7b5",
+        "a4b5",
+        "c6b5",
+        "b3b5",
+        "d7b6",
+        "a1c1",
+        "a8c8",
+        "b2b3",
+        "c4a3",
+        "b5a5",
+        "a3c2",
+        "e1d1",
+        "c8a8",
+        "a5d2",
+        "c2a3",
+        "g1e3",
+        "d8b8",
+        "d1e1",
+        "b6d7",
+        "d2d1",
+        "e6e5",
+        "d4d5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 27,
+      "side_to_move": "black",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G03",
+      "ply": 53,
+      "description": "Nach 27.d5? kann ...f5 Linien und die Wirkung des Läufers h7 öffnen. Die zentrale Sperre verändert sich.",
+      "mechanism_ids": [
+        "M08",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M08, M12, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            9
+          ],
+          "book_pages": "130",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A013",
+          "kind": "pawn_break",
+          "from_square": "f7",
+          "to_square": "f5",
+          "mechanism_id": "M18",
+          "label": "Konkreter Gegenstoß aus der Modellpartie.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R019",
+      "title": "Slawisch: Na6 mit Ziel b4",
+      "variant_id": "SLAV_NA6",
+      "fen": "r1bqkb1r/pp2pppp/n1p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq - 1 6",
+      "position_key": "r1bqkb1r/pp2pppp/n1p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R019\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Na6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "b8a6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G04",
+      "ply": 10,
+      "description": "Ein Springer am Rand kann eine konkrete Route auf ein durch a4 geschwächtes Feld besitzen.",
+      "mechanism_ids": [
+        "M09",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M09, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            13
+          ],
+          "book_pages": "134",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A014",
+          "kind": "strategic_direction",
+          "from_square": "a6",
+          "to_square": "b4",
+          "mechanism_id": "M09",
+          "label": "Springerroute als Plan, erst nach einer weißen Antwort erneut legal prüfen.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R020",
+      "title": "Albin: Raumkeil statt automatischem Rückgewinn",
+      "variant_id": "ALBIN_NORMAL",
+      "fen": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 6",
+      "position_key": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R020\"]\n\n1. d4 d5 2. c4 e5 3. dxe5 d4 4. Nf3 Nc6 5. g3 Nge7 6. Bg2 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "g1f3",
+        "b8c6",
+        "g2g3",
+        "g8e7",
+        "f1g2"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P04",
+      "model_game_id": null,
+      "ply": 11,
+      "description": "Der schwarze Bauer d4 kontrolliert c3/e3; Weiß hat entwickelt und fianchettiert. Weitere Unterminierungszüge sind hier noch fachlich zu belegen.",
+      "mechanism_ids": [
+        "M14",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M14, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P04/BS03",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A015",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "c3",
+          "mechanism_id": "M18",
+          "label": "Vom schwarzen Bauern d4 kontrolliertes weißes Entwicklungsfeld.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        },
+        {
+          "id": "A016",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "e3",
+          "mechanism_id": "M18",
+          "label": "Ebenfalls durch den Keil kontrolliert.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R021",
+      "title": "Albin: Bauernschach vor Läufergewinn prüfen",
+      "variant_id": "ALBIN_LASKER",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq - 0 6",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R021\"]\n\n1. d4 d5 2. c4 e5 3. dxe5 d4 4. e3 Bb4+ 5. Bd2 dxe3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "white",
+      "origin": "existing_course_position",
+      "existing_path_id": "P06",
+      "model_game_id": null,
+      "ply": 10,
+      "description": "Nach ...dxe3 ist Materialgewinn nicht die vorrangige Frage; der Bauer e3 kann mit Tempo auf f2 schlagen.",
+      "mechanism_ids": [
+        "M16",
+        "M17"
+      ],
+      "objective": "Die Funktion der Mechanismen M16, M17 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P06/E02/C06",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A017",
+          "kind": "potential_threat",
+          "from_square": "e3",
+          "to_square": "f2",
+          "mechanism_id": "M16",
+          "label": "Nach geeignetem weißen Materialgriff droht exf2+; aktuell ist Weiß am Zug.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R022",
+      "title": "Albin: Umwandlung mit Schach",
+      "variant_id": "ALBIN_LASKER",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R022\"]\n\n1. d4 d5 2. c4 e5 3. dxe5 d4 4. e3 Bb4+ 5. Bd2 dxe3 6. Bxb4 exf2+ 7. Ke2 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3",
+        "d2b4",
+        "e3f2",
+        "e1e2"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 7,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P06",
+      "model_game_id": null,
+      "ply": 13,
+      "description": "Auf g1 gibt ein neuer Springer gegen Ke2 Schach; eine Dame tut dies in dieser Stellung nicht.",
+      "mechanism_ids": [
+        "M16",
+        "M17"
+      ],
+      "objective": "Die Funktion der Mechanismen M16, M17 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P06/C07/X04",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A018",
+          "kind": "move_candidate",
+          "from_square": "f2",
+          "to_square": "g1",
+          "mechanism_id": "M16",
+          "label": "Springerumwandlung mit Schach; Umwandlungsfigur explizit n.",
+          "display_stage": "explanation_after_answer",
+          "promotion": "n",
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        },
+        {
+          "id": "A036",
+          "kind": "numbered_sequence",
+          "sequence_uci": [
+            "f2g1q",
+            "d1d8"
+          ],
+          "label": "Nur nach der Damenumwandlung folgt Qxd8+ ohne Schachabwehrpflicht.",
+          "mechanism_id": "M16",
+          "display_stage": "explanation_after_answer",
+          "executable_now": false,
+          "requires_position_match": true
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R023",
+      "title": "QGA: freie Diagonale f3–a8",
+      "variant_id": "QGA_E3_PAWN_HOLD",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R023\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 b5 4. a4 c6 5. axb5 cxb5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "white",
+      "origin": "existing_course_position",
+      "existing_path_id": "P05",
+      "model_game_id": null,
+      "ply": 10,
+      "description": "Nach dem Bauernabtausch ist die Diagonale frei; mehrere schwarze Verteidigungen führen zu unterschiedlichen materiellen Ergebnissen.",
+      "mechanism_ids": [
+        "M14",
+        "M16",
+        "M17"
+      ],
+      "objective": "Die Funktion der Mechanismen M14, M16, M17 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P05/E01/C05",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "Queen F3",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A019",
+          "kind": "move_candidate",
+          "from_square": "d1",
+          "to_square": "f3",
+          "mechanism_id": "M17",
+          "label": "Qf3 als konkret zu prüfender Kandidat.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R024",
+      "title": "QGA: e4 blockiert dasselbe geometrische Muster",
+      "variant_id": "QGA_E4_B5",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/8/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pPP3/8/1P3PPP/RNBQKBNR w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R024\"]\n\n1. d4 d5 2. c4 dxc4 3. e4 b5 4. a4 c6 5. axb5 cxb5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "white",
+      "origin": "existing_course_position",
+      "existing_path_id": "P10",
+      "model_game_id": null,
+      "ply": 10,
+      "description": "Ein Bauer auf e4 unterbricht die Diagonale. Qf3 darf nicht aus dem e3-Beispiel kopiert werden.",
+      "mechanism_ids": [
+        "M14",
+        "M17"
+      ],
+      "objective": "Die Funktion der Mechanismen M14, M17 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P10/C08",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            6
+          ],
+          "book_pages": "135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A020",
+          "kind": "blocker",
+          "from_square": null,
+          "to_square": "e4",
+          "mechanism_id": "M17",
+          "label": "Der eigene Bauer unterbricht die Diagonale.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R025",
+      "title": "QGA: positive Entwicklung nach 3.e4/...b5",
+      "variant_id": "QGA_E4_B5",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/2N5/1P3PPP/R1BQKBNR b KQkq - 1 6",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pPP3/2N5/1P3PPP/R1BQKBNR b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R025\"]\n\n1. d4 d5 2. c4 dxc4 3. e4 b5 4. a4 c6 5. axb5 cxb5 6. Nc3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "b1c3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "black",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G01",
+      "ply": 11,
+      "description": "6.Nc3 priorisiert Figurenentwicklung und Zentrum statt des verfrühten Qf3-Musters.",
+      "mechanism_ids": [
+        "M02",
+        "M11",
+        "M14"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M11, M14 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            6
+          ],
+          "book_pages": "135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A021",
+          "kind": "piece_target",
+          "from_square": null,
+          "to_square": "c3",
+          "mechanism_id": "M11",
+          "label": "Der Springer ist tatsächlich entwickelt, nicht ein künftiger Scheinzug.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R026",
+      "title": "QGA: Entwicklungsvorsprung konkret nutzen",
+      "variant_id": "QGA_E4_B5",
+      "fen": "rn2k2r/p2b1ppp/1q3n2/1pbP4/2p2B2/2N2N2/1P2BPPP/R2Q1RK1 w kq - 3 13",
+      "position_key": "rn2k2r/p2b1ppp/1q3n2/1pbP4/2p2B2/2N2N2/1P2BPPP/R2Q1RK1 w kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R026\"]\n\n1. d4 d5 2. c4 dxc4 3. e4 b5 4. a4 c6 5. axb5 cxb5 6. Nc3 Bd7 7. Nf3 e6 8. Be2\nNf6 9. O-O Be7 10. d5 exd5 11. exd5 Qb6 12. Bf4 Bc5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "b1c3",
+        "c8d7",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "d4d5",
+        "e6d5",
+        "e4d5",
+        "d8b6",
+        "c1f4",
+        "e7c5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 13,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G01",
+      "ply": 24,
+      "description": "13.Bxc4 ist in der Quelle ein konkreter taktischer Versuch; die Königsstellung entscheidet über Materialabwägungen.",
+      "mechanism_ids": [
+        "M11",
+        "M16",
+        "M17"
+      ],
+      "objective": "Die Funktion der Mechanismen M11, M12, M16, M17 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            8
+          ],
+          "book_pages": "137",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R027",
+      "title": "QGA: a4 hemmt ...b5 und gibt b4 her",
+      "variant_id": "QGA_CLASSICAL_A4",
+      "fen": "r1bqkb1r/1p3ppp/p1n1pn2/2p5/P1BP4/4PN2/1P3PPP/RNBQ1RK1 w kq - 1 8",
+      "position_key": "r1bqkb1r/1p3ppp/p1n1pn2/2p5/P1BP4/4PN2/1P3PPP/RNBQ1RK1 w kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R027\"]\n\n1. d4 d5 2. Nf3 Nf6 3. c4 dxc4 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. a4 Nc6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "g1f3",
+        "g8f6",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6",
+        "a2a4",
+        "b8c6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 8,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 14,
+      "description": "Prophylaxe hat einen Preis: Schwarz kann den Springer über c6 nach b4 entwickeln.",
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19"
+      ],
+      "objective": "Die Funktion der Mechanismen M09, M18, M19 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            42,
+            53
+          ],
+          "book_pages": "80,103",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A022",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "b4",
+          "mechanism_id": "M19",
+          "label": "Preis von a4; schwarzes Figurenzielfeld.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R028",
+      "title": "Karlsbad: schwarzes ...b5 gegen den Minderheitsangriff",
+      "variant_id": "QGD_EXCHANGE_BF4",
+      "fen": "r4rk1/3n1ppp/2pq1n2/pp1p4/PP1P4/2NQPN2/5PPP/R4RK1 w - - 0 14",
+      "position_key": "r4rk1/3n1ppp/2pq1n2/pp1p4/PP1P4/2NQPN2/5PPP/R4RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R028\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bf4 c6 6. e3 Bf5 7. Bd3 Bxd3 8.\nQxd3 Bd6 9. Bxd6 Qxd6 10. Nf3 Nbd7 11. O-O O-O 12. b4 b5 13. a4 a5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1f4",
+        "c7c6",
+        "e2e3",
+        "c8f5",
+        "f1d3",
+        "f5d3",
+        "d1d3",
+        "f8d6",
+        "f4d6",
+        "d8d6",
+        "g1f3",
+        "b8d7",
+        "e1g1",
+        "e8g8",
+        "b2b4",
+        "b7b5",
+        "a2a4",
+        "a7a5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 14,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 26,
+      "description": "Quelle analysiert die Untervariante 12.b4 b5 13.a4 a5: der weiße Plan erzeugt nicht automatisch eine günstige Schwäche.",
+      "mechanism_ids": [
+        "M01",
+        "M08",
+        "M14",
+        "M18",
+        "M19"
+      ],
+      "objective": "Die Funktion der Mechanismen M01, M08, M14, M18, M19 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            24,
+            25
+          ],
+          "book_pages": "24–25",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A023",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "b5",
+          "mechanism_id": "M01",
+          "label": "Schwarze Gegenmaßnahme ändert die Minderheitsangriffsbedingungen.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R029",
+      "title": "Slawische Abtauschstruktur ist nicht Karlsbad",
+      "variant_id": "SLAV_EXCHANGE",
+      "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 6",
+      "position_key": "r1bqkb1r/pp2pppp/2n2n2/3p4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R029\"]\n\n1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 Nf6 5. Nf3 Nc6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4d5",
+        "c6d5",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "b8c6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "white",
+      "origin": "editorial_reconstruction",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 10,
+      "description": "Legale Strukturillustration zur expliziten Quellenabgrenzung: symmetrischer Abtausch und offene c-Linie statt Karlsbader Minderheiten.",
+      "mechanism_ids": [
+        "M10"
+      ],
+      "objective": "Die Funktion der Mechanismen M10 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            19
+          ],
+          "book_pages": "19",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            3
+          ],
+          "book_pages": "5",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R030",
+      "title": "QGA 3.e4 Nc6: Raum und Springerroute",
+      "variant_id": "QGA_E4_NC6",
+      "fen": "r1bqkbnr/ppp1pppp/8/3Pn3/2p1P3/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+      "position_key": "r1bqkbnr/ppp1pppp/8/3Pn3/2p1P3/8/PP3PPP/RNBQKBNR w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R030\"]\n\n1. d4 d5 2. c4 dxc4 3. e4 Nc6 4. d5 Ne5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "b8c6",
+        "d4d5",
+        "c6e5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 5,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 8,
+      "description": "d5 gewinnt Raum und zwingt den Springer zur Umgruppierung. Das Zentrum kann anschließend durch andere Hebel angegriffen werden.",
+      "mechanism_ids": [
+        "M02",
+        "M09",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M09, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            18,
+            19
+          ],
+          "book_pages": "33–35",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R031",
+      "title": "QGA: zentraler Gegenstoß ...e5",
+      "variant_id": "QGA_E4_E5",
+      "fen": "rnbqk1nr/ppp2ppp/8/8/1bppP3/2N2N2/PP3PPP/R1BQKB1R w KQkq - 0 6",
+      "position_key": "rnbqk1nr/ppp2ppp/8/8/1bppP3/2N2N2/PP3PPP/R1BQKB1R w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R031\"]\n\n1. d4 d5 2. c4 dxc4 3. e4 e5 4. Nf3 Bb4+ 5. Nc3 exd4 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "f8b4",
+        "b1c3",
+        "e5d4"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 6,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 10,
+      "description": "...e5 greift den d4-Bauern an und öffnet beide Läufer. Dies ist ein anderer Kontext als die Vorbereitung von ...e5 im Slawen.",
+      "mechanism_ids": [
+        "M04",
+        "M08",
+        "M11"
+      ],
+      "objective": "Die Funktion der Mechanismen M04, M08, M11 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            13
+          ],
+          "book_pages": "22–23",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R032",
+      "title": "QGD: strategische Fesselung Bg5",
+      "variant_id": "QGD_EXCHANGE_NF3",
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 5",
+      "position_key": "rnbqkb1r/ppp2ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R032\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 5,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P01",
+      "model_game_id": null,
+      "ply": 9,
+      "description": "Bg5 bindet den Springer f6 an die dahinter stehende Dame und beeinflusst den Druck auf d5. Es ist keine absolute Königsfesselung.",
+      "mechanism_ids": [
+        "M08",
+        "M13"
+      ],
+      "objective": "Die Funktion der Mechanismen M08, M13 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N02",
+          "pdf_pages": [
+            20
+          ],
+          "book_pages": "20",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P01",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A024",
+          "kind": "concrete_attack",
+          "from_square": "g5",
+          "to_square": "f6",
+          "mechanism_id": "M13",
+          "label": "Relative Bindung an die Dame d8, keine absolute Königsfesselung.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R033",
+      "title": "QGA: Weiß behält den c-Bauern des Gegners im Blick",
+      "variant_id": "QGA_E3_E5",
+      "fen": "rnb2rk1/ppp1bppp/5n2/8/2BP4/5N2/PP3PPP/RNB2RK1 w - - 2 10",
+      "position_key": "rnb2rk1/ppp1bppp/5n2/8/2BP4/5N2/PP3PPP/RNB2RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R033\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 e5 4. Bxc4 exd4 5. exd4 Bd6 6. Nf3 Nf6 7. Qe2+ Qe7 8.\nQxe7+ Bxe7 9. O-O O-O *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "e7e5",
+        "f1c4",
+        "e5d4",
+        "e3d4",
+        "f8d6",
+        "g1f3",
+        "g8f6",
+        "d1e2",
+        "d8e7",
+        "e2e7",
+        "d6e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 10,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 18,
+      "description": "Nach frühem Damentausch wird mit dem Läufer zurückgenommen und die Rochade erhalten; vereinfachte Stellung bedeutet kein automatisches Remis.",
+      "mechanism_ids": [
+        "M05",
+        "M10",
+        "M15"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M10, M15 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N03",
+          "pdf_pages": [
+            15
+          ],
+          "book_pages": "81",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R034",
+      "title": "Gegenvergleich: verbleibender schwarzer c-/e-Bauer",
+      "variant_id": "QGA_IQP_EPAWN",
+      "fen": "rnbqk2r/pp2bppp/4pn2/8/2BP4/5N2/PP3PPP/RNBQ1RK1 w kq - 1 8",
+      "position_key": "rnbqk2r/pp2bppp/4pn2/8/2BP4/5N2/PP3PPP/RNBQ1RK1 w kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R034\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O cxd4 7. exd4 Be7 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "c5d4",
+        "e3d4",
+        "f8e7"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 8,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 14,
+      "description": "Der Isolani entstand hier nach ...cxd4 exd4. Der schwarze e6-Bauer unterscheidet den Angriff gegen d5 von R009.",
+      "mechanism_ids": [
+        "M03",
+        "M05",
+        "M06"
+      ],
+      "objective": "Die Funktion der Mechanismen M03, M05, M06 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            48,
+            52
+          ],
+          "book_pages": "92,100",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N03",
+          "pdf_pages": [
+            13
+          ],
+          "book_pages": "79",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R035",
+      "title": "Albin: nach der Unterverwandlung mit Tempo spielen",
+      "variant_id": "ALBIN_LASKER",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq - 0 8",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R035\"]\n\n1. d4 d5 2. c4 e5 3. dxe5 d4 4. e3 Bb4+ 5. Bd2 dxe3 6. Bxb4 exf2+ 7. Ke2\nfxg1=N+ 8. Rxg1 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3",
+        "d2b4",
+        "e3f2",
+        "e1e2",
+        "f2g1n",
+        "h1g1"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 8,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P09",
+      "model_game_id": null,
+      "ply": 15,
+      "description": "Die vorhandene reservierte Vergleichsstellung prüft Bg4+; keine unbekannte AP02-Transferstellung.",
+      "mechanism_ids": [
+        "M16",
+        "M17"
+      ],
+      "objective": "Die Funktion der Mechanismen M16, M17 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P09/X06",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A025",
+          "kind": "move_candidate",
+          "from_square": "c8",
+          "to_square": "g4",
+          "mechanism_id": "M16",
+          "label": "Bg4+ ist ein legaler konkreter Kandidat.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R036",
+      "title": "Symmetrische Verteidigung: umstrittene Bewertung",
+      "variant_id": "SYMMETRICAL_2C5",
+      "fen": "rnb1kb1r/pp2pppp/5n2/q7/8/1NN5/PP2PPPP/R1BQKB1R b KQkq - 2 7",
+      "position_key": "rnb1kb1r/pp2pppp/5n2/q7/8/1NN5/PP2PPPP/R1BQKB1R b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R036\"]\n\n1. d4 d5 2. c4 c5 3. cxd5 Qxd5 4. Nf3 cxd4 5. Nc3 Qa5 6. Nxd4 Nf6 7. Nb3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c5",
+        "c4d5",
+        "d8d5",
+        "g1f3",
+        "c5d4",
+        "b1c3",
+        "d5a5",
+        "f3d4",
+        "g8f6",
+        "d4b3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 7,
+      "side_to_move": "black",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 13,
+      "description": "N04 zeigt hier 7.Nb3. N07 kritisiert denselben früheren Aufbau, setzt aber nach 6...Nf6 mit 7.g3 fort. Der gemeinsame Präfix und die abweichenden Entscheidungen sind getrennt zu vergleichen.",
+      "mechanism_ids": [
+        "M09",
+        "M15",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M09, M15, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            14,
+            15
+          ],
+          "book_pages": "17–18",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N07",
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "book_pages": "10–11",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only",
+          "support_scope": "common_prefix_only; source continues 7.g3, not 7.Nb3"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R037",
+      "title": "Strukturübergang: b-Bauer wird zum c3-Bauern",
+      "variant_id": "QGA_IQP_EPAWN",
+      "fen": "5rk1/qp3pp1/p3pn1p/1b2N3/3P4/2P4Q/P4PPP/1B1R2K1 b - - 0 22",
+      "position_key": "5rk1/qp3pp1/p3pn1p/1b2N3/3P4/2P4Q/P4PPP/1B1R2K1 b - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R037\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. Bd3 cxd4 8.\nexd4 Be7 9. Nc3 Nc6 10. Bg5 O-O 11. Rc1 Nd5 12. Bxe7 Ncxe7 13. Nxd5 Nxd5 14.\nNe5 Qb6 15. Nc4 Qa7 16. Qh5 h6 17. Qh3 Bd7 18. Ne5 Bb5 19. Rfd1 Rac8 20. Bb1\nNf6 21. Rc3 Rxc3 22. bxc3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6",
+        "c4d3",
+        "c5d4",
+        "e3d4",
+        "f8e7",
+        "b1c3",
+        "b8c6",
+        "c1g5",
+        "e8g8",
+        "a1c1",
+        "f6d5",
+        "g5e7",
+        "c6e7",
+        "c3d5",
+        "e7d5",
+        "f3e5",
+        "d8b6",
+        "e5c4",
+        "b6a7",
+        "d1h5",
+        "h7h6",
+        "h5h3",
+        "c8d7",
+        "c4e5",
+        "d7b5",
+        "f1d1",
+        "a8c8",
+        "d3b1",
+        "d5f6",
+        "c1c3",
+        "c8c3",
+        "b2c3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 22,
+      "side_to_move": "black",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G05",
+      "ply": 43,
+      "description": "Nach einem Tausch ist der d4-Bauer nicht mehr isoliert. c3/d4 kann bei Blockade von c4 unbeweglich werden; das ist eine neue Strukturfrage.",
+      "mechanism_ids": [
+        "M06",
+        "M10",
+        "M15"
+      ],
+      "objective": "Die Funktion der Mechanismen M06, M10, M15 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            48,
+            50
+          ],
+          "book_pages": "92,97",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A026",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "c4",
+          "mechanism_id": "M15",
+          "label": "Mobilitätsfeld des hinteren Bauern; Kontrolle neu beurteilen.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R038",
+      "title": "Doppelbauern als Preis des Läuferpaars",
+      "variant_id": "SLAV_NA6",
+      "fen": "r2qkb1r/pp2pppp/n1p2n2/8/P1BPP3/2N2P2/1P3P1P/R1BQK2R b KQkq - 0 8",
+      "position_key": "r2qkb1r/pp2pppp/n1p2n2/8/P1BPP3/2N2P2/1P3P1P/R1BQK2R b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R038\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Na6 6. e4 Bg4 7. Bxc4 Bxf3 8.\ngxf3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "b8a6",
+        "e2e4",
+        "c8g4",
+        "f1c4",
+        "g4f3",
+        "g2f3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 8,
+      "side_to_move": "black",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G04",
+      "ply": 15,
+      "description": "Weiß hat nach ...Bxf3 gxf3 Doppelbauern und eine offene g-Linie; statische Nachteile und aktive Möglichkeiten gemeinsam beurteilen.",
+      "mechanism_ids": [
+        "M09",
+        "M10",
+        "M15",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M09, M10, M15, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "book_pages": "134–135",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A027",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "f3",
+          "mechanism_id": "M15",
+          "label": "Doppelbauernstruktur nach gxf3.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R039",
+      "title": "Zentraler Freibauer nach der Linienöffnung",
+      "variant_id": "QGA_E4_B5",
+      "fen": "rn1qk2r/p2bbppp/5n2/1p1P4/2p5/2N2N2/1P2BPPP/R1BQ1RK1 b kq - 0 11",
+      "position_key": "rn1qk2r/p2bbppp/5n2/1p1P4/2p5/2N2N2/1P2BPPP/R1BQ1RK1 b kq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R039\"]\n\n1. d4 d5 2. c4 dxc4 3. e4 b5 4. a4 c6 5. axb5 cxb5 6. Nc3 Bd7 7. Nf3 e6 8. Be2\nNf6 9. O-O Be7 10. d5 exd5 11. exd5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "b1c3",
+        "c8d7",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "d4d5",
+        "e6d5",
+        "e4d5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 11,
+      "side_to_move": "black",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G01",
+      "ply": 21,
+      "description": "Der weiße d5-Bauer ist ein Freibauer und schränkt die schwarze Entwicklung ein; seine Stärke hängt mit dem Zeitvorsprung zusammen.",
+      "mechanism_ids": [
+        "M02",
+        "M10",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M02, M10, M12, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "book_pages": "136–137",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A028",
+          "kind": "passed_pawn",
+          "from_square": null,
+          "to_square": "d5",
+          "mechanism_id": "M18",
+          "label": "Tatsächlicher zentraler Freibauer.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R040",
+      "title": "Isolani: konkreter Turmschwenk zum Königsflügel",
+      "variant_id": "QGA_CLASSICAL_A4",
+      "fen": "r2q1rk1/1b2bppp/pp2pn2/3nN1N1/P1BP4/7R/1P2QPPP/2BR2K1 w - - 6 17",
+      "position_key": "r2q1rk1/1b2bppp/pp2pn2/3nN1N1/P1BP4/7R/1P2QPPP/2BR2K1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R040\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. a4 Nc6 8. Qe2\ncxd4 9. Rd1 Be7 10. exd4 O-O 11. Nc3 Nd5 12. Ne4 Ncb4 13. Ne5 b6 14. Ra3 Bb7\n15. Rh3 Nf6 16. Ng5 Nbd5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6",
+        "a2a4",
+        "b8c6",
+        "d1e2",
+        "c5d4",
+        "f1d1",
+        "f8e7",
+        "e3d4",
+        "e8g8",
+        "b1c3",
+        "f6d5",
+        "c3e4",
+        "c6b4",
+        "f3e5",
+        "b7b6",
+        "a1a3",
+        "c8b7",
+        "a3h3",
+        "d5f6",
+        "e4g5",
+        "b4d5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 17,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 32,
+      "description": "Ra3–h3 ist tatsächlich durchgeführt; Schwarz hat einen Springer zur Verteidigung von h7 zurückgeführt. Angriff ist weiterhin zu berechnen.",
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M09",
+        "M10",
+        "M12",
+        "M15",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M06, M09, M10, M12, M15, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            53,
+            54
+          ],
+          "book_pages": "103–104",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A029",
+          "kind": "strategic_direction",
+          "from_square": "h3",
+          "to_square": "h7",
+          "mechanism_id": "M12",
+          "label": "Angriffsrichtung; keine Behauptung, dass ein sofortiges Rxh7 gut oder notwendig ist.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        },
+        {
+          "id": "A030",
+          "kind": "key_square",
+          "from_square": null,
+          "to_square": "h7",
+          "mechanism_id": "M12",
+          "label": "Zu verteidigendes Angriffsziel.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": null,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R041",
+      "title": "QGA: Ausgangspunkt des Hebels ...c5",
+      "variant_id": "QGA_CLASSICAL",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4PN2/PP3PPP/RNBQK2R b KQkq - 1 5",
+      "position_key": "rnbqkb1r/ppp2ppp/4pn2/8/2BP4/4PN2/PP3PPP/RNBQK2R b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R041\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 Nf6 4. Bxc4 e6 5. Nf3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "g8f6",
+        "f1c4",
+        "e7e6",
+        "g1f3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 5,
+      "side_to_move": "black",
+      "origin": "existing_course_position",
+      "existing_path_id": "P02",
+      "model_game_id": null,
+      "ply": 9,
+      "description": "Schwarz ist am Zug und kann c7-c5 als Angriff gegen d4 prüfen.",
+      "mechanism_ids": [
+        "M03",
+        "M11"
+      ],
+      "objective": "Die Funktion der Mechanismen M03, M11 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P02",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            6,
+            50
+          ],
+          "book_pages": "8,96",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A031",
+          "kind": "pawn_break",
+          "from_square": "c7",
+          "to_square": "c5",
+          "mechanism_id": "M03",
+          "label": "Schwarzer Gegenhebel gegen d4.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R042",
+      "title": "QGA: Ausgangspunkt des frühen ...e5",
+      "variant_id": "QGA_E3_E5",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+      "position_key": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R042\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 3,
+      "side_to_move": "black",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 5,
+      "description": "3.e3 öffnet den weißen Läufer, lässt aber den sofortigen schwarzen Zentralgegenstoß zu.",
+      "mechanism_ids": [
+        "M04",
+        "M11"
+      ],
+      "objective": "Die Funktion der Mechanismen M04, M11 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N03",
+          "pdf_pages": [
+            13
+          ],
+          "book_pages": "79",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            61
+          ],
+          "book_pages": "118",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A032",
+          "kind": "pawn_break",
+          "from_square": "e7",
+          "to_square": "e5",
+          "mechanism_id": "M04",
+          "label": "Unmittelbarer schwarzer Zentralzug als Kandidat.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R043",
+      "title": "QGA: die konkrete Bauernstütze b5",
+      "variant_id": "QGA_E3_PAWN_HOLD",
+      "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 0 4",
+      "position_key": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R043\"]\n\n1. d4 d5 2. c4 dxc4 3. e3 b5 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "b7b5"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 4,
+      "side_to_move": "white",
+      "origin": "existing_course_position",
+      "existing_path_id": "P05",
+      "model_game_id": null,
+      "ply": 6,
+      "description": "a2-a4 greift den Stützbauern b5 an; die anschließenden Öffnungen hängen von den Rückschlägen ab.",
+      "mechanism_ids": [
+        "M14",
+        "M19"
+      ],
+      "objective": "Die Funktion der Mechanismen M14, M19 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "K00",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "P05",
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "T01",
+          "pdf_pages": [],
+          "book_pages": null,
+          "anchor": "A4",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A033",
+          "kind": "pawn_break",
+          "from_square": "a2",
+          "to_square": "a4",
+          "mechanism_id": "M14",
+          "label": "Angriff auf die Bauernstütze.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": true,
+          "executable_now": true,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R044",
+      "title": "Slawisch: Vorstoß h5 als negatives Lehrbeispiel",
+      "variant_id": "SLAV_E3",
+      "fen": "r5k1/pp1nqpp1/4p2p/P2pP3/RbrP1B1P/3Q1N2/1P3PP1/5RK1 w - - 0 20",
+      "position_key": "r5k1/pp1nqpp1/4p2p/P2pP3/RbrP1B1P/3Q1N2/1P3PP1/5RK1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R044\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. e3 e6 7. Bxc4 Bb4 8. O-O\nNbd7 9. Qe2 O-O 10. e4 Bg6 11. Bd3 Bh5 12. Bf4 Qe7 13. e5 Nd5 14. Nxd5 cxd5 15.\nQe3 Rfc8 16. a5 Bg6 17. Ra4 Bxd3 18. Qxd3 Rc4 19. h4 h6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "f8b4",
+        "e1g1",
+        "b8d7",
+        "d1e2",
+        "e8g8",
+        "e3e4",
+        "f5g6",
+        "c4d3",
+        "g6h5",
+        "c1f4",
+        "d8e7",
+        "e4e5",
+        "f6d5",
+        "c3d5",
+        "c6d5",
+        "e2e3",
+        "f8c8",
+        "a4a5",
+        "h5g6",
+        "a1a4",
+        "g6d3",
+        "e3d3",
+        "c8c4",
+        "h2h4",
+        "h7h6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 20,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G02",
+      "ply": 38,
+      "description": "h4 war bereits unpassend; nach ...h6 setzt h5 einseitig den Flügelplan fort und erlaubt aktives schwarzes Gegenspiel.",
+      "mechanism_ids": [
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            12
+          ],
+          "book_pages": "133",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R045",
+      "title": "Ausgangsstellung zur Turmüberführung a3–h3",
+      "variant_id": "QGA_CLASSICAL_A4",
+      "fen": "r1bq1rk1/4bppp/pp2p3/3nN3/PnBPN3/8/1P2QPPP/R1BR2K1 w - - 0 14",
+      "position_key": "r1bq1rk1/4bppp/pp2p3/3nN3/PnBPN3/8/1P2QPPP/R1BR2K1 w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R045\"]\n\n1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 e6 5. Bxc4 c5 6. O-O a6 7. a4 Nc6 8. Qe2\ncxd4 9. Rd1 Be7 10. exd4 O-O 11. Nc3 Nd5 12. Ne4 Ncb4 13. Ne5 b6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6",
+        "a2a4",
+        "b8c6",
+        "d1e2",
+        "c5d4",
+        "f1d1",
+        "f8e7",
+        "e3d4",
+        "e8g8",
+        "b1c3",
+        "f6d5",
+        "c3e4",
+        "c6b4",
+        "f3e5",
+        "b7b6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 14,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 26,
+      "description": "In der Quelle folgt Ra3, ...Bb7, Rh3, ...Nf6. Die Route ist eine konkrete Planumsetzung, keine behauptete einzige gute Fortsetzung.",
+      "mechanism_ids": [
+        "M05",
+        "M09",
+        "M10",
+        "M12",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M05, M09, M10, M12, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            53,
+            54
+          ],
+          "book_pages": "103–104",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R046",
+      "title": "Slawisch: schwarzer Angriff am weißen Königsflügel",
+      "variant_id": "SLAV_NA6",
+      "fen": "1k1r4/pp1r4/2p1p3/8/PnqPQ3/2N1B3/1P1R1P1b/3R3K w - - 0 28",
+      "position_key": "1k1r4/pp1r4/2p1p3/8/PnqPQ3/2N1B3/1P1R1P1b/3R3K w - -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R046\"]\n\n1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Na6 6. e4 Bg4 7. Bxc4 Bxf3 8.\ngxf3 e6 9. Be3 Nb4 10. f4 Qa5 11. O-O O-O-O 12. Rc1 Kb8 13. Qf3 g6 14. Kh1 Be7\n15. Rg1 Ne8 16. Rgd1 Nc7 17. Qg2 Rd7 18. Rd2 Rhd8 19. Rcd1 Na8 20. Qh3 Nb6 21.\nBb3 Qa6 22. f5 gxf5 23. exf5 Nc4 24. Bxc4 Qxc4 25. fxe6 fxe6 26. Qxh7 Bd6 27.\nQe4 Bxh2 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "b8a6",
+        "e2e4",
+        "c8g4",
+        "f1c4",
+        "g4f3",
+        "g2f3",
+        "e7e6",
+        "c1e3",
+        "a6b4",
+        "f3f4",
+        "d8a5",
+        "e1g1",
+        "e8c8",
+        "a1c1",
+        "c8b8",
+        "d1f3",
+        "g7g6",
+        "g1h1",
+        "f8e7",
+        "f1g1",
+        "f6e8",
+        "g1d1",
+        "e8c7",
+        "f3g2",
+        "d8d7",
+        "d1d2",
+        "h8d8",
+        "c1d1",
+        "c7a8",
+        "g2h3",
+        "a8b6",
+        "c4b3",
+        "a5a6",
+        "f4f5",
+        "g6f5",
+        "e4f5",
+        "b6c4",
+        "b3c4",
+        "a6c4",
+        "f5e6",
+        "f7e6",
+        "h3h7",
+        "e7d6",
+        "h7e4",
+        "d6h2"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 28,
+      "side_to_move": "white",
+      "origin": "source_game_mainline",
+      "existing_path_id": null,
+      "model_game_id": "G04",
+      "ply": 54,
+      "description": "Nach ...Bxh2 muss Weiß den Angriff ernst nehmen; ein unpassender Zentralvorstoß erlaubt die Vorbereitung ...Rh8 und spätere Räumung der h-Linie.",
+      "mechanism_ids": [
+        "M10",
+        "M12",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M10, M12, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            15
+          ],
+          "book_pages": "136",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A034",
+          "kind": "strategic_direction",
+          "from_square": "d8",
+          "to_square": "h8",
+          "mechanism_id": "M12",
+          "label": "Mögliche spätere Turmaktivierung auf der h-Linie; erst nach weißer Antwort neu prüfen.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R047",
+      "title": "Gemeinsamer Präfix vor unterschiedlicher Autorenentscheidung",
+      "variant_id": "SYMMETRICAL_2C5",
+      "fen": "rnb1kb1r/pp2pppp/5n2/q7/3N4/2N5/PP2PPPP/R1BQKB1R w KQkq - 1 7",
+      "position_key": "rnb1kb1r/pp2pppp/5n2/q7/3N4/2N5/PP2PPPP/R1BQKB1R w KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R047\"]\n\n1. d4 d5 2. c4 c5 3. cxd5 Qxd5 4. Nf3 cxd4 5. Nc3 Qa5 6. Nxd4 Nf6 *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c5",
+        "c4d5",
+        "d8d5",
+        "g1f3",
+        "c5d4",
+        "b1c3",
+        "d5a5",
+        "f3d4",
+        "g8f6"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 7,
+      "side_to_move": "white",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 12,
+      "description": "Bis 6...Nf6 stimmen die untersuchten Zugfolgen überein. N04 behandelt 7.Nb3, N07 bevorzugt 7.g3; keine identische Folgestellung behaupten.",
+      "mechanism_ids": [
+        "M09",
+        "M18"
+      ],
+      "objective": "Die Funktion der Mechanismen M09, M18 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            14
+          ],
+          "book_pages": "17",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N07",
+          "pdf_pages": [
+            11
+          ],
+          "book_pages": "11",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    },
+    {
+      "id": "R048",
+      "title": "2...Bf5: Zwischenschach vor dem Rückschlag",
+      "variant_id": "KERES_2BF5",
+      "fen": "rn1qkbnr/ppp1pppp/8/3P4/Q2P4/8/PP2PPPP/RbB1KBNR b KQkq - 1 4",
+      "position_key": "rn1qkbnr/ppp1pppp/8/3P4/Q2P4/8/PP2PPPP/RbB1KBNR b KQkq -",
+      "pgn": "[Event \"AP02 reference position\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[AP02Id \"R048\"]\n\n1. d4 d5 2. c4 Bf5 3. cxd5 Bxb1 4. Qa4+ *",
+      "history_uci": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c8f5",
+        "c4d5",
+        "f5b1",
+        "d1a4"
+      ],
+      "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fullmove_number": 4,
+      "side_to_move": "black",
+      "origin": "source_sequence",
+      "existing_path_id": null,
+      "model_game_id": null,
+      "ply": 7,
+      "description": "Nach dem frühen Tausch des entwickelten Läufers gegen den Springer folgt ein forcierendes Zwischenschach. Entwicklungsregeln und Rückschläge sind konkret statt mechanisch anzuwenden.",
+      "mechanism_ids": [
+        "M15",
+        "M16"
+      ],
+      "objective": "Die Funktion der Mechanismen M15, M16 unter den genannten Bedingungen erklären.",
+      "source_refs": [
+        {
+          "source_id": "N07",
+          "pdf_pages": [
+            16,
+            17
+          ],
+          "book_pages": "16–17",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        },
+        {
+          "source_id": "N04",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "book_pages": "16–17",
+          "anchor": null,
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "A035",
+          "kind": "concrete_attack",
+          "from_square": "a4",
+          "to_square": "e8",
+          "mechanism_id": "M16",
+          "label": "Tatsächliches Zwischenschach gegen den schwarzen König.",
+          "display_stage": "explanation_after_answer",
+          "promotion": null,
+          "legal_move_now": false,
+          "executable_now": false,
+          "requires_position_match": true,
+          "coordinate_semantics": "board_coordinates_independent_of_orientation"
+        }
+      ],
+      "validation": {
+        "legal_replay": true,
+        "fen_matches_history": true,
+        "strategic_author_review": "pending",
+        "annotation_semantics": "editorial_proposal"
+      }
+    }
+  ],
+  "model_games": [
+    {
+      "id": "G01",
+      "white": "Ruslan Ponomariov",
+      "black": "Ivan Sokolov",
+      "event": "Zafra",
+      "year": 2007,
+      "result": "1-0",
+      "complete": true,
+      "result_known": true,
+      "variant_id": "QGA_E4_B5",
+      "source_refs": [
+        {
+          "source_id": "N01",
+          "pdf_pages": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "book_pages": "135–139",
+          "anchor": "Game 33",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "mechanism_ids": [
+        "M02",
+        "M10",
+        "M11",
+        "M14",
+        "M16",
+        "M17"
+      ],
+      "halfmoves": 61,
+      "source_scope": "Printed mainline; unknown full PGN metadata not invented.",
+      "critical_decisions": [
+        {
+          "ply": 11,
+          "note": "Nc3 entwickelt für das Zentrum; die e4-Position erlaubt keinen blinden Qf3-Transfer."
+        },
+        {
+          "ply": 19,
+          "note": "d5 nutzt Zeit und Raum; die konkrete Reaktion bleibt wichtig."
+        },
+        {
+          "ply": 25,
+          "note": "Illustrativer Versuch Bxc4. Die AP02-Engineprüfung weist eine stärkere Alternative aus: kein eindeutiger Lösungszug."
+        },
+        {
+          "ply": 41,
+          "note": "Die Partie zeigt auch einen Fehler des Angreifers; Aktivität ersetzt keine Berechnung."
+        }
+      ],
+      "reference_position_ids": [
+        "R025",
+        "R026",
+        "R039"
+      ],
+      "validation": {
+        "legal": true,
+        "source_mainline_manually_transcribed": true,
+        "whole_game_engine_validation": false
+      },
+      "didactic_use": "Mechanism realization and its limits, including errors and counterplay; complete games are not certified optimal lines.",
+      "opponent_counterplay": "Evaluate the cited critical decisions and corresponding position profiles from both sides.",
+      "mechanism_usage": {
+        "M02": "illustrated_or_countered_in_mainline",
+        "M10": "illustrated_or_countered_in_mainline",
+        "M11": "illustrated_or_countered_in_mainline",
+        "M14": "illustrated_or_countered_in_mainline",
+        "M16": "illustrated_or_countered_in_mainline",
+        "M17": "illustrated_or_countered_in_mainline"
+      },
+      "relevant_sections": [
+        {
+          "start_ply": 9,
+          "end_ply": 11
+        },
+        {
+          "start_ply": 17,
+          "end_ply": 19
+        },
+        {
+          "start_ply": 23,
+          "end_ply": 25
+        },
+        {
+          "start_ply": 39,
+          "end_ply": 41
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "white": "Lev Gofshtein",
+      "black": "Matthew Sadler",
+      "event": "Ischia",
+      "year": 1996,
+      "result": "0-1",
+      "complete": true,
+      "result_known": true,
+      "variant_id": "SLAV_E3",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "book_pages": "131–134",
+          "anchor": "Game 38",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "mechanism_ids": [
+        "M02",
+        "M04",
+        "M08",
+        "M09",
+        "M10",
+        "M15",
+        "M16",
+        "M18"
+      ],
+      "halfmoves": 68,
+      "source_scope": "Printed mainline; unknown full PGN metadata not invented.",
+      "critical_decisions": [
+        {
+          "ply": 19,
+          "note": "e4 verwirklicht den weißen Zentralplan; Schwarz entwickelt aktives Gegenspiel."
+        },
+        {
+          "ply": 24,
+          "note": "Qe7 bereitet den Hebel e5 vor."
+        },
+        {
+          "ply": 37,
+          "note": "h4 ist in der Quelle ein unpassender Flügelplan."
+        },
+        {
+          "ply": 40,
+          "note": "Nc5 ist eine konkrete Quellenressource. Enginequalität und Stabilität sind separat dokumentiert."
+        }
+      ],
+      "reference_position_ids": [
+        "R015",
+        "R016",
+        "R017",
+        "R044"
+      ],
+      "validation": {
+        "legal": true,
+        "source_mainline_manually_transcribed": true,
+        "whole_game_engine_validation": false
+      },
+      "didactic_use": "Mechanism realization and its limits, including errors and counterplay; complete games are not certified optimal lines.",
+      "opponent_counterplay": "Evaluate the cited critical decisions and corresponding position profiles from both sides.",
+      "mechanism_usage": {
+        "M02": "illustrated_or_countered_in_mainline",
+        "M04": "intention_prevented_by_opponent",
+        "M08": "illustrated_or_countered_in_mainline",
+        "M09": "illustrated_or_countered_in_mainline",
+        "M10": "illustrated_or_countered_in_mainline",
+        "M15": "illustrated_or_countered_in_mainline",
+        "M16": "illustrated_or_countered_in_mainline",
+        "M18": "illustrated_or_countered_in_mainline"
+      },
+      "relevant_sections": [
+        {
+          "start_ply": 17,
+          "end_ply": 19
+        },
+        {
+          "start_ply": 22,
+          "end_ply": 24
+        },
+        {
+          "start_ply": 35,
+          "end_ply": 37
+        },
+        {
+          "start_ply": 38,
+          "end_ply": 40
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "white": "Mircea Parligras",
+      "black": "Dragan Solak",
+      "event": "Kragujevac",
+      "year": 2016,
+      "result": "0-1",
+      "complete": true,
+      "result_known": true,
+      "variant_id": "SLAV_NE5",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "book_pages": "127–131",
+          "anchor": "Game 37",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "mechanism_ids": [
+        "M02",
+        "M03",
+        "M04",
+        "M08",
+        "M09",
+        "M15",
+        "M16"
+      ],
+      "halfmoves": 80,
+      "source_scope": "Printed mainline; unknown full PGN metadata not invented.",
+      "critical_decisions": [
+        {
+          "ply": 11,
+          "note": "Ne5 führt zu einem anderen Aufbau als die e3-Grundlinie."
+        },
+        {
+          "ply": 53,
+          "note": "d5 verändert die Zentralbindung und erlaubt aktives schwarzes Gegenspiel."
+        },
+        {
+          "ply": 54,
+          "note": "f5 aktiviert Turm und Läufer; konkrete Bewertung siehe AP02-Enginebeleg."
+        }
+      ],
+      "reference_position_ids": [
+        "R018"
+      ],
+      "validation": {
+        "legal": true,
+        "source_mainline_manually_transcribed": true,
+        "whole_game_engine_validation": false
+      },
+      "didactic_use": "Mechanism realization and its limits, including errors and counterplay; complete games are not certified optimal lines.",
+      "opponent_counterplay": "Evaluate the cited critical decisions and corresponding position profiles from both sides.",
+      "mechanism_usage": {
+        "M02": "illustrated_or_countered_in_mainline",
+        "M03": "source_analysis_alternative_not_played",
+        "M04": "illustrated_or_countered_in_mainline",
+        "M08": "illustrated_or_countered_in_mainline",
+        "M09": "illustrated_or_countered_in_mainline",
+        "M15": "illustrated_or_countered_in_mainline",
+        "M16": "illustrated_or_countered_in_mainline"
+      },
+      "relevant_sections": [
+        {
+          "start_ply": 9,
+          "end_ply": 11
+        },
+        {
+          "start_ply": 51,
+          "end_ply": 53
+        },
+        {
+          "start_ply": 52,
+          "end_ply": 54
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "white": "Ferenc Berkes",
+      "black": "Zhang Pengxiang",
+      "event": "Taiyuan",
+      "year": 2006,
+      "result": "0-1",
+      "complete": true,
+      "result_known": true,
+      "variant_id": "SLAV_NA6",
+      "source_refs": [
+        {
+          "source_id": "N05",
+          "pdf_pages": [
+            13,
+            14,
+            15
+          ],
+          "book_pages": "134–136",
+          "anchor": "Game 39",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "mechanism_ids": [
+        "M02",
+        "M08",
+        "M09",
+        "M10",
+        "M12",
+        "M15",
+        "M18"
+      ],
+      "halfmoves": 62,
+      "source_scope": "Printed mainline; unknown full PGN metadata not invented.",
+      "critical_decisions": [
+        {
+          "ply": 10,
+          "note": "Na6 ist durch das künftige Zielfeld b4 begründet."
+        },
+        {
+          "ply": 15,
+          "note": "gxf3 schafft Doppelbauern und aktive Möglichkeiten; kein eindimensionales Struktururteil."
+        },
+        {
+          "ply": 55,
+          "note": "Der Zentralvorstoß d5 ignoriert hier die schwarzen Angriffsmöglichkeiten."
+        }
+      ],
+      "reference_position_ids": [
+        "R019",
+        "R038",
+        "R046"
+      ],
+      "validation": {
+        "legal": true,
+        "source_mainline_manually_transcribed": true,
+        "whole_game_engine_validation": false
+      },
+      "didactic_use": "Mechanism realization and its limits, including errors and counterplay; complete games are not certified optimal lines.",
+      "opponent_counterplay": "Evaluate the cited critical decisions and corresponding position profiles from both sides.",
+      "mechanism_usage": {
+        "M02": "illustrated_or_countered_in_mainline",
+        "M08": "illustrated_or_countered_in_mainline",
+        "M09": "illustrated_or_countered_in_mainline",
+        "M10": "illustrated_or_countered_in_mainline",
+        "M12": "illustrated_or_countered_in_mainline",
+        "M15": "illustrated_or_countered_in_mainline",
+        "M18": "illustrated_or_countered_in_mainline"
+      },
+      "relevant_sections": [
+        {
+          "start_ply": 8,
+          "end_ply": 10
+        },
+        {
+          "start_ply": 13,
+          "end_ply": 15
+        },
+        {
+          "start_ply": 53,
+          "end_ply": 55
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "white": "Pinchuk",
+      "black": "Csaba Horvath",
+      "event": "Kobanya",
+      "year": 1991,
+      "result": "*",
+      "complete": false,
+      "result_known": false,
+      "variant_id": "QGA_IQP_EPAWN",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            50,
+            51
+          ],
+          "book_pages": "96–98",
+          "anchor": "Pinchuk–Cs.Horvath",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M09",
+        "M10",
+        "M15"
+      ],
+      "halfmoves": 56,
+      "source_scope": "Printed mainline; unknown full PGN metadata not invented.",
+      "critical_decisions": [
+        {
+          "ply": 15,
+          "note": "exd4 schafft einen Isolani; die statische Schwäche kann zunächst aktive Figuren stützen."
+        },
+        {
+          "ply": 22,
+          "note": "Nd5 organisiert die schwarze Blockade und mögliche Abtäusche."
+        },
+        {
+          "ply": 43,
+          "note": "bxc3 erzeugt eine neue Struktur; d4 ist danach nicht mehr isoliert."
+        }
+      ],
+      "reference_position_ids": [
+        "R037"
+      ],
+      "validation": {
+        "legal": true,
+        "source_mainline_manually_transcribed": true,
+        "whole_game_engine_validation": false
+      },
+      "didactic_use": "Mechanism realization and its limits, including errors and counterplay; complete games are not certified optimal lines.",
+      "opponent_counterplay": "Evaluate the cited critical decisions and corresponding position profiles from both sides.",
+      "mechanism_usage": {
+        "M05": "illustrated_or_countered_in_mainline",
+        "M06": "illustrated_or_countered_in_mainline",
+        "M09": "illustrated_or_countered_in_mainline",
+        "M10": "illustrated_or_countered_in_mainline",
+        "M15": "illustrated_or_countered_in_mainline"
+      },
+      "relevant_sections": [
+        {
+          "start_ply": 13,
+          "end_ply": 15
+        },
+        {
+          "start_ply": 20,
+          "end_ply": 22
+        },
+        {
+          "start_ply": 41,
+          "end_ply": 43
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "white": "Pavel Tregubov",
+      "black": "Vladislav Tkachev",
+      "event": "Bastia rapid",
+      "year": 1997,
+      "result": "*",
+      "complete": false,
+      "result_known": false,
+      "variant_id": "QGA_SYMMETRIC",
+      "source_refs": [
+        {
+          "source_id": "N08",
+          "pdf_pages": [
+            45
+          ],
+          "book_pages": "87",
+          "anchor": "Tregubov–Tkachev",
+          "epistemic_scope": "specified_passage_only"
+        }
+      ],
+      "mechanism_ids": [
+        "M10",
+        "M11",
+        "M15"
+      ],
+      "halfmoves": 26,
+      "source_scope": "Printed mainline; unknown full PGN metadata not invented.",
+      "critical_decisions": [
+        {
+          "ply": 17,
+          "note": "dxc5 öffnet die Möglichkeit des Damentauschs."
+        },
+        {
+          "ply": 20,
+          "note": "Die entstandene Stellung ist zentral weitgehend symmetrisch; Entwicklung bleibt erforderlich."
+        }
+      ],
+      "reference_position_ids": [
+        "R010"
+      ],
+      "validation": {
+        "legal": true,
+        "source_mainline_manually_transcribed": true,
+        "whole_game_engine_validation": false
+      },
+      "didactic_use": "Mechanism realization and its limits, including errors and counterplay; complete games are not certified optimal lines.",
+      "opponent_counterplay": "Evaluate the cited critical decisions and corresponding position profiles from both sides.",
+      "mechanism_usage": {
+        "M10": "illustrated_or_countered_in_mainline",
+        "M11": "illustrated_or_countered_in_mainline",
+        "M15": "illustrated_or_countered_in_mainline"
+      },
+      "relevant_sections": [
+        {
+          "start_ply": 15,
+          "end_ply": 17
+        },
+        {
+          "start_ply": 18,
+          "end_ply": 20
+        }
+      ]
+    }
+  ]
+}

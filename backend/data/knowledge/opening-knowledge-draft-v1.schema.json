@@ -1,0 +1,1089 @@
+{
+  "$defs": {
+    "Chapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 12000,
+          "title": "Title",
+          "type": "string"
+        },
+        "objective_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Objective Ids",
+          "type": "array"
+        },
+        "path_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Path Ids",
+          "type": "array"
+        },
+        "prerequisite_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Prerequisite Ids",
+          "type": "array"
+        },
+        "introduction": {
+          "maxLength": 12000,
+          "title": "Introduction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "objective_ids",
+        "path_ids",
+        "introduction"
+      ],
+      "title": "Chapter",
+      "type": "object"
+    },
+    "ChoiceOption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "ChoiceOption",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 12000,
+          "title": "Text",
+          "type": "string"
+        },
+        "context": {
+          "maxLength": 12000,
+          "title": "Context",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "source_fact",
+            "engine_supported",
+            "editorial_judgment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "supported",
+            "disputed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "context",
+        "source_ids",
+        "kind"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ErrorPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "node_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "path_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Path Id",
+          "type": "string"
+        },
+        "ply": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ply",
+          "type": "integer"
+        },
+        "move": {
+          "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+          "title": "Move",
+          "type": "string"
+        },
+        "better_moves": {
+          "items": {
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+            "type": "string"
+          },
+          "title": "Better Moves",
+          "type": "array"
+        },
+        "refutation": {
+          "items": {
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+            "type": "string"
+          },
+          "title": "Refutation",
+          "type": "array"
+        },
+        "objective_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "chapter_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Chapter Id",
+          "type": "string"
+        },
+        "relationship": {
+          "default": "unresolved",
+          "enum": [
+            "general_skill",
+            "opening_specific",
+            "unresolved"
+          ],
+          "title": "Relationship",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "explanation": {
+          "maxLength": 12000,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "node_id",
+        "path_id",
+        "ply",
+        "move",
+        "better_moves",
+        "refutation",
+        "objective_id",
+        "chapter_id",
+        "claim_ids",
+        "explanation"
+      ],
+      "title": "ErrorPattern",
+      "type": "object"
+    },
+    "Exercise": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "objective_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "chapter_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Chapter Id",
+          "type": "string"
+        },
+        "node_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "path_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Path Id",
+          "type": "string"
+        },
+        "ply": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ply",
+          "type": "integer"
+        },
+        "type": {
+          "default": "move_choice",
+          "enum": [
+            "move_choice",
+            "opponent_response",
+            "single_choice",
+            "multiple_choice",
+            "plan",
+            "multi_move"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 12000,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "solutions": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+            "type": "string"
+          },
+          "title": "Solutions",
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/ChoiceOption"
+          },
+          "maxItems": 12,
+          "title": "Options",
+          "type": "array"
+        },
+        "correct_option_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Correct Option Ids",
+          "type": "array"
+        },
+        "hints": {
+          "items": {
+            "maxLength": 12000,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Hints",
+          "type": "array"
+        },
+        "explanation": {
+          "maxLength": 12000,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "transfer": {
+          "default": "original",
+          "enum": [
+            "original",
+            "near_transfer",
+            "counterexample"
+          ],
+          "title": "Transfer",
+          "type": "string"
+        },
+        "family": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Family",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "objective_id",
+        "chapter_id",
+        "node_id",
+        "path_id",
+        "ply",
+        "prompt",
+        "hints",
+        "explanation",
+        "claim_ids",
+        "family"
+      ],
+      "title": "Exercise",
+      "type": "object"
+    },
+    "Mapping": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog_version": {
+          "title": "Catalog Version",
+          "type": "string"
+        },
+        "opening_id": {
+          "title": "Opening Id",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "exact",
+            "includes",
+            "subset"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "recognition_nodes": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Recognition Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "catalog_version",
+        "opening_id",
+        "relation",
+        "recognition_nodes"
+      ],
+      "title": "Mapping",
+      "type": "object"
+    },
+    "Module": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[a-z0-9.-]+)?$",
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "locale": {
+          "default": "de-DE",
+          "title": "Locale",
+          "type": "string"
+        },
+        "perspective": {
+          "enum": [
+            "white",
+            "black",
+            "both"
+          ],
+          "title": "Perspective",
+          "type": "string"
+        },
+        "status": {
+          "const": "draft",
+          "default": "draft",
+          "title": "Status",
+          "type": "string"
+        },
+        "target_group": {
+          "maxLength": 12000,
+          "title": "Target Group",
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 12000,
+          "title": "Scope",
+          "type": "string"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "maxLength": 12000,
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "perspective",
+        "target_group",
+        "scope"
+      ],
+      "title": "Module",
+      "type": "object"
+    },
+    "Move": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "from_node": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "From Node",
+          "type": "string"
+        },
+        "to_node": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "To Node",
+          "type": "string"
+        },
+        "uci": {
+          "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+          "title": "Uci",
+          "type": "string"
+        },
+        "san": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "San"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change"
+        },
+        "attention": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attention"
+        },
+        "counterplay": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Counterplay"
+        },
+        "alternatives": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternatives"
+        },
+        "why_now": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why Now"
+        },
+        "typical_error": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Typical Error"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "objective_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "role": {
+          "default": "repertoire",
+          "enum": [
+            "repertoire",
+            "example_error",
+            "illustration"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "from_node",
+        "to_node",
+        "uci",
+        "objective_id",
+        "claim_ids"
+      ],
+      "title": "Move",
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 12000,
+          "title": "Text",
+          "type": "string"
+        },
+        "prerequisites": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "Path": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "root_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Root Id",
+          "type": "string"
+        },
+        "start_node": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Start Node",
+          "type": "string"
+        },
+        "move_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Move Ids",
+          "type": "array"
+        },
+        "role": {
+          "enum": [
+            "mainline",
+            "branch",
+            "exercise"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "selection_reason": {
+          "maxLength": 12000,
+          "title": "Selection Reason",
+          "type": "string"
+        },
+        "end_condition": {
+          "maxLength": 12000,
+          "title": "End Condition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "root_id",
+        "start_node",
+        "move_ids",
+        "role",
+        "selection_reason",
+        "end_condition"
+      ],
+      "title": "Path",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "fen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fen"
+        },
+        "position_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position Key"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "Root": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial_fen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial Fen"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+            "type": "string"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Root",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "uri": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 12000,
+          "title": "Title",
+          "type": "string"
+        },
+        "author": {
+          "anyOf": [
+            {
+              "maxLength": 12000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "locator": {
+          "maxLength": 12000,
+          "title": "Locator",
+          "type": "string"
+        },
+        "accessed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accessed At"
+        },
+        "access": {
+          "enum": [
+            "fulltext",
+            "abstract",
+            "excerpt",
+            "unavailable"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "catalog",
+            "statistics",
+            "analysis",
+            "game",
+            "engine"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "usage": {
+          "enum": [
+            "cleared",
+            "open"
+          ],
+          "title": "Usage",
+          "type": "string"
+        },
+        "usage_note": {
+          "maxLength": 12000,
+          "title": "Usage Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "uri",
+        "title",
+        "locator",
+        "access",
+        "role",
+        "usage",
+        "usage_note"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "opening-knowledge-draft-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "module": {
+      "$ref": "#/$defs/Module"
+    },
+    "catalog_mappings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Mapping"
+      },
+      "title": "Catalog Mappings",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "maxItems": 100,
+      "title": "Sources",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "maxItems": 500,
+      "title": "Claims",
+      "type": "array"
+    },
+    "objectives": {
+      "items": {
+        "$ref": "#/$defs/Objective"
+      },
+      "maxItems": 100,
+      "title": "Objectives",
+      "type": "array"
+    },
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/Chapter"
+      },
+      "maxItems": 50,
+      "title": "Chapters",
+      "type": "array"
+    },
+    "roots": {
+      "items": {
+        "$ref": "#/$defs/Root"
+      },
+      "maxItems": 50,
+      "title": "Roots",
+      "type": "array"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/Position"
+      },
+      "maxItems": 500,
+      "title": "Positions",
+      "type": "array"
+    },
+    "moves": {
+      "items": {
+        "$ref": "#/$defs/Move"
+      },
+      "maxItems": 300,
+      "title": "Moves",
+      "type": "array"
+    },
+    "paths": {
+      "items": {
+        "$ref": "#/$defs/Path"
+      },
+      "maxItems": 100,
+      "title": "Paths",
+      "type": "array"
+    },
+    "error_patterns": {
+      "items": {
+        "$ref": "#/$defs/ErrorPattern"
+      },
+      "maxItems": 100,
+      "title": "Error Patterns",
+      "type": "array"
+    },
+    "exercises": {
+      "items": {
+        "$ref": "#/$defs/Exercise"
+      },
+      "maxItems": 100,
+      "title": "Exercises",
+      "type": "array"
+    },
+    "structures": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Structures",
+      "type": "array"
+    },
+    "statistics": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Statistics",
+      "type": "array"
+    },
+    "validations": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Validations",
+      "type": "array"
+    },
+    "matching_rules": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Matching Rules",
+      "type": "array"
+    },
+    "personalization_status": {
+      "default": "not_evaluated",
+      "enum": [
+        "not_evaluated",
+        "input_summary_only"
+      ],
+      "title": "Personalization Status",
+      "type": "string"
+    },
+    "coverage": {
+      "additionalProperties": true,
+      "title": "Coverage",
+      "type": "object"
+    },
+    "open_questions": {
+      "default": [],
+      "items": {
+        "maxLength": 12000,
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "review_checklist": {
+      "default": [],
+      "items": {
+        "maxLength": 12000,
+        "type": "string"
+      },
+      "title": "Review Checklist",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "module",
+    "sources",
+    "claims",
+    "objectives",
+    "chapters",
+    "roots",
+    "positions",
+    "moves",
+    "paths",
+    "coverage"
+  ],
+  "title": "DraftPackage",
+  "type": "object"
+}

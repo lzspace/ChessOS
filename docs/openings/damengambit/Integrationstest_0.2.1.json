@@ -1,0 +1,65 @@
+{
+  "module_id": "damengambit-basis-both",
+  "version": "0.2.1",
+  "content_hash": "a32c1271207ab51440f9156899f6d71603aa113f3dca950486228cb989287a7d",
+  "passed": true,
+  "mode": "in_process_FastAPI_on_disposable_database_copy",
+  "source_database_modified": false,
+  "browser_test": false,
+  "public_chapters": 6,
+  "public_paths": 13,
+  "completed": 8,
+  "exercises": [
+    {
+      "id": "X01",
+      "type": "single_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X02",
+      "type": "move_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X03",
+      "type": "move_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X04",
+      "type": "move_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X05",
+      "type": "single_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X06",
+      "type": "move_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X07",
+      "type": "single_choice",
+      "outcome": "accepted"
+    },
+    {
+      "id": "X08",
+      "type": "multiple_choice",
+      "outcome": "accepted"
+    }
+  ],
+  "checks": [
+    "published_catalog",
+    "review_disclosure",
+    "complete_comment_fields",
+    "reserved_exercise_path_hidden",
+    "answer_keys_hidden_before_submission",
+    "all_answer_types",
+    "exposure_prevents_independent_credit",
+    "idempotent_attempts",
+    "persisted_session_resume"
+  ]
+}

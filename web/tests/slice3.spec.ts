@@ -12,10 +12,12 @@ test('Import → Analyse → bestätigter Kandidat → Variante am Brett', async
   await page.getByRole('button', { name: 'Profil importieren' }).click();
   await expect(page.locator('.job-status')).toContainText('7 neu importiert');
   // The November 1 French game is a white win with three own decisions.
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Meine Partien' }).click();
   await page.locator('.game-row').filter({ hasText: '1.11.2026' }).filter({ hasText: '1-0' }).click();
   const analysis = page.getByRole('region', { name: 'Partieanalyse' });
   await expect(analysis.locator('.analysis-progress')).toContainText('Analyse abgeschlossen');
-  await expect(analysis.locator('.analysis-progress')).toContainText('3 / 3');
+  await expect(analysis.locator('.analysis-progress')).toContainText('5 / 5');
+  await analysis.getByText('Kritische Entscheidungen und Stellungsdetails', { exact: true }).click();
   await expect(analysis.locator('.mistake')).toHaveCount(3);
   await analysis.locator('.mistake').first().getByRole('button', { name: 'Bessere Fortsetzung' }).click();
   await expect(page.locator('.variation-banner')).toContainText('Enginevariante');

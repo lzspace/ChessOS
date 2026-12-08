@@ -1,0 +1,2744 @@
+{
+  "schema_version": "damengambit-ap01-inventory-v1",
+  "audited_at": "2026-12-08",
+  "report": "docs/openings/damengambit/AP01_Bestandsaufnahme.md",
+  "scope": "Read-only content and code audit; no course publication, no new engine search, no empirical transfer measurement.",
+  "baseline": {
+    "path": "backend/data/knowledge/damengambit-0.2.2.json",
+    "bytes": 181364,
+    "sha256": "70373c19786bbcc02929eb7007d08c493595100b728199b204d675de4b6a5a9a",
+    "module": {
+      "id": "damengambit-basis-both",
+      "version": "0.2.2",
+      "title": "Damengambit: Zentrum, Strukturen und konkrete Entscheidungen",
+      "locale": "de-DE",
+      "perspective": "both",
+      "status": "draft",
+      "target_group": "Ambitionierte Anfänger mit Regelkenntnis; keine bestimmte Ratingzahl vorausgesetzt.",
+      "scope": "Abgelehntes Damengambit mit Abtauschstruktur als Kern; angenommenes Damengambit, Slawisch und Albin als abgegrenzte Antworten; Fehler-, Gegenbeispiel- und Zugumstellungspfade.",
+      "exclusions": [
+        "Kein vollständiges Damengambitrepertoire.",
+        "Keine vertiefte Behandlung von Halbslawisch, Tarrasch, Halb-Tarrasch, Wiener Variante, Ragosin, Tartakower, Lasker-System oder Chigorin.",
+        "Keine Nutzerdaten oder persönlichen Bedarfsaussagen.",
+        "Explorerstatistiken und externer ECO-Feinabgleich sind nicht enthalten; es werden keine Häufigkeiten behauptet.",
+        "Illustrative gegnerische Fortsetzungen und Fehlerbeispiele sind entsprechend gekennzeichnet und keine Bestzugempfehlungen.",
+        "Transkriptideen sind eigenständig paraphrasiert und stellungsbezogen eingegrenzt; keine vollständige Video-/Kursübernahme.",
+        "Pilotfassung mit KI-gestütztem redaktionellem Review; kein unabhängiges menschliches Fachreview und keine empirisch bestätigte Trainingswirkung."
+      ]
+    },
+    "canonical_content_hash": "82ff9441c3daa37ebdcee8e3598225075d19d8f2ea37863d0b15ad06806d5cf9",
+    "system_versions_observed": [
+      {
+        "version": "0.2.1",
+        "status": "published",
+        "content_hash": "a32c1271207ab51440f9156899f6d71603aa113f3dca950486228cb989287a7d",
+        "counts": {
+          "chapters": 6,
+          "positions": 94,
+          "moves": 95,
+          "paths": 14,
+          "exercises": 8
+        },
+        "equals_baseline": false
+      },
+      {
+        "version": "0.2.2",
+        "status": "published",
+        "content_hash": "82ff9441c3daa37ebdcee8e3598225075d19d8f2ea37863d0b15ad06806d5cf9",
+        "counts": {
+          "chapters": 6,
+          "positions": 94,
+          "moves": 95,
+          "paths": 15,
+          "exercises": 8
+        },
+        "equals_baseline": true
+      }
+    ]
+  },
+  "actual_counts": {
+    "chapters": 6,
+    "objectives": 9,
+    "positions": 94,
+    "moves": 95,
+    "paths": 15,
+    "theory_paths": 14,
+    "halfmove_occurrences": 201,
+    "exercises": 8,
+    "sources": 16,
+    "claims": 16,
+    "structures": 3,
+    "error_patterns": 2,
+    "matching_rules": 2,
+    "statistics": 0,
+    "model_games": 0
+  },
+  "declared_coverage": {
+    "research_status": "complete_for_bounded_baseline_partial_for_opening_family",
+    "core_path_id": "P01",
+    "reply_path_ids": [
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "path_count": 13,
+    "unique_positions": 90,
+    "unique_annotated_moves": 90,
+    "halfmove_occurrences": 186,
+    "exercise_count": 8,
+    "all_content_moves_legally_replayed": true,
+    "all_content_moves_explained": true,
+    "unannotated_engine_pvs_are_evidence_not_lesson_paths": true,
+    "frequency_data_status": "unavailable",
+    "catalog_status": "local_starter_verified_external_full_catalog_not_downloaded",
+    "validation_status": "legal_paths_passed_selected_engine_comparisons_executed_full_review_pending",
+    "alternative_coverage": "Bekannte Aufgabenlösungen und Korrekturen werden geprüft; andere legale Antworten bei Bedarf nachprüfen.",
+    "engine_search_count": 246,
+    "content_version": "0.2.2",
+    "transcript_sources": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05"
+    ],
+    "statistics_status": "Bewusste Umfangsgrenze: keine gefilterten Häufigkeitsbehauptungen.",
+    "human_review": "not_performed",
+    "review_kind": "ai_assisted_editorial_pilot"
+  },
+  "coverage_discrepancies": [
+    {
+      "field": "coverage.path_count",
+      "declared": 13,
+      "observed": 15
+    },
+    {
+      "field": "coverage.unique_positions",
+      "declared": 90,
+      "observed": 94
+    },
+    {
+      "field": "coverage.unique_annotated_moves",
+      "declared": 90,
+      "observed": 95
+    },
+    {
+      "field": "coverage.halfmove_occurrences",
+      "declared": 186,
+      "observed": 201
+    }
+  ],
+  "assessment_status_legend": {
+    "V": "Vorhanden im abgegrenzten Pfad, keine vollständige Eröffnungsabdeckung",
+    "U": "Unvollständig",
+    "F": "Fehlend"
+  },
+  "lessons": [
+    {
+      "id": "CH01",
+      "title": "Zentrum und Varianten unterscheiden",
+      "objective_ids": [
+        "O01"
+      ],
+      "path_ids": [
+        "P15"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Mit 1.d4 d5 2.c4 greifst du den Zentralbauern d5 an. Vergleiche anschließend, ob Schwarz auf c4 schlägt, d5 mit e6 oder c6 stützt oder mit e5 Gegenspiel sucht. Prüfe Zentrum, Entwicklung und Königssicherheit gemeinsam. Ein angenommener Bauer ist weder ein Beweis für schwarzen Vorteil noch automatisch zurückgewonnen.",
+      "exercise_ids": [
+        "X01"
+      ],
+      "required_extensions": [
+        {
+          "id": "CH01-A",
+          "priority": "P1",
+          "required_extension": "Vier Antwortkarten zu ...e6, ...dxc4, ...c6, ...e5 mit Zentralwirkung, Figurenfolge und gegnerischer Absicht",
+          "acceptance_and_sources": "Jede Karte nennt eine eigene und eine gegnerische Idee sowie die verknüpfte Folgelektion CH02/03/04/06; C01, T01/T05, N04 Einführung"
+        },
+        {
+          "id": "CH01-B",
+          "priority": "P1",
+          "required_extension": "Vergleichsübung statt bloßer Wiederholung des Zwecks von c4",
+          "acceptance_and_sources": "Mindestens zwei neue Aufgaben: Antwort anhand Stellung erkennen; passende nächste Prüffrage wählen. X01 bleibt erhalten"
+        },
+        {
+          "id": "CH01-C",
+          "priority": "P1",
+          "required_extension": "Einheitliche Entscheidungsroutine an einem Beispiel erklären",
+          "acceptance_and_sources": "Anwenden von: unmittelbare Gefahr → Zentrum/Entwicklung → Kandidat → gegnerische Antwort; mindestens ein Gegenbeispiel gegen automatischen Bauernrückgewinn"
+        },
+        {
+          "id": "CH01-D",
+          "priority": "P0",
+          "required_extension": "Einstieg und Lernzielzuordnung bereinigen",
+          "acceptance_and_sources": "P15/X01/O01 sind nachvollziehbar verknüpft; gemeinsame Einstiegskanten nicht ohne Erklärung ausschließlich Karlsbad-Ziel O02 zugeordnet; TECH-06"
+        }
+      ],
+      "objective_ids_used_by_path_moves": [
+        "O02"
+      ]
+    },
+    {
+      "id": "CH02",
+      "title": "Abgelehntes Damengambit und Karlsbader Struktur",
+      "objective_ids": [
+        "O02"
+      ],
+      "path_ids": [
+        "P01",
+        "P11"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Die Abtauschlinie cxd5 exd5 schafft die Karlsbader Struktur und halboffene Linien. Erkläre zunächst beide Entwicklungspläne. Ein vorbereiteter Minderheitsangriff kann c6 zum Ziel machen; schwarzes Zentral- und Königsflügelspiel bleibt zu beachten. Nf3 und Ne2 sind verschiedene Aufbauten. Das Transkript nennt f3/e4 besonders für Ne2; das ist keine Aufforderung, denselben Plan ungeprüft mit Nf3 zu kopieren.",
+      "exercise_ids": [
+        "X08"
+      ],
+      "required_extensions": [
+        {
+          "id": "CH02-A",
+          "priority": "P1",
+          "required_extension": "P01 über die reine Entwicklungsstellung hinaus als Planlektion ausbauen",
+          "acceptance_and_sources": "Eine legal geprüfte Lehrsequenz zeigt Vorbereitung und Ziel des Minderheitsangriffs; eine zweite schwarze Reaktion erklärt, wann anzupassen ist. Quelle S02/S08, N04 PDF 10"
+        },
+        {
+          "id": "CH02-B",
+          "priority": "P1",
+          "required_extension": "Nf3 und Ne2/f3/e4 als bedingte Alternativen vergleichen",
+          "acceptance_and_sources": "Zwei getrennte legale Aufbauten; je Voraussetzungen, Ziel, Risiko und Abbruchbedingung. Mindestens eine Frage verhindert blinden Plantransfer. T01/C04; N02 Einführung als Gegenperspektive"
+        },
+        {
+          "id": "CH02-C",
+          "priority": "P1",
+          "required_extension": "P11 als Zugumstellung prüfen, nicht als weitere unabhängige Theorie zählen",
+          "acceptance_and_sources": "Eine Erkennungsaufgabe mit gleicher Stellung bei anderer Reihenfolge und ein abweichender Vergleich; Rochade-/Zugrecht berücksichtigen"
+        },
+        {
+          "id": "CH02-D",
+          "priority": "P1",
+          "required_extension": "Strukturiertes Karlsbad-Profil und Anwendungsaufgaben ergänzen",
+          "acceptance_and_sources": "BS01 fachlich prüfen und anzeigen; Zielschwäche, offene Linien, Figurenfelder, Hebel und Gegenspiel beider Seiten. Zusätzlich zu X08 mindestens eine Plan-, eine Gegenplan- und eine Vergleichsaufgabe"
+        },
+        {
+          "id": "CH02-E",
+          "priority": "P1",
+          "required_extension": "Vollständige Modellpartie auswählen und auf P01 beziehen",
+          "acceptance_and_sources": "Mindestens drei eigene Entscheidungskommentare: Planbeginn, gegnerische Reaktion, Strukturwechsel. Passende Partie muss noch recherchiert werden; N02 listet Partien erst ab nicht enthaltener Buchseite 65"
+        },
+        {
+          "id": "CH02-F",
+          "priority": "P2",
+          "required_extension": "Zusätzlichen schwarzen Aufbau ...c6/...Bd6 aus N02 getrennt bewerten",
+          "acceptance_and_sources": "Eigenständiger Ast nur nach vollständigem Stellungs-/Quellenabgleich; nicht als Fortsetzung derselben P01-Stellung ausgeben"
+        }
+      ],
+      "objective_ids_used_by_path_moves": [
+        "O02"
+      ]
+    },
+    {
+      "id": "CH03",
+      "title": "Angenommenes Damengambit",
+      "objective_ids": [
+        "O03"
+      ],
+      "path_ids": [
+        "P02",
+        "P14"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Im angenommenen Damengambit darf der Bauernrückgewinn mit Entwicklung verbunden werden. 3.Nf3 unterstützt d4 und kontrolliert e5; 3.e3 öffnet die Läuferdiagonale zum Bauern c4, während 3.e4 sofort mehr Raum beansprucht und andere konkrete Antworten zulässt. Unser Lernpfad zeigt e3 und eine Zugumstellung mit Nf3. Schwarz plant Aktivität gegen d4, oft mit c5. Ein Isolani entsteht erst durch die passenden Abtäusche, nicht allein durch den Eröffnungsnamen.",
+      "exercise_ids": [],
+      "required_extensions": [
+        {
+          "id": "CH03-A",
+          "priority": "P1",
+          "required_extension": "Reguläres Spiel nach P02/P14 fortsetzen",
+          "acceptance_and_sources": "Mindestens zwei Entscheidungen zur Spannung ...c5–d4 und zu Entwicklung/Rückgewinn; klare schwarze Absicht. Keine Pflichtvariante aus bloßem ...a6 ableiten. T03, BS02"
+        },
+        {
+          "id": "CH03-B",
+          "priority": "P1",
+          "required_extension": "O03 erstmals direkt prüfen und e3/Nf3 vergleichen",
+          "acceptance_and_sources": "Mindestens drei neue O03-Aufgaben: Zugreihenfolge, Umgang mit ...c5, Wahl zwischen Entwicklung und Rückgewinn. Gleiche Endstellung von P02/P14 ausdrücklich zeigen"
+        },
+        {
+          "id": "CH03-C",
+          "priority": "P1/P2",
+          "required_extension": "Bisher nur erwähnte e3/e4-Antworten sichtbar abgrenzen und priorisiert ausarbeiten",
+          "acceptance_and_sources": "P1: positiver 3.e4/...b5-Fall als Ersatzplan zum P10-Gegenbeispiel und 3.e3 e5 anhand N03. P2: weitere ...e5/...Nc6/...Nf6-Äste und frühes ...a6; für jeden aufgenommenen Ast eigener Plan, Gegenplan, Quelle und Aufgabe. N01 PDF 5–13; N03 PDF 13–17; T03/T04"
+        },
+        {
+          "id": "CH03-D",
+          "priority": "P1",
+          "required_extension": "Isolani und alternative Struktur tatsächlich entstehen lassen",
+          "acceptance_and_sources": "Je eine konkrete Abtauschfolge zum Isolani und zu einer anderen Struktur; Eigentümer, Figurenfelder, Hebel und Vereinfachungsfolgen aus beiden Perspektiven. Strukturvergleich als Aufgabe; N04 PDF 7–9"
+        },
+        {
+          "id": "CH03-E",
+          "priority": "P1",
+          "required_extension": "Modellpartie und Transfer zu Slawisch ergänzen",
+          "acceptance_and_sources": "Eine vollständige passende Partie, z. B. aus N01 nach Abgleich; Vergleichsfrage zur Stütze b5/a4 mit P03 und zu Entwicklungsvoraussetzungen. Keine pauschale Gleichbewertung aller ...b5-Züge"
+        }
+      ],
+      "objective_ids_used_by_path_moves": [
+        "O02",
+        "O03"
+      ]
+    },
+    {
+      "id": "CH04",
+      "title": "Slawische Verteidigung",
+      "objective_ids": [
+        "O04"
+      ],
+      "path_ids": [
+        "P03"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Slawisch stützt d5 mit c6 und hält dem Läufer c8 zunächst seinen Weg frei. In der gezeigten Hauptlinie erschwert a4 eine stabile Bauernstütze b5; b5 ist dadurch nicht illegal. Vergleiche das mit dem angenommenen Damengambit und beachte, dass dieselbe Idee bei anderer Figurenentwicklung andere Folgen haben kann.",
+      "exercise_ids": [
+        "X05"
+      ],
+      "required_extensions": [
+        {
+          "id": "CH04-A",
+          "priority": "P1",
+          "required_extension": "P03 mit einem Mittelspielplan fortführen",
+          "acceptance_and_sources": "e4-Vorbereitung und schwarze Reaktion an konkreter Linie; Figurenaktivität des Läufers f5 sowie Hebel ...c5/...e5 nur unter passenden Voraussetzungen. N05 PDF 10–13"
+        },
+        {
+          "id": "CH04-B",
+          "priority": "P1",
+          "required_extension": "Eigenes slawisches Struktur-/Figurenprofil ergänzen",
+          "acceptance_and_sources": "Ausgangsstruktur, Felder, Rückgewinn, beide Pläne und mindestens eine Änderung nach Zentralabtausch dokumentieren; bisher kein entsprechender BS-Datensatz"
+        },
+        {
+          "id": "CH04-C",
+          "priority": "P1",
+          "required_extension": "Von der lokalen a4-Frage zur Entscheidungspraxis übergehen",
+          "acceptance_and_sources": "Zusätzlich zu X05 mindestens eine gegnerische Absicht, eine Planentscheidung und eine Vergleichsstellung QGA/Slawisch prüfen. Zeigen, weshalb der Läufer vor ...e6 anders steht"
+        },
+        {
+          "id": "CH04-D",
+          "priority": "P2",
+          "required_extension": "6.Ne5 und 5...Na6 als getrennte optionale Äste anlegen",
+          "acceptance_and_sources": "Je Ast eigener Einstieg, Unterschiede zur P03-Linie, Plan und überprüfbare Aufgabe; N05 Partien 37 und 39. Slawische Abtauschvariante braucht weitere Kapitelquelle"
+        },
+        {
+          "id": "CH04-E",
+          "priority": "P1",
+          "required_extension": "Modellpartie Gofshtein–Sadler didaktisch erschließen",
+          "acceptance_and_sources": "Hauptlinie legal erfassen; drei Entscheidungsstellen zu Zentrum, Läuferaktivität und unpassendem Flügelvorstoß. N05 PDF 10–13"
+        }
+      ],
+      "objective_ids_used_by_path_moves": [
+        "O02",
+        "O04"
+      ]
+    },
+    {
+      "id": "CH05",
+      "title": "Konkrete Gelegenheit statt Routinezug",
+      "objective_ids": [
+        "O06",
+        "O09"
+      ],
+      "path_ids": [
+        "P05",
+        "P12",
+        "P13",
+        "P10"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Lerne eine konkrete geöffnete Diagonale zu erkennen, bevor du routinemäßig entwickelst. Die Lehrbeispiele enthalten absichtlich ungünstige gegnerische Antworten. Qf3 erzielt hier einen materiellen Vorteil; es gibt aber mehrere Verteidigungen, sodass nicht pauschal immer derselbe Turmgewinn erzwungen ist. Das e4-Gegenbeispiel prüft die Grenze des Musters: Ein eigener Bauer kann die Diagonale blockieren.",
+      "exercise_ids": [
+        "X02",
+        "X07"
+      ],
+      "required_extensions": [
+        {
+          "id": "CH05-A",
+          "priority": "P1",
+          "required_extension": "Schwarze Verteidigungen in P05 und P12 ausdrücklich vergleichen",
+          "acceptance_and_sources": "Mindestens eine Aufgabe unterscheidet Figurenverlust und Turm gegen Kompensation; eigene Kommentare nennen, was wirklich erzwungen ist. C05, vorhandene aktuelle Prüfbelege"
+        },
+        {
+          "id": "CH05-B",
+          "priority": "P1",
+          "required_extension": "P10 ein positives 3.e4-Beispiel gegenüberstellen",
+          "acceptance_and_sources": "Lernender wählt nach gesperrter Diagonale eine begründete Entwicklungsidee, statt nur Qf3 abzulehnen. N01 PDF 5–13 zeigt passenden positiven Strukturkomplex; mit CH03-C verknüpfen"
+        },
+        {
+          "id": "CH05-C",
+          "priority": "P1",
+          "required_extension": "Mustererkennung ohne vorherige Lösungsvorgabe prüfen",
+          "acceptance_and_sources": "Eine neue freie Diagonale und eine anders blockierte Diagonale; Motivfamilie und Sichtbarkeit so führen, dass bereits erklärter Inhalt kein unbekannter Transfer ist"
+        },
+        {
+          "id": "CH05-D",
+          "priority": "P1",
+          "required_extension": "Drohung, Plan und unsoliden Gegneraufbau trennen",
+          "acceptance_and_sources": "In jeder Lehrfolge Auslöser, Drohziel, stärkste berücksichtigte Antwort und Grenze des allgemeinen Prinzips angeben; keine Verallgemeinerung „Qf3 gewinnt immer den Turm“"
+        },
+        {
+          "id": "CH05-E",
+          "priority": "P1",
+          "required_extension": "Übergang vom taktischen Gewinn ins weitere Spiel zeigen",
+          "acceptance_and_sources": "Kurzer eigener Anschluss zu Entwicklung/Königssicherheit nach P05/P12; Querverweis auf vollständig geprüfte Modellpartie aus CH03 statt doppelter unabhängiger Partieanforderung"
+        }
+      ],
+      "objective_ids_used_by_path_moves": [
+        "O02",
+        "O03",
+        "O06",
+        "O09"
+      ]
+    },
+    {
+      "id": "CH06",
+      "title": "Albin: Entwicklung, Bauernschach und Umwandlung",
+      "objective_ids": [
+        "O05",
+        "O07",
+        "O08"
+      ],
+      "path_ids": [
+        "P04",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "prerequisite_ids": [],
+      "introduction": "Albins Gegengambit schafft nach dxe5 d4 einen Raumkeil. Prüfe vor einem Materialgewinn zuerst gegnerische Schachgebote. Die klassische Lasker-Sequenz ist eine taktische Lehrfolge, keine durchgehend optimale Verteidigungsvariante. Vergleiche fxe3 mit Bxb4 und bei der Umwandlung das Tempo: Ein Springer gibt gegen Ke2 Schach, eine Dame auf g1 hier nicht. Ein weiterführender Vergleichspfad bleibt bis zum Test verborgen.",
+      "exercise_ids": [
+        "X03",
+        "X04",
+        "X06"
+      ],
+      "required_extensions": [
+        {
+          "id": "CH06-A",
+          "priority": "P1",
+          "required_extension": "Regulären P04-Aufbau und Ziel O05 ausarbeiten",
+          "acceptance_and_sources": "Mittelspielübergang um den d4-Keil, gegnerisches Vorgehen und sinnvolle Unterminierung an geprüften Stellungen; mindestens zwei direkte O05-Aufgaben. BS03/S05 als Ausgangspunkt; vertiefende konkrete Quelle noch erforderlich"
+        },
+        {
+          "id": "CH06-B",
+          "priority": "P1",
+          "required_extension": "Lasker-Lehrfolge vom normalen Repertoire deutlicher abgrenzen",
+          "acceptance_and_sources": "P06/P08 als taktische Fehler-/Vergleichsfolgen kennzeichnen; P07 mit Anschlussentwicklung. Alternative legale Königsreaktion nicht als widerlegt behaupten, ohne sie zu prüfen; bestehende C06/C07"
+        },
+        {
+          "id": "CH06-C",
+          "priority": "P1",
+          "required_extension": "Transfer und Gegenbeispiel zur Umwandlung ergänzen",
+          "acceptance_and_sources": "Neue unbekannte Umwandlungsstellung, in der die Dame richtig ist, plus anderes Beispiel forcierter Tempi. Bestehende X04/X06 bleiben lokale Evidenz; keine allgemeine Transferwirkung behaupten"
+        },
+        {
+          "id": "CH06-D",
+          "priority": "P1",
+          "required_extension": "Strukturprofil und Modellpartie des regulären Aufbaus ergänzen",
+          "acceptance_and_sources": "BS03 prüfen/anzeigen; Figureneinschränkung, Rückgewinn/Keilabbau, beide Pläne und konkrete Abbruchbedingungen. Passende vollständige Modellpartie und Quelle müssen noch ausgewählt werden"
+        },
+        {
+          "id": "CH06-E",
+          "priority": "P1",
+          "required_extension": "Begriffe und Lernreihenfolge trennen",
+          "acceptance_and_sources": "Erst P04-Orientierung, dann Fallenprävention, dann Umwandlungsvergleich/Nahtransfer. Albin-Lasker-Motiv und QGD-Lasker-Verteidigung erhalten eindeutige unterschiedliche Bezeichnungen"
+        }
+      ],
+      "objective_ids_used_by_path_moves": [
+        "O02",
+        "O05",
+        "O07",
+        "O08"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "P01",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "Me6eba4d1ef22",
+        "M3f89db9ec139",
+        "M91f8bc95f3bb",
+        "Mfe04987ff80f",
+        "Mc89e24c61aee",
+        "Mb54493d78245",
+        "Mc5099d023766",
+        "Mc3f3aed824f2",
+        "M9a1ac7576b88",
+        "Ma456330916cf",
+        "Mab67930f1176",
+        "M5425c3677cda",
+        "Md8d7054798e1",
+        "M15f33b7eb490",
+        "M355d279e580a",
+        "M2ddce920a481"
+      ],
+      "role": "mainline",
+      "selection_reason": "Kernlinie: Abgelehntes Damengambit, Abtauschstruktur",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH02"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 19,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "cxd5",
+        "exd5",
+        "Bg5",
+        "Be7",
+        "e3",
+        "c6",
+        "Bd3",
+        "O-O",
+        "Qc2",
+        "Nbd7",
+        "Nf3",
+        "Re8",
+        "O-O"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "c7c6",
+        "f1d3",
+        "e8g8",
+        "d1c2",
+        "b8d7",
+        "g1f3",
+        "f8e8",
+        "e1g1"
+      ],
+      "end_fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Minderheitsangriff nur als Plan; keine Ausführung, kein Reaktionstest; CH02-A/B/D"
+      }
+    },
+    {
+      "id": "P02",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "M271b281243be",
+        "M8228da56b9e3",
+        "M36a0a9ae1ab5",
+        "M57af2b81caa4",
+        "Ma81cf98c65fb",
+        "M86b1c32303f4",
+        "Mf3fd32c1f275"
+      ],
+      "role": "branch",
+      "selection_reason": "Angenommenes Damengambit: ruhige Entwicklung",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH03"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 12,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e3",
+        "Nf6",
+        "Bxc4",
+        "e6",
+        "Nf3",
+        "c5",
+        "O-O",
+        "a6"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "g8f6",
+        "f1c4",
+        "e7e6",
+        "g1f3",
+        "c7c5",
+        "e1g1",
+        "a7a6"
+      ],
+      "end_fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "...c5/...a6 erklärt, Umgang mit Spannung und Strukturwechsel nicht geübt; CH03-A/B/D"
+      }
+    },
+    {
+      "id": "P03",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "Mb4afd14bd14c",
+        "Mab262958e6d2",
+        "M653896554ba4",
+        "M070ffdf5d86c",
+        "M0ea372a97f9c",
+        "M386d7f2b1f17",
+        "M8073ee7afbe5",
+        "M168c17fa375c",
+        "M82ea83b29a6d",
+        "M723101ed3bbc"
+      ],
+      "role": "branch",
+      "selection_reason": "Slawische Verteidigung: Entwicklung vor Bauernrückgewinn",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH04"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 13,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "dxc4",
+        "a4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bxc4"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4"
+      ],
+      "end_fen": "rn1qkb1r/pp3ppp/2p1pn2/5b2/P1BP4/2N1PN2/1P3PPP/R1BQK2R b KQkq - 0 7",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "a4 verstanden; e4-Aufbau, Läuferaktivität und schwarze Hebel nicht ausgearbeitet; CH04-A/B/C"
+      }
+    },
+    {
+      "id": "P04",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "Mc1b579503289",
+        "M5dc776215c03",
+        "M211dfd0252a8",
+        "M34315126bb75",
+        "M6fcbc079858a"
+      ],
+      "role": "branch",
+      "selection_reason": "Albins Gegengambit: mit Entwicklung gegen den d4-Keil",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH06"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 11,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "Nf3",
+        "Nc6",
+        "g3",
+        "Nge7",
+        "Bg2"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "g1f3",
+        "b8c6",
+        "g2g3",
+        "g8e7",
+        "f1g2"
+      ],
+      "end_fen": "r1bqkb1r/ppp1nppp/2n5/4P3/2Pp4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 6",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "F",
+        "evidence_and_gap": "Kein regulärer Mittelspielübergang und keine O05-Aufgabe; CH06-A"
+      }
+    },
+    {
+      "id": "P05",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "Ma1a322f2f7c1",
+        "M4ba6003e7b3c",
+        "Mc81d432cedc1",
+        "M9261d7a746da",
+        "M036055a2e248",
+        "Mb25d6accbfd3",
+        "M450a6116dee6",
+        "M9c7782b52bc3",
+        "M3615e0d5e07a",
+        "Mbfd286508921"
+      ],
+      "role": "branch",
+      "selection_reason": "Beispielverteidigung im angenommenen Damengambit",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH05"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 15,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "c6",
+        "axb5",
+        "cxb5",
+        "Qf3",
+        "Nc6",
+        "Qxc6+",
+        "Bd7",
+        "Qa6"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "d1f3",
+        "b8c6",
+        "f3c6",
+        "c8d7",
+        "c6a6"
+      ],
+      "end_fen": "r2qkbnr/p2bpppp/Q7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR b KQkq - 2 8",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Qf3-Motiv konkret; Überleitung nach Materialgewinn und Vergleich mit solider Verteidigung fehlen; CH05-A/B"
+      }
+    },
+    {
+      "id": "P06",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M0679069568e4",
+        "M0b16ef466209",
+        "Maa72c27a0944",
+        "Ma6381231124f"
+      ],
+      "role": "branch",
+      "selection_reason": "Lasker-Motiv: das erzwungene Tempo prüfen",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH06"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 14,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "e3",
+        "Bb4+",
+        "Bd2",
+        "dxe3",
+        "Bxb4",
+        "exf2+",
+        "Ke2",
+        "fxg1=N+"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3",
+        "d2b4",
+        "e3f2",
+        "e1e2",
+        "f2g1n"
+      ],
+      "end_fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BnR w kq - 0 8",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Bauernschach und Tempo erklärt; Trennung vom regulären Aufbau und Alternativreaktionen ausbauen; CH06-B/C"
+      }
+    },
+    {
+      "id": "P07",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M8a2336a9c408"
+      ],
+      "role": "branch",
+      "selection_reason": "Korrektur: nach dxe3 zuerst den Bauern nehmen",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH06"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 11,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "e3",
+        "Bb4+",
+        "Bd2",
+        "dxe3",
+        "fxe3"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3",
+        "f2e3"
+      ],
+      "end_fen": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4P3/PP1B2PP/RN1QKBNR b KQkq - 0 6",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Unmittelbare Gefahr beseitigt; Entwicklung nach der Korrektur fehlt; CH06-B"
+      }
+    },
+    {
+      "id": "P08",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M0679069568e4",
+        "M0b16ef466209",
+        "Maa72c27a0944",
+        "Mcdb50b8c15a5",
+        "Mb3aea730e3ff",
+        "M701825fbc93d",
+        "M2c70af89eae3"
+      ],
+      "role": "branch",
+      "selection_reason": "Gegenbeispiel zur automatischen Damenumwandlung",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH06"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 17,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "e3",
+        "Bb4+",
+        "Bd2",
+        "dxe3",
+        "Bxb4",
+        "exf2+",
+        "Ke2",
+        "fxg1=Q",
+        "Qxd8+",
+        "Kxd8",
+        "Rxg1"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3",
+        "d2b4",
+        "e3f2",
+        "e1e2",
+        "f2g1q",
+        "d1d8",
+        "e8d8",
+        "h1g1"
+      ],
+      "end_fen": "rnbk2nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN3BR1 b - - 0 9",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Lokaler Tempounterschied vorhanden; neue unabhängige Umwandlungsstellung fehlt; CH06-C"
+      }
+    },
+    {
+      "id": "P09",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M4066c8d133bc",
+        "Me82a92ddf70b",
+        "Me5873e6042f6",
+        "M4656e506542a",
+        "M5d4a9ab603ed",
+        "M2f625041a096",
+        "M7f6b96836ce6",
+        "M0679069568e4",
+        "M0b16ef466209",
+        "Maa72c27a0944",
+        "Ma6381231124f",
+        "Md006a8ebe4b1",
+        "M7dde27408bb6",
+        "M81698b34ce1a",
+        "M7834bd6753d4"
+      ],
+      "role": "exercise",
+      "selection_reason": "Reservierte Vergleichsaufgabe: nach dem Rückschlag aktiv werden",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH06"
+      ],
+      "visible_in_theory": false,
+      "halfmoves": 18,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "e3",
+        "Bb4+",
+        "Bd2",
+        "dxe3",
+        "Bxb4",
+        "exf2+",
+        "Ke2",
+        "fxg1=N+",
+        "Rxg1",
+        "Bg4+",
+        "Ke1",
+        "Bxd1"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "e2e3",
+        "f8b4",
+        "c1d2",
+        "d4e3",
+        "d2b4",
+        "e3f2",
+        "e1e2",
+        "f2g1n",
+        "h1g1",
+        "c8g4",
+        "e2e1",
+        "g4d1"
+      ],
+      "end_fen": "rn1qk1nr/ppp2ppp/8/4P3/1BP5/8/PP4PP/RN1bKBR1 w kq - 0 10",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Ein reservierter Nahtransfer; noch keine breite oder gemessene Transferabdeckung; CH06-C"
+      }
+    },
+    {
+      "id": "P10",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "Mb03e72de7e7c",
+        "M9b2067344eae",
+        "Md9baed1cbfbb",
+        "M09a09743ec51",
+        "M8270d61b3f61",
+        "M787787d8a418",
+        "M97bf5775b847"
+      ],
+      "role": "branch",
+      "selection_reason": "Gegenbeispiel: mit einem Bauern auf e4 ist die Diagonale gesperrt",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH05"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 11,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e4",
+        "b5",
+        "a4",
+        "c6",
+        "axb5",
+        "cxb5",
+        "Qf3"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "d1f3"
+      ],
+      "end_fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/5Q2/1P3PPP/RNB1KBNR b KQkq - 1 6",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Gutes Gegenbeispiel, aber kein sinnvoller positiver Ersatzplan; CH05-B und CH03-C"
+      }
+    },
+    {
+      "id": "P11",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8e4691a57387",
+        "M67769dd5fbfc",
+        "Mf03be2f08b20",
+        "Mf46f96766d14",
+        "M7bf9e22d99b0",
+        "Mfe04987ff80f",
+        "Mc89e24c61aee",
+        "Mb54493d78245",
+        "Mc5099d023766",
+        "Mc3f3aed824f2",
+        "M9a1ac7576b88",
+        "Ma456330916cf",
+        "Mab67930f1176",
+        "M5425c3677cda",
+        "Md8d7054798e1",
+        "M15f33b7eb490",
+        "M355d279e580a",
+        "M2ddce920a481"
+      ],
+      "role": "branch",
+      "selection_reason": "Zugumstellung zur Kernlinie",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH02"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 19,
+      "san_sequence": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nc3",
+        "d5",
+        "cxd5",
+        "exd5",
+        "Bg5",
+        "Be7",
+        "e3",
+        "c6",
+        "Bd3",
+        "O-O",
+        "Qc2",
+        "Nbd7",
+        "Nf3",
+        "Re8",
+        "O-O"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "c7c6",
+        "f1d3",
+        "e8g8",
+        "d1c2",
+        "b8d7",
+        "g1f3",
+        "f8e8",
+        "e1g1"
+      ],
+      "end_fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Gleiche Struktur demonstriert, Erkennung und Grenzen nicht geprüft; CH02-C"
+      }
+    },
+    {
+      "id": "P12",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "Ma1a322f2f7c1",
+        "M4ba6003e7b3c",
+        "Mc81d432cedc1",
+        "M9261d7a746da",
+        "M036055a2e248",
+        "Mb25d6accbfd3",
+        "M6cf86c89b3e5",
+        "Mc8ed79c1d3e3",
+        "Mdda109026413"
+      ],
+      "role": "branch",
+      "selection_reason": "Andere Verteidigung: Turm gegen Kompensation",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH05"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 14,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "c6",
+        "axb5",
+        "cxb5",
+        "Qf3",
+        "a6",
+        "Qxa8",
+        "Qc7"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "d1f3",
+        "a7a6",
+        "f3a8",
+        "d8c7"
+      ],
+      "end_fen": "Qnb1kbnr/2q1pppp/p7/1p6/2pP4/4P3/1P3PPP/RNB1KBNR w KQk - 1 8",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Kompensation wird genannt; selbstständiger Vergleich zu ...Nc6 fehlt; CH05-A"
+      }
+    },
+    {
+      "id": "P13",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "M9af96c452e80",
+        "Ma1a322f2f7c1",
+        "M4ba6003e7b3c",
+        "Mc81d432cedc1",
+        "M9261d7a746da",
+        "M036055a2e248",
+        "M13872e3fcd0e",
+        "Me9f74acbdd49"
+      ],
+      "role": "branch",
+      "selection_reason": "Verpasste Gelegenheit: routinemäßige Entwicklung reicht hier nicht",
+      "end_condition": "Didaktisch abgegrenzte Entscheidung beziehungsweise Struktur; kein vollständiges Repertoire.",
+      "chapter_ids": [
+        "CH05"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 12,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "c6",
+        "axb5",
+        "cxb5",
+        "Nf3",
+        "e6"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "a4b5",
+        "c6b5",
+        "g1f3",
+        "e7e6"
+      ],
+      "end_fen": "rnbqkbnr/p4ppp/4p3/1p6/2pP4/4PN2/1P3PPP/RNBQKB1R w KQkq - 0 7",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "V",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Verpasste Gelegenheit belegt; Reaktionstest ohne vorheriges Motivsignal fehlt; CH05-C"
+      }
+    },
+    {
+      "id": "P14",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474",
+        "M62bf949366d9",
+        "Mef1859eda474",
+        "Mefaace1f2ebd",
+        "M5c30f78399b2",
+        "Mfbcbe8c52d09",
+        "M51bdd4387b2d",
+        "Ma81cf98c65fb",
+        "M86b1c32303f4",
+        "Mf3fd32c1f275"
+      ],
+      "role": "branch",
+      "selection_reason": "Angenommenes Damengambit mit 3.Nf3: eigenständig formulierte Zugumstellung nach T03.",
+      "end_condition": "Entwicklung und zentrale Spannung im selben Aufbau wie P02 erreicht.",
+      "chapter_ids": [
+        "CH03"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 12,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "e6",
+        "Bxc4",
+        "c5",
+        "O-O",
+        "a6"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6"
+      ],
+      "end_fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "U",
+        "evidence_and_gap": "Gleiche Endstellung wie P02; eigenständige frühe ...a6-/...b5-Systeme fehlen; CH03-B/C"
+      }
+    },
+    {
+      "id": "P15",
+      "root_id": "R01",
+      "start_node": "N05bd4852088c",
+      "move_ids": [
+        "M61fdad1e48e9",
+        "M8b1fd93a369c",
+        "M888ec5dac474"
+      ],
+      "role": "branch",
+      "selection_reason": "Zentrum und Varianten unterscheiden: Einstieg bis 2.c4.",
+      "end_condition": "Grundstellung nach 2.c4; die Antworten werden in den folgenden Kapiteln vertieft.",
+      "chapter_ids": [
+        "CH01"
+      ],
+      "visible_in_theory": true,
+      "halfmoves": 3,
+      "san_sequence": [
+        "d4",
+        "d5",
+        "c4"
+      ],
+      "uci_sequence": [
+        "d2d4",
+        "d7d5",
+        "c2c4"
+      ],
+      "end_fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "gap_assessment": {
+        "move_sequences": "V",
+        "core_idea": "V",
+        "strategic_plans": "U",
+        "threats": "U",
+        "pawn_structures": "U",
+        "model_games": "F",
+        "knowledge_transfer": "F",
+        "evidence_and_gap": "Antwortvergleich und Folgen für Zentrum/Läufer fehlen; CH01-A/B"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O01",
+      "text": "Zentralspannung im Damengambit erklären und Antworten unterscheiden.",
+      "prerequisites": []
+    },
+    {
+      "id": "O02",
+      "text": "Karlsbader Struktur und bedingte Mittelspielpläne erkennen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O03",
+      "text": "Im angenommenen Damengambit Entwicklung und Rückgewinn koordinieren.",
+      "prerequisites": []
+    },
+    {
+      "id": "O04",
+      "text": "In der Slawischen Hauptlinie die Stütze b5 vor Bxc4 berücksichtigen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O05",
+      "text": "Gegen Albins d4-Keil entwickeln und konkrete Zwischenzüge prüfen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O06",
+      "text": "Eine geöffnete Diagonale erkennen und eine konkrete Gelegenheit vor Routineentwicklung prüfen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O07",
+      "text": "Vor Materialgewinn gegnerische Schachgebote und bei Umwandlung alle Figuren prüfen.",
+      "prerequisites": []
+    },
+    {
+      "id": "O08",
+      "text": "Das Prinzip forcierter Tempi an einer anderen Stellung anwenden.",
+      "prerequisites": []
+    },
+    {
+      "id": "O09",
+      "text": "Ein vertrautes Motiv auf seine tatsächlichen Linienvoraussetzungen prüfen.",
+      "prerequisites": []
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X01",
+      "objective_id": "O01",
+      "chapter_id": "CH01",
+      "node_id": "N56ba6a6f7efc",
+      "path_id": "P01",
+      "ply": 2,
+      "type": "single_choice",
+      "prompt": "Welche Aussage beschreibt den Zweck von 2.c4 am genauesten?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Den Bauern d5 angreifen und nach einem Schlag auf c4 Zentralspiel gewinnen."
+        },
+        {
+          "id": "B",
+          "text": "Mit c4 vor allem die Diagonale d1–a4 für die Dame öffnen; der Druck auf d5 ist dabei nebensächlich."
+        },
+        {
+          "id": "C",
+          "text": "Mit c4 zuerst einen geschützten Vorposten auf c3 für den Springer b1 vorbereiten; die Zentralspannung kann warten."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Sieh dir an, welches Feld c4 kontrolliert.",
+        "Vergleiche c4 und d5.",
+        "Der schwarze d-Bauer ist das Angriffsziel."
+      ],
+      "explanation": "Das Angebot richtet sich gegen den schwarzen Zentralbauern. Der Rückgewinn hängt von der konkreten Antwort ab. c4 räumt auch c2 und öffnet damit die Diagonale d1–a4. Das ist eine Nebenwirkung; die eröffnungsspezifische Hauptidee ist der Angriff auf d5. Ein Springer auf c3 wird durch einen Bauern c4 nicht gedeckt: Dieser kontrolliert b5 und d5.",
+      "claim_ids": [
+        "C01"
+      ],
+      "transfer": "original",
+      "family": "X01",
+      "turn": "white",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X02",
+      "objective_id": "O06",
+      "chapter_id": "CH05",
+      "node_id": "Nb6ecde8cd1e3",
+      "path_id": "P05",
+      "ply": 10,
+      "type": "move_choice",
+      "prompt": "Wähle einen Zug, der die soeben entstandene konkrete Gelegenheit nutzt.",
+      "solutions": [
+        "d1f3"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Welche Linien hat der letzte Bauernzug geöffnet?",
+        "Verfolge die Diagonale zwischen a8 und dem Königsflügel.",
+        "Qf3 greift den Turm a8 an."
+      ],
+      "explanation": "Qf3 greift a8 entlang der frei gewordenen Diagonale an. Rechne auch Verteidigungen; ein Turmverlust ist nicht für jede Antwort identisch erzwungen.",
+      "claim_ids": [
+        "C05"
+      ],
+      "transfer": "original",
+      "family": "AF_QGA_OPEN_DIAGONAL",
+      "turn": "white",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X03",
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "node_id": "N2e41bc9b84c0",
+      "path_id": "P06",
+      "ply": 10,
+      "type": "move_choice",
+      "prompt": "Wie behandelst du die gegnerische Aktivität, bevor du weiteres Material nimmst?",
+      "solutions": [
+        "f2e3"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Welche gegnerischen Züge gäben nach deinem Schlagzug Schach?",
+        "Der Bauer e3 kann auf f2 schlagen.",
+        "Mit fxe3 entfernst du den Bauern."
+      ],
+      "explanation": "fxe3 entfernt den gefährlichen Bauern. Bxb4 erlaubt dagegen exf2+ und die weitere taktische Folge.",
+      "claim_ids": [
+        "C06"
+      ],
+      "transfer": "original",
+      "family": "AF_ALBIN_FORCING",
+      "turn": "white",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq - 0 6",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X04",
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "node_id": "N3387dbd730d1",
+      "path_id": "P06",
+      "ply": 13,
+      "type": "move_choice",
+      "prompt": "Wähle eine konkrete Fortsetzung für Schwarz und prüfe dabei die gegnerische Antwort.",
+      "solutions": [
+        "f2g1n"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Du kannst auf g1 schlagen und umwandeln.",
+        "Welche Umwandlungsfigur gibt dem König e2 Schach?",
+        "fxg1=N+ erhält das entscheidende Tempo."
+      ],
+      "explanation": "Die Springerumwandlung gibt Schach auf e2. Eine neue Dame gäbe kein Schach und erlaubte Qxd8+.",
+      "claim_ids": [
+        "C07"
+      ],
+      "transfer": "original",
+      "family": "AF_ALBIN_FORCING",
+      "turn": "black",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X05",
+      "objective_id": "O04",
+      "chapter_id": "CH04",
+      "node_id": "Nfaded1ff5724",
+      "path_id": "P03",
+      "ply": 8,
+      "type": "single_choice",
+      "prompt": "Was ist in dieser Stellung der Zweck von a4 vor dem Bauernrückgewinn?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "b5 kontrollieren und die stabile Unterstützung des Bauern c4 erschweren."
+        },
+        {
+          "id": "B",
+          "text": "Mit a4 vor allem den Turm a1 aktivieren; den Bauern c4 sollte Weiß anschließend ohne weitere Vorbereitung zurücknehmen."
+        },
+        {
+          "id": "C",
+          "text": "Mit a4 einen eigenen Bauernvorstoß b4 vorbereiten; die schwarze Bauernstütze b5 spielt dabei keine Rolle."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Wie könnte Schwarz c4 mit einem Bauern decken?",
+        "Betrachte das Feld b5.",
+        "Der Bauer a4 kann auf b5 schlagen."
+      ],
+      "explanation": "a4 erlaubt einen Schlag auf b5, falls Schwarz den Bauern dorthin zieht. Der Zug verhindert b5 nicht regeltechnisch.",
+      "claim_ids": [
+        "C09"
+      ],
+      "transfer": "original",
+      "family": "X05",
+      "turn": "white",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X06",
+      "objective_id": "O08",
+      "chapter_id": "CH06",
+      "node_id": "N99934fee7bf6",
+      "path_id": "P09",
+      "ply": 15,
+      "type": "move_choice",
+      "prompt": "Finde für Schwarz eine aktive Antwort, die den weißen König zu einer Reaktion zwingt.",
+      "solutions": [
+        "c8g4"
+      ],
+      "options": [],
+      "correct_option_ids": [],
+      "hints": [
+        "Prüfe alle legalen Schachgebote.",
+        "Welcher schwarze Läufer kann mit Tempo ins Spiel kommen?",
+        "Bg4+ öffnet nach dem Königszug den Angriff auf d1."
+      ],
+      "explanation": "Bg4+ nutzt die freie Diagonale. Nach einem Königszug bleibt die Dame d1 angegriffen. Andere gute Züge werden nicht ohne Prüfung ausgeschlossen.",
+      "claim_ids": [
+        "C10"
+      ],
+      "transfer": "near_transfer",
+      "family": "AF_ALBIN_FORCING",
+      "turn": "black",
+      "fen": "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq - 0 8",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X07",
+      "objective_id": "O09",
+      "chapter_id": "CH05",
+      "node_id": "N01a9e24cee42",
+      "path_id": "P10",
+      "ply": 10,
+      "type": "single_choice",
+      "prompt": "Würde Qf3 hier den Turm a8 unmittelbar angreifen?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Ja, die bekannte Diagonale ist vollständig frei."
+        },
+        {
+          "id": "B",
+          "text": "Nein, der eigene Bauer auf e4 blockiert die Diagonale."
+        },
+        {
+          "id": "C",
+          "text": "Nein, weil der weiße Bauer auf d4 die Diagonale f3–a8 blockiert."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "hints": [
+        "Gehe die Felder von f3 nach a8 einzeln durch.",
+        "Was steht auf e4?",
+        "Der weiße e-Bauer ist ein Hindernis."
+      ],
+      "explanation": "e4 ist der entscheidende Unterschied zum e3-Beispiel. Die Engineprüfung zeigt zusätzlich, dass Qf3 hier nachteilig ist.",
+      "claim_ids": [
+        "C08"
+      ],
+      "transfer": "counterexample",
+      "family": "AF_QGA_OPEN_DIAGONAL",
+      "turn": "white",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pPP3/8/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "transfer_effectiveness": "not_measured"
+    },
+    {
+      "id": "X08",
+      "objective_id": "O02",
+      "chapter_id": "CH02",
+      "node_id": "N883ce3ca7f21",
+      "path_id": "P01",
+      "ply": 19,
+      "type": "multiple_choice",
+      "prompt": "Welche Aussagen beschreiben mögliche Pläne und deren Bedingungen sinnvoll?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weiß kann einen vorbereiteten Minderheitsangriff anstreben und dabei schwarzes Gegenspiel prüfen."
+        },
+        {
+          "id": "B",
+          "text": "Schwarz kann die e-Linie und vorbereitete zentrale Befreiung als Gegenplan berücksichtigen."
+        },
+        {
+          "id": "C",
+          "text": "Weiß sollte b4-b5 vor jeder weiteren Figurenentwicklung ausführen, weil der Minderheitsangriff in dieser Struktur Vorrang hat."
+        },
+        {
+          "id": "D",
+          "text": "Schwarz sollte den Bauern d5 grundsätzlich nur verteidigen; zentrale Befreiungsversuche würden die Stellung unnötig öffnen."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "hints": [
+        "Betrachte die halboffenen c- und e-Linien.",
+        "Welche Schwäche könnte nach b4-b5 entstehen?",
+        "Ein Plan gilt nur unter passenden taktischen Bedingungen."
+      ],
+      "explanation": "Die Struktur liefert Orientierungen. Die konkrete Stellung entscheidet über Reihenfolge und Durchführbarkeit. Kein einzelner Zug wird aus dem Plannamen erzwungen.",
+      "claim_ids": [
+        "C03",
+        "C04"
+      ],
+      "transfer": "original",
+      "family": "X08",
+      "turn": "black",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 7 10",
+      "transfer_effectiveness": "not_measured"
+    }
+  ],
+  "structures": [
+    {
+      "id": "BS01",
+      "position_id": "N883ce3ca7f21",
+      "label": "Karlsbader Struktur",
+      "white_plan": "Vorbereiteter Minderheitsangriff und Druck über die halboffene c-Linie.",
+      "black_plan": "Aktivität auf der halboffenen e-Linie, Figurenkoordination und konkret vorbereitete Befreiung.",
+      "conditions": "Königssicherheit, konkrete Drohungen und Zentralreaktionen vor jedem Flügelvorstoß prüfen.",
+      "claim_ids": [
+        "C03",
+        "C04"
+      ],
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "id": "BS02",
+      "position_id": "N508e15656749",
+      "label": "Zentralspannung nach dem angenommenen Gambit",
+      "white_plan": "Entwicklung abschließen und die Spannung c5-d4 passend behandeln.",
+      "black_plan": "Zentraldruck mit c5 und flexible Entwicklung.",
+      "conditions": "Ein isolierter d-Bauer entsteht erst nach weiteren konkreten Abtäuschen.",
+      "claim_ids": [
+        "C02"
+      ],
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "id": "BS03",
+      "position_id": "Nfaa43d630b23",
+      "label": "Albins d4-Keil",
+      "white_plan": "Entwicklung um den Keil und spätere gezielte Unterminierung.",
+      "black_plan": "Entwicklung und aktive Nutzung des Raumgewinns.",
+      "conditions": "Kein mechanisches e3 ohne Prüfung von Bb4+.",
+      "claim_ids": [
+        "C02"
+      ],
+      "source_ids": [
+        "S05"
+      ]
+    }
+  ],
+  "error_patterns": [
+    {
+      "id": "E01",
+      "node_id": "Nb6ecde8cd1e3",
+      "path_id": "P05",
+      "ply": 10,
+      "move": "g1f3",
+      "better_moves": [
+        "d1f3"
+      ],
+      "refutation": [
+        "e7e6"
+      ],
+      "objective_id": "O06",
+      "chapter_id": "CH05",
+      "relationship": "opening_specific",
+      "claim_ids": [
+        "C05"
+      ],
+      "explanation": "Der Springerzug ist legal, nutzt aber die frei gewordene Diagonale nicht. Prüfe Qf3 vor der routinemäßigen Entwicklung."
+    },
+    {
+      "id": "E02",
+      "node_id": "N2e41bc9b84c0",
+      "path_id": "P06",
+      "ply": 10,
+      "move": "d2b4",
+      "better_moves": [
+        "f2e3"
+      ],
+      "refutation": [
+        "e3f2"
+      ],
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "relationship": "opening_specific",
+      "claim_ids": [
+        "C06"
+      ],
+      "explanation": "Nach Bxb4 folgt exf2+ mit einer Umwandlungsidee. fxe3 beseitigt den gefährlichen Bauern, auch wenn dadurch Doppelbauern entstehen. Die klassische Weiterführung mit Ke2 wird separat als Beispiel gezeigt; andere legale Königsreaktionen bleiben möglich."
+    }
+  ],
+  "matching_rules": [
+    {
+      "id": "MR01",
+      "error_pattern_id": "E01",
+      "side": "white",
+      "position_key": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq -",
+      "played_uci": "g1f3",
+      "objective_id": "O06",
+      "chapter_id": "CH05",
+      "required_analysis_status": "confirmed_and_current",
+      "required_expected_loss": 0.1,
+      "requires_full_history_for_engine": true,
+      "similar_structure_behavior": "topic_suggestion_only",
+      "no_psychological_diagnosis": true
+    },
+    {
+      "id": "MR02",
+      "error_pattern_id": "E02",
+      "side": "white",
+      "position_key": "rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq -",
+      "played_uci": "d2b4",
+      "objective_id": "O07",
+      "chapter_id": "CH06",
+      "required_analysis_status": "confirmed_and_current",
+      "required_expected_loss": 0.1,
+      "requires_full_history_for_engine": true,
+      "similar_structure_behavior": "topic_suggestion_only",
+      "no_psychological_diagnosis": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "text": "Damengambit nach 1.d4 d5 2.c4; Antworten e6, dxc4, c6 und e5 führen zu unterschiedlichen Aufbauten.",
+      "context": "Identifikation; keine Häufigkeitsrangfolge.",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S10"
+      ],
+      "kind": "source_fact",
+      "status": "supported"
+    },
+    {
+      "id": "C02",
+      "text": "Die Kommentare beschreiben legal nachgespielte Brettveränderungen und bedingte Prüfroutinen; sie behaupten keine allgemeinen Zugpflichten.",
+      "context": "Alle Move-Kommentare; Legalität bestätigt nicht automatisch strategische Qualität.",
+      "source_ids": [
+        "S07",
+        "T01",
+        "T02",
+        "T05"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C03",
+      "text": "Im Karlsbader Aufbau können b4-b5 und Druck gegen c6 sinnvoll sein; Vorbereitung und Gegenspiel bestimmen den Zeitpunkt.",
+      "context": "Karlsbader Struktur, insbesondere Endstellung P01; keine konkrete b4-Pflicht.",
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C04",
+      "text": "Die Stellung des weißen Königsspringers beeinflusst die Vorbereitung zentraler Hebel; ein f3/e4-Aufbau mit Ne2 ist von der hier gewählten Nf3-Linie zu unterscheiden.",
+      "context": "Weiterführender Plan, keine ausanalysierte Fortsetzung.",
+      "source_ids": [
+        "T01",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C05",
+      "text": "Nach dem e3-Aufbau und 5...cxb5 erzielt Qf3 einen klaren Vorteil; Nf3 lässt die Gelegenheit weitgehend aus.",
+      "context": "Exakte Ausgangsstellung P05 nach 10 Halbzügen.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "engine_supported",
+      "status": "supported"
+    },
+    {
+      "id": "C06",
+      "text": "Nach Albins 5...dxe3 ist 6.Bxb4 gegenüber 6.fxe3 schwer nachteilig.",
+      "context": "Exakte Stellung P06 nach 10 Halbzügen.",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "kind": "engine_supported",
+      "status": "supported"
+    },
+    {
+      "id": "C07",
+      "text": "Nach 7.Ke2 ist fxg1=N+ stark, während fxg1=Q Qxd8+ erlaubt und den Gewinn auslässt.",
+      "context": "Exakte Stellung P06 nach 13 Halbzügen.",
+      "source_ids": [
+        "S06",
+        "S07"
+      ],
+      "kind": "engine_supported",
+      "status": "supported"
+    },
+    {
+      "id": "C08",
+      "text": "Im e4-Gegenbeispiel blockiert der eigene Bauer e4 die Diagonale von f3 nach a8; Qf3 ist hier taktisch ungünstig.",
+      "context": "P10 nach 10 beziehungsweise 11 Halbzügen.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C09",
+      "text": "Die Slawische Hauptlinie nutzt a4 gegen die stabile Bauernstütze b5 und entwickelt Bf5 vor e6.",
+      "context": "P03; a4 macht b5 nicht illegal und andere spielbare weiße Züge existieren.",
+      "source_ids": [
+        "S03"
+      ],
+      "kind": "source_fact",
+      "status": "supported"
+    },
+    {
+      "id": "C10",
+      "text": "Nach 8.Rxg1 ist Bg4+ ein konkret starkes Schach mit anschließendem Angriff auf d1.",
+      "context": "P09 nach 15 Halbzügen; keine Behauptung einer einzigen guten Fortsetzung.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C11",
+      "text": "P01 und P11 erreichen nach je sechs Halbzügen dieselbe Stellung bei verschiedener Zugreihenfolge.",
+      "context": "Stellungsschlüssel gleich, Historien verschieden.",
+      "source_ids": [
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT01",
+      "text": "Abtauschstruktur, Entwicklungsfolge, Ne2 gegenüber Nf3 und Zentralhebel.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T01",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT02",
+      "text": "Grundlagen zuerst, Varianten nach Voraussetzungen lernen; keine pauschalen Angriffsgarantien.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T02",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT03",
+      "text": "Nf3 gegen den Hebel e5; schwarzer Zentraldruck mit c5; a6 und Isolani als bedingte Ideen.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T03",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT04",
+      "text": "Unterschiede von e3 und e4 sowie schwarzes Gegenspiel gegen d4.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T04",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "CT05",
+      "text": "Zentralspannung, Läufer c8, Isolani und hängende Bauern als Strukturfragen.",
+      "context": "Didaktische Einordnung innerhalb des abgegrenzten Moduls; konkrete Zugfolgen werden separat legal/maschinell geprüft.",
+      "source_ids": [
+        "T05",
+        "S07"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    }
+  ],
+  "existing_sources": [
+    {
+      "id": "S01",
+      "uri": "backend/data/openings/starter-1.0.0.json",
+      "title": "Chess-Startkatalog chess-starter-1.0.0",
+      "author": "Chess-Projekt",
+      "locator": "Einträge queens-gambit, queens-gambit-declined, queens-gambit-accepted, slav",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "local_file": {
+        "path": "backend/data/openings/starter-1.0.0.json",
+        "bytes": 8388,
+        "sha256": "a338dfd03cd7c8741e96a345dc758b9037ab4d56b85c5e79ce7c9bd45179b626"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    },
+    {
+      "id": "S02",
+      "uri": "https://www.chess.com/article/view/your-questions-answered-by-andrew-martin---nov-24-2008",
+      "title": "Your Questions Answered By Andrew Martin",
+      "author": "IM Andrew Martin",
+      "locator": "Frage von Eric Raunig: Minderheitsangriff; Anfangslinie bis 10.O-O",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S03",
+      "uri": "https://www.chess.com/openings/Slav-defense",
+      "title": "Slav Defense",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Starting Position; Main Line bis 7.Bxc4",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S04",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Accepted",
+      "title": "Queen's Gambit Accepted",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Grundstellung und Beschreibung des freien Figurenspiels",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S05",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Declined-Albin-Countergambit",
+      "title": "Queen's Gambit Declined: Albin Countergambit",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Beschreibung des d4-Raumgewinns und der Fianchettoidee",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S06",
+      "uri": "https://shop.chessbase.com/en/products/albins_countergambit",
+      "title": "Albin’s Countergambit",
+      "author": "GM Rustam Kasimdzhanov; Verlagsbeschreibung ChessBase",
+      "locator": "Öffentlich abgedruckte Lasker-Sequenz bis fxg1=N+",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S07",
+      "uri": "docs/openings/damengambit/Damengambit_Pruefprotokoll.json",
+      "title": "Eigene Legalitäts- und Engineprüfung",
+      "author": "Chess Trainer research run",
+      "locator": "Validations und Engineidentität",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "engine",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "local_file": {
+        "path": "docs/openings/damengambit/Damengambit_Pruefprotokoll.json",
+        "bytes": 704563,
+        "sha256": "2a95f23cc567048426cab2e15360c5746beb4b63515dad55ce1243cf2d89b012"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    },
+    {
+      "id": "S08",
+      "uri": "https://www.chess.com/terms/carlsbad-pawn-structure-chess",
+      "title": "Carlsbad Pawn Structure",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Definition, halboffene Linien und Bauernmehrheiten",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S09",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Accepted-Old-Variation",
+      "title": "Queen's Gambit Accepted: Old Variation",
+      "author": "Chess.com",
+      "locator": "Zugfolge bis 3.e3",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S10",
+      "uri": "https://www.chess.com/openings/Queens-Gambit",
+      "title": "Queen's Gambit",
+      "author": "Chess.com",
+      "locator": "Starting Position und Variations",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "S11",
+      "uri": "https://github.com/lichess-org/chess-openings",
+      "title": "Chess opening names",
+      "author": "lichess-org",
+      "locator": "Felder und CC0-Hinweis",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01."
+    },
+    {
+      "id": "T01",
+      "uri": "docs/Das Damengambit Schacheröffnungen erklärt.md",
+      "title": "Das Damengambit Schacheröffnungen erklärt",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 9611; Suchanker: Carlsbad structure; SHA-256 581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Das Damengambit Schacheröffnungen erklärt.md",
+        "bytes": 12427,
+        "sha256": "581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    },
+    {
+      "id": "T02",
+      "uri": "docs/How To Play The Queen's Gambit.md",
+      "title": "How To Play The Queen's Gambit",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 3411; Suchanker: solid foundation; SHA-256 1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/How To Play The Queen's Gambit.md",
+        "bytes": 14331,
+        "sha256": "1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    },
+    {
+      "id": "T03",
+      "uri": "docs/Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+      "title": "Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 302; Suchanker: control e5 square; SHA-256 b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+        "bytes": 25207,
+        "sha256": "b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    },
+    {
+      "id": "T04",
+      "uri": "docs/Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+      "title": "Queen's Gambit Accepted - Mainlines without 3.Nf3",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 120; Suchanker: focus on the lines without; SHA-256 567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+        "bytes": 30903,
+        "sha256": "567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    },
+    {
+      "id": "T05",
+      "uri": "docs/Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+      "title": "Queen’s Gambit - Basic Ideas, Plans & Strategies",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 419; Suchanker: undermine; SHA-256 467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+        "bytes": 13481,
+        "sha256": "467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b"
+      },
+      "access_evidence": "Local file present and hashed in AP01."
+    }
+  ],
+  "new_pdf_sources": [
+    {
+      "id": "N01",
+      "title": "Opening Repertoire: The Queen’s Gambit",
+      "authors": [
+        "Damian Lemos"
+      ],
+      "publication_year": null,
+      "year_evidence": "Vorwort Juli 2019; genaues Publikationsjahr aus dem vorliegenden Auszug nicht separat verifiziert.",
+      "available_content": "Titelei/Inhaltsübersicht und QGA 3.e4; Buchseiten 134–145, PDF 5–16.",
+      "content_locators": [
+        "PDF 3: Inhaltsübersicht",
+        "PDF 5–16: QGA 3.e4",
+        "PDF 6–10: Partie 33 Ponomariov–Sokolov",
+        "PDF 10–13: Partie 34 Wagner–Smeets",
+        "PDF 13–16: Partie 35 Vovk–Nikcevic",
+        "PDF 16: Partie 36 beginnt, unvollständig"
+      ],
+      "intended_chapters": [
+        "CH03",
+        "CH05"
+      ],
+      "limitations": [
+        "Andere Variantenkapitel nur im Inhaltsverzeichnis.",
+        "Laufender Seitenkopf teilweise irreführend: The Chigorin Defence."
+      ],
+      "path": "docs/openings/damengambit/7987.pdf",
+      "bytes": 676039,
+      "sha256": "959de4e096748562d8a4cbfdd9b00c20a7e2b93058663947102e4db9a95332b9",
+      "pdf_pages": 16,
+      "text_extraction_characters": 16350,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "preface_date": "2019-07"
+    },
+    {
+      "id": "N02",
+      "title": "The Modernized Queen’s Gambit Declined: A Dynamic Repertoire for Black",
+      "authors": [
+        "Luis Rodi"
+      ],
+      "publication_year": 2024,
+      "publisher": "Thinkers Publishing",
+      "isbn": "9789464201970",
+      "available_content": "Bildauszug bis Buchseite 26; Einleitung und Beginn des Abtauschkapitels.",
+      "content_locators": [
+        "PDF 2: Impressum",
+        "PDF 3: Titel/Autor",
+        "PDF 6: Inhaltsübersicht",
+        "PDF 9–11: Einführung und schwarzer Aufbau",
+        "PDF 17–18: Abtauschkapitel und Unterübersicht",
+        "PDF 26: 5.Nf3"
+      ],
+      "visually_inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        17,
+        18,
+        26
+      ],
+      "intended_chapters": [
+        "CH02"
+      ],
+      "limitations": [
+        "Kein auslesbarer Text; lokale OCR nicht erfolgreich.",
+        "Visuelle Stichprobe, keine Vollprüfung aller Notationsseiten.",
+        "Hauptunterkapitel ab Buchseiten 29/34/41 und Partien ab Seite 65 nicht enthalten.",
+        "Aufbau mit ...c6/...Bd6 nicht ungeprüft mit P01 zusammenführen."
+      ],
+      "path": "docs/openings/damengambit/QGD.pdf",
+      "bytes": 12146330,
+      "sha256": "741242e09f113900251501849de6c3723ed45f6849cb784c102a7bcc2d5eb554",
+      "pdf_pages": 26,
+      "text_extraction_characters": 0,
+      "inspection_method": "selected_page_visual_review; OCR_failed",
+      "integrated_in_course": false
+    },
+    {
+      "id": "N03",
+      "title": "The Queen’s Gambit Accepted: A Modern Counterattack in an Ancient Opening",
+      "authors": [
+        "Max Dlugy"
+      ],
+      "publication_year": 2024,
+      "edition": "Second Edition",
+      "publisher": "Russell Enterprises",
+      "available_content": "Titelei/Einleitung und Auszug The Quiet Line 3.e3 e5, Buchseiten 79–83, PDF 13–17.",
+      "content_locators": [
+        "PDF 1–2: Bibliografie",
+        "PDF 3–4: Inhaltsübersicht",
+        "PDF 5–7: Dlugy–Barua, Embalse 1981",
+        "PDF 13–17: 3.e3 e5"
+      ],
+      "intended_chapters": [
+        "CH03"
+      ],
+      "limitations": [
+        "Weitere Zentral-, Rubinstein-, Zaltsman- und frühe Nc3-Systeme überwiegend nur Inhaltsübersicht."
+      ],
+      "path": "docs/openings/damengambit/QGA.pdf",
+      "bytes": 617413,
+      "sha256": "11c91565dbd91f9f2873b00d3bad9d7c0651fab7f4fa9d872fe0d53c45d64b9f",
+      "pdf_pages": 17,
+      "text_extraction_characters": 25121,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false
+    },
+    {
+      "id": "N04",
+      "title": "Openings: The Queen’s Gambit – read, understand, play",
+      "authors": [
+        "Jerzy Konikowski",
+        "Uwe Bekemann"
+      ],
+      "publication_year": null,
+      "year_evidence": "Erscheinungsjahr aus Titelei nicht sicher belegt; PDF-Erstellungsdatum ist kein Publikationsbeleg.",
+      "publisher": "JBV Chess Books",
+      "available_content": "Strukturlehre Buchseiten 10–13 (PDF 7–10), Beginn der Einführung Buchseiten 14–18 (PDF 11–15).",
+      "content_locators": [
+        "PDF 2: Titel/Autoren",
+        "PDF 3–4: Inhaltsübersicht",
+        "PDF 7–10: Isolani, hängende Bauern, weitere Strukturen und Karlsbad",
+        "PDF 12–15: seltene Antworten und Variantenorientierung"
+      ],
+      "intended_chapters": [
+        "CH01",
+        "CH02",
+        "CH03"
+      ],
+      "limitations": [
+        "18 aufgeführte Variantenkapitel nicht enthalten."
+      ],
+      "path": "docs/openings/damengambit/Queens-gambit.pdf",
+      "bytes": 686389,
+      "sha256": "cd6ff20e363fbd9c3fa9f872f7e553ea95ff3e19a207dbdd2cfc537d6edf92bf",
+      "pdf_pages": 15,
+      "text_extraction_characters": 22656,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false
+    },
+    {
+      "id": "N05",
+      "title": "First Steps: The Queen’s Gambit",
+      "authors": [
+        "Andrew Martin"
+      ],
+      "publication_year": null,
+      "year_evidence": "Einleitung November 2016; genaues Publikationsjahr hier nicht separat verifiziert.",
+      "publisher": "Everyman Chess",
+      "available_content": "Slawisch, Buchseiten 126–136 (PDF 5–15), mit vollständigen Partien 37–39.",
+      "content_locators": [
+        "PDF 1: Titel/Autor",
+        "PDF 3: Inhaltsübersicht",
+        "PDF 4: Einleitung November 2016",
+        "PDF 6–10: Parligras–Solak, Kragujevac 2016",
+        "PDF 10–13: Gofshtein–Sadler, Ischia 1996",
+        "PDF 13–15: Berkes–Zhang, Taiyuan 2006"
+      ],
+      "intended_chapters": [
+        "CH04"
+      ],
+      "limitations": [
+        "Andere Kapitel im Auszug nicht enthalten."
+      ],
+      "path": "docs/openings/damengambit/lomarqg.pdf",
+      "bytes": 109762,
+      "sha256": "a6195d05e39c7d47cfdae53e7ba2159417ec40cf66247e1255b697e75125740e",
+      "pdf_pages": 15,
+      "text_extraction_characters": 14729,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false
+    },
+    {
+      "id": "N06",
+      "title": "Openings: Queen’s Pawn Games – read, understand, play",
+      "authors": [
+        "Jerzy Konikowski",
+        "Uwe Bekemann"
+      ],
+      "publication_year": null,
+      "year_evidence": "Erscheinungsjahr aus Titelei nicht sicher belegt.",
+      "publisher": "JBV Chess Books",
+      "available_content": "Vorwort/Einführung, Trompowsky und Beginn einer Untervariante, Buchseiten 14–25 im Kapitelteil.",
+      "content_locators": [
+        "PDF 2: Titel/Autoren",
+        "PDF 5–6: didaktisches Vorwort",
+        "PDF 11–22: Trompowsky"
+      ],
+      "intended_chapters": [],
+      "limitations": [
+        "Überwiegend Systeme ohne frühes c4; keine direkte Quelle für fehlende Damengambit-Hauptlinien."
+      ],
+      "path": "docs/openings/damengambit/preview-openings-queen-s-pawn-games.pdf",
+      "bytes": 694830,
+      "sha256": "0d1c5275ca54b59cbd6e6b5e2259208d0a9b7e6daf8cc0c87d4200db65b023b6",
+      "pdf_pages": 22,
+      "text_extraction_characters": 40193,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false
+    },
+    {
+      "id": "N07",
+      "title": "A Practical White Repertoire with 1.d4 and 2.c4, Volume 1: The Complete Queen’s Gambit",
+      "authors": [
+        "Alexei Kornev"
+      ],
+      "publication_year": 2013,
+      "publisher": "Chess Stars",
+      "available_content": "Titelei/Übersicht und Text zu seltenen Antworten 2...c5 und 2...Bf5, Buchseiten 9–21.",
+      "content_locators": [
+        "PDF 2–3: Bibliografie",
+        "PDF 5–6: Inhaltsübersicht",
+        "PDF 10–15: 2...c5",
+        "PDF 16–21: 2...Bf5"
+      ],
+      "intended_chapters": [
+        "CH01"
+      ],
+      "limitations": [
+        "Tarrasch/QGA/Slawisch/Abtausch im Auszug überwiegend nur Inhaltsübersicht."
+      ],
+      "path": "docs/openings/damengambit/tom1_preliminary_contents.pdf",
+      "bytes": 214416,
+      "sha256": "303d1fa65a51b17faffb679db0c00e59a518a881e7b55f8372b6f2ebc26a54c4",
+      "pdf_pages": 21,
+      "text_extraction_characters": 30206,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false
+    }
+  ],
+  "exercise_summary": {
+    "by_type": {
+      "single_choice": 3,
+      "move_choice": 4,
+      "multiple_choice": 1
+    },
+    "by_transfer_label": {
+      "original": 6,
+      "near_transfer": 1,
+      "counterexample": 1
+    },
+    "by_chapter": {
+      "CH01": 1,
+      "CH02": 1,
+      "CH03": 0,
+      "CH04": 1,
+      "CH05": 2,
+      "CH06": 3
+    },
+    "objectives_without_direct_exercise": [
+      "O03",
+      "O05"
+    ]
+  },
+  "repeated_commentary": {
+    "alternatives": {
+      "unique_texts": 17,
+      "most_common": [
+        {
+          "text": "Die gezeigte Fortsetzung ist ein begrenztes Lernbeispiel. Weitere legale Züge sind dadurch nicht automatisch falsch; die konkrete Stellung entscheidet.",
+          "count": 75
+        },
+        {
+          "text": "e3 und Nf3 können zu diesem Aufbau führen; ein sofortiges e4 schafft andere konkrete Bedingungen und gehört nicht zu dieser Pfadfortsetzung.",
+          "count": 5
+        }
+      ]
+    },
+    "typical_error": {
+      "unique_texts": 4,
+      "most_common": [
+        {
+          "text": "Kein weiterer Häufigkeitsbeleg; siehe verknüpfte konkrete Fehlermuster.",
+          "count": 86
+        },
+        {
+          "text": "Keine allgemeine Fehlerhäufigkeit behauptet. Ein Bauernschlag ist erst nach Prüfung der konkreten Deckung sinnvoll.",
+          "count": 5
+        }
+      ]
+    }
+  },
+  "transpositions": [
+    {
+      "paths": [
+        "P01",
+        "P11"
+      ],
+      "comparison": "after_six_halfmoves",
+      "same_position_key": true
+    },
+    {
+      "paths": [
+        "P02",
+        "P14"
+      ],
+      "comparison": "final_position",
+      "same_position_key": true
+    }
+  ],
+  "previous_release_evidence": {
+    "path": "docs/openings/damengambit/Freigabe_0.2.2.json",
+    "file_sha256": "8effc746674c7b80e1b29d2c1f9ce13b9b706c6339397e08a59c29f3e426e008",
+    "status": "published",
+    "content_hash": "82ff9441c3daa37ebdcee8e3598225075d19d8f2ea37863d0b15ad06806d5cf9",
+    "passed": true,
+    "checks": 211,
+    "search_contexts": 325,
+    "review_kind": "ai_assisted_editorial_pilot",
+    "independent_human_review": false,
+    "engine_reexecuted_for_ap01": false
+  },
+  "ap01_checks": {
+    "schema_and_legal_graph": "passed",
+    "editorial_gaps_under_current_global_policy": [],
+    "all_existing_paths_assessed": true,
+    "all_existing_lessons_have_concrete_extensions": true,
+    "extension_count": 30,
+    "new_pdf_count": 7,
+    "new_pdf_pages": 132,
+    "new_pdf_sources_in_baseline": 0
+  },
+  "related_material": {
+    "historical_zip": {
+      "path": "docs/openings/Damengambit_Recherchepaket.zip",
+      "bytes": 149201,
+      "sha256": "c668f342228a388d3320b16281ca3a6c1b6779fe246186f58c1510eae21b54b2",
+      "members": [
+        "Damengambit/Damengambit_Recherche.md",
+        "Damengambit/Damengambit.draft.json",
+        "Damengambit/Damengambit_Varianten.pgn",
+        "Damengambit/Damengambit_Pruefprotokoll.json",
+        "Damengambit/README.md",
+        "Damengambit/manifest.json"
+      ]
+    },
+    "excluded_from_damengambit_pdf_count": [
+      "How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf",
+      "docs/learning/how-to-win/manifest.json"
+    ]
+  }
+}

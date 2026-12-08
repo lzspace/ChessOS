@@ -1,0 +1,398 @@
+{
+  "executed_at": "2026-12-08T14:41:49.370775+00:00",
+  "packages": [
+    {
+      "file": "01-eroeffnung-mit-plan-0.1.0.json",
+      "sha256": "be05c19868d7e5cd3bb3ab718d5cf74c11e1cf3b2a8d47547229b6075b148e3a",
+      "schema": "passed",
+      "graph_and_legality": "passed",
+      "isolated_import": "passed",
+      "duplicate_import": "same_version_id",
+      "learning_catalog": "draft_hidden",
+      "public_task_answer_keys": "hidden",
+      "exercises": 6,
+      "exhaustive_mate_in_one": [
+        "X2"
+      ],
+      "editorial_gaps": [
+        "Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.",
+        "Mindestens drei eingesehene Quellen aus zwei Rollen, darunter eine Plan-/Ideenanalyse.",
+        "Quellenzugriff, Fundstelle und Nutzungsrechte sind nicht vollständig dokumentiert.",
+        "Aussagen sind nicht vollständig belegt."
+      ]
+    },
+    {
+      "file": "02-figurensicherheit-0.1.0.json",
+      "sha256": "82019449ec9cb0f99abcecad98fd6653c1501e3d41ff898462cb9178487cd48f",
+      "schema": "passed",
+      "graph_and_legality": "passed",
+      "isolated_import": "passed",
+      "duplicate_import": "same_version_id",
+      "learning_catalog": "draft_hidden",
+      "public_task_answer_keys": "hidden",
+      "exercises": 6,
+      "exhaustive_mate_in_one": [],
+      "editorial_gaps": [
+        "Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.",
+        "Mindestens drei eingesehene Quellen aus zwei Rollen, darunter eine Plan-/Ideenanalyse.",
+        "Quellenzugriff, Fundstelle und Nutzungsrechte sind nicht vollständig dokumentiert.",
+        "Aussagen sind nicht vollständig belegt."
+      ]
+    },
+    {
+      "file": "03-kandidaten-und-antworten-0.1.0.json",
+      "sha256": "c92b50fd50f9d1340ee6e1c8dcbc40177226053c1c05d780e016b30f48cc13be",
+      "schema": "passed",
+      "graph_and_legality": "passed",
+      "isolated_import": "passed",
+      "duplicate_import": "same_version_id",
+      "learning_catalog": "draft_hidden",
+      "public_task_answer_keys": "hidden",
+      "exercises": 6,
+      "exhaustive_mate_in_one": [
+        "X2"
+      ],
+      "editorial_gaps": [
+        "Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.",
+        "Mindestens drei eingesehene Quellen aus zwei Rollen, darunter eine Plan-/Ideenanalyse.",
+        "Quellenzugriff, Fundstelle und Nutzungsrechte sind nicht vollständig dokumentiert.",
+        "Aussagen sind nicht vollständig belegt."
+      ]
+    },
+    {
+      "file": "04-matt-ohne-patt-0.1.0.json",
+      "sha256": "c7bd3a1a443ed685600037fb7da1333edc56c34abc4a5ec10248ce6968517d59",
+      "schema": "passed",
+      "graph_and_legality": "passed",
+      "isolated_import": "passed",
+      "duplicate_import": "same_version_id",
+      "learning_catalog": "draft_hidden",
+      "public_task_answer_keys": "hidden",
+      "exercises": 6,
+      "exhaustive_mate_in_one": [
+        "X1",
+        "X2"
+      ],
+      "editorial_gaps": [
+        "Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.",
+        "Mindestens drei eingesehene Quellen aus zwei Rollen, darunter eine Plan-/Ideenanalyse.",
+        "Quellenzugriff, Fundstelle und Nutzungsrechte sind nicht vollständig dokumentiert.",
+        "Aussagen sind nicht vollständig belegt."
+      ]
+    },
+    {
+      "file": "05-bauernendspiele-0.1.0.json",
+      "sha256": "e18b4bc7b928b84422812b4b0d2f28dcede7241bc3eac38efca29682afb71a11",
+      "schema": "passed",
+      "graph_and_legality": "passed",
+      "isolated_import": "passed",
+      "duplicate_import": "same_version_id",
+      "learning_catalog": "draft_hidden",
+      "public_task_answer_keys": "hidden",
+      "exercises": 6,
+      "exhaustive_mate_in_one": [],
+      "editorial_gaps": [
+        "Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.",
+        "Mindestens drei eingesehene Quellen aus zwei Rollen, darunter eine Plan-/Ideenanalyse.",
+        "Quellenzugriff, Fundstelle und Nutzungsrechte sind nicht vollständig dokumentiert.",
+        "Aussagen sind nicht vollständig belegt."
+      ]
+    },
+    {
+      "file": "06-stellungsplan-0.1.0.json",
+      "sha256": "9ff47d6d9fb8f686820793ca26512f664d098a68d12be8ac8c5074e068a4c501",
+      "schema": "passed",
+      "graph_and_legality": "passed",
+      "isolated_import": "passed",
+      "duplicate_import": "same_version_id",
+      "learning_catalog": "draft_hidden",
+      "public_task_answer_keys": "hidden",
+      "exercises": 6,
+      "exhaustive_mate_in_one": [],
+      "editorial_gaps": [
+        "Offene Forschungsfragen müssen für eine vollständige Freigabe aufgelöst oder in eine neue Teilversion ausgegliedert werden.",
+        "Mindestens drei eingesehene Quellen aus zwei Rollen, darunter eine Plan-/Ideenanalyse.",
+        "Quellenzugriff, Fundstelle und Nutzungsrechte sind nicht vollständig dokumentiert.",
+        "Aussagen sind nicht vollständig belegt."
+      ]
+    }
+  ],
+  "choice_board_facts": {
+    "01-c4-controls-d5": true,
+    "01-short-castle-legal": true,
+    "01-development-misses-mate": true,
+    "01-exchange-changes-pawns": true,
+    "02-queen-undefended": true,
+    "02-e5-attacked-and-defended": true,
+    "02-absolute-pin": true,
+    "02-relative-pin-not-absolute": true,
+    "03-fork-targets": true,
+    "03-e4-threat": true,
+    "03-check-can-lose-bishop": true,
+    "03-more-than-one-king-reply": true,
+    "04-stalemate": true,
+    "04-ladder-mate": true,
+    "04-queen-protected": true,
+    "04-king-rook-mate": true,
+    "05-promotion-can-be-captured": true,
+    "05-rook-pawn-draw": true,
+    "05-pawn-blocked-by-own-king": true,
+    "05-king-supports-pawn": true,
+    "06-open-file": true,
+    "06-break-repositions-bishop": true,
+    "06-mirrored-open-file": true,
+    "06-activity-misses-mate": true,
+    "06-concrete-defense-remains": true
+  },
+  "status": "draft",
+  "published": false,
+  "production_database_changed": false,
+  "human_review": "pending",
+  "source_usage_review": "pending",
+  "release_validation": "not_run; editorial gates intentionally remain closed",
+  "engine": {
+    "report": "Engine_Vorpruefung_0.1.0.json",
+    "identity": {
+      "name": "Stockfish 17.1",
+      "source_commit": "03e27488f3d21d8ff4dbf3065603afa21dbd0ef3",
+      "binary_sha256": "d182b9b04fa4e65e4142199f7bf96a0e858aab1194880eb6a60dba48479c8da2",
+      "networks": {
+        "nn-1c0000000000.nnue": "1c0000000000a67d629999d932d0c373f7450ce43cd12d0562868f4eaf9ae2ad",
+        "nn-37f18f62d772.nnue": "37f18f62d772f3107e1d6aaca3898c130c3c86f2ab63e6555fbbca20635a899d"
+      },
+      "options": {
+        "Threads": 1,
+        "Hash": 64,
+        "UCI_LimitStrength": false,
+        "Skill Level": 20,
+        "UCI_ShowWDL": true
+      },
+      "architecture": "arm64",
+      "python_chess": "1.11.2",
+      "license": "GPL-3.0-or-later"
+    },
+    "searches": 95,
+    "comparisons": 44,
+    "passed": false,
+    "findings": [
+      {
+        "label": "htw-eroeffnung-mit-plan:E2:correction",
+        "uci": "e2e3",
+        "role": "candidate",
+        "passed": false,
+        "loss_drift": 0.02,
+        "evidence": [
+          {
+            "budget": 100000,
+            "best_search": "e7edb39d929839c09997ac7693a326d207ac006279e42552afdd8a2fbade533b",
+            "played_search": "0c8cdb904475b6f31783683b0cc59ec94c09146984ec912528703aaa50c23d29",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "provisional",
+              "base_class": "good",
+              "display_class": "good",
+              "features": {},
+              "expected_best": 0.332,
+              "expected_played": 0.312,
+              "expected_loss_raw": 0.02,
+              "expected_loss": 0.02,
+              "cp_loss": 5,
+              "best_move_uci": "e2e4",
+              "reason_codes": [
+                "expected_points_loss"
+              ]
+            }
+          },
+          {
+            "budget": 1000000,
+            "best_search": "293833aba1e07e8625c117cbddc90ef9658774f08bd21a20a78ba0208ee681e3",
+            "played_search": "293833aba1e07e8625c117cbddc90ef9658774f08bd21a20a78ba0208ee681e3",
+            "identical_root_alias": true,
+            "grade": {
+              "status": "provisional",
+              "base_class": "best",
+              "display_class": "best",
+              "features": {},
+              "expected_best": 0.357,
+              "expected_played": 0.357,
+              "expected_loss_raw": 0.0,
+              "expected_loss": 0.0,
+              "cp_loss": 0,
+              "best_move_uci": "e2e3",
+              "reason_codes": [
+                "expected_points_loss"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "htw-kandidaten-und-antworten:E2:bad",
+        "uci": "c4f7",
+        "role": "error",
+        "passed": false,
+        "loss_drift": 0.0,
+        "evidence": [
+          {
+            "budget": 1000000,
+            "best_search": "400b85f4d518aa7cdc6eabcce50e02ed1fa9dedd500e5fb50b94506de4ed88cc",
+            "played_search": "1c236375499328d2714203bafb3a1ad5cd5144c6e604a1fc36de89c09963350d",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "provisional",
+              "base_class": "excellent",
+              "display_class": "excellent",
+              "features": {},
+              "expected_best": 1.0,
+              "expected_played": 1.0,
+              "expected_loss_raw": 0.0,
+              "expected_loss": 0.0,
+              "cp_loss": 165,
+              "best_move_uci": "c4d3",
+              "reason_codes": [
+                "expected_points_loss"
+              ]
+            }
+          },
+          {
+            "budget": 3000000,
+            "best_search": "adcc20cfdae245b60232abdaac626fd1b0d3955f922a76ccea769dca5720f0e7",
+            "played_search": "032939ec33a536964826580f380333e373f687d6c4e82d0b65b65f2bae9e3f56",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "provisional",
+              "base_class": "excellent",
+              "display_class": "excellent",
+              "features": {},
+              "expected_best": 1.0,
+              "expected_played": 1.0,
+              "expected_loss_raw": 0.0,
+              "expected_loss": 0.0,
+              "cp_loss": 91,
+              "best_move_uci": "g1f1",
+              "reason_codes": [
+                "expected_points_loss"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "htw-matt-ohne-patt:E1:bad",
+        "uci": "c7b6",
+        "role": "error",
+        "passed": false,
+        "loss_drift": 0.0,
+        "evidence": [
+          {
+            "budget": 1000000,
+            "best_search": "d8ca452482f5c5cf246eb20af3fba9344ac68ca9963f29ec38fe90393903c0ad",
+            "played_search": "0dd2a8018e790c9f7d5ae107573e308c23c453a133abcf8d81605bb26852e239",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "uncertain",
+              "base_class": null,
+              "display_class": null,
+              "features": {},
+              "expected_best": 1.0,
+              "expected_played": 0.5,
+              "expected_loss_raw": 0.5,
+              "expected_loss": 0.5,
+              "cp_loss": null,
+              "best_move_uci": "c7b7",
+              "reason_codes": [
+                "incomplete_or_bound"
+              ]
+            }
+          },
+          {
+            "budget": 3000000,
+            "best_search": "628f875e8540e5569a6d37a4e7ec49adac2ad17abbad804e230136617fd583c8",
+            "played_search": "c850fc663dda60fdbd04bdb35f2666bbe1cb2c7e9b34f7858e5cfd67321512f8",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "uncertain",
+              "base_class": null,
+              "display_class": null,
+              "features": {},
+              "expected_best": 1.0,
+              "expected_played": 0.5,
+              "expected_loss_raw": 0.5,
+              "expected_loss": 0.5,
+              "cp_loss": null,
+              "best_move_uci": "c7b7",
+              "reason_codes": [
+                "incomplete_or_bound"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "htw-matt-ohne-patt:E2:bad",
+        "uci": "c2b3",
+        "role": "error",
+        "passed": false,
+        "loss_drift": 0.0,
+        "evidence": [
+          {
+            "budget": 1000000,
+            "best_search": "a59c004bd2a774bdbacc46f928444a30a109820291d5f9426f13f51ff5aac36c",
+            "played_search": "f5eb36ad8fabcf418cb150fb668131c1e8ef763a7a13bce8bada89e8b39e3717",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "uncertain",
+              "base_class": null,
+              "display_class": null,
+              "features": {},
+              "expected_best": 1.0,
+              "expected_played": 0.5,
+              "expected_loss_raw": 0.5,
+              "expected_loss": 0.5,
+              "cp_loss": null,
+              "best_move_uci": "c2b2",
+              "reason_codes": [
+                "incomplete_or_bound"
+              ]
+            }
+          },
+          {
+            "budget": 3000000,
+            "best_search": "1c8ea4f6fc683f3e9fc167d5c27ca8106676f79ac2b1c8cdaf4559e3ad45cece",
+            "played_search": "42bc7113ff8ca75d7be92b18f677fae0d5683e9e968fda8d798b7ba79c266b05",
+            "identical_root_alias": false,
+            "grade": {
+              "status": "uncertain",
+              "base_class": null,
+              "display_class": null,
+              "features": {},
+              "expected_best": 1.0,
+              "expected_played": 0.5,
+              "expected_loss_raw": 0.5,
+              "expected_loss": 0.5,
+              "cp_loss": null,
+              "best_move_uci": "c2b2",
+              "reason_codes": [
+                "incomplete_or_bound"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "release_compatibility": [
+      {
+        "module_id": "htw-matt-ohne-patt",
+        "pattern": "E1",
+        "outcome": "Outcome(termination=<Termination.STALEMATE: 2>, winner=None)",
+        "finding": "Current release worker requires nonempty refutation, but this legal error immediately ends in stalemate. Resolve in a new content version or extend terminal-error validation before release."
+      },
+      {
+        "module_id": "htw-matt-ohne-patt",
+        "pattern": "E2",
+        "outcome": "Outcome(termination=<Termination.STALEMATE: 2>, winner=None)",
+        "finding": "Current release worker requires nonempty refutation, but this legal error immediately ends in stalemate. Resolve in a new content version or extend terminal-error validation before release."
+      }
+    ]
+  }
+}

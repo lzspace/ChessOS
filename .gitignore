@@ -15,3 +15,7 @@ web/*.tsbuildinfo
 *.egg-info/
 .coverage
 artifacts/
+web/tests/.preview-data.json
+
+
+/docs/How to Win at Chess_ The Ultimate Guide fo - Levy Rozman.pdf

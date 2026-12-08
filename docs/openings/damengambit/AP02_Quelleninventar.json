@@ -1,0 +1,1677 @@
+{
+  "schema_version": "ap02-editorial-exchange-v1",
+  "version": "0.1.0",
+  "audited_at": "2026-12-08",
+  "baseline_sha256": "70373c19786bbcc02929eb7007d08c493595100b728199b204d675de4b6a5a9a",
+  "status": "editorial_extraction_with_open_questions",
+  "production_import": false,
+  "sources": [
+    {
+      "id": "N01",
+      "title": "Opening Repertoire: The Queen’s Gambit",
+      "authors": [
+        "Damian Lemos"
+      ],
+      "publication_year": null,
+      "year_evidence": "Vorwort Juli 2019; genaues Publikationsjahr aus dem vorliegenden Auszug nicht separat verifiziert.",
+      "available_content": "Titelei/Inhaltsübersicht und QGA 3.e4; Buchseiten 134–145, PDF 5–16.",
+      "content_locators": [
+        "PDF 3: Inhaltsübersicht",
+        "PDF 5–16: QGA 3.e4",
+        "PDF 6–10: Partie 33 Ponomariov–Sokolov",
+        "PDF 10–13: Partie 34 Wagner–Smeets",
+        "PDF 13–16: Partie 35 Vovk–Nikcevic",
+        "PDF 16: Partie 36 beginnt, unvollständig"
+      ],
+      "intended_chapters": [
+        "CH03",
+        "CH05"
+      ],
+      "limitations": [
+        "Andere Variantenkapitel nur im Inhaltsverzeichnis.",
+        "Laufender Seitenkopf teilweise irreführend: The Chigorin Defence."
+      ],
+      "path": "docs/openings/damengambit/7987.pdf",
+      "bytes": 676039,
+      "sha256": "959de4e096748562d8a4cbfdd9b00c20a7e2b93058663947102e4db9a95332b9",
+      "pdf_pages": 16,
+      "text_extraction_characters": 16350,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "preface_date": "2019-07",
+      "document_type": "pdf",
+      "work_id": "N01",
+      "strategic_topics": [
+        "QGA 3.e4",
+        "Entwicklung gegen Bauerngewinn",
+        "Zentraler Freibauer",
+        "König im Zentrum"
+      ],
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "native_pdf_text",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [
+        "CH03-A",
+        "CH03-B",
+        "CH03-C",
+        "CH03-D",
+        "CH03-E",
+        "CH05-A",
+        "CH05-B",
+        "CH05-C",
+        "CH05-D",
+        "CH05-E"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "QGA_E4_B5"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N02",
+      "title": "The Modernized Queen’s Gambit Declined: A Dynamic Repertoire for Black",
+      "authors": [
+        "Luis Rodi"
+      ],
+      "publication_year": 2024,
+      "publisher": "Thinkers Publishing",
+      "isbn": "9789464201970",
+      "available_content": "Bildauszug bis Buchseite 26; Einleitung und Beginn des Abtauschkapitels.",
+      "content_locators": [
+        "PDF 2: Impressum",
+        "PDF 3: Titel/Autor",
+        "PDF 6: Inhaltsübersicht",
+        "PDF 9–11: Einführung und schwarzer Aufbau",
+        "PDF 17–18: Abtauschkapitel und Unterübersicht",
+        "PDF 26: 5.Nf3"
+      ],
+      "visually_inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        17,
+        18,
+        26
+      ],
+      "intended_chapters": [
+        "CH02"
+      ],
+      "limitations": [
+        "Kein auslesbarer Text; lokale OCR nicht erfolgreich.",
+        "Visuelle Stichprobe, keine Vollprüfung aller Notationsseiten.",
+        "Hauptunterkapitel ab Buchseiten 29/34/41 und Partien ab Seite 65 nicht enthalten.",
+        "Aufbau mit ...c6/...Bd6 nicht ungeprüft mit P01 zusammenführen."
+      ],
+      "path": "docs/openings/damengambit/QGD.pdf",
+      "bytes": 12146330,
+      "sha256": "741242e09f113900251501849de6c3723ed45f6849cb784c102a7bcc2d5eb554",
+      "pdf_pages": 26,
+      "text_extraction_characters": 0,
+      "inspection_method": "selected_page_visual_review; OCR_failed",
+      "integrated_in_course": false,
+      "document_type": "pdf",
+      "work_id": "N02",
+      "strategic_topics": [
+        "Karlsbad",
+        "Damenläufer",
+        "Minderheitsangriff und Gegenmaßnahmen",
+        "Alternative schwarze Repertoirewahl"
+      ],
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "tesseract_ocr",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [
+        "CH02-A",
+        "CH02-B",
+        "CH02-C",
+        "CH02-D",
+        "CH02-E",
+        "CH02-F"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "QGD_EXCHANGE_BF4",
+        "QGD_EXCHANGE_NE2",
+        "QGD_EXCHANGE_NF3",
+        "SLAV_EXCHANGE"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N03",
+      "title": "The Queen’s Gambit Accepted: A Modern Counterattack in an Ancient Opening",
+      "authors": [
+        "Max Dlugy"
+      ],
+      "publication_year": 2024,
+      "edition": "Second Edition",
+      "publisher": "Russell Enterprises",
+      "available_content": "Titelei/Einleitung und Auszug The Quiet Line 3.e3 e5, Buchseiten 79–83, PDF 13–17.",
+      "content_locators": [
+        "PDF 1–2: Bibliografie",
+        "PDF 3–4: Inhaltsübersicht",
+        "PDF 5–7: Dlugy–Barua, Embalse 1981",
+        "PDF 13–17: 3.e3 e5"
+      ],
+      "intended_chapters": [
+        "CH03"
+      ],
+      "limitations": [
+        "Weitere Zentral-, Rubinstein-, Zaltsman- und frühe Nc3-Systeme überwiegend nur Inhaltsübersicht."
+      ],
+      "path": "docs/openings/damengambit/QGA.pdf",
+      "bytes": 617413,
+      "sha256": "11c91565dbd91f9f2873b00d3bad9d7c0651fab7f4fa9d872fe0d53c45d64b9f",
+      "pdf_pages": 17,
+      "text_extraction_characters": 25121,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "document_type": "pdf",
+      "work_id": "N03",
+      "strategic_topics": [
+        "QGA 3.e3 e5",
+        "Aktives Bd6",
+        "Damentausch",
+        "c-/e-Restbauer"
+      ],
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "native_pdf_text",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [
+        "CH03-A",
+        "CH03-B",
+        "CH03-C",
+        "CH03-D",
+        "CH03-E"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "QGA_E3_E5",
+        "QGA_IQP_EPAWN"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N04",
+      "title": "Openings: The Queen’s Gambit – read, understand, play",
+      "authors": [
+        "Jerzy Konikowski",
+        "Uwe Bekemann"
+      ],
+      "publication_year": null,
+      "year_evidence": "Erscheinungsjahr aus Titelei nicht sicher belegt; PDF-Erstellungsdatum ist kein Publikationsbeleg.",
+      "publisher": "JBV Chess Books",
+      "available_content": "Strukturlehre Buchseiten 10–13 (PDF 7–10), Beginn der Einführung Buchseiten 14–18 (PDF 11–15).",
+      "content_locators": [
+        "PDF 2: Titel/Autoren",
+        "PDF 3–4: Inhaltsübersicht",
+        "PDF 7–10: Isolani, hängende Bauern, weitere Strukturen und Karlsbad",
+        "PDF 12–15: seltene Antworten und Variantenorientierung"
+      ],
+      "intended_chapters": [
+        "CH01",
+        "CH02",
+        "CH03"
+      ],
+      "limitations": [
+        "18 aufgeführte Variantenkapitel nicht enthalten."
+      ],
+      "path": "docs/openings/damengambit/Queens-gambit.pdf",
+      "bytes": 686389,
+      "sha256": "cd6ff20e363fbd9c3fa9f872f7e553ea95ff3e19a207dbdd2cfc537d6edf92bf",
+      "pdf_pages": 15,
+      "text_extraction_characters": 22656,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "document_type": "pdf",
+      "work_id": "N04",
+      "strategic_topics": [
+        "Isolani",
+        "Hängende Bauern",
+        "Karlsbad",
+        "Bauernübergänge",
+        "Seltene Antworten"
+      ],
+      "analyzed_pdf_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "native_pdf_text",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [
+        "CH01-A",
+        "CH01-B",
+        "CH01-C",
+        "CH01-D",
+        "CH02-A",
+        "CH02-B",
+        "CH02-C",
+        "CH02-D",
+        "CH02-E",
+        "CH02-F",
+        "CH03-A",
+        "CH03-B",
+        "CH03-C",
+        "CH03-D",
+        "CH03-E"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "KERES_2BF5",
+        "QGD_EXCHANGE_NF3",
+        "QGD_TARTAKOWER",
+        "QG_START",
+        "SLAV_EXCHANGE",
+        "SYMMETRICAL_2C5",
+        "TARRASCH"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N05",
+      "title": "First Steps: The Queen’s Gambit",
+      "authors": [
+        "Andrew Martin"
+      ],
+      "publication_year": null,
+      "year_evidence": "Einleitung November 2016; genaues Publikationsjahr hier nicht separat verifiziert.",
+      "publisher": "Everyman Chess",
+      "available_content": "Slawisch, Buchseiten 126–136 (PDF 5–15), mit vollständigen Partien 37–39.",
+      "content_locators": [
+        "PDF 1: Titel/Autor",
+        "PDF 3: Inhaltsübersicht",
+        "PDF 4: Einleitung November 2016",
+        "PDF 6–10: Parligras–Solak, Kragujevac 2016",
+        "PDF 10–13: Gofshtein–Sadler, Ischia 1996",
+        "PDF 13–15: Berkes–Zhang, Taiyuan 2006"
+      ],
+      "intended_chapters": [
+        "CH04"
+      ],
+      "limitations": [
+        "Andere Kapitel im Auszug nicht enthalten."
+      ],
+      "path": "docs/openings/damengambit/lomarqg.pdf",
+      "bytes": 109762,
+      "sha256": "a6195d05e39c7d47cfdae53e7ba2159417ec40cf66247e1255b697e75125740e",
+      "pdf_pages": 15,
+      "text_extraction_characters": 14729,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "document_type": "pdf",
+      "work_id": "N05",
+      "strategic_topics": [
+        "Slawisch e3/Ne5/Na6",
+        "Läuferaktivität",
+        "Zentralhebel",
+        "Gegenspiel"
+      ],
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "native_pdf_text",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [
+        "CH04-A",
+        "CH04-B",
+        "CH04-C",
+        "CH04-D",
+        "CH04-E"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "SLAV_E3",
+        "SLAV_NA6",
+        "SLAV_NE5"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N06",
+      "title": "Openings: Queen’s Pawn Games – read, understand, play",
+      "authors": [
+        "Jerzy Konikowski",
+        "Uwe Bekemann"
+      ],
+      "publication_year": null,
+      "year_evidence": "Erscheinungsjahr aus Titelei nicht sicher belegt.",
+      "publisher": "JBV Chess Books",
+      "available_content": "Vorwort/Einführung, Trompowsky und Beginn einer Untervariante, Buchseiten 14–25 im Kapitelteil.",
+      "content_locators": [
+        "PDF 2: Titel/Autoren",
+        "PDF 5–6: didaktisches Vorwort",
+        "PDF 11–22: Trompowsky"
+      ],
+      "intended_chapters": [],
+      "limitations": [
+        "Überwiegend Systeme ohne frühes c4; keine direkte Quelle für fehlende Damengambit-Hauptlinien."
+      ],
+      "path": "docs/openings/damengambit/preview-openings-queen-s-pawn-games.pdf",
+      "bytes": 694830,
+      "sha256": "0d1c5275ca54b59cbd6e6b5e2259208d0a9b7e6daf8cc0c87d4200db65b023b6",
+      "pdf_pages": 22,
+      "text_extraction_characters": 40193,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "document_type": "pdf",
+      "work_id": "N06",
+      "strategic_topics": [
+        "Zugzweck",
+        "Zeitpunkt",
+        "Damenbauernspiele ohne frühes c4"
+      ],
+      "analyzed_pdf_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "processing_status": "methodological_sections_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "native_pdf_text",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N07",
+      "title": "A Practical White Repertoire with 1.d4 and 2.c4, Volume 1: The Complete Queen’s Gambit",
+      "authors": [
+        "Alexei Kornev"
+      ],
+      "publication_year": 2013,
+      "publisher": "Chess Stars",
+      "available_content": "Titelei/Übersicht und Text zu seltenen Antworten 2...c5 und 2...Bf5, Buchseiten 9–21.",
+      "content_locators": [
+        "PDF 2–3: Bibliografie",
+        "PDF 5–6: Inhaltsübersicht",
+        "PDF 10–15: 2...c5",
+        "PDF 16–21: 2...Bf5"
+      ],
+      "intended_chapters": [
+        "CH01"
+      ],
+      "limitations": [
+        "Tarrasch/QGA/Slawisch/Abtausch im Auszug überwiegend nur Inhaltsübersicht."
+      ],
+      "path": "docs/openings/damengambit/tom1_preliminary_contents.pdf",
+      "bytes": 214416,
+      "sha256": "303d1fa65a51b17faffb679db0c00e59a518a881e7b55f8372b6f2ebc26a54c4",
+      "pdf_pages": 21,
+      "text_extraction_characters": 30206,
+      "inspection_method": "PDFKit_text_extraction_and_inventory_content_review",
+      "integrated_in_course": false,
+      "document_type": "pdf",
+      "work_id": "N07",
+      "strategic_topics": [
+        "2...c5",
+        "2...Bf5",
+        "Variantenübersicht"
+      ],
+      "analyzed_pdf_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "native_pdf_text",
+      "new_since_ap01": false,
+      "ap01_gap_refs": [
+        "CH01-A",
+        "CH01-B",
+        "CH01-C",
+        "CH01-D"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "KERES_2BF5",
+        "SEMI_TARRASCH",
+        "SYMMETRICAL_2C5",
+        "TARRASCH"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N08",
+      "path": "docs/openings/damengambit/Easy Guide to the Queens Gambit Accepted (Cadogan Chess Books).pdf",
+      "title": "Easy Guide to the Queen’s Gambit Accepted",
+      "authors": [
+        "Graeme Buckley"
+      ],
+      "publication_year": 1998,
+      "publisher": "Cadogan / Gambit",
+      "pdf_pages": 65,
+      "available_content": "Scanned book including printed pages to 125; mostly two book pages per PDF sheet.",
+      "limitations": [
+        "OCR corrupts figurines and columns; selected move sequences are separately replayed and visually checked.",
+        "Not every theoretical subline has received a new engine or editorial review."
+      ],
+      "intended_chapters": [
+        "CH01",
+        "CH03",
+        "CH05"
+      ],
+      "bytes": 6307951,
+      "sha256": "39928a77af6278c9b29b93375125b8217a08b51ada3bbeeb5f5cc9d9893e81a4",
+      "document_type": "pdf",
+      "work_id": "N08",
+      "strategic_topics": [
+        "Isolani",
+        "Blockade",
+        "Figurenabtausch",
+        "Springerfelder",
+        "c-Linie",
+        "Dynamischer Königsangriff",
+        "QGA-Zentralvarianten"
+      ],
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        61,
+        62,
+        63,
+        64
+      ],
+      "processing_status": "relevant_passages_analyzed",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "tesseract_ocr",
+      "new_since_ap01": true,
+      "ap01_gap_refs": [
+        "CH01-A",
+        "CH01-B",
+        "CH01-C",
+        "CH01-D",
+        "CH03-A",
+        "CH03-B",
+        "CH03-C",
+        "CH03-D",
+        "CH03-E",
+        "CH05-A",
+        "CH05-B",
+        "CH05-C",
+        "CH05-D",
+        "CH05-E"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [
+        "QGA_CLASSICAL",
+        "QGA_CLASSICAL_A4",
+        "QGA_E3_E5",
+        "QGA_E4_E5",
+        "QGA_E4_NC6",
+        "QGA_IQP_EPAWN",
+        "QGA_NF3_ORDER",
+        "QGA_SYMMETRIC",
+        "SEMI_TARRASCH"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "N09",
+      "path": "docs/openings/damengambit/The-Queens-Gambit-Accepted-2nd-Edition-A-Modern-Counterattack-in-an-Ancient-Opening-Max-Dlugy_chessmarket.pdf",
+      "title": "The Queen’s Gambit Accepted: A Modern Counterattack in an Ancient Opening",
+      "authors": [
+        "Max Dlugy"
+      ],
+      "publication_year": 2024,
+      "publisher": "Russell Enterprises",
+      "pdf_pages": 17,
+      "available_content": "Image copy of the same 17-page second-edition excerpt as N03, not the complete book.",
+      "duplicate_of": "N03",
+      "same_work_and_edition": true,
+      "duplication_evidence": "Same title, contents, Quiet Line pages 79–83 and final partial page; checked by OCR and visual title page.",
+      "limitations": [
+        "Technical PDF title names a bookseller, not the author.",
+        "No independent corroboration and no extra missing chapters."
+      ],
+      "intended_chapters": [
+        "CH03"
+      ],
+      "bytes": 3053806,
+      "sha256": "f4f8b1ac2256bf645f8b65919839c3c43e23acf1a8a662aa3746fa42bcd87084",
+      "document_type": "pdf",
+      "work_id": "N03",
+      "strategic_topics": [
+        "Inhaltsgleiches Dlugy-Leseprobenmaterial"
+      ],
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "processing_status": "duplicate_content_verified",
+      "analysis_scope": "Selected substantive passages only; extraction or OCR of every page does not mean full theoretical validation.",
+      "text_access": "tesseract_ocr",
+      "new_since_ap01": true,
+      "ap01_gap_refs": [
+        "CH03-A",
+        "CH03-B",
+        "CH03-C",
+        "CH03-D",
+        "CH03-E"
+      ],
+      "usage": "Original paraphrases and factual moves only; no permission for wholesale republication is inferred.",
+      "independently_reviewed": false,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S01",
+      "uri": "backend/data/openings/starter-1.0.0.json",
+      "title": "Chess-Startkatalog chess-starter-1.0.0",
+      "author": "Chess-Projekt",
+      "locator": "Einträge queens-gambit, queens-gambit-declined, queens-gambit-accepted, slav",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "local_file": {
+        "path": "backend/data/openings/starter-1.0.0.json",
+        "bytes": 8388,
+        "sha256": "a338dfd03cd7c8741e96a345dc758b9037ab4d56b85c5e79ce7c9bd45179b626"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Chess-Projekt"
+      ],
+      "document_type": "catalog",
+      "path": "backend/data/openings/starter-1.0.0.json",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Einträge queens-gambit, queens-gambit-declined, queens-gambit-accepted, slav"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S01",
+      "sha256": "a338dfd03cd7c8741e96a345dc758b9037ab4d56b85c5e79ce7c9bd45179b626",
+      "bytes": 8388,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S02",
+      "uri": "https://www.chess.com/article/view/your-questions-answered-by-andrew-martin---nov-24-2008",
+      "title": "Your Questions Answered By Andrew Martin",
+      "author": "IM Andrew Martin",
+      "locator": "Frage von Eric Raunig: Minderheitsangriff; Anfangslinie bis 10.O-O",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "IM Andrew Martin"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/article/view/your-questions-answered-by-andrew-martin---nov-24-2008",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Frage von Eric Raunig: Minderheitsangriff; Anfangslinie bis 10.O-O"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S02",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S03",
+      "uri": "https://www.chess.com/openings/Slav-defense",
+      "title": "Slav Defense",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Starting Position; Main Line bis 7.Bxc4",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "Chess.com, Redaktion ohne ausgewiesenen Einzelautor"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/openings/Slav-defense",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Starting Position; Main Line bis 7.Bxc4"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S03",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S04",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Accepted",
+      "title": "Queen's Gambit Accepted",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Grundstellung und Beschreibung des freien Figurenspiels",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "Chess.com, Redaktion ohne ausgewiesenen Einzelautor"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/openings/Queens-Gambit-Accepted",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Grundstellung und Beschreibung des freien Figurenspiels"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S04",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S05",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Declined-Albin-Countergambit",
+      "title": "Queen's Gambit Declined: Albin Countergambit",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Beschreibung des d4-Raumgewinns und der Fianchettoidee",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "Chess.com, Redaktion ohne ausgewiesenen Einzelautor"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/openings/Queens-Gambit-Declined-Albin-Countergambit",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Beschreibung des d4-Raumgewinns und der Fianchettoidee"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S05",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S06",
+      "uri": "https://shop.chessbase.com/en/products/albins_countergambit",
+      "title": "Albin’s Countergambit",
+      "author": "GM Rustam Kasimdzhanov; Verlagsbeschreibung ChessBase",
+      "locator": "Öffentlich abgedruckte Lasker-Sequenz bis fxg1=N+",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "GM Rustam Kasimdzhanov; Verlagsbeschreibung ChessBase"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://shop.chessbase.com/en/products/albins_countergambit",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Öffentlich abgedruckte Lasker-Sequenz bis fxg1=N+"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S06",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S07",
+      "uri": "docs/openings/damengambit/Damengambit_Pruefprotokoll.json",
+      "title": "Eigene Legalitäts- und Engineprüfung",
+      "author": "Chess Trainer research run",
+      "locator": "Validations und Engineidentität",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "engine",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "local_file": {
+        "path": "docs/openings/damengambit/Damengambit_Pruefprotokoll.json",
+        "bytes": 704563,
+        "sha256": "2a95f23cc567048426cab2e15360c5746beb4b63515dad55ce1243cf2d89b012"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Chess Trainer research run"
+      ],
+      "document_type": "legacy_reference",
+      "path": "docs/openings/damengambit/Damengambit_Pruefprotokoll.json",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Validations und Engineidentität"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S07",
+      "sha256": "2a95f23cc567048426cab2e15360c5746beb4b63515dad55ce1243cf2d89b012",
+      "bytes": 704563,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S08",
+      "uri": "https://www.chess.com/terms/carlsbad-pawn-structure-chess",
+      "title": "Carlsbad Pawn Structure",
+      "author": "Chess.com, Redaktion ohne ausgewiesenen Einzelautor",
+      "locator": "Definition, halboffene Linien und Bauernmehrheiten",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "Chess.com, Redaktion ohne ausgewiesenen Einzelautor"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/terms/carlsbad-pawn-structure-chess",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Definition, halboffene Linien und Bauernmehrheiten"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S08",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S09",
+      "uri": "https://www.chess.com/openings/Queens-Gambit-Accepted-Old-Variation",
+      "title": "Queen's Gambit Accepted: Old Variation",
+      "author": "Chess.com",
+      "locator": "Zugfolge bis 3.e3",
+      "accessed_at": "2026-12-01",
+      "access": "excerpt",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "Chess.com"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/openings/Queens-Gambit-Accepted-Old-Variation",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Zugfolge bis 3.e3"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S09",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S10",
+      "uri": "https://www.chess.com/openings/Queens-Gambit",
+      "title": "Queen's Gambit",
+      "author": "Chess.com",
+      "locator": "Starting Position und Variations",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "Chess.com"
+      ],
+      "document_type": "legacy_reference",
+      "path": "https://www.chess.com/openings/Queens-Gambit",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Starting Position und Variations"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S10",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "S11",
+      "uri": "https://github.com/lichess-org/chess-openings",
+      "title": "Chess opening names",
+      "author": "lichess-org",
+      "locator": "Felder und CC0-Hinweis",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "catalog",
+      "usage": "cleared",
+      "usage_note": "Nur Tatsachen, Titel, Zugfolgen und eigenständige Zusammenfassungen. Keine fremden Kommentare, Kursmedien oder langen Passagen werden übernommen.",
+      "access_evidence": "Existing course record dated 2026-12-01; web access not re-executed in AP01.",
+      "authors": [
+        "lichess-org"
+      ],
+      "document_type": "catalog",
+      "path": "https://github.com/lichess-org/chess-openings",
+      "processing_status": "inherited_reference_not_reaccessed",
+      "strategic_topics": [
+        "Felder und CC0-Hinweis"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "S11",
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "T01",
+      "uri": "docs/Das Damengambit Schacheröffnungen erklärt.md",
+      "title": "Das Damengambit Schacheröffnungen erklärt",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 9611; Suchanker: Carlsbad structure; SHA-256 581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Das Damengambit Schacheröffnungen erklärt.md",
+        "bytes": 12427,
+        "sha256": "581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert"
+      ],
+      "document_type": "transcript",
+      "path": "docs/Das Damengambit Schacheröffnungen erklärt.md",
+      "processing_status": "relevant_passages_crosschecked",
+      "strategic_topics": [
+        "Zeile 1; Zeichenbereich ab 9611; Suchanker: Carlsbad structure; SHA-256 581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "T01",
+      "sha256": "581c80effe9ddb03143a5644ee41b85687e5ddcaa8ec9890d63954d1f78518ee",
+      "bytes": 12427,
+      "content_variant_ids": [
+        "QGA_E3_PAWN_HOLD",
+        "QGD_EXCHANGE_NE2",
+        "QGD_EXCHANGE_NF3"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "T02",
+      "uri": "docs/How To Play The Queen's Gambit.md",
+      "title": "How To Play The Queen's Gambit",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 3411; Suchanker: solid foundation; SHA-256 1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/How To Play The Queen's Gambit.md",
+        "bytes": 14331,
+        "sha256": "1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert"
+      ],
+      "document_type": "transcript",
+      "path": "docs/How To Play The Queen's Gambit.md",
+      "processing_status": "relevant_passages_crosschecked",
+      "strategic_topics": [
+        "Zeile 1; Zeichenbereich ab 3411; Suchanker: solid foundation; SHA-256 1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "T02",
+      "sha256": "1cbe5f793ce4a0829de73d96c7705fc8c0fe8d3ba277f7e6e32cec4cc502cba5",
+      "bytes": 14331,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "T03",
+      "uri": "docs/Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+      "title": "Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 302; Suchanker: control e5 square; SHA-256 b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+        "bytes": 25207,
+        "sha256": "b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert"
+      ],
+      "document_type": "transcript",
+      "path": "docs/Queen's Gambit Accepted - Mainlines with 3.Nf3, Plans & Strategies.md",
+      "processing_status": "relevant_passages_crosschecked",
+      "strategic_topics": [
+        "Zeile 1; Zeichenbereich ab 302; Suchanker: control e5 square; SHA-256 b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "T03",
+      "sha256": "b339f77d4904492f4740260a5589ad2dd96858963c3e4d7708e2794b987327b4",
+      "bytes": 25207,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "T04",
+      "uri": "docs/Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+      "title": "Queen's Gambit Accepted - Mainlines without 3.Nf3",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 120; Suchanker: focus on the lines without; SHA-256 567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+        "bytes": 30903,
+        "sha256": "567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert"
+      ],
+      "document_type": "transcript",
+      "path": "docs/Queen's Gambit Accepted - Mainlines without 3.Nf3.md",
+      "processing_status": "relevant_passages_crosschecked",
+      "strategic_topics": [
+        "Zeile 1; Zeichenbereich ab 120; Suchanker: focus on the lines without; SHA-256 567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "T04",
+      "sha256": "567c2200505b0550cdd3f8e77f8aeddd770c6e65083f14c92dd8b3d139b7295b",
+      "bytes": 30903,
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "T05",
+      "uri": "docs/Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+      "title": "Queen’s Gambit - Basic Ideas, Plans & Strategies",
+      "author": "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert",
+      "locator": "Zeile 1; Zeichenbereich ab 419; Suchanker: undermine; SHA-256 467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b",
+      "accessed_at": "2026-12-01",
+      "access": "fulltext",
+      "role": "analysis",
+      "usage": "cleared",
+      "usage_note": "Nur eigenständige Paraphrase der stellungsbezogen geprüften Idee; keine Neuveröffentlichung des Transkripts oder Behauptung einer Kurslizenz.",
+      "local_file": {
+        "path": "docs/Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+        "bytes": 13481,
+        "sha256": "467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b"
+      },
+      "access_evidence": "Local file present and hashed in AP01.",
+      "authors": [
+        "Vom Nutzer bereitgestelltes Transkript; ursprüngliche Video-Metadaten nicht mitgeliefert"
+      ],
+      "document_type": "transcript",
+      "path": "docs/Queen’s Gambit - Basic Ideas, Plans & Strategies.md",
+      "processing_status": "relevant_passages_crosschecked",
+      "strategic_topics": [
+        "Zeile 1; Zeichenbereich ab 419; Suchanker: undermine; SHA-256 467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b"
+      ],
+      "analysis_scope": "AP01 source record and local content; external websites not newly fetched.",
+      "work_id": "T05",
+      "sha256": "467a854c3c1aa101b4e22bcf3c3a51598d0bd1d4d8bd3556cf7733ac761c4b2b",
+      "bytes": 13481,
+      "content_variant_ids": [
+        "QGD_TARTAKOWER"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "K00",
+      "path": "backend/data/knowledge/damengambit-0.2.2.json",
+      "sha256": "70373c19786bbcc02929eb7007d08c493595100b728199b204d675de4b6a5a9a",
+      "document_type": "course_baseline",
+      "title": "Damengambit-Kurs 0.2.2",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "processing_status": "ap01_baseline_preserved_and_crosschecked",
+      "work_id": "K00",
+      "strategic_topics": [
+        "Existing paths, claims, exercises and evidence"
+      ],
+      "available_content": "94 positions, 95 edges, 15 paths, 8 exercises; source claims are not independent book evidence.",
+      "content_variant_ids": [
+        "ALBIN_LASKER",
+        "ALBIN_NORMAL",
+        "QGA_CLASSICAL",
+        "QGA_E3_PAWN_HOLD",
+        "QGA_E4_B5",
+        "QGA_NF3_ORDER",
+        "QGD_EXCHANGE_NF3",
+        "QG_START",
+        "SLAV_E3"
+      ],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I001",
+      "path": "docs/openings/damengambit/AP01_Bestandsaufnahme.md",
+      "sha256": "cfd7591eb6aaae8797a58c609fc479d3ba67bdc3b174c93141050034db3da0a7",
+      "bytes": 51274,
+      "title": "AP01_Bestandsaufnahme.md",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_md",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I002",
+      "path": "docs/openings/damengambit/AP01_Inventar.json",
+      "sha256": "ed862970700ae7b678d3826726b750cbbfb0200773c173baef08a370bca30df4",
+      "bytes": 92692,
+      "title": "AP01_Inventar.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I003",
+      "path": "docs/openings/damengambit/Damengambit.draft.json",
+      "sha256": "cfbe0a1096227dcc825be3d38d4fe5986004d0ea681205e197573c7ee6c05c67",
+      "bytes": 1078383,
+      "title": "Damengambit.draft.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I004",
+      "path": "docs/openings/damengambit/Damengambit_Recherche.md",
+      "sha256": "b18e6fd51333351f8c6461cfab83e07c89f27f5104443d19580d67f966e42101",
+      "bytes": 79480,
+      "title": "Damengambit_Recherche.md",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_md",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I005",
+      "path": "docs/openings/damengambit/Damengambit_Varianten.pgn",
+      "sha256": "938058dc10b716b0118093ff488413df5bd0b9015e1711eea1b4cbba7286848a",
+      "bytes": 41655,
+      "title": "Damengambit_Varianten.pgn",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_pgn",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I006",
+      "path": "docs/openings/damengambit/Freigabe_0.2.1.json",
+      "sha256": "77d461b81054f39ed43741ec3f0d8936380fed66b6c6c6b709671badf42e0ca5",
+      "bytes": 2006272,
+      "title": "Freigabe_0.2.1.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I007",
+      "path": "docs/openings/damengambit/Freigabe_0.2.2.json",
+      "sha256": "8effc746674c7b80e1b29d2c1f9ce13b9b706c6339397e08a59c29f3e426e008",
+      "bytes": 2027517,
+      "title": "Freigabe_0.2.2.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I008",
+      "path": "docs/openings/damengambit/Freigabepruefung_0.2.0.json",
+      "sha256": "2047b97105de423896218fae8929431189d9ee79f812841ebdd236709a831433",
+      "bytes": 2053913,
+      "title": "Freigabepruefung_0.2.0.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I009",
+      "path": "docs/openings/damengambit/Freigabepruefung_0.2.1.json",
+      "sha256": "faead392b586461df6e750ba02fc3a04fbd1c45703d774c1b801b7b5056aad0f",
+      "bytes": 2004653,
+      "title": "Freigabepruefung_0.2.1.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I010",
+      "path": "docs/openings/damengambit/Freigabepruefung_0.2.2.json",
+      "sha256": "9cc195f3ae7e9308a7f06b7271897e5218ecda3e8dc52eab8ebe521a67371082",
+      "bytes": 2025897,
+      "title": "Freigabepruefung_0.2.2.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I011",
+      "path": "docs/openings/damengambit/Integrationstest_0.2.1.json",
+      "sha256": "f68d1b112b48f95e853fde57b78d34674a2ca52d7168727d2f32c3f33ff309d6",
+      "bytes": 1406,
+      "title": "Integrationstest_0.2.1.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I012",
+      "path": "docs/openings/damengambit/README.md",
+      "sha256": "5ab446d0693df93d9565ea0dd68c236fbb6d99c1890dc7b6195485be2ab9a903",
+      "bytes": 6316,
+      "title": "README.md",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_md",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I013",
+      "path": "docs/openings/damengambit/Review_0.2.1.md",
+      "sha256": "607a6eacfc610103a0553b4e4a89d8c5d7274f0a3320c7e86054d3cd8ba35a8c",
+      "bytes": 5007,
+      "title": "Review_0.2.1.md",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_md",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I014",
+      "path": "docs/openings/damengambit/Review_0.2.2.md",
+      "sha256": "9946ba26364b6ff2f24e969a7cba58a668f5223fce356c43e3c18589ba4f4375",
+      "bytes": 1210,
+      "title": "Review_0.2.2.md",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_md",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I015",
+      "path": "docs/openings/damengambit/Transkript_Abgleich_0.2.0.json",
+      "sha256": "67c84ffd87219dab789e1dbe320b7156c3ed82bccd33afd35d25fa42103e7397",
+      "bytes": 2666,
+      "title": "Transkript_Abgleich_0.2.0.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I016",
+      "path": "docs/openings/damengambit/Transkript_Abgleich_0.2.1.json",
+      "sha256": "7dab61481c5034b9b28ec20c745c3a40a8e36e9c074e5673adbe3813f9bc4790",
+      "bytes": 2691,
+      "title": "Transkript_Abgleich_0.2.1.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I017",
+      "path": "docs/openings/damengambit/Transkript_Abgleich_0.2.2.json",
+      "sha256": "1fc6bf27bd039e14c887fb694452dcf9d2c792e10d5ea28c88df5a3a058b65e9",
+      "bytes": 2691,
+      "title": "Transkript_Abgleich_0.2.2.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    },
+    {
+      "id": "I018",
+      "path": "docs/openings/damengambit/manifest.json",
+      "sha256": "0a92c3e231a22bd10fb5d2521babc1c22d9ba4f97713c6e0f0bdd28a69039885",
+      "bytes": 1268,
+      "title": "manifest.json",
+      "authors": [
+        "Chess project"
+      ],
+      "publication_year": 2026,
+      "document_type": "internal_json",
+      "processing_status": "role_and_provenance_classified",
+      "work_id": "damengambit_internal_version_history",
+      "strategic_topics": [
+        "Course history, audit, research or validation evidence"
+      ],
+      "relevance": "Historical/internal material, not an additional independent authored chess source.",
+      "ap01_gap_refs": [
+        "GLOBAL-A",
+        "GLOBAL-E"
+      ],
+      "content_variant_ids": [],
+      "course_gap_relevance": "See explicit AP01 extension decisions and passage-linked knowledge; not an assertion of complete variant coverage."
+    }
+  ],
+  "scope": "All input files recursively in the Damengambit folder, plus the referenced transcripts/course/legacy source catalog. Generated AP02 outputs excluded from source counts.",
+  "duplicate_groups": [
+    {
+      "work_id": "N03",
+      "source_ids": [
+        "N03",
+        "N09"
+      ],
+      "relation": "same_work_same_edition_same_excerpt_different_pdf_encoding"
+    }
+  ],
+  "source_count_semantics": "Files, independent works, historical records and inherited external references are reported separately.",
+  "missing_fulltext_notes": [
+    "Most non-QGA/non-Slav variant chapters appear only in tables of contents.",
+    "Albin regular continuation/model game remains insufficiently sourced locally."
+  ]
+}

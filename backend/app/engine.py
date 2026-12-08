@@ -75,15 +75,18 @@ class Stockfish:
                 raise
             raise EngineError("engine_start_failed", "Stockfish konnte nicht gestartet werden.", True) from None
 
-    def evaluate(self, board, nodes, seconds, root_move=None):
+    def evaluate(self, board, nodes, seconds, root_move=None, *, root_moves=None):
         if not board.is_valid() or board.chess960:
             raise EngineError("invalid_position", "Die Quellstellung ist ungültig.")
         if root_move is not None and root_move not in board.legal_moves:
             raise EngineError("invalid_move", "Der zu prüfende Zug ist nicht legal.")
+        if root_moves is not None and (root_move is not None or not root_moves or any(move not in board.legal_moves for move in root_moves)):
+            raise EngineError("invalid_moves", "Die erlaubten Wurzelzüge sind ungültig.")
         outcome = board.outcome(claim_draw=False)
         if outcome is not None:
             score = dict(type="cp", value=0) if outcome.winner is None else dict(type="mate", value=0, winner="white" if outcome.winner else "black")
-            return dict(score_white=score, bound="exact", depth=0, nodes=0, budget=nodes, pv=[], wdl_white=None, complete=True)
+            wdl = [0, 1000, 0] if outcome.winner is None else [1000, 0, 0] if outcome.winner else [0, 0, 1000]
+            return dict(score_white=score, bound="exact", depth=0, nodes=0, budget=nodes, pv=[], wdl_white=wdl, complete=True)
         try:
             # A fresh game token clears transposition state between comparable searches.
             # Do not cancel python-chess's internal result future on timeout:
@@ -92,7 +95,7 @@ class Stockfish:
             # subprocess without leaving the protocol's event-loop thread alive.
             future = asyncio.run_coroutine_threadsafe(
                 self.engine.protocol.analyse(board, chess.engine.Limit(nodes=nodes, time=seconds), game=object(),
-                                             root_moves=[root_move] if root_move else None), self.engine.protocol.loop)
+                                             root_moves=root_moves if root_moves is not None else [root_move] if root_move else None), self.engine.protocol.loop)
             info = future.result(timeout=seconds + (self.engine.timeout or 3))
         except (TimeoutError, chess.engine.EngineError, OSError):
             self.close()
@@ -100,6 +103,8 @@ class Stockfish:
         pv = legal_pv(board, info.get("pv", []))
         if root_move is not None and (not pv or pv[0]["uci"] != root_move.uci()):
             raise EngineError("invalid_pv", "Die Engine hat den vorgegebenen Zug nicht geprüft.", True)
+        if root_moves is not None and (not pv or pv[0]["uci"] not in {move.uci() for move in root_moves}):
+            raise EngineError("invalid_pv", "Die Engine hat keinen erlaubten Wurzelzug geprüft.", True)
         bound = "lower" if info.get("lowerbound") else "upper" if info.get("upperbound") else "exact"
         if board.turn == chess.BLACK and bound != "exact":
             bound = "upper" if bound == "lower" else "lower"
