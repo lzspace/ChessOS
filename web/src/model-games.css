@@ -1,0 +1,23 @@
+.model-game-library { min-width: 0; margin: 8px 0; }
+.model-game-library > label, .model-game-slider { display: grid; gap: 5px; }
+.model-game-library select { max-width: 100%; }
+.model-game-list, .model-game-controls, .model-game-stages { display: flex; flex-wrap: wrap; gap: 6px; }
+.model-game-library .model-game-list { list-style: none; padding: 0; margin: 8px 0; }
+.model-game-list button, .model-game-stages button { max-width: 100%; white-space: normal; text-align: left; }
+.model-game-player {
+  min-width: 0;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid var(--line, #dfe5d6);
+  border-radius: 6px;
+}
+.model-game-player h4, .model-game-player h5 { margin: 0 0 6px; }
+.model-game-layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 16px; }
+.model-game-controls, .model-game-slider, .model-game-player > details { margin-top: 10px; }
+.model-game-slider input { width: 100%; }
+.model-game-commentary { margin-top: 12px; }
+.model-game-stages button[aria-current="step"], .model-game-list button[aria-pressed="true"] { background: #e8eedc; }
+@media (max-width: 750px) {
+  .model-game-layout { grid-template-columns: minmax(0, 1fr); }
+  .model-game-layout .board { max-width: 360px; }
+}

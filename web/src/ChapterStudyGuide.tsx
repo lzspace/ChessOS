@@ -1,4 +1,6 @@
 import { useState, type ComponentType } from 'react';
+import type { StudyBoards, TheoryBoardProps } from './TheoryBoard';
+import { ModelGameLibrary, type ModelGameStudies } from './ModelGameLibrary';
 
 const labels = {
   idea: 'Grundidee',
@@ -33,9 +35,11 @@ export type StudyGuide = {
   practice: { prompt: string; reference_id: string };
 };
 
-export function ChapterStudyGuide({ guide, Board }: {
+export function ChapterStudyGuide({ guide, annotations, modelGames, Board }: {
   guide: StudyGuide;
-  Board: ComponentType<{ fen: string; flipped: boolean }>;
+  annotations?: StudyBoards['references'];
+  modelGames?: ModelGameStudies;
+  Board: ComponentType<TheoryBoardProps>;
 }) {
   const [picked, setPicked] = useState<{ topic: Topic; id: string } | null>(null);
   return <section className="chapter-study-guide" aria-label="Kapitel-Leitfaden">
@@ -49,10 +53,12 @@ export function ChapterStudyGuide({ guide, Board }: {
           {section.topic === 'mechanisms' && <ul>
             {guide.mechanisms.map(item => <li key={item.id}><strong>{item.id} · {item.name}</strong> · {item.goal}</li>)}
           </ul>}
-          {section.topic === 'model_games' && guide.model_games.length > 0 && <ul>
+          {section.topic === 'model_games' && guide.model_games.length > 0 && (modelGames
+            ? <ModelGameLibrary data={modelGames} gameIds={guide.model_games.map(game => game.id)} annotations={annotations} Board={Board} />
+            : <ul>
             {guide.model_games.map(game => <li key={game.id}>{game.white} – {game.black} · {game.event} {game.year}
               {!game.complete && ' · Ausschnitt'} · {game.reference_ids.join(', ')}</li>)}
-          </ul>}
+          </ul>)}
           {section.topic === 'practice' && <p><strong>{guide.practice.prompt}</strong></p>}
           <div className="mechanism-reference-links" aria-label="Referenzstellungen">
             {section.reference_ids.map(id => <button key={id} type="button" className="text-button"
@@ -63,7 +69,7 @@ export function ChapterStudyGuide({ guide, Board }: {
           </div>
           {reference && <div className="mechanism-reference">
             <div><h4>{reference.title}</h4><p>{reference.description}</p></div>
-            <Board fen={reference.fen} flipped={false} />
+            <Board fen={reference.fen} flipped={false} annotations={picked ? annotations?.[picked.id] : undefined} />
           </div>}
           <ul className="mechanism-passages">
             {section.sources.map(source => <li key={source.id}>

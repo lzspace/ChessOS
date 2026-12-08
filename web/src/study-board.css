@@ -1,0 +1,18 @@
+.study-board-controls { min-width: 0; margin-top: 8px; }
+.study-board-controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  min-width: 0;
+  margin: 8px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line, #dfe5d6);
+  border-radius: 6px;
+}
+.study-board-controls legend { padding: 0 3px; }
+.study-board-controls label { display: inline-flex; align-items: flex-start; gap: 5px; }
+.study-board-controls ul { margin: 8px 0; padding-inline-start: 18px; }
+.study-board-controls li + li { margin-top: 4px; }
+.study-board-controls li button { margin-left: 6px; }
+.study-sequence { display: flex; flex-wrap: wrap; gap: 6px; }
+.study-sequence p { flex: 1 1 100%; margin: 0; }

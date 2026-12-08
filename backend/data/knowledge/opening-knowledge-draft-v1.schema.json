@@ -926,6 +926,51 @@
       "title": "GameSection",
       "type": "object"
     },
+    "GameStudyStage": {
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "enum": [
+            "opening",
+            "structure",
+            "plan",
+            "preparation",
+            "counterplay",
+            "implementation",
+            "assessment"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "ply": {
+          "minimum": 0,
+          "title": "Ply",
+          "type": "integer"
+        },
+        "commentary": {
+          "maxLength": 12000,
+          "title": "Commentary",
+          "type": "string"
+        },
+        "mechanism_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Mechanism Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic",
+        "ply",
+        "commentary",
+        "mechanism_ids"
+      ],
+      "title": "GameStudyStage",
+      "type": "object"
+    },
     "GuideSection": {
       "additionalProperties": false,
       "properties": {
@@ -1429,6 +1474,29 @@
         "opponent_counterplay"
       ],
       "title": "ModelGame",
+      "type": "object"
+    },
+    "ModelGameStudy": {
+      "additionalProperties": false,
+      "properties": {
+        "game_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Game Id",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/GameStudyStage"
+          },
+          "title": "Stages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "game_id",
+        "stages"
+      ],
+      "title": "ModelGameStudy",
       "type": "object"
     },
     "Module": {
@@ -2978,6 +3046,21 @@
           ],
           "default": null,
           "title": "Transfer Cases"
+        },
+        "model_game_studies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ModelGameStudy"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Game Studies"
         }
       },
       "required": [

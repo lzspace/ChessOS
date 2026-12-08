@@ -90,6 +90,10 @@ def install(app, db, current_user, idempotent):
             content['chapter_guides'] = row.compiled['chapter_guides']
         if row.compiled.get('variant_study'):
             content['variant_study'] = row.compiled['variant_study']
+        if row.compiled.get('study_boards'):
+            content['study_boards'] = row.compiled['study_boards']
+        if row.compiled.get('model_game_studies'):
+            content['model_game_studies'] = row.compiled['model_game_studies']
         return content
 
     def transfer_feedback(row, case_id, option_id):

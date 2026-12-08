@@ -1,0 +1,77 @@
+{
+  "additional_mechanisms": {"G02": ["M19"], "G04": ["M13"], "G05": ["M03"]},
+  "studies": [
+    {
+      "game_id":"G01",
+      "stages":[
+        {"topic":"opening","ply":6,"mechanism_ids":["M02","M11"],"commentary":"Nach 3.e4 beansprucht Weiß das Zentrum. Schwarz versucht mit 3…b5, den auf c4 gewonnenen Bauern zu behalten."},
+        {"topic":"structure","ply":10,"mechanism_ids":["M14"],"commentary":"Weiß greift mit a4 die Stütze b5 an. Nach axb5 cxb5 steht wieder ein schwarzer Bauer auf b5. Prüfe, welche Linien der Tausch wirklich geöffnet hat."},
+        {"topic":"plan","ply":11,"mechanism_ids":["M02","M17"],"commentary":"6.Nc3 entwickelt für das Zentrum. Der eigene e4-Bauer blockiert f3–a8; das Qf3-Motiv aus der e3-Stellung verliert hier seine Wirkung."},
+        {"topic":"preparation","ply":17,"mechanism_ids":["M02"],"commentary":"Nf3, Be2 und Rochade bringen weitere Figuren ins Spiel und sichern den König. Der Raumvorteil gewinnt an Wert, wenn Figuren ihn nutzen können."},
+        {"topic":"counterplay","ply":24,"mechanism_ids":["M10","M11"],"commentary":"Nach d5 exd5 exd5 setzt Schwarz die Dame nach b6 und entwickelt den Läufer nach c5. Die aktive schwarze Aufstellung macht den Rückgewinn auf c4 zu einer konkreten Entscheidung."},
+        {"topic":"implementation","ply":29,"mechanism_ids":["M16"],"commentary":"Nach dem illustrativen Bxc4 und …bxc4 erzwingt Qe2+ eine Königsreaktion. Weiß setzt danach mit Ne5 auf Aktivität. Die Folge zeigt den praktischen Wert von Tempi, ohne das vorausgegangene Opfer als optimal zu bewerten."},
+        {"topic":"assessment","ply":42,"mechanism_ids":["M02","M10"],"commentary":"Die schwarze Dame hat nach 20…Qxd5 auch den Springer auf c4 genommen. Beurteile jetzt die konkreten Drohungen und offenen Linien neu. Der frühere zentrale Freibauer und das spätere weiße 1–0 erklären diese Zwischenstellung allein nicht."}
+      ]
+    },
+    {
+      "game_id":"G02",
+      "stages":[
+        {"topic":"opening","ply":10,"mechanism_ids":["M08","M19"],"commentary":"Slawisch verbindet …c6 mit früher Läuferentwicklung. 5.a4 erschwert die stabile Stütze …b5; Schwarz entwickelt den Läufer nach f5, bevor …e6 die Diagonale einschränkt."},
+        {"topic":"structure","ply":13,"mechanism_ids":["M02","M08"],"commentary":"Nach Bxc4 ist der Gambitbauer zurückgewonnen. Weiß hat d4, Schwarz e6, und der Läufer f5 steht außerhalb der Kette. Vergleiche die Figurenaktivität mit dem Zentralraum."},
+        {"topic":"plan","ply":15,"mechanism_ids":["M02"],"commentary":"Weiß rochiert. Der anschließende Plan ist, nach weiterer Vorbereitung mit e4 und gegebenenfalls e5 Raum im Zentrum zu gewinnen."},
+        {"topic":"preparation","ply":17,"mechanism_ids":["M02"],"commentary":"Qe2 unterstützt e4. In der Partie folgt nach schwarzer Rochade der Bauernvorstoß. Prüfe neben dem Raumgewinn die schwarzen Figuren um das Zentrum."},
+        {"topic":"counterplay","ply":24,"mechanism_ids":["M04"],"commentary":"…Qe7 bereitet den Befreiungszug …e5 vor. Weiß spielt in der Partie selbst e5. Die schwarze Absicht ist ein Thema, auch wenn gerade diese Ausführung verhindert wird."},
+        {"topic":"implementation","ply":40,"mechanism_ids":["M09","M10","M15","M16","M18"],"commentary":"Nach h4–h5 antwortet Schwarz mit …Nc5. Rechne dxc5 und …Rxf4 nach. Der Turm auf c4 und der Läuferabtausch auf d3 haben den Zugang zu dieser aktiven Stellung vorbereitet."},
+        {"topic":"assessment","ply":42,"mechanism_ids":["M10"],"commentary":"Nach …Rxf4 ist der weiße Läufer verschwunden und der schwarze Turm auf der vierten Reihe aktiv. Vergleiche die tatsächliche Figurenwirkung mit dem Ziel des weißen h-Bauernplans."}
+      ]
+    },
+    {
+      "game_id":"G03",
+      "stages":[
+        {"topic":"opening","ply":10,"mechanism_ids":["M08"],"commentary":"Schwarz entwickelt im Slawen den Läufer nach f5. Anschließend wählt Weiß mit Ne5 einen anderen Aufbau als die e3-Grundlinie."},
+        {"topic":"structure","ply":16,"mechanism_ids":["M09"],"commentary":"Weiß hat den Gambitbauern zurückgenommen. Der schwarze a5-Bauer gibt b4 zusätzliche Bedeutung. Beurteile den Springer e5 zusammen mit den Bauern, die die nächsten Stützpunkte beeinflussen."},
+        {"topic":"plan","ply":21,"mechanism_ids":["M02"],"commentary":"Der weiße Aufbau mit f3 und e4 beansprucht das Zentrum. Schwarz kann auf die neuen Hebelbedingungen mit Entwicklung und zentraler Aktivität reagieren."},
+        {"topic":"preparation","ply":51,"mechanism_ids":["M04","M08"],"commentary":"Vor dem späten Hebel sind die schwarzen Türme eingebunden und der Läufer steht auf h7. Prüfe sowohl die zentrale Wirkung von …e5 als auch die Linie, die ein f-Bauernzug öffnen könnte."},
+        {"topic":"counterplay","ply":53,"mechanism_ids":["M04"],"commentary":"Nach …e5 ändert Weiß mit d5 die Zentralbindung. Schwarz muss das Zentrum nicht sofort zurückgewinnen. Die neue Stellung gibt Raum für einen anderen Hebel."},
+        {"topic":"implementation","ply":54,"mechanism_ids":["M08","M16"],"commentary":"Mit …f5 bietet Schwarz einen Tausch an, der nach exf5 und …Bxf5 den Läufer von h7 aktiviert. Rechne den Tausch bis zur veränderten Figurenstellung."},
+        {"topic":"assessment","ply":60,"mechanism_ids":["M15"],"commentary":"Nach der Rückkehr über h7 tauscht der Läufer auf e4 den Springer. Verfolge, welche Linien fxe4 anschließend öffnet. Der Hebel hat die Aufgabe des Läufers und die Bauernstruktur verändert."}
+      ]
+    },
+    {
+      "game_id":"G04",
+      "stages":[
+        {"topic":"opening","ply":10,"mechanism_ids":["M09"],"commentary":"…Na6 wirkt zunächst wie ein Randzug. Weiß hat mit a4 b4 preisgegeben; Schwarz kann dieses Zielfeld über a6 erreichen."},
+        {"topic":"structure","ply":15,"mechanism_ids":["M10","M13","M15"],"commentary":"6…Bg4 fesselt den Springer f3 relativ an die weiße Dame d1. Der anschließende Tausch …Bxf3 gxf3 gibt Weiß Doppelbauern und eine halboffene g-Linie. Prüfe Strukturkosten und Figurenaktivität gemeinsam."},
+        {"topic":"plan","ply":18,"mechanism_ids":["M09"],"commentary":"…Nb4 setzt die Springerroute um. Das Feld b4 ist jetzt ein konkreter Stützpunkt, nicht nur eine geometrische Möglichkeit im Eröffnungsdiagramm."},
+        {"topic":"preparation","ply":22,"mechanism_ids":["M12"],"commentary":"Nach der langen schwarzen Rochade stehen die Könige an verschiedenen Flügeln. Vor einem Königsangriff bleiben Figurenwege und offene Linien wichtiger als ein bloßes Vorstoßschema."},
+        {"topic":"counterplay","ply":49,"mechanism_ids":["M02","M18"],"commentary":"Weiß verändert mit fxe6 die Mitte. Vergleiche nach dem möglichen schwarzen Rückschlag, ob das eigene Zentralspiel den Angriff auf den König bremst."},
+        {"topic":"implementation","ply":56,"mechanism_ids":["M10","M12"],"commentary":"…Rh8 nutzt die Angriffslinie, nachdem der Läufer auf h2 eingedrungen ist. Der weiße Vorstoß d5 hat das unmittelbare Gegenspiel nicht aufgehalten."},
+        {"topic":"assessment","ply":62,"mechanism_ids":["M12","M18"],"commentary":"…Bf4 ist in der gespielten Endstellung Matt. Prüfe die Fluchtfelder des weißen Königs und den Beitrag der schwarzen Schwerfiguren. Das Ergebnis beruht auf der konkreten Angriffsfolge."}
+      ]
+    },
+    {
+      "game_id":"G05",
+      "stages":[
+        {"topic":"opening","ply":10,"mechanism_ids":["M03"],"commentary":"Nach Bxc4 antwortet Schwarz mit …c5 und greift d4 an. Das ist der Zentralhebel, dessen Folgen der Ausschnitt zeigt."},
+        {"topic":"structure","ply":15,"mechanism_ids":["M05"],"commentary":"Nach …cxd4 exd4 hat Weiß einen isolierten Bauern auf d4. Frage nach aktiven Figuren und der gegnerischen Blockade, bevor du den Bauern nur als Schwäche wertest."},
+        {"topic":"plan","ply":21,"mechanism_ids":["M10"],"commentary":"Rc1 bringt den Turm auf die offene c-Linie. Weiß sucht aktive Linien, während d4 ein Ziel werden kann."},
+        {"topic":"preparation","ply":22,"mechanism_ids":["M06","M09"],"commentary":"…Nd5 setzt einen Springer vor den isolierten Bauern. Das Feld d5 blockiert den Vormarsch und bereitet mögliche Figurentausche vor."},
+        {"topic":"counterplay","ply":28,"mechanism_ids":["M05"],"commentary":"Nach Ne5 und …Qb6 ist die Blockade mit weiterer Figurenaktivität verbunden. Weiß muss neben der Bauernschwäche die konkreten Angriffsziele der Dame berücksichtigen."},
+        {"topic":"implementation","ply":42,"mechanism_ids":["M10","M15"],"commentary":"Auf Rc3 folgt …Rxc3. Der Tausch auf der c-Linie verändert die Stellung, weil Weiß mit einem Bauern zurückschlagen kann."},
+        {"topic":"assessment","ply":43,"mechanism_ids":["M05"],"commentary":"Nach bxc3 stützt ein eigener Bauer c3 den d4-Bauern. Prüfe jetzt die Beweglichkeit des Bauernduos. Der Ausschnitt belegt den Strukturwechsel und lässt den Partieausgang offen."}
+      ]
+    },
+    {
+      "game_id":"G06",
+      "stages":[
+        {"topic":"opening","ply":6,"mechanism_ids":["M11"],"commentary":"Im angenommenen Damengambit öffnet Weiß mit e3 den Weg des Läufers nach c4, während Schwarz …e6 entwickelt und die Stellung stabilisiert."},
+        {"topic":"structure","ply":16,"mechanism_ids":["M10"],"commentary":"Der Gambitbauer ist zurückgewonnen. Vor dxc5 halten sich der weiße d4-Bauer und der schwarze c5-Bauer im Zentrum in Spannung."},
+        {"topic":"plan","ply":17,"mechanism_ids":["M11"],"commentary":"Nach dem Rückgewinn schließt Weiß mit Nc3 die Entwicklung weiter ab. Die Stellung verlangt jetzt eine Entscheidung über die Zentralspannung."},
+        {"topic":"preparation","ply":18,"mechanism_ids":["M10"],"commentary":"…b5 verändert die Flügelfelder und eröffnet dem Läufer c8 die Möglichkeit, später nach b7 zu gelangen. Prüfe, welche Linien nach einem Zentrumsabtausch frei werden."},
+        {"topic":"counterplay","ply":19,"mechanism_ids":["M15"],"commentary":"dxc5 räumt d4 und gibt Schwarz die Möglichkeit zum Damentausch auf d1. Berechne, mit welcher Figur Weiß zurücknimmt."},
+        {"topic":"implementation","ply":22,"mechanism_ids":["M10","M15"],"commentary":"Nach …Qxd1 Rxd1 und …Bxc5 ist das Zentrum vereinfacht. Der weiße Turm steht auf d1 und der schwarze Läufer ist auf c5 aktiv."},
+        {"topic":"assessment","ply":26,"mechanism_ids":["M10"],"commentary":"Beide Könige sind nach …O-O gesichert. Prüfe offene Linien und Figurenaktivität in der weitgehend symmetrischen Mitte. Der belegte Ausschnitt nennt keinen Partieausgang."}
+      ]
+    }
+  ]
+}

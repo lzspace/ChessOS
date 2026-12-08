@@ -1,0 +1,27 @@
+{
+  "R001": [{"id":"AP07-A01","kind":"concrete_attack","from_square":"c4","to_square":"d5","mechanism_id":"M02","label":"Der c4-Bauer greift den schwarzen Zentralbauern d5 an."}],
+  "R003": [
+    {"id":"AP07-A02","kind":"strategic_direction","from_square":"b2","to_square":"b4","mechanism_id":"M01","label":"b4 bereitet den Minderheitsangriff vor. P11 erreicht dieselbe Planstellung wie P01."},
+    {"id":"AP07-A03","kind":"target","to_square":"c6","mechanism_id":"M01","label":"Der schwarze Bauer c6 kann nach vorbereitetem b4–b5 zum Ziel werden."}
+  ],
+  "R005": [{"id":"AP07-A04","kind":"concrete_attack","from_square":"c5","to_square":"d4","mechanism_id":"M03","label":"Der schwarze Bauer c5 greift den weißen Zentralbauern d4 an."}],
+  "R006": [{"id":"AP07-A05","kind":"concrete_attack","from_square":"c5","to_square":"d4","mechanism_id":"M03","label":"Der Druck von c5 auf d4 entsteht auch über die Nf3-Zugreihenfolge."}],
+  "R010": [{"id":"AP07-A06","kind":"key_square","to_square":"d1","mechanism_id":"M10","label":"Der weiße Turm besetzt die offene d-Linie nach dem Damentausch."}],
+  "R012": [
+    {"id":"AP07-A07","kind":"key_square","to_square":"d4","mechanism_id":"M06","label":"Der weiße Springer blockiert den schwarzen Isolani auf d5 von vorn."},
+    {"id":"AP07-A08","kind":"weak_pawn","to_square":"d5","mechanism_id":"M05","label":"Schwarzer Isolani. Die Farbe bestimmt, auf welcher Seite das Blockadefeld liegt."}
+  ],
+  "R013": [{"id":"AP07-A09","kind":"key_square","to_square":"d5","mechanism_id":"M06","label":"Im Halb-Tarrasch-Beispiel blockiert ein schwarzer Springer den weißen Isolani d4."}],
+  "R017": [{"id":"AP07-A10","kind":"move_candidate","from_square":"d7","to_square":"c5","mechanism_id":"M18","label":"…Nc5 ist das in der Modellpartie untersuchte Gegenspiel nach dem h-Bauernvorstoß.","executable_now":true}],
+  "R026": [{"id":"AP07-A11","kind":"target","to_square":"c4","mechanism_id":"M11","label":"c4 ist das Ziel des Quellenversuchs. Der Rückgewinn ist hier keine geprüfte Bestzugempfehlung."}],
+  "R029": [{"id":"AP07-A12","kind":"key_square","to_square":"c4","mechanism_id":"M10","label":"Die c-Linie ist offen. Anders als in Karlsbad steht auf c6 kein schwarzer Zielbauer."}],
+  "R030": [{"id":"AP07-A13","kind":"key_square","to_square":"d5","mechanism_id":"M02","label":"Der vorgerückte Bauer d5 gewinnt Raum und zwingt den schwarzen Springer zur Umgruppierung."}],
+  "R031": [{"id":"AP07-A14","kind":"key_square","to_square":"d4","mechanism_id":"M04","label":"Hier steht nach dem Gegenstoß ein schwarzer Bauer auf d4. Im slawischen Beispiel wird …e5 erst vorbereitet."}],
+  "R033": [{"id":"AP07-A15","kind":"piece_target","to_square":"e7","mechanism_id":"M15","label":"Der schwarze Läufer hat auf e7 zurückgeschlagen. Schwarz behält die Rochadeoption."}],
+  "R034": [
+    {"id":"AP07-A16","kind":"weak_pawn","to_square":"d4","mechanism_id":"M05","label":"Weiß besitzt weiterhin den Isolani auf d4."},
+    {"id":"AP07-A17","kind":"key_square","to_square":"e6","mechanism_id":"M06","label":"Schwarz behält hier den e6-Bauern statt des c-Bauern in R009."}
+  ],
+  "R044": [{"id":"AP07-A18","kind":"key_square","to_square":"c4","mechanism_id":"M18","label":"Der schwarze Turm ist bereits auf c4 aktiv, während Weiß den h-Bauern vorzieht."}],
+  "R045": [{"id":"AP07-A19","kind":"numbered_sequence","mechanism_id":"M12","label":"Turmschwenk über a3 nach h3 mit den schwarzen Antworten aus der Quelle.","sequence_uci":["a1a3","c8b7","a3h3","d5f6"]}]
+}

@@ -166,6 +166,12 @@ def compile_package(package):
             if package.strategy.transfer_cases is not None:
                 from .knowledge_transfer import compile_transfer
                 compiled['variant_study'], compiled['transfer_answers'] = compile_transfer(package.strategy, paths, exercises)
+            if package.strategy.chapter_guides is not None:
+                from .knowledge_study_boards import compile_study_boards
+                compiled['study_boards'] = compile_study_boards(package.strategy, compiled)
+            if package.strategy.model_game_studies is not None:
+                from .knowledge_model_games import compile_model_game_studies
+                compiled['model_game_studies'] = compile_model_game_studies(package.strategy, compiled)
         except (ValueError, KeyError) as error:
             raise KnowledgeError(f'Strategieentwurf: {error}') from None
     return compiled

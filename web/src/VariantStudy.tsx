@@ -1,5 +1,6 @@
 import { useState, type ComponentType } from 'react';
 import { api } from './api';
+import type { StudyBoards, TheoryBoardProps } from './TheoryBoard';
 import './variant-study.css';
 
 const relationships: Record<string, string> = {
@@ -36,7 +37,7 @@ export type VariantStudyData = {
   variants: Record<string, string>;
   matrix: Record<string, { name: string; cells: Record<string, string> }>;
 };
-type Board = ComponentType<{ fen: string; flipped: boolean }>;
+type Board = ComponentType<TheoryBoardProps>;
 
 function VariantMatrix({ data, start }: { data: VariantStudyData; start: [string, string] }) {
   const [left, setLeft] = useState(start[0]);
@@ -72,7 +73,11 @@ function VariantMatrix({ data, start }: { data: VariantStudyData; start: [string
   </details>;
 }
 
-function SelfCheck({ check, answerPath }: { check: NonNullable<StudyCase['check']>; answerPath: string }) {
+function SelfCheck({ check, answerPath, onChecked }: {
+  check: NonNullable<StudyCase['check']>;
+  answerPath: string;
+  onChecked: () => void;
+}) {
   const [optionId, setOptionId] = useState('');
   const [feedback, setFeedback] = useState<{ correct: boolean; feedback: string } | null>(null);
   const [pending, setPending] = useState(false);
@@ -83,6 +88,7 @@ function SelfCheck({ check, answerPath }: { check: NonNullable<StudyCase['check'
     setError('');
     try {
       setFeedback(await api(answerPath, 'POST', { option_id: optionId }));
+      onChecked();
     } catch (error) {
       setError((error as Error).message);
     } finally {
@@ -104,21 +110,24 @@ function SelfCheck({ check, answerPath }: { check: NonNullable<StudyCase['check'
   </fieldset>;
 }
 
-export function VariantStudy({ data, chapterId, answerBase, Board }: {
+export function VariantStudy({ data, chapterId, answerBase, annotations, Board }: {
   data: VariantStudyData;
   chapterId: string;
   answerBase: string;
+  annotations?: StudyBoards['references'];
   Board: Board;
 }) {
   const cases = data.chapters[chapterId];
   const [caseId, setCaseId] = useState(cases[0].id);
+  const [checkedCase, setCheckedCase] = useState('');
   const current = cases.find(item => item.id === caseId) ?? cases[0];
   const [first, second] = current.positions;
+  const showAnnotations = !current.check || checkedCase === current.id;
 
   return <section className="variant-study" id="variant-study" tabIndex={-1} aria-labelledby="variant-study-heading">
     <h3 id="variant-study-heading">Ähnliche Stellungen</h3>
     <label className="variant-study-picker">Stellungsvergleich
-      <select aria-label="Stellungsvergleich" value={current.id} onChange={event => setCaseId(event.target.value)}>
+      <select aria-label="Stellungsvergleich" value={current.id} onChange={event => { setCaseId(event.target.value); setCheckedCase(''); }}>
         {cases.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
     </label>
@@ -128,14 +137,16 @@ export function VariantStudy({ data, chapterId, answerBase, Board }: {
       {current.positions.map((position, index) => <section key={position.id} aria-label={`Stellung ${index === 0 ? 'A' : 'B'}`}>
         <h4>{index === 0 ? 'A' : 'B'} · {position.variant_name}</h4>
         <p>{position.id} · {position.title} · {position.side_to_move === 'white' ? 'Weiß' : 'Schwarz'} am Zug</p>
-        <Board fen={position.fen} flipped={false} />
+        <Board fen={position.fen} flipped={false} annotations={showAnnotations ? annotations?.[position.id] : undefined} />
         <ul className="variant-motif-links">{current.mechanism_ids.map(id => <li key={id}>
           {id} · {data.matrix[id].name} · {relationships[data.matrix[id].cells[position.variant_id]] || 'Nicht erfasst'}
         </li>)}</ul>
       </section>)}
     </div>
+    {!showAnnotations && current.positions.some(position => annotations?.[position.id]?.length) &&
+      <p className="muted">Brettannotation nach der Antwortprüfung verfügbar.</p>}
     {current.check && <SelfCheck key={'check-' + current.id} check={current.check}
-      answerPath={`${answerBase}/comparisons/${current.id}/answer`} />}
+      answerPath={`${answerBase}/comparisons/${current.id}/answer`} onChecked={() => setCheckedCase(current.id)} />}
     <details key={'explanation-' + current.id} className="variant-explanation">
       <summary>Gemeinsamkeiten, Unterschiede und Transfergrenze</summary>
       <dl>

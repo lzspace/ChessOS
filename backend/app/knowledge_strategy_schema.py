@@ -222,6 +222,21 @@ class ModelGame(CitedRecord):
     opponent_counterplay: Text
 
 
+GameStudyTopic = Literal['opening', 'structure', 'plan', 'preparation', 'counterplay', 'implementation', 'assessment']
+
+
+class GameStudyStage(Record):
+    topic: GameStudyTopic
+    ply: int = Field(ge=0)
+    commentary: Text
+    mechanism_ids: list[Identifier] = Field(min_length=1)
+
+
+class ModelGameStudy(Record):
+    game_id: Identifier
+    stages: list[GameStudyStage]
+
+
 class CandidateChoiceOption(Record):
     id: Identifier
     text: Text
@@ -385,6 +400,7 @@ class StrategyDraft(Record):
     lessons: list[LessonApplication] = []
     chapter_guides: list[ChapterGuide] | None = None
     transfer_cases: list[TransferCase] | None = None
+    model_game_studies: list[ModelGameStudy] | None = None
 
     @model_serializer(mode='wrap')
     def preserve_previous_drafts(self, handler):
@@ -393,4 +409,6 @@ class StrategyDraft(Record):
             data.pop('chapter_guides', None)
         if self.transfer_cases is None:
             data.pop('transfer_cases', None)
+        if self.model_game_studies is None:
+            data.pop('model_game_studies', None)
         return data
