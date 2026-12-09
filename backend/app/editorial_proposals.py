@@ -19,6 +19,7 @@ from .personal_strategy import MODULE
 NONBLANK = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
 AdditionalPassage = 'ADDITIONAL'
 BUDGETS = (100_000, 500_000)
+ENGINE_REVIEW_POLICY = 'editorial-move-v2'
 
 
 class SourceNote(Record):
@@ -208,11 +209,15 @@ def engine_checks(tasks, factory):
                     result = classify_pair(best, played, board.turn, uci)
                     passed = bool(result['status'] == 'provisional' and played.get('pv')
                         and played['pv'][0]['uci'] == uci and result['expected_loss'] <= .02
-                        and (result['cp_loss'] is None or result['cp_loss'] <= 50))
+                        and (result['cp_loss'] is None or result['cp_loss'] <= 50)
+                        and not result['features'].get('missed_mate') and not result['features'].get('allows_mate'))
                     checks.append(dict(exercise_id=task['id'], uci=uci, san=board.san(move), budget=budget,
                                        best=result['best_move_uci'], expected_loss=result['expected_loss'],
-                                       cp_loss=result['cp_loss'], passed=passed))
-        return dict(status='passed' if all(check['passed'] for check in checks) else 'failed',
+                                       cp_loss=result['cp_loss'], passed=passed,
+                                       best_score=best.get('score_white'), played_score=played.get('score_white'),
+                                       reason_codes=[*result['reason_codes'], *(
+                                           feature for feature in ('missed_mate', 'allows_mate') if result['features'].get(feature))]))
+        return dict(status='passed' if all(check['passed'] for check in checks) else 'failed', policy=ENGINE_REVIEW_POLICY,
                     engine_required=True, engine=engine.identity, checks=checks)
     finally:
         engine.close()
@@ -227,7 +232,7 @@ def create(s, base, context, change, actor, origin):
     row = EditorialProposal(id=identifier(), base_version_id=base.id, status='pending', revision=1,
                             context=dict(context, origin=origin), change=change.model_dump(), history=[])
     row.validation = validate_structure(base, row, change)
-    record(row, 'created', actor, change.rationale, change=row.change)
+    record(row, 'created', actor, change.rationale, change=row.change, validation=row.validation)
     s.add(row)
     s.flush()
     return row
@@ -243,7 +248,7 @@ def revise(base, row, change, expected_revision, actor, note):
     row.revision += 1
     row.validation = validate_structure(base, row, change)
     row.change = change.model_dump()
-    record(row, 'edited', actor, note, change=row.change)
+    record(row, 'edited', actor, note, change=row.change, validation=row.validation)
 
 
 def successor(s, base_id):
@@ -270,14 +275,20 @@ def apply(s, base, row, package, actor, note, action):
     audit = dict(action=action, editor_id=actor, note=note, proposal_id=row.id,
                  base_version_id=base.id, base_hash=base.content_hash, hash=new.content_hash)
     new.audit = [*new.audit, dict(audit, at=new.created_at)]
-    record(row, action, actor, note, result_version_id=new.id, result_content_hash=new.content_hash)
+    record(row, action, actor, note, result_version_id=new.id, result_content_hash=new.content_hash,
+           **({'attested': True, 'validation': row.validation} if action == 'proposal_approved' else {}))
     return new
+
+
+def review_ready(row):
+    evidence = row.validation
+    return (evidence.get('status') == 'passed' and evidence.get('revision') == row.revision
+            and (not evidence.get('engine_required') or evidence.get('policy') == ENGINE_REVIEW_POLICY))
 
 
 def approve(s, base, row, expected_revision, actor, note, attest):
     pending(row, expected_revision)
-    if (not attest or row.validation.get('status') != 'passed'
-            or row.validation.get('revision') != row.revision):
+    if not attest or not review_ready(row):
         raise knowledge.KnowledgeError('Freigabe erfordert die Fachbestätigung und einen bestandenen Prüfstand dieser Revision.', 409)
     content_version = reserve_version(s, base)
     package, _ = course_package(base, row, Change.model_validate(row.change), content_version)
@@ -305,4 +316,5 @@ def proposal_json(s, row):
     result = s.get(OpeningModuleVersion, row.result_version_id) if row.result_version_id else None
     return dict(id=row.id, status=row.status, revision=row.revision, created_at=row.created_at,
                 context=row.context, change=row.change, validation=row.validation, history=row.history,
+                review_ready=row.status == 'pending' and review_ready(row),
                 result=knowledge.version_json(result) if result else None)

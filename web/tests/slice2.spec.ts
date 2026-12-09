@@ -11,7 +11,8 @@ test('Repertoire → Varianten → passende Partien und konsistente Filter', asy
   await page.getByLabel('Chess.com-Nutzername').fill('repertoire');
   await page.getByRole('button', { name: 'Profil importieren' }).click();
   await expect(page.locator('.job-status')).toContainText('7 neu importiert');
-  await page.getByRole('button', { name: 'Eröffnungen', exact: false }).click();
+  const repertoire = page.getByRole('button', { name: /^Eröffnungen(?: ↗)?$/ });
+  await repertoire.click();
   await expect(page.getByRole('heading', { name: 'Mein Repertoire.' })).toBeVisible();
   await expect(page.getByTestId('repertoire-total')).toHaveText('7');
   await expect(page.getByTestId('repertoire-score')).toHaveText('50 %');
@@ -28,7 +29,7 @@ test('Repertoire → Varianten → passende Partien und konsistente Filter', asy
   await expect(page.locator('.opening-match')).toContainText('C02');
   await page.getByRole('button', { name: 'Eröffnungsstellung' }).click();
   await expect(page.getByRole('img', { name: /Schachbrett, Halbzug 5/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Eröffnungen', exact: false }).click();
+  await repertoire.click();
   await page.getByRole('button', { name: 'Filter zurücksetzen' }).click();
   await expect(page.getByTestId('repertoire-total')).toHaveText('7');
   await page.getByLabel('Eigene Farbe', { exact: true }).selectOption('black');
@@ -42,7 +43,7 @@ test('Repertoire → Varianten → passende Partien und konsistente Filter', asy
   await page.getByRole('button', { name: 'Filter zurücksetzen' }).click();
   await expect(page.getByTestId('repertoire-total')).toHaveText('7');
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('button', { name: 'Eröffnungen', exact: false })).toBeVisible();
+  await expect(repertoire).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
   await page.getByRole('button', { name: 'Persönliche Eröffnungslektionen' }).click();
   await expect(page.getByRole('heading', { name: 'Meine Eröffnungslektionen.' })).toBeVisible();

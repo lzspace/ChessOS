@@ -150,19 +150,59 @@ def test_move_validation_bound_to_review_revision(client, db, imported):
     route = path(imported) + '/' + row['id']
     assert row['validation']['status'] == 'engine_required'
     assert decide(client, imported, row).status_code == 409
-    assert client.post(route + '/validate', json={'revision': 1}).json()['validation']['status'] == 'passed'
+    first_report = client.post(route + '/validate', json={'revision': 1}).json()['validation']
+    assert first_report['status'] == 'passed'
+    with db.transaction() as s:
+        saved = s.get(EditorialProposal, row['id'])
+        saved.validation = {key: value for key, value in saved.validation.items() if key != 'policy'}
+    assert not client.get(route).json()['review_ready']
+    assert decide(client, imported, row).status_code == 409
     edited = client.put(route, json=dict(revision=1, note='Hinweis präzisiert.',
         change=change(exercises=[dict(move_exercise(), hint='Suche einen Bauernschlag auf e3.')]))).json()
     assert edited['validation']['status'] == 'engine_required'
     assert decide(client, imported, edited).status_code == 409
-    report = client.post(route + '/validate', json={'revision': 2}).json()['validation']
+    validated = client.post(route + '/validate', json={'revision': 2}).json()
+    assert validated['review_ready']
+    report = validated['validation']
     assert report['engine']['name'] == 'Stockfish fixture'
     assert all(check['san'] == 'fxe3' and check['passed'] for check in report['checks'])
     approved = decide(client, imported, edited).json()
+    assert next(event['validation'] for event in approved['history']
+                if event['action'] == 'validated' and event['revision'] == 1) == first_report
+    confirmation = approved['history'][-1]
+    assert confirmation['attested'] and confirmation['revision'] == 2 and confirmation['validation'] == report
     with db.transaction() as s:
         updated = s.get(OpeningModuleVersion, approved['result']['id'])
         assert len(updated.compiled['practice_exercises']) == 25
         assert any(task['prompt'] == 'Entferne den Bauern e3.' for task in updated.compiled['practice_exercises'].values())
+
+
+def test_saturated_wdl_does_not_clear_a_missed_mate(client, imported):
+    class Engine:
+        identity = {'name': 'Stockfish fixture'}
+
+        def evaluate(self, board, budget, _, root=None):
+            import chess
+            from app.engine import legal_pv
+
+            score = {'type': 'cp', 'value': 950} if root else {'type': 'mate', 'value': 3, 'winner': 'white'}
+            return dict(score_white=score, wdl_white=[1000, 0, 0], bound='exact', complete=True,
+                        pv=legal_pv(board, [root or chess.Move.from_uci('f2e3')]))
+
+        def close(self):
+            pass
+
+    client.app.state.training_engine_factory = Engine
+    proposal = submit(client, imported, change(exercises=[move_exercise('d2b4')]))
+    response = client.post(path(imported) + '/' + proposal['id'] + '/validate', json={'revision': 1})
+    assert response.status_code == 200, response.text
+    report = response.json()['validation']
+    assert report['status'] == 'failed'
+    assert {check['budget'] for check in report['checks']} == {100_000, 500_000}
+    for check in report['checks']:
+        assert check['expected_loss'] == 0
+        assert 'missed_mate' in check['reason_codes'] and not check['passed']
+    assert decide(client, imported, proposal).status_code == 409
 
 
 @pytest.mark.parametrize('bad_change', [change(passage_ids=['invented']), change(exercises=[move_exercise('e2e4')])])

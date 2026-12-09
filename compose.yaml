@@ -54,5 +54,13 @@ services:
       migrate:
         condition: service_completed_successfully
     restart: unless-stopped
+  knowledge-worker:
+    build: .
+    command: [python, -m, app.knowledge_worker]
+    environment: *environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
 volumes:
   chess-data:

@@ -19,5 +19,6 @@
 .editorial-diff section + section { border-color: var(--accent); }
 .editorial-exercise { padding: 10px 0; border-top: 1px solid var(--border-soft); }
 .editorial-exercise pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.editorial-board { width: min(100%, 320px); margin-block: 10px; }
 .editorial-validation { padding: 10px 0; }
 .editorial-review li { overflow-wrap: anywhere; }

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { bishopCheck, bishopFeedback, lineTitle, type bishopLesson, type BishopLine } from './bishopLessonContent';
 import { Icon } from './Icon';
 import { TheoryBoard } from './TheoryBoard';
+import { germanSan } from './TranspositionLesson';
+import { useBoardPlayback } from './useBoardPlayback';
 import { ComparisonCheck } from './VariantStudy';
 
 type Lesson = NonNullable<ReturnType<typeof bishopLesson>>;
@@ -17,21 +19,42 @@ export function BishopWalkthrough({ lesson, line, onFinish }: { lesson: Lesson; 
   const [index, setIndex] = useState(0);
   const frames = lesson.lines[line];
   const frame = frames[index];
+  const path = lesson.paths[line];
+  const playback = useBoardPlayback(frames[0].ply);
+  const { ply, moving, playing } = playback;
   const last = index === frames.length - 1;
+  const shownMove = moving ? ply : ply - 1;
+  const notation = playing
+    ? `${Math.floor(shownMove / 2) + 1}${shownMove % 2 ? '…' : '.'}${germanSan(path.steps[shownMove].san)}`
+    : frame.notation;
   return <section className="bishop-stage" aria-label="Brettlektion zum Läufer">
     <figure className="bishop-board">
       <figcaption className="bishop-board-caption"><span>{['Der Aufbau', 'Die Variante', 'Die Läuferidee'][index]}</span><span>{index + 1} / {frames.length}</span></figcaption>
-      <TheoryBoard fen={frame.fen} flipped={false} teachingMarks={frame.marks} label={`${lineTitle[line]} nach ${frame.notation}`} />
-      <p className="bishop-notation">{frame.notation}</p>
+      <TheoryBoard fen={path.contexts[ply].fen} flipped={false} teachingMarks={playing ? undefined : frame.marks}
+        movingUci={moving ? path.steps[ply].uci : undefined} label={`${lineTitle[line]} ${moving ? 'beim Zug' : 'nach'} ${notation}`} />
+      <p className="bishop-notation">{notation}</p>
     </figure>
     <div className="bishop-copy">
-      <div aria-live="polite"><h3>{frame.title}</h3><p>{frame.text}</p>
+      {playing ? <div><h3>Die Zugfolge am Brett</h3><p>Beobachte, wie die neue Stellung Zug für Zug entsteht.</p></div>
+        : <div aria-live="polite"><h3>{frame.title}</h3><p>{frame.text}</p>
         <aside className="bishop-cue"><strong>Am Brett</strong><p>{frame.cue}</p></aside>
-        {frame.memory && <p className="bishop-memory"><Icon name="bulb" size={17} /> <span><strong>Merksatz</strong> {frame.memory}</span></p>}</div>
+        {frame.memory && <p className="bishop-memory"><Icon name="bulb" size={17} /> <span><strong>Merksatz</strong> {frame.memory}</span></p>}</div>}
       <div className="bishop-actions">
-        {last ? <button type="button" className="primary" onClick={onFinish}>Etappe abschließen <Icon name="check" size={17} /></button>
-          : <button type="button" className="primary" onClick={() => setIndex(index + 1)}>{index === 0 ? 'Variante ansehen' : 'Läuferidee ansehen'} <Icon name="arrow" size={17} /></button>}
-        {index > 0 && <button type="button" className="text-button" onClick={() => setIndex(index - 1)}>Zurück</button>}
+        {playing ? <button type="button" className="secondary" onClick={() => playback.jump(frame.ply)}>Zur Endstellung</button>
+          : <>
+            {last ? <button type="button" className="primary" onClick={onFinish}>Etappe abschließen <Icon name="check" size={17} /></button>
+              : <button type="button" className="primary" onClick={() => {
+                playback.play(ply, frames[index + 1].ply);
+                setIndex(index + 1);
+              }}>{index === 0 ? 'Variante ansehen' : 'Läuferidee ansehen'} <Icon name="arrow" size={17} /></button>}
+            {index > 0 && <>
+              <button type="button" className="text-button" onClick={() => playback.play(frames[index - 1].ply, frame.ply)}>Übergang wiederholen</button>
+              <button type="button" className="text-button" onClick={() => {
+                playback.jump(frames[index - 1].ply);
+                setIndex(index - 1);
+              }}>Zurück</button>
+            </>}
+          </>}
       </div>
       <Sources lesson={lesson} />
     </div>

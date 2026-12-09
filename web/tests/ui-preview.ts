@@ -2,10 +2,13 @@
 // Source/daily tasks are UI doubles using a course position, never private games.
 // All API requests are answered here, never forwarded.
 // Generate .preview-data.json with scripts/prepare_ui_preview.py first.
+import type { StrategyAssessment } from '../src/StrategyCompetencies';
+
 const nativeFetch = window.fetch.bind(window);
 const fixture = await (await nativeFetch('/tests/.preview-data.json')).json();
 const guided = new URLSearchParams(location.search).has('guided');
 const results = new Map<string, unknown>();
+let pinEvidence: (StrategyAssessment & { attempt_id: string; exercise_id: string; prompt: string }) | undefined;
 let savedFocus: typeof fixture.focus | null = null;
 const sourceTask = { ...fixture.tasks.find((row: { local_id: string }) => row.local_id === 'X02'),
   id: 'preview-source', origin: 'game_task', game_id: 'ui-only-game' };
@@ -29,14 +32,19 @@ window.fetch = async (input, init) => {
     if (path === '/personal-strategy-plans') {
       savedFocus.strategy_items = [{ mechanism_id: 'M13', title: 'Fesselung am Brett erkennen', goal: 'Läufer und Springer vergleichen.',
         chapter: { id: 'CH01', title: 'Zentrum und Varianten unterscheiden', path_id: 'P15', ply: 2 },
-        dimension: { label: 'Bedrohungen', level: 1 }, games: 1, gap_games: 1, alternatives: [], sources: [], examples: [],
-        exercises: [{ id: 'SE09', prompt: fixture.guided_answers.SE09.prompt }],
-        remeasurement: { previous_level: 1, current_level: 1, completed: 0, independent: 0 } }];
+        dimension: { id: 'threat_recognition', label: 'Bedrohungserkennung', level: 0 },
+        games: 1, gap_games: 1, alternatives: [], sources: [], examples: [],
+        exercises: ['SE09', 'SE08'].map(id => ({ id, prompt: fixture.guided_answers[id].prompt })),
+        remeasurement: { previous_level: 0, current_level: 0, completed: 0, independent: 0 } }];
     }
     body = { id: fixture.focus.id };
   }
   else if (path === '/personal-lesson-plans' || path === '/personal-strategy-plans') body = { items: savedFocus ? [{ id: savedFocus.id }] : [] };
-  else if (path === '/personal-lesson-plans/preview-focus' && savedFocus) body = savedFocus;
+  else if (path === '/personal-lesson-plans/preview-focus' && savedFocus) {
+    body = pinEvidence ? { ...savedFocus, strategy_items: savedFocus.strategy_items?.map((lesson: { remeasurement: object }) => ({
+      ...lesson, remeasurement: { ...lesson.remeasurement, current_level: pinEvidence!.level, completed: 1, independent: 1 },
+    })) } : savedFocus;
+  }
   else if (path === '/training/tasks') body = { items: [sourceTask] };
   else if (path === '/study/current') body = { session: daily() };
   else if (path === '/study/sessions/preview-daily') body = daily();
@@ -50,8 +58,15 @@ window.fetch = async (input, init) => {
   else if (path === '/learning-recommendations') body = { items: [], research_needs: [] };
   else if (path.endsWith('/chapters')) body = guided ? fixture.guided_course : fixture.course;
   else if (path.endsWith('/strategy-practice')) body = { items: fixture.guided_tasks };
+  else if (path.endsWith('/strategy-practice/competencies')) {
+    const profile = fixture.guided_competencies;
+    body = { ...profile, dimensions: profile.dimensions.map((skill: { id: string }) =>
+      pinEvidence && skill.id === 'threat_recognition' ? { ...skill, level: pinEvidence.level,
+        level_label: 'In bekannten Stellungen angewendet', exercises: 1, evidence: [pinEvidence] } : skill) };
+  }
   else if (path.includes('/strategy-practice/') && path.endsWith('/answer')) {
-    const task = fixture.guided_answers[path.split('/').at(-2)!];
+    const exerciseId = path.split('/').at(-2)!;
+    const task = fixture.guided_answers[exerciseId];
     const answer = task.answer;
     const { selection, attempt_id } = JSON.parse(String(init?.body));
     if (!/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(attempt_id)) {
@@ -61,8 +76,13 @@ window.fetch = async (input, init) => {
       answer.correct_reference_ids ?? answer.moves?.map((row: { uci: string }) => row.uci) ??
       answer.accepted_arrows?.map((arrow: { from_square: string; to_square: string }) => arrow.from_square + arrow.to_square) ?? [];
     const accepted = correct.includes(selection);
+    const assessment: StrategyAssessment = { outcome: accepted ? 'accepted' : 'rejected', assistance: [],
+      independent: accepted, level: accepted ? 3 : 1, prior_exposure: false, practical: false, goal_reached: null };
+    if (exerciseId === 'SE09' && accepted) {
+      pinEvidence = { ...assessment, attempt_id, exercise_id: exerciseId, prompt: task.prompt };
+    }
     body = { outcome: accepted ? 'accepted' : 'rejected', explanation: task.explanation,
-      assessment: { outcome: accepted ? 'accepted' : 'rejected', assistance: [], independent: accepted, level: accepted ? 3 : 1 },
+      assessment,
       solutions: correct.map(value => ({ value, label: answer.options?.find((option: { id: string }) => option.id === value)?.text ?? value })),
       sources: task.sources, mechanisms: task.mechanisms };
   } else if (path.includes('/comparisons/') && path.endsWith('/answer')) {

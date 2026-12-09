@@ -19,7 +19,7 @@ test('Import → Analyse → eigene Aufgabe → gespeicherte Rückmeldung', asyn
     const initial = data.items.find((task: { fen: string; color: string }) => task.color === 'white' && task.fen.startsWith('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'));
     await route.fulfill({ json: { items: [initial, ...data.items.filter((task: { id: string }) => task.id !== initial.id)] } });
   });
-  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Training' }).click();
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Training', exact: true }).click();
   await expect(page.getByLabel('Aufgabenbrett')).toBeVisible();
   await expect(page.locator('.training-section').getByRole('textbox')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Richtigen Zug zeigen' })).toHaveCount(0);
@@ -46,7 +46,7 @@ test('Import → Analyse → eigene Aufgabe → gespeicherte Rückmeldung', asyn
   expect((await attempted).postDataJSON()).not.toHaveProperty('reflection');
   await expect(board.getByRole('button', { name: 'g1', exact: true }).locator('.piece')).toHaveCount(0);
   await expect(board.getByRole('button', { name: 'h3', exact: true }).locator('.piece')).toHaveCount(1);
-  await expect(page.getByRole('heading', { name: 'Selbstständig gelöst' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Selbstständig gelöst' })).toBeVisible();
   await page.getByRole('button', { name: 'Richtigen Zug zeigen' }).click();
   await page.getByRole('button', { name: 'Variante weiter' }).click();
   await expect(page.locator('.training-section')).toContainText('Versuch gespeichert');
@@ -55,7 +55,7 @@ test('Import → Analyse → eigene Aufgabe → gespeicherte Rückmeldung', asyn
   await page.getByRole('link', { name: 'Mit Stockfish analysieren' }).click();
   const analysisTab = await popup;
   await expect(analysisTab).toHaveURL(/#analyse\?game=.+&ply=0&moves=g1h3/);
-  await expect(analysisTab.getByLabel('Analysebrett')).toBeVisible();
+  await expect(analysisTab.getByLabel('Analysebrett', { exact: true })).toBeVisible();
   await expect(analysisTab.locator('.live-engine-line')).toHaveCount(3);
   await page.getByRole('button', { name: 'Nächste Übung', exact: false }).click();
   await expect(page.locator('.exercise-progress')).toContainText('Übung 2');
@@ -78,7 +78,7 @@ test('Tagesrunde behält Hinweise und Sitzung nach Neuladen', async ({ page }) =
   await page.locator('.game-row').filter({ hasText: '1.11.2026' }).filter({ hasText: '1-0' }).click();
   await expect(page.locator('.analysis-progress')).toContainText('5 / 5');
   await nav.getByRole('button', { name: 'Tagestraining', exact: false }).click();
-  await page.getByLabel('Zeitbudget', { exact: true }).selectOption('5');
+  await page.getByRole('combobox', { name: 'Zeitbudget', exact: true }).selectOption('5');
   await page.getByRole('button', { name: 'Tagesrunde starten' }).click();
   await expect(page.getByLabel('Aufgabenbrett')).toBeVisible();
   await expect(page.locator('.training-section').getByRole('textbox')).toHaveCount(0);

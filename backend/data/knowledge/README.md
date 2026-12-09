@@ -1,10 +1,10 @@
 # Eröffnungswissen: ausführbarer Vertrag und Betrieb
 
-Die technische Grundlage setzt S6a und die grundlegenden Lern-/Abgleichpfade aus S6b/S6c um. Sie veröffentlicht keine Recherche automatisch. Damengambit **0.2.1** liegt als begrenzter Pilotkurs mit offengelegtem KI-gestütztem redaktionellem Review vor. Ein unabhängiges menschliches Fachreview und eine gemessene Trainingswirkung werden nicht behauptet. Es gibt keinen produktiven Beispielkurs mit synthetischen Testquellen.
+Damengambit **0.3.0** liegt als begrenzter Pilotkurs mit offengelegtem KI-gestütztem redaktionellem Review vor. Die Importfassung und die technische Abnahme sind dokumentiert. [Veröffentlichungsnachweis](../../../docs/openings/damengambit/AP13_Validierung_und_Veroeffentlichung.md)
 
 ## Start und Redaktionsrechte
 
-`make dev` führt Migrationen bis **0011** aus und startet neben Import- und Partieanalyseworker auch `app.knowledge_worker`. Bestehende `TrainingTask`-, Versuch- und Tagestrainings-IDs bleiben bestehen. Die zusätzlichen Modulübungen werden weder als erfundene Nutzerpartien noch als private Analyseereignisse gespeichert. Nach einem Codeupdate laufende API-/Workerprozesse neu starten.
+`make dev` führt Migrationen bis **0013** aus und startet neben Import- und Partieanalyseworker auch `app.knowledge_worker`. Docker Compose startet den Prüfworker nach der Datenbankmigration als eigenen Dienst. Nach einem Codeupdate laufende API- und Workerprozesse neu starten.
 
 Der Zugriff auf veröffentlichte Module benötigt eine normale Anmeldung. Redaktionsrechte werden ausschließlich lokal über die CLI erteilt, nicht durch Registrierung oder eine frei zugängliche HTTP-Route:
 

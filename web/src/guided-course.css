@@ -42,6 +42,10 @@
 .guided-board-panel .board { max-width: 540px; }
 .guided-theory-text { display: grid; gap: 13px; align-content: start; padding: 4px 0; }
 .guided-theory-text h3 { font-size: clamp(21px, 3vw, 29px); margin-bottom: 8px; }
+.intro-replies { display: grid; gap: 6px; margin: 0; }
+.intro-replies > div { background: var(--surface-raised); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 11px; }
+.intro-replies dt { color: #b7ddd5; font-weight: 650; }
+.intro-replies dd { color: var(--guided-muted); margin: 3px 0 0; line-height: 1.5; }
 .guided-theory-actions, .guided-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .guided-more { color: var(--guided-muted); font-size: 13px; margin: 13px 0; }
 .guided-more > summary { cursor: pointer; color: #b7ddd5; padding: 6px 0; }

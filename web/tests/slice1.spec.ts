@@ -28,6 +28,8 @@ test('Konto → Profilimport → Partie → Nachspielen → erneuter Import → 
   await page.reload();
   await expect(page.locator('.game-row')).toHaveCount(3);
   await page.getByRole('button', { name: 'Dashboard', exact: false }).click();
+  await page.getByLabel('Import von').fill('2026-11-01');
+  await page.getByLabel('Import bis').fill('2026-11-30');
   await page.getByRole('button', { name: 'Synchronisieren', exact: false }).click();
   await expect(page.locator('.job-status')).toContainText('0 neu importiert');
   await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Meine Partien' }).click();
@@ -61,10 +63,10 @@ test('Import bleibt auf dem Dashboard, Unterseiten behalten ihren Fokus', async 
   await page.getByRole('button', { name: 'Konto erstellen' }).click();
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
   await expect(page.getByRole('region', { name: 'Profilimport' })).toBeVisible();
-  for (const name of ['Meine Partien', 'Eröffnungen', 'Training']) {
+  for (const name of [/^Meine Partien(?: ↗)?$/, /^Eröffnungen(?: ↗)?$/, /^Training$/]) {
     await nav.getByRole('button', { name }).click();
     await expect(page.getByRole('region', { name: 'Profilimport' })).toHaveCount(0);
-    await expect(page.getByRole('region', { name: 'Partiefilter' })).toHaveCount(name === 'Training' ? 0 : 1);
+    await expect(page.getByRole('region', { name: 'Partiefilter' })).toHaveCount(name.test('Training') ? 0 : 1);
   }
   await nav.getByRole('button', { name: 'Dashboard' }).click();
   await expect(page.getByRole('region', { name: 'Profilimport' })).toBeVisible();

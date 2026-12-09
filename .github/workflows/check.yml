@@ -1,4 +1,4 @@
-name: Slices 1 bis 3
+name: Anwendung und Kurse
 on: [push, pull_request]
 jobs:
   acceptance:
@@ -32,10 +32,10 @@ jobs:
       - run: PYTHONPATH=backend .venv/bin/python -m app.openings
         env:
           DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
-      - run: PYTHONPATH=backend .venv/bin/pytest backend/tests -q
+      - run: PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q
         env:
           REQUIRE_STOCKFISH_TESTS: '1'
-      - run: PYTHONPATH=backend .venv/bin/pytest backend/tests -q
+      - run: PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q
         env:
           TEST_DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
           REQUIRE_STOCKFISH_TESTS: '1'
@@ -43,6 +43,7 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
+      - run: .venv/bin/python scripts/prepare_ui_preview.py
       - run: npx playwright install --with-deps chromium
         working-directory: web
       - run: npm run test:e2e

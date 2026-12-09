@@ -2,10 +2,11 @@ import { useState } from 'react';
 import type { OpeningCourse, TheoryPath } from './coursePath';
 import { Icon } from './Icon';
 import { TheoryBoard } from './TheoryBoard';
+import { useBoardPlayback } from './useBoardPlayback';
 
 const end = 6;
 const boardKey = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
-const german = (san: string) => san.replace(/^[NBRQK]/, letter => ({ N: 'S', B: 'L', R: 'T', Q: 'D', K: 'K' }[letter] || letter));
+export const germanSan = (san: string) => san.replace(/^[NBRQ]/, letter => ({ N: 'S', B: 'L', R: 'T', Q: 'D' }[letter] ?? letter));
 
 export function transpositionPaths(course: OpeningCourse) {
   if (!course.variant_study?.chapters.CH02?.some(item => item.id === 'VG01' && item.same_position)) return;
@@ -17,20 +18,22 @@ export function transpositionPaths(course: OpeningCourse) {
 }
 
 function notation(path: TheoryPath, ply = end) {
-  return path.steps.slice(0, ply).map((move, index) => `${index % 2 === 0 ? `${index / 2 + 1}. ` : ''}${german(move.san)}`).join(' ');
+  return path.steps.slice(0, ply).map((move, index) => `${index % 2 === 0 ? `${index / 2 + 1}. ` : ''}${germanSan(move.san)}`).join(' ');
 }
 
 type Paths = NonNullable<ReturnType<typeof transpositionPaths>>;
 
 export function TranspositionWalkthrough({ paths, onFinish }: { paths: Paths; onFinish: () => void }) {
   const [second, setSecond] = useState(false);
-  const [ply, setPly] = useState(0);
+  const playback = useBoardPlayback(0);
+  const { ply, moving, playing } = playback;
   const path = second ? paths.indirect : paths.direct;
   const atGoal = ply === end;
   return <section className="bishop-stage" aria-label="Zwei Zugfolgen nachspielen">
     <figure className="bishop-board">
       <figcaption className="bishop-board-caption"><span>Weg {second ? 'B' : 'A'}</span><span>{ply} / {end} Halbzüge</span></figcaption>
-      <TheoryBoard fen={path.contexts[ply].fen} flipped={false} label={`Weg ${second ? 'B' : 'A'} nach ${notation(path, ply) || 'der Ausgangsstellung'}`} />
+      <TheoryBoard fen={path.contexts[ply].fen} flipped={false} movingUci={moving ? path.steps[ply].uci : undefined}
+        label={`Weg ${second ? 'B' : 'A'} nach ${notation(path, ply) || 'der Ausgangsstellung'}`} />
       <p className="bishop-notation">{notation(path, ply) || 'Ausgangsstellung'}</p>
     </figure>
     <div className="bishop-copy">
@@ -42,9 +45,9 @@ export function TranspositionWalkthrough({ paths, onFinish }: { paths: Paths; on
         : 'Weiß hat Bauern auf c4 und d4 und einen Springer auf c3. Schwarz hat Bauern auf d5 und e6 und einen Springer auf f6. Weiß ist am Zug.'}</p></aside>}
       <div className="bishop-actions">
         {atGoal && second ? <button type="button" className="primary" onClick={onFinish}>Etappe abschließen <Icon name="check" size={17} /></button>
-          : atGoal ? <button type="button" className="primary" onClick={() => { setSecond(true); setPly(0); }}>Weg B nachspielen <Icon name="arrow" size={17} /></button>
-          : <button type="button" className="primary" onClick={() => setPly(ply + 1)}>Nächsten Halbzug zeigen <Icon name="arrow" size={17} /></button>}
-        {ply > 0 && <button type="button" className="text-button" onClick={() => setPly(ply - 1)}>Halbzug zurück</button>}
+          : atGoal ? <button type="button" className="primary" onClick={() => { setSecond(true); playback.jump(0); }}>Weg B nachspielen <Icon name="arrow" size={17} /></button>
+          : <button type="button" className="primary" disabled={playing} onClick={() => playback.play(ply, ply + 1)}>Nächsten Halbzug zeigen <Icon name="arrow" size={17} /></button>}
+        {ply > 0 && <button type="button" className="text-button" disabled={playing} onClick={() => playback.jump(ply - 1)}>Halbzug zurück</button>}
       </div>
     </div>
   </section>;

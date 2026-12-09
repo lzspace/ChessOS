@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { squareCenter } from './BoardArrows';
 import { boardCells, pieceSymbols as pieces } from './boardPosition';
+import { pieceTravelMs } from './useBoardPlayback';
 import './study-board.css';
 const kinds = {
   strategic_direction: { group: 'plans', label: 'Spielplan', color: '#28623d' },
@@ -42,6 +43,7 @@ export type StudyBoards = {
 };
 export type TheoryBoardProps = {
   fen: string; flipped: boolean; annotations?: StudyAnnotation[]; teachingMarks?: StudyAnnotation[]; label?: string;
+  movingUci?: string;
 };
 
 function Overlay({ marks, flipped, sequenceStep }: {
@@ -89,14 +91,14 @@ function Overlay({ marks, flipped, sequenceStep }: {
   </svg>;
 }
 
-export function TheoryBoard({ fen, flipped, annotations = [], teachingMarks = [], label = 'Erklärte Modulstellung' }: TheoryBoardProps) {
+export function TheoryBoard({ fen, flipped, annotations = [], teachingMarks = [], label = 'Erklärte Modulstellung', movingUci }: TheoryBoardProps) {
   const [shown, setShown] = useState(false);
   const [hidden, setHidden] = useState<Group[]>([]);
   const [sequence, setSequence] = useState<{ fen: string; id: string; step: number } | null>(null);
   const markIds = annotations.map(mark => mark.id).join(' ');
-  useEffect(() => setSequence(null), [fen, markIds]);
+  useEffect(() => setSequence(null), [fen, markIds, movingUci]);
   const marks = shown ? annotations.filter(mark => !hidden.includes(kinds[mark.kind].group)) : [];
-  const active = sequence?.fen === fen && marks.find(mark => mark.id === sequence.id && mark.steps.length);
+  const active = !movingUci && sequence?.fen === fen && marks.find(mark => mark.id === sequence.id && mark.steps.length);
   const step = active && sequence ? sequence.step : 0;
   const move = active ? active.steps[step] : undefined;
   const currentFen = active ? move?.fen_before ?? active.steps[step - 1].fen_after : fen;
@@ -104,16 +106,34 @@ export function TheoryBoard({ fen, flipped, annotations = [], teachingMarks = []
   const availableGroups = (Object.keys(groups) as Group[]).filter(group =>
     annotations.some(mark => kinds[mark.kind].group === group));
   const cells = boardCells(currentFen);
+  const from = movingUci?.slice(0, 2), to = movingUci?.slice(2, 4);
+  const piece = cells.find(cell => cell.square === from)?.piece;
+  const movingSquares: Record<string, string> = from && to && piece ? { [from]: to } : {};
+  if (piece?.toLowerCase() === 'k' && (from === 'e1' || from === 'e8') && (to?.[0] === 'g' || to?.[0] === 'c')) {
+    const short = to[0] === 'g', rank = from[1];
+    movingSquares[`${short ? 'h' : 'a'}${rank}`] = `${short ? 'f' : 'd'}${rank}`;
+  }
   return <>
-    <div className="board" role="img" aria-label={label}>
-      {(flipped ? [...cells].reverse() : cells).map((cell, index) => <div key={cell.square} className={'square ' + (cell.dark ? 'dark' : 'light')}>
+    <div className="board theory-board" role="img" aria-label={label}>
+      {(flipped ? [...cells].reverse() : cells).map((cell, index) => {
+        const destination = movingSquares[cell.square];
+        let travel;
+        if (destination) {
+          const start = squareCenter(cell.square, flipped);
+          const end = squareCenter(destination, flipped);
+          travel = { animationDuration: `${pieceTravelMs}ms`, translate: `${(end.x - start.x) / 8}cqw ${(end.y - start.y) / 8}cqw` };
+        }
+        return <div key={cell.square} data-square={cell.square} className={'square ' + (cell.dark ? 'dark' : 'light')}>
         {index % 8 === 0 && <small className="rank">{cell.square[1]}</small>}
         {index >= 56 && <small className="file">{cell.square[0]}</small>}
-        {cell.piece && <span className={'piece ' + (cell.piece === cell.piece.toUpperCase() ? 'white-piece' : 'black-piece')}>
+        {cell.piece && <span key={destination ?? 'still'} data-moving-to={destination}
+          className={'piece ' + (cell.piece === cell.piece.toUpperCase() ? 'white-piece' : 'black-piece') + (destination ? ' theory-piece-moving' : '')}
+          style={travel}>
           {pieces[cell.piece.toLowerCase()]}
         </span>}
-      </div>)}
-      {(active ? !!move : visibleMarks.length > 0) && <Overlay marks={visibleMarks} flipped={flipped}
+      </div>;
+      })}
+      {!movingUci && (active ? !!move : visibleMarks.length > 0) && <Overlay marks={visibleMarks} flipped={flipped}
         sequenceStep={active && move ? { move, number: step + 1 } : null} />}
     </div>
     {annotations.length > 0 && <div className="study-board-controls">

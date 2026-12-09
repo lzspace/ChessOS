@@ -1,3 +1,9 @@
+# Damengambit 0.3.0 – veröffentlichter Pilotkurs
+
+Die lokale Anwendung führt 0.3.0 als veröffentlichte Fassung mit sechs Kapiteln und 24 strategischen Übungen. Dieselbe Version unterstützt das private Kompetenzprofil, den persönlichen Lernfokus und die redaktionelle Weiterentwicklung.
+
+[Importpaket](../../../backend/data/knowledge/damengambit-0.3.0.json) · [Abnahme und Veröffentlichung](AP13_Validierung_und_Veroeffentlichung.md) · [Kompetenzmodell](AP10_Kompetenzmodell.md) · [Persönlicher Lernfokus](AP11_Individueller_Lernfokus.md) · [Kursredaktion](AP12_Redaktionelle_Weiterentwicklung.md)
+
 # AP02 – Quellenbasierte Wissensgrundlage vom 8. Dezember 2026
 
 [Quellenanalyse und Ergebnisse](AP02_Quellenanalyse.md) · [Lektionserweiterungen](AP02_Lektionserweiterungen.md) · [Validierung und offene Fragen](AP02_Validierungsbericht.md) · [Übergabe an AP03](AP02_AP03_Handover.md).

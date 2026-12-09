@@ -66,6 +66,29 @@ def smoke_strategy(client, version_id, tasks):
     return len(items)
 
 
+def smoke_personal_plan(client, version_id):
+    profile_url = f'/v1/opening-modules/{version_id}/strategy-practice/competencies'
+    profile = client.get(profile_url)
+    assert profile.status_code == 200, profile.text
+    data = profile.json()
+    assert not data['preview'] and data['policy'] == 'strategy-competencies-v1'
+    assert len(data['dimensions']) == 8 and all(skill['level'] == 0 for skill in data['dimensions'])
+
+    plan = client.post('/v1/personal-strategy-plans', json=dict(version_id=version_id))
+    assert plan.status_code == 200, plan.text
+    plan_id = plan.json()['id']
+    saved = client.get('/v1/personal-strategy-plans', params=dict(version_id=version_id))
+    assert saved.status_code == 200, saved.text
+    assert plan_id in {item['id'] for item in saved.json()['items']}
+    detail_url = f'/v1/personal-lesson-plans/{plan_id}'
+    detail = client.get(detail_url)
+    assert detail.status_code == 200, detail.text
+    data = detail.json()
+    assert data['can_open'] and data['policy'] == 'personal-strategy-focus-v1'
+    assert not data['strategy_items']  # A new account has no personal games.
+    return profile_url, detail_url
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database', type=Path, default=PROJECT / 'chess.db')
@@ -128,11 +151,27 @@ def main():
             resumed = client.get(f'/v1/learning-sessions/{session["id"]}').json()
             assert resumed['completed'] == resumed['total'] == len(answers)
             strategy_count = 0
+            strategy_checks = []
             if strategy_tasks:
                 assert course['chapter_guides'] and course['variant_study'] and course['study_boards'] and course['model_game_studies']
                 assert all(not source['uri'].lower().endswith('.pdf') for source in course['sources'])
+                profile_url, detail_url = smoke_personal_plan(client, version_id)
                 app.state.training_engine_factory = Stockfish
                 strategy_count = smoke_strategy(client, version_id, strategy_tasks)
+                profile = client.get(profile_url)
+                assert profile.status_code == 200, profile.text
+                assert all(skill['evidence'] and skill['level'] > 0 for skill in profile.json()['dimensions'])
+                plan = client.get(detail_url)
+                assert plan.status_code == 200 and plan.json()['can_open'], plan.text
+                assert client.get(f'/v1/admin/opening-module-imports/{version_id}/editorial-proposals').status_code == 403
+                with TestClient(app) as other:
+                    other.headers['X-Requested-With'] = 'ChessTrainer'
+                    response = other.post('/v1/auth/register', json=dict(
+                        username='other_' + Path(directory).name[-8:], password='isolated-course-smoke-passphrase'))
+                    assert response.status_code == 201, response.text
+                    assert other.get(detail_url).status_code == 404
+                    assert all(skill['level'] == 0 for skill in other.get(profile_url).json()['dimensions'])
+                strategy_checks = ['eight_competencies_with_evidence', 'private_personal_plan', 'editorial_access_denied']
             with db.transaction() as s:
                 assert s.scalar(select(func.count()).select_from(ModuleLearningAttempt)) == baseline + len(answers)
         db.engine.dispose()
@@ -144,7 +183,7 @@ def main():
         checks=['published_catalog', 'review_disclosure', 'complete_comment_fields',
             'reserved_exercise_path_hidden', 'answer_keys_hidden_before_submission',
             'all_answer_types', 'exposure_prevents_independent_credit',
-            'idempotent_attempts', 'persisted_session_resume'])
+            'idempotent_attempts', 'persisted_session_resume', *strategy_checks])
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False))

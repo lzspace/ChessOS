@@ -4,7 +4,9 @@ import type { StrategyTask } from './StrategyPractice';
 import type { StudyBoards } from './TheoryBoard';
 import type { VariantStudyData } from './VariantStudy';
 import { bishopLesson, lineTitle, type BishopLine } from './bishopLessonContent';
+import { karlsbadLesson, type KarlsbadLessonData } from './KarlsbadLesson';
 import { transpositionPaths } from './TranspositionLesson';
+import { isDamengambitIntro } from './openingIntro';
 
 export type CourseModule = {
   id: string; module_id: string; version: string; title: string; status: string; scope: string;
@@ -13,7 +15,7 @@ export type CourseModule = {
   gaps?: string[]; job?: { status: string; message: string | null };
 };
 export type CourseStep = {
-  id: string; san: string; role: 'repertoire' | 'example_error' | 'illustration'; fen_after: string;
+  id: string; uci: string; san: string; role: 'repertoire' | 'example_error' | 'illustration'; fen_after: string;
   purpose: string; change: string; attention: string; counterplay: string; alternatives: string;
   why_now: string; typical_error: string; rule: string; claim_ids: string[];
 };
@@ -30,9 +32,10 @@ type UnitBase = { id: string; chapterId: string; title: string; minutes: number;
 export type CourseUnit = UnitBase & (
   { kind: 'idea' | 'comparison' | 'model' } |
   { kind: 'bishopLesson'; line: BishopLine } |
+  { kind: 'karlsbadLesson'; lesson: KarlsbadLessonData } |
   { kind: 'bishopCheck' | 'bishopRecognition' | 'transpositionLesson' | 'transpositionCheck' } |
-  { kind: 'theory'; path: TheoryPath; from: number; to: number } |
-  { kind: 'practice'; tasks: StrategyTask[] }
+  { kind: 'theory'; path: TheoryPath; from: number; to: number; openingIntro?: boolean } |
+  { kind: 'practice'; tasks: StrategyTask[]; boardPerspective?: 'white' | 'black' }
 );
 
 const practiceLevel: Record<StrategyTask['format'], number> = {
@@ -44,17 +47,23 @@ const theoryChunk = 6;
 export function planCourse(course: OpeningCourse, tasks: StrategyTask[]): CourseUnit[] {
   const paths = new Map(course.paths.map(path => [path.id, path]));
   const withBishopLesson = !!bishopLesson(course);
+  const karlsbad = karlsbadLesson(course);
   return course.chapters.flatMap(chapter => {
-    const units: CourseUnit[] = [{ id: `${chapter.id}:idea`, chapterId: chapter.id, kind: 'idea', title: 'Die Idee verstehen', minutes: 2 }];
+    const openingIntro = isDamengambitIntro(course.module.module_id, chapter, paths.get(chapter.path_ids[0]));
+    const isKarlsbad = chapter.id === 'CH02' && !!karlsbad;
+    const units: CourseUnit[] = openingIntro ? [] : [{ id: `${chapter.id}:idea`, chapterId: chapter.id, kind: 'idea', title: 'Die Idee verstehen', minutes: 2 }];
     const theory: CourseUnit[] = [];
     chapter.path_ids.forEach((id, index) => {
       const path = paths.get(id);
       if (!path) return;
+      const lineTitle = isKarlsbad ? (index === 0 ? 'Abtauschvariante im Detail' : 'Zugumstellung im Detail')
+        : index === 0 ? 'Hauptlinie' : `Variante ${index + 1}`;
       for (let from = 0; from < path.steps.length; from += theoryChunk) {
         const to = Math.min(path.steps.length, from + theoryChunk);
-        theory.push({ id: `${chapter.id}:${path.id}:${from}`, chapterId: chapter.id, kind: 'theory',
-          title: `${index === 0 ? 'Hauptlinie' : `Variante ${index + 1}`} · ${path.steps[from].san} bis ${path.steps[to - 1].san}`,
-          minutes: 3, path, from, to });
+        const intro = openingIntro && index === 0;
+        theory.push({ id: `${chapter.id}:${path.id}:${from}`, chapterId: chapter.id, kind: 'theory', openingIntro: intro,
+          title: intro ? 'Die Grundidee des Damengambits' : `${lineTitle} · ${path.steps[from].san} bis ${path.steps[to - 1].san}`,
+          minutes: intro ? 4 : 3, path, from, to });
       }
     });
     const ordered = tasks.filter(task => task.chapter_id === chapter.id).sort((a, b) =>
@@ -72,7 +81,20 @@ export function planCourse(course: OpeningCourse, tasks: StrategyTask[]): Course
       practice.push({ id: `${chapter.id}:practice:${first.id}`, chapterId: chapter.id, kind: 'practice',
         title, minutes: first.format === 'sparring' ? 5 : group.length * 2, tasks: group });
     }
-    if (theory.length) units.push(theory.shift()!);
+    if (isKarlsbad) {
+      const lessonId = 'CH02:karlsbad:lesson';
+      units.push({ id: lessonId, chapterId: chapter.id, kind: 'karlsbadLesson', lesson: karlsbad,
+        title: 'Karlsbad verstehen und den Minderheitsangriff vorbereiten', minutes: 5 });
+      let required = lessonId;
+      for (const [taskId, title] of [['SE01', 'Den Minderheitsangriff erkennen'], ['SE02', 'Zeitpunkt und Angriffsziel prüfen']]) {
+        const index = practice.findIndex(unit => unit.kind === 'practice' && unit.tasks[0].id === taskId);
+        if (index === -1) continue;
+        const [unit] = practice.splice(index, 1);
+        if (unit.kind !== 'practice') continue;
+        units.push({ ...unit, title, requires: [required], boardPerspective: 'white' });
+        required = unit.id;
+      }
+    } else if (theory.length) units.push(theory.shift()!);
     if (chapter.id === 'CH01' && withBishopLesson) {
       const declined = `${chapter.id}:bishop:declined`, slav = `${chapter.id}:bishop:slav`;
       units.push({ id: declined, chapterId: chapter.id, kind: 'bishopLesson', line: 'declined',

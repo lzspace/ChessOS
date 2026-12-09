@@ -1,6 +1,6 @@
 # AP10 – Strategisches Kompetenzmodell
 
-Das persönliche Profil zeigt acht Fähigkeiten aus den [AP09-Übungen](AP09_Strategische_Uebungen.md). Jede Fähigkeit hat eine Stufe von 0 bis 5 und aufklappbare Nachweise mit der konkreten Aufgabe, der Bewertung und verwendeten Hilfen. Im Dashboard erscheint das Profil nach dem ersten Nachweis. In einer Übungsrunde lässt es sich über **Kompetenzprofil ansehen** öffnen.
+Das persönliche Profil zeigt acht Fähigkeiten aus den [AP09-Übungen](AP09_Strategische_Uebungen.md). Jede Fähigkeit hat eine Stufe von 0 bis 5 und aufklappbare Nachweise mit der konkreten Aufgabe, der Bewertung und verwendeten Hilfen. Im Dashboard erscheint das Profil nach dem ersten Nachweis. Im geführten Lernpfad findest du es unter **Kursmaterial und weitere Übungen → Kompetenzprofil ansehen**. Dieselbe Schaltfläche gibt es in der freien Übungsrunde.
 
 ## Stufen und Nachweise
 

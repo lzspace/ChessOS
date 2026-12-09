@@ -4,6 +4,8 @@ Vorlagenversion: `opening-research-v1` · Stand: 1. Dezember 2026.
 
 Verwendung: Für jede abgegrenzte Eröffnung kopieren, Platzhalter ausfüllen und mit dem [Rechercheprompt](Eroeffnungen_Rechercheprompt.md) bearbeiten. Fachlicher Rahmen: [Eröffnungswissen-Konzept](Eroeffnungswissen_Konzept.md). Eckige Platzhalter sind Arbeitsfelder, keine fertigen Aussagen.
 
+Für den Aufbau und die Abnahme des Lernpfads gilt die [Arbeitsanweisung für ChessOS-Eröffnungskurse](openings/Arbeitsanweisung_Eroeffnungskurse.md).
+
 ## A. Auftrag und Grenzen
 
 | Feld | Auszufüllen |

@@ -85,9 +85,10 @@ function PracticeBoard({ fen, flipped, arrows, selected, canDrag, locked, marks,
   </div>;
 }
 
-export function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, last, guided, onResult, nextLabel }: {
+export function PracticeExercise({ task, round, base, onNext, onRepeat, onEvidence, last, guided, onResult, nextLabel, boardPerspective }: {
   task: Task; round: PracticeRound; base: string; onNext: () => void; onRepeat?: () => void; last: boolean;
   guided?: boolean; onResult?: (result: StrategyResult) => void; onEvidence?: () => void; nextLabel?: string;
+  boardPerspective?: 'white' | 'black';
 }) {
   const [attemptId] = useState(() => crypto.randomUUID());
   const [position, setPosition] = useState<Position>(task);
@@ -107,7 +108,7 @@ export function PracticeExercise({ task, round, base, onNext, onRepeat, onEviden
   const currentStep = reviewing && reviewPly ? line?.[reviewPly - 1] : undefined;
   const fen = reviewing ? currentStep?.fen_after ?? task.fen : position.fen;
   const color = fen.split(' ')[1] === 'w' ? 'white' : 'black';
-  const flipped = task.color === 'black';
+  const flipped = (boardPerspective ?? task.color) === 'black';
   const paired = ['arrow_select', 'move', 'guided_board_sequence', 'sparring'].includes(task.format);
   const interactive = paired || task.format === 'region' || task.format === 'square_select';
 
@@ -292,8 +293,19 @@ export function StrategyPractice({ round, onExit }: { round: PracticeRound; onEx
   useEffect(() => {
     const abort = new AbortController();
     api<{ items: Task[] }>(base, 'GET', undefined, abort.signal)
-      .then(data => setTasks(data.items.filter(task => (!round.chapterId || task.chapter_id === round.chapterId)
-        && (!round.exerciseIds || round.exerciseIds.includes(task.id)))))
+      .then(data => {
+        const { chapterId, exerciseIds } = round;
+        const available = data.items.filter(task => !chapterId || task.chapter_id === chapterId);
+        if (!exerciseIds) {
+          setTasks(available);
+          return;
+        }
+        const byId = new Map(available.map(task => [task.id, task]));
+        setTasks([...new Set(exerciseIds)].flatMap(id => {
+          const task = byId.get(id);
+          return task ? [task] : [];
+        }));
+      })
       .catch(e => { if (!abort.signal.aborted) setError(e.message); });
     return () => abort.abort();
   }, [base, round.chapterId, round.exerciseIds]);

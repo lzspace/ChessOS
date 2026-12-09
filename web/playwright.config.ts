@@ -5,7 +5,8 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   timeout: 30000,
-  use: { baseURL: 'http://127.0.0.1:5173', headless: true, trace: 'retain-on-failure' },
+  use: { baseURL: 'http://127.0.0.1:5173', headless: true, trace: 'retain-on-failure',
+    ...(process.env.CHESS_TEST_BROWSER_CHANNEL ? { channel: process.env.CHESS_TEST_BROWSER_CHANNEL } : {}) },
   webServer: [
     {
       command: '../.venv/bin/uvicorn tests.e2e_server:app --app-dir ../backend --host 127.0.0.1 --port 8000',

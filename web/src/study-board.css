@@ -1,3 +1,7 @@
+.theory-board { position: relative; }
+.theory-piece-moving { z-index: 4; animation: theory-piece-travel ease-in-out both; }
+@keyframes theory-piece-travel { from { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .theory-piece-moving { animation: none; translate: none !important; } }
 .study-board-controls { min-width: 0; margin-top: 8px; }
 .study-board-controls fieldset {
   display: flex;

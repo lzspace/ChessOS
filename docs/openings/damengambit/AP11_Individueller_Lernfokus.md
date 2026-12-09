@@ -2,7 +2,7 @@
 
 Der persönliche Lernfokus des Damengambitkurses verbindet importierte Partien mit den Referenzstellungen, Mechanismen und Übungen aus AP04 bis AP09. Er berücksichtigt die eigene Farbe, das gewählte Zeitformat und das bestehende Datenfenster von 90 Tagen. Der Plan enthält bis zu drei Schwerpunkte samt eigenen Partiestellungen, Vergleichsbrettern, Quellen, Theorieeinstieg und passenden Übungen.
 
-Im AP09-Entwurf öffnet **Eröffnungen lernen → Redaktion → Lektionen ansehen → Lernplan erstellen** die Vorschau. Die Auswertung nutzt die eigenen importierten Partien. Für die Zugbewertung verwendet sie aktuelle, abgeschlossene Partienanalysen. Veröffentlichte Kursfassungen mit strategischem Übungsbestand zeigen den Lernfokus in der Kursübersicht.
+Im geführten Damengambitkurs findest du den Lernplan unter **Kursmaterial und weitere Übungen → Dein persönlicher Lernfokus**. Redaktionelle Konten können denselben Ablauf in der Lektionsvorschau erproben. Die Auswertung nutzt die eigenen importierten Partien. Für die Zugbewertung verwendet sie aktuelle, abgeschlossene Partienanalysen.
 
 ## Wie die Partien ausgewertet werden
 
@@ -16,7 +16,7 @@ Beispielsweise wird im Albin-Gegengambit nach Bxb4 geprüft, ob der bestätigte 
 
 ## Kompetenz erneut prüfen
 
-**Passende Übungen starten** lädt bis zu drei AP09-Aufgaben zum Mechanismus. Bisher unbearbeitete Aufgaben werden bevorzugt. Nach der Rückkehr zur Kursübersicht vergleicht der Lernfokus die beim Erstellen gespeicherte Kompetenzstufe mit dem aktuellen AP10-Stand. Er zeigt außerdem die seit Planbeginn bearbeiteten und selbstständig gelösten Aufgaben aus dieser Auswahl.
+**Passende Übungen starten** lädt bis zu drei AP09-Aufgaben zum Mechanismus in der Reihenfolge des Lernplans. Bisher unbearbeitete Aufgaben werden bevorzugt. Nach der Rückkehr zur Kursübersicht vergleicht der Lernfokus die beim Erstellen gespeicherte Kompetenzstufe mit dem aktuellen AP10-Stand. Er zeigt außerdem die seit Planbeginn bearbeiteten und selbstständig gelösten Aufgaben aus dieser Auswahl.
 
 Bei Transferaufgaben berücksichtigt AP10 auch exakte Übungsstellungen aus bereits importierten eigenen Partien. Eine solche Stellung gilt als bekannt. Die bisherige Bewertung von Lektionsfortschritt und Modulübungen verwendet weiterhin ihre eigenen Daten.
 

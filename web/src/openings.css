@@ -9,7 +9,7 @@
 .repertoire-summary span{font-size:11px;color:#7a886f}.repertoire-summary strong{font-family:Georgia,serif;font-weight:400;font-size:32px;line-height:1.2;margin:9px 0}.repertoire-summary small{font-size:9px}
 .sample-note,.classification-note{font-size:11px;color:#7e7952;padding:11px 14px;background:#f1efdf;border:1px solid #e5e1ca;border-radius:5px;margin-bottom:16px}
 .classification-note{color:#7b8473;background:#eef1e8;border-color:#e1e5d7}
-.opening-table-scroll{overflow:auto;border:1px solid #dfe5d6;border-radius:8px;background:#fff}.opening-table{border-collapse:collapse;width:100%;text-align:left;font-size:11px;white-space:nowrap}
+.opening-table-scroll{position:relative;overflow:auto;border:1px solid #dfe5d6;border-radius:8px;background:#fff}.opening-table{border-collapse:collapse;width:100%;text-align:left;font-size:11px;white-space:nowrap}
 .opening-table thead{background:#edf1e6}.opening-table thead th{padding:13px 15px;font-size:10px;font-weight:600;color:#7b886f}
 .opening-table tbody th,.opening-table tbody td{padding:17px 15px;border-top:1px solid #e8ecdf;font-weight:400}.opening-table tbody tr:hover{background:#f9fbf5}
 .opening-table tbody th{white-space:normal;min-width:180px}.opening-table tbody th strong{font-size:12px;display:block;font-weight:600}.opening-table tbody th small{display:block;font-size:9px;margin-top:4px}

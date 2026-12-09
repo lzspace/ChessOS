@@ -1,5 +1,6 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { api } from './api';
+import { TheoryBoard } from './TheoryBoard';
 import './editorial-proposals.css';
 
 const topics: Record<string, string> = {
@@ -17,11 +18,11 @@ type Mechanism = { id: string; name: string };
 type Chapter = { id: string; title: string; sections: { topic: string; mechanisms: Mechanism[] }[] };
 type Origin = { provider: string; model?: string };
 type SourceNote = { title: string; author: string; locator: string; anchor: string; observation: string };
-type Source = { id: string; work?: { title: string; authors: string[] }; locator?: string; anchor?: string; book_pages?: string; pdf_pages?: number[]; note?: SourceNote };
+type Source = { id: string; work?: { title: string; authors: string[] }; locator?: string; anchor?: string; book_pages?: string; pdf_pages?: number[]; scope?: string; note?: SourceNote };
 type Brief = {
   before_text: string; sources: Source[]; chapter_title: string; mechanism: Mechanism;
   target: { chapter_id: string; topic: string; mechanism_id: string; source_note: SourceNote | null };
-  objectives: string[]; references: { id: string; title: string }[];
+  objectives: string[]; references: { id: string; title: string; fen: string }[];
   exercises: { id: string; prompt: string }[]; model_games: { id: string; white: string; black: string }[];
   gaps: string[];
   signals: { window_days: number; minimum_learners: number; ap10: {
@@ -32,13 +33,16 @@ type Exercise = {
   reference_id: string; objective_id: string; kind: string; prompt: string; hint: string; explanation: string; answer: object;
 };
 type Change = { rationale: string; text: string; passage_ids: string[]; exercises: Exercise[]; source_comparison: string | null };
-type Revision = { action: string; revision: number; actor: string; note: string; at: number; change?: Change; result_content_hash?: string };
+type Validation = {
+  status: string; engine_required?: boolean; engine?: { name: string };
+  checks?: { exercise_id: string; san: string; uci: string; budget: number; passed: boolean;
+    best: string | null; expected_loss: number | null; cp_loss: number | null; reason_codes?: string[] }[];
+};
+type Revision = { action: string; revision: number; actor: string; note: string; at: number;
+  change?: Change; result_content_hash?: string; attested?: boolean; validation?: Validation };
 type Proposal = {
   id: string; status: string; revision: number; context: Brief & { origin: Origin }; change: Change;
-  result: Version | null; history: Revision[]; validation: {
-    status: string; engine_required?: boolean; engine?: { name: string };
-    checks?: { exercise_id: string; san: string; uci: string; budget: number; passed: boolean; expected_loss: number | null }[];
-  };
+  result: Version | null; history: Revision[]; validation: Validation; review_ready: boolean;
 };
 type Overview = {
   chapters: Chapter[]; model_available: boolean;
@@ -62,6 +66,26 @@ function sourceLabel(source: Source) {
 function originLabel(origin: Origin) {
   return origin.provider === 'openai' ? 'KI · ' + (origin.model || 'OpenAI') :
     origin.provider === 'restore' ? 'Wiederherstellung' : 'Redaktion';
+}
+
+function ReviewEvidence({ validation, revision }: { validation?: Validation; revision: number }) {
+  const checks = validation?.checks || [];
+  return <section className="editorial-validation" aria-label="Prüfstatus">
+    <strong>Revision {revision} · {
+      validation?.status === 'passed' ? 'Strukturprüfung bestanden' + (validation.engine ? ' · Zugprüfung bestanden' : '') :
+        validation?.status === 'failed' ? 'Zugprüfung fehlgeschlagen' :
+          validation?.status === 'engine_required' ? 'Stockfish-Zugprüfung erforderlich' : 'Kein Prüfbeleg hinterlegt'
+    }</strong>
+    {validation?.engine && <p>{validation.engine.name}</p>}
+    {checks.length > 0 && <ul>{checks.map(check => <li key={check.exercise_id + check.uci + check.budget}>
+      {check.san} · {check.budget.toLocaleString('de-DE')} Knoten · {check.passed ? 'bestanden' : 'fehlgeschlagen'}
+      {check.best && ` · bester Zug ${check.best}`}
+      {check.cp_loss != null && ` · ${check.cp_loss.toLocaleString('de-DE')} cp Verlust`}
+      {check.expected_loss != null && ` · ${check.expected_loss.toLocaleString('de-DE')} Erwartungspunkte Verlust`}
+      {check.reason_codes?.includes('missed_mate') && ' · verpasst ein erzwungenes Matt'}
+      {check.reason_codes?.includes('allows_mate') && ' · erlaubt ein gegnerisches Matt'}
+    </li>)}</ul>}
+  </section>;
 }
 
 function ChangeForm({ value, brief, busy, requiresNote, onCancel, onSave }: {
@@ -118,12 +142,13 @@ function ProposalReview({ proposal, busy, onEdit, onValidate, onDecision }: {
   const [note, setNote] = useState('');
   const [attest, setAttest] = useState(false);
   const restored = proposal.context.origin.provider === 'restore';
-  const viewed = proposal.history.find(event => event.revision === revision && event.change)?.change || proposal.change;
-  const checks = proposal.validation.checks || [];
-  const validation = proposal.validation.status;
+  const viewed = proposal.history.find(event => event.revision === revision && event.change)?.change ?? proposal.change;
+  const viewedRevision = revision ?? proposal.revision;
+  const validation = viewedRevision === proposal.revision ? proposal.validation :
+    [...proposal.history].reverse().find(event => event.revision === viewedRevision && event.validation)?.validation;
   return <article className="editorial-review">
     <h4>{restored ? 'Wiederherstellung' : proposal.context.chapter_title} · {states[proposal.status]}</h4>
-    <p>{originLabel(proposal.context.origin)} · Revision {revision ?? proposal.revision}</p>
+    <p>{originLabel(proposal.context.origin)} · Revision {viewedRevision}</p>
     {!restored && <>
       <p>{viewed.rationale}</p>
       <div className="editorial-diff">
@@ -134,7 +159,9 @@ function ProposalReview({ proposal, busy, onEdit, onValidate, onDecision }: {
         <summary>Fundstellen und Datengrundlage</summary>
         {proposal.context.gaps.length > 0 && <ul>{proposal.context.gaps.map(gap => <li key={gap}>{gap}</li>)}</ul>}
         <ul>{proposal.context.sources.filter(source => viewed.passage_ids.includes(source.id))
-          .map(source => <li key={source.id}>{sourceLabel(source)}</li>)}</ul>
+          .map(source => <li key={source.id}>{sourceLabel(source)}
+            {(source.note?.observation || source.scope) && <p>{source.note?.observation || source.scope}</p>}
+          </li>)}</ul>
         {viewed.source_comparison && <p>{viewed.source_comparison}</p>}
         {proposal.context.signals.ap10 ? <p>AP10 · {proposal.context.signals.ap10.praktiziert} Lernende haben den Mechanismus geübt.
           {proposal.context.signals.ap10.fehler_oder_hilfe !== null && ` Bei ${proposal.context.signals.ap10.fehler_oder_hilfe} wurden Fehler oder Hilfen erfasst.`}
@@ -145,19 +172,16 @@ function ProposalReview({ proposal, busy, onEdit, onValidate, onDecision }: {
         <p>Datengrundlage · {proposal.context.signals.window_days} Tage · Gruppen ab {proposal.context.signals.minimum_learners} Lernenden.</p>
       </details>
       {viewed.exercises.length > 0 && <details open><summary>Neue Übungen · {viewed.exercises.length}</summary>
-        {viewed.exercises.map((exercise, index) => <div key={index} className="editorial-exercise">
-          <strong>{exercise.prompt}</strong><p>{exercise.reference_id} · {exercise.objective_id} · {exercise.kind}</p>
-          <p>{exercise.explanation}</p><pre>{JSON.stringify(exercise.answer, null, 2)}</pre>
-        </div>)}
+        {viewed.exercises.map((exercise, index) => {
+          const reference = proposal.context.references.find(ref => ref.id === exercise.reference_id);
+          return <div key={index} className="editorial-exercise">
+            <strong>{exercise.prompt}</strong><p>{exercise.reference_id} · {exercise.objective_id} · {exercise.kind}</p>
+            {reference?.fen && <div className="editorial-board"><TheoryBoard fen={reference.fen} flipped={false} label={reference.title} /></div>}
+            <p>{exercise.explanation}</p><pre>{JSON.stringify(exercise.answer, null, 2)}</pre>
+          </div>;
+        })}
       </details>}
-      {!revision && <section className="editorial-validation" aria-label="Prüfstatus">
-        <strong>{validation === 'passed' ? 'Strukturprüfung bestanden' + (proposal.validation.engine ? ' · Zugprüfung bestanden' : '') :
-          validation === 'failed' ? 'Zugprüfung fehlgeschlagen' : 'Stockfish-Zugprüfung erforderlich'}</strong>
-        {checks.length > 0 && <ul>{checks.map(check => <li key={check.exercise_id + check.uci + check.budget}>
-          {check.san} · {check.budget.toLocaleString('de-DE')} Knoten · {check.passed ? 'bestanden' : 'fehlgeschlagen'}
-          {check.expected_loss !== null && ` · ${check.expected_loss.toLocaleString('de-DE')} Erwartungspunkte Verlust`}
-        </li>)}</ul>}
-      </section>}
+      <ReviewEvidence validation={validation} revision={viewedRevision} />
     </>}
     {proposal.result && <p role="status">Neue Entwurfsfassung {proposal.result.version} · {proposal.result.content_hash.slice(0, 12)}</p>}
     {proposal.status === 'pending' && revision === null && (editing ? <ChangeForm key={proposal.revision} value={proposal.change}
@@ -166,14 +190,14 @@ function ProposalReview({ proposal, busy, onEdit, onValidate, onDecision }: {
       <div className="editorial-form">
         <div className="editorial-actions">
           <button type="button" className="secondary" disabled={busy} onClick={() => setEditing(true)}>Vorschlag bearbeiten</button>
-          {proposal.validation.engine_required && validation !== 'passed' && <button type="button" className="secondary"
+          {proposal.validation.engine_required && !proposal.review_ready && <button type="button" className="secondary"
             disabled={busy} onClick={onValidate}>Stockfish-Prüfung starten</button>}
         </div>
         <label>Entscheidungsvermerk<input maxLength={4000} value={note} onChange={event => setNote(event.target.value)} /></label>
         <label className="editorial-checkbox"><input type="checkbox" checked={attest} onChange={event => setAttest(event.target.checked)} />
           Ich habe Fundstellen, Erklärungen und Antworten fachlich geprüft.</label>
         <div className="editorial-actions">
-          <button type="button" className="primary" disabled={busy || !note.trim() || !attest || validation !== 'passed'}
+          <button type="button" className="primary" disabled={busy || !note.trim() || !attest || !proposal.review_ready}
             onClick={() => onDecision('approve', note, attest)}>Als Entwurf freigeben</button>
           <button type="button" className="secondary" disabled={busy || !note.trim()}
             onClick={() => onDecision('reject', note, false)}>Vorschlag ablehnen</button>
@@ -183,6 +207,7 @@ function ProposalReview({ proposal, busy, onEdit, onValidate, onDecision }: {
       <ol>{proposal.history.map((entry, index) => <li key={index}>
         <strong>{events[entry.action] || entry.action} · Revision {entry.revision}</strong>
         <p>{entry.note} · {new Date(entry.at * 1000).toLocaleString('de-DE')}</p>
+        {entry.attested && <p>Fachprüfung durch die Redaktion bestätigt.</p>}
         {entry.result_content_hash && <code>{entry.result_content_hash.slice(0, 12)}</code>}
         {entry.change && !restored && <button className="text-button" type="button"
           onClick={() => setRevision(revision === entry.revision ? null : entry.revision)}>
