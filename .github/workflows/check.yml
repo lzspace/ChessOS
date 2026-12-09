@@ -35,9 +35,11 @@ jobs:
       - run: PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q
         env:
           REQUIRE_STOCKFISH_TESTS: '1'
+      - run: docker exec ${{ job.services.postgres.id }} psql -U chess -d chess_test -v ON_ERROR_STOP=1 -c 'CREATE DATABASE aot_migration_test'
       - run: PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q
         env:
           TEST_DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/chess_test
+          AOT_MIGRATION_TEST_DATABASE_URL: postgresql+psycopg://chess:test-password@localhost:5432/aot_migration_test
           REQUIRE_STOCKFISH_TESTS: '1'
       - run: npm ci
         working-directory: web

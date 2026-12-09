@@ -365,7 +365,8 @@ def test_0008_preserves_existing_private_tasks_attempts_and_reviews(tmp_path, mo
     from alembic import command
     from alembic.config import Config
     from starlette.testclient import TestClient
-    from app.db import Database, TrainingAttempt, ReviewState
+    from app import study, training
+    from app.db import Database, TrainingAttempt, ReviewState, StudyItem, StudySession
     from app.main import create_app
     from tests.test_training import ready
     path = tmp_path / 'upgrade.db'
@@ -375,19 +376,31 @@ def test_0008_preserves_existing_private_tasks_attempts_and_reviews(tmp_path, mo
     db = Database()
     with TestClient(create_app(db)) as client:
         client.headers['X-Requested-With'] = 'ChessTrainer'
-        client.post('/v1/auth/register', json=dict(username='bestand', password='ein-langes-passwort'))
+        user_id = client.post('/v1/auth/register', json=dict(username='bestand', password='ein-langes-passwort')).json()['id']
         tasks = ready(client, db)
-        round_data = client.post('/v1/study/sessions', json=dict(minutes=2, timezone='Europe/Berlin')).json()
-        item = round_data['items'][0]
+        # Seed S7 state while the database still has only the S7 schema.
         with db.transaction() as s:
-            task = s.get(TrainingTask, item['task']['id'])
+            task = s.get(TrainingTask, tasks[0]['id'])
             move = task.evidence['solution']
-        response = client.post('/v1/training/tasks/' + task.id + '/attempts', json=dict(request_id='preserve', move=move, session_item_id=item['id']))
-        assert response.status_code == 200
-        prior = response.json()
-        command.upgrade(config, 'head')
-        with db.transaction() as s:
-            assert {row.id for row in s.scalars(select(TrainingTask))} == {row['id'] for row in tasks}
-            assert s.get(TrainingAttempt, prior['attempt_id']).result == prior
-            assert s.scalar(select(func.count()).select_from(ReviewState)) == 1
+            prior = training.assess(s, task, move)
+            attempt = TrainingAttempt(task_id=task.id, request_id='preserve', move=move,
+                reflection='', hint_level=0, result=prior)
+            session = StudySession(user_id=user_id, timezone='Europe/Berlin', local_date='2026-12-01',
+                budget_seconds=120, status='completed')
+            review = ReviewState(user_id=user_id, family=study.family(task), due_at=1234, stage=1)
+            s.add_all([attempt, session, review])
+            s.flush()
+            s.add(StudyItem(session_id=session.id, task_id=task.id, family=review.family, ordinal=0,
+                review_version=0, status='completed', attempt_id=attempt.id))
+        db.engine.dispose()
+        for revision in ('0008', 'head'):
+            command.upgrade(config, revision)
+            with db.transaction() as s:
+                assert {row.id for row in s.scalars(select(TrainingTask))} == {row['id'] for row in tasks}
+                assert s.get(TrainingAttempt, attempt.id).result == prior
+                assert s.scalar(select(func.count()).select_from(ReviewState)) == 1
+            db.engine.dispose()
+        saved = client.get('/v1/study/sessions/' + session.id).json()
+        assert saved['items'][0]['result'] == prior
+        assert saved['items'][0]['due_at'] == 1234
     db.engine.dispose()

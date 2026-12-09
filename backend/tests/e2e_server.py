@@ -1,6 +1,7 @@
 """Only for browser acceptance tests. It cannot reach the real Chess.com API."""
 import os
 import threading
+from tempfile import TemporaryDirectory
 from contextlib import asynccontextmanager
 
 from app.db import Database
@@ -12,7 +13,9 @@ from app.db import AnalysisRun, Game, Move
 from sqlalchemy import select
 from tests.fakes import fixture_provider
 
-db = Database(os.getenv("E2E_DATABASE_URL", "sqlite:////tmp/chess-e2e.db"))
+database_url = os.getenv("E2E_DATABASE_URL")
+temporary_db = TemporaryDirectory(prefix="chess-e2e-") if database_url is None else None
+db = Database(database_url or f"sqlite:///{temporary_db.name}/fixture.db")
 db.create_schema_for_tests()
 provider, _ = fixture_provider()
 
@@ -42,6 +45,9 @@ async def lifespan(app):
     stop.set()
     thread.join(timeout=20)
     provider.close()
+    db.engine.dispose()
+    if temporary_db:
+        temporary_db.cleanup()
 
 
 app = create_app(db)

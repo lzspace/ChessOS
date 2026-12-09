@@ -563,3 +563,105 @@ class PersonalLessonPlan(Base):
     content_hash: Mapped[str] = mapped_column(String(64))
     data: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class CriticalPosition(Base):
+    __tablename__ = 'aot_positions'
+    __table_args__ = (UniqueConstraint('game_id', 'source_hash', 'ply'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    game_id: Mapped[str] = mapped_column(ForeignKey('games.id', ondelete='CASCADE'))
+    source_hash: Mapped[str] = mapped_column(String(64))
+    ply: Mapped[int] = mapped_column(Integer)
+    color: Mapped[str] = mapped_column(String(5))
+    initial_fen: Mapped[str] = mapped_column(Text)
+    history: Mapped[list] = mapped_column(JSON)
+    fen_before: Mapped[str] = mapped_column(Text)
+    fen_after: Mapped[str] = mapped_column(Text)
+    played_uci: Mapped[str] = mapped_column(String(5))
+    position_key: Mapped[str] = mapped_column(String(150), index=True)
+    opening_context: Mapped[dict | None] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class UserMistake(Base):
+    __tablename__ = 'aot_mistakes'
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    position_id: Mapped[str] = mapped_column(ForeignKey('aot_positions.id', ondelete='CASCADE'), unique=True)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class MistakeObservation(Base):
+    __tablename__ = 'aot_observations'
+    __table_args__ = (UniqueConstraint('mistake_id', 'run_id'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    mistake_id: Mapped[str] = mapped_column(ForeignKey('aot_mistakes.id', ondelete='CASCADE'))
+    run_id: Mapped[str] = mapped_column(ForeignKey('analysis_runs.id', ondelete='CASCADE'), index=True)
+    classification_id: Mapped[str] = mapped_column(ForeignKey('move_classifications.id', ondelete='CASCADE'))
+    best_evaluation_id: Mapped[str] = mapped_column(ForeignKey('position_evaluations.id', ondelete='CASCADE'))
+    played_evaluation_id: Mapped[str] = mapped_column(ForeignKey('position_evaluations.id', ondelete='CASCADE'))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class AotKnowledgeLink(Base):
+    __tablename__ = 'aot_knowledge_links'
+    __table_args__ = (UniqueConstraint('observation_id', 'version_id', 'reference_key'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    observation_id: Mapped[str] = mapped_column(ForeignKey('aot_observations.id', ondelete='CASCADE'))
+    version_id: Mapped[str | None] = mapped_column(ForeignKey('opening_module_versions.id', ondelete='SET NULL'), index=True)
+    reference_key: Mapped[str] = mapped_column(String(64))
+    release: Mapped[dict] = mapped_column(JSON)
+    references: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class MistakeDiagnosis(Base):
+    __tablename__ = 'aot_diagnoses'
+    __table_args__ = (UniqueConstraint('observation_id', 'diagnostic_version', 'hypothesis_key'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    observation_id: Mapped[str] = mapped_column(ForeignKey('aot_observations.id', ondelete='CASCADE'))
+    knowledge_link_id: Mapped[str | None] = mapped_column(ForeignKey('aot_knowledge_links.id', ondelete='SET NULL'))
+    diagnostic_version: Mapped[str] = mapped_column(String(80))
+    hypothesis_key: Mapped[str] = mapped_column(String(64))
+    category: Mapped[str] = mapped_column(String(40))
+    hypothesis: Mapped[str] = mapped_column(Text)
+    rationale: Mapped[str] = mapped_column(Text)
+    confidence: Mapped[float] = mapped_column(Float)
+    relevance: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20))
+    feedback: Mapped[dict | None] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class MistakePattern(Base):
+    __tablename__ = 'aot_patterns'
+    __table_args__ = (UniqueConstraint('user_id', 'context_key'),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
+    user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
+    context_key: Mapped[str] = mapped_column(String(64))
+    context: Mapped[dict] = mapped_column(JSON)
+    category: Mapped[str] = mapped_column(String(40))
+    opportunity_count: Mapped[int | None] = mapped_column(Integer)
+    training_need: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class MistakePatternMember(Base):
+    __tablename__ = 'aot_pattern_members'
+    pattern_id: Mapped[str] = mapped_column(ForeignKey('aot_patterns.id', ondelete='CASCADE'), primary_key=True)
+    mistake_id: Mapped[str] = mapped_column(ForeignKey('aot_mistakes.id', ondelete='CASCADE'), primary_key=True, index=True)
+
+
+class PersonalExercise(Base):
+    __tablename__ = 'aot_exercises'
+    task_id: Mapped[str] = mapped_column(ForeignKey('training_tasks.id', ondelete='CASCADE'), primary_key=True)
+    knowledge_link_id: Mapped[str] = mapped_column(ForeignKey('aot_knowledge_links.id', ondelete='CASCADE'), index=True)
+    status: Mapped[str] = mapped_column(String(20))
+    explanation: Mapped[str] = mapped_column(Text)
+    annotations: Mapped[list] = mapped_column(JSON)
+    created_at: Mapped[float] = mapped_column(Float, default=time.time)
+
+
+class AotAttemptLink(Base):
+    __tablename__ = 'aot_attempt_links'
+    attempt_id: Mapped[str] = mapped_column(ForeignKey('training_attempts.id', ondelete='CASCADE'), primary_key=True)
+    exercise_id: Mapped[str] = mapped_column(ForeignKey('aot_exercises.task_id', ondelete='CASCADE'), index=True)

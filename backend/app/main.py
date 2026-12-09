@@ -10,6 +10,7 @@ import threading
 import time
 from datetime import date, datetime, time as daytime, timedelta, timezone
 from pathlib import Path
+from typing import Literal
 
 from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -19,11 +20,12 @@ from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException
 
-from .db import TrainingTask, TrainingAttempt, AnalysisRun, Database, Game, Idempotency, Job, LoginSession, Move, Profile, User, identifier
+from .db import TrainingTask, TrainingAttempt, AotAttemptLink, PersonalExercise, AnalysisRun, Database, Game, Idempotency, Job, LoginSession, Move, Profile, User, identifier
 from .analysis import detail_json as analysis_detail, enqueue as enqueue_analysis, latest_run, prioritize, run_json, source_hash
 from .classification import classification_map, pending_classification
 from .openings import aggregate, describe_assignments, selection_condition
 from .worker import ACTIVE
+from . import aot
 
 
 class ApiError(Exception):
@@ -36,6 +38,10 @@ class AttemptInput(BaseModel):
     move: str = Field(pattern=r"^[a-h][1-8][a-h][1-8][qrbn]?$")
     reflection: str = Field(default="", max_length=1000)
     session_item_id: str | None = Field(default=None, max_length=36)
+
+
+class DiagnosisFeedbackInput(BaseModel):
+    response: Literal['recognized', 'new_to_me', 'different_reason', 'unsure']
 
 
 class PositionInput(BaseModel):
@@ -218,9 +224,13 @@ def create_app(database=None):
             raise ApiError(422, "invalid_key", "Ungültiger Idempotency-Key.")
         if not key:
             return action()
-        scope = request.method + " " + request.url.path
+        path_scope = request.method + " " + request.url.path
+        scope = path_scope if len(path_scope) <= 100 else "sha256:" + hashlib.sha256(path_scope.encode()).hexdigest()
+        # Old SQLite databases may contain raw paths longer than the declared limit.
         fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
-        existing = s.scalar(select(Idempotency).where(Idempotency.user_id == user_id, Idempotency.scope == scope, Idempotency.key == key))
+        existing = s.scalar(select(Idempotency).where(
+            Idempotency.user_id == user_id, Idempotency.scope.in_((scope, path_scope)), Idempotency.key == key)
+            .order_by((Idempotency.scope == path_scope).desc()))
         if existing:
             if existing.fingerprint != fingerprint:
                 raise ApiError(409, "idempotency_conflict", "Dieser Anfrageschlüssel gehört zu anderen Eingaben.")
@@ -341,10 +351,12 @@ def create_app(database=None):
                 for entry in s.scalars(select(Idempotency).where(Idempotency.user_id == user["id"])):
                     if entry.response.get("id") == profile_id or entry.scope == f"POST /v1/profiles/{profile_id}/sync":
                         s.delete(entry)
+                aot.forget_pattern_counts(s, user["id"], profile_id)
                 s.delete(profile)
                 s.flush()
                 from .study import prune
                 prune(s, user["id"])
+                aot.prune_empty_patterns(s, user["id"])
                 from .db import LearningRecommendationPause, LearningRecommendationRecord
                 s.execute(delete(LearningRecommendationRecord).where(LearningRecommendationRecord.user_id == user["id"]))
                 remaining = set(s.scalars(select(Game.id).where(Game.user_id == user["id"])))
@@ -352,6 +364,23 @@ def create_app(database=None):
                     pause.severe_games = [game_id for game_id in pause.severe_games if game_id in remaining]
                 return {"ok": True}
             return idempotent(s, user["id"], request, {}, action)
+
+    @app.exception_handler(aot.LearningError)
+    async def learning_error(request, error):
+        return JSONResponse(status_code=error.status, content=dict(code='learning_error',
+            message=error.message, request_id=request.state.request_id))
+
+    @app.get("/v1/games/{game_id}/learning-history")
+    def learning_history(game_id: str, after: str | None = Query(None, max_length=36),
+                         limit: int = Query(25, ge=1, le=50), user=Depends(current_user)):
+        with db.transaction() as s:
+            return aot.game_history(s, user["id"], game_id, after=after, limit=limit)
+
+    @app.put("/v1/learning-diagnoses/{diagnosis_id}/feedback")
+    def feedback(diagnosis_id: str, body: DiagnosisFeedbackInput, user=Depends(current_user)):
+        with aot.learning_write(db, user["id"]) as s:
+            row = aot.diagnosis_feedback(s, user["id"], diagnosis_id, body.response)
+            return {"id": row.id, "feedback": row.feedback}
 
     @app.get("/v1/games")
     def games(profile_id: str | None = None, color: str | None = Query(None, pattern="^(white|black)$"),
@@ -456,6 +485,7 @@ def create_app(database=None):
     @app.post("/v1/study/sessions")
     def start_study(body: StudyInput, request: Request, user=Depends(current_user)):
         with db.transaction(immediate=True) as s:
+            study.locked_user(s, user["id"])
             try:
                 return idempotent(s, user["id"], request, body.model_dump(), lambda: study.start(s, user["id"], body.minutes, body.timezone))
             except (ZoneInfoNotFoundError, ValueError):
@@ -480,6 +510,7 @@ def create_app(database=None):
         if kind not in ('hint', 'threats', 'exposure'):
             raise ApiError(404, 'not_found', 'Aktion nicht gefunden.')
         with db.transaction(immediate=True) as s:
+            study.locked_user(s, user["id"])
             return idempotent(s, user["id"], request, {}, lambda: study.help_item(s, item_id, user["id"], kind))
 
     from . import opening_lessons
@@ -592,10 +623,14 @@ def create_app(database=None):
                 raise ApiError(422, "illegal_move", "Dieser Zug ist nicht legal.") from None
             except EngineError as error:
                 raise ApiError(503, error.code, error.message) from None
+            exercise = s.get(PersonalExercise, task.id)
+            assignment_id = exercise.task_id if exercise and aot.exercise_available(s, exercise, lock=True) else None
             attempt = TrainingAttempt(task_id=task_id, request_id=body.request_id, move=body.move, reflection=body.reflection,
                 hint_level=task.hint_level, result=result)
             s.add(attempt)
             s.flush()
+            if assignment_id:
+                s.add(AotAttemptLink(attempt_id=attempt.id, exercise_id=assignment_id))
             result = dict(result, attempt_id=attempt.id)
             attempt.result = result
             return result

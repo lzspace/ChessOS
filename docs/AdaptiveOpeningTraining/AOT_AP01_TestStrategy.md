@@ -1,0 +1,69 @@
+# AOT-AP01 – Technische Prüfung und Validierungsplan
+
+Geprüft wurde die Baseline `0a664381d7aa4ec521c9cf6e7ca0abb1cbb09ead` im Cloud-Workspace. Die Tests verwendeten temporäre SQLite-Dateien, einen separaten PostgreSQL-17.5-Container und Offline-Providerdaten. Playwright nutzte System-Chromium im Headless-Modus. AP09-Zugprüfung und vorhandene Real-Engine-Tests verwendeten die gepinnte Stockfish-17.1-Installation. Fixture-Worker und UI-Vorschauen liefern keine Aussage über reale Nutzerkonten oder Schachstärke. [Testbestand](../../backend/tests) · [Browser-Specs](../../web/tests) · [CI](../../.github/workflows/check.yml)
+
+## Ausgeführt und belegt
+
+| Ausführung | Ergebnis |
+| --- | --- |
+| `make test` | SQLite **303 bestanden**, keine übersprungenen Tests, 11 Deprecation-Warnungen. Einschließlich verfügbarer Stockfish-Fälle. |
+| `make build` | TypeScript und Vite-Produktionsbuild bestanden. |
+| `DATABASE_URL=<isolierter PG> .venv/bin/alembic -c backend/alembic.ini upgrade head` und entsprechend `check` | PostgreSQL-Upgrade bis 0013 bestanden, Alembic meldet keine zusätzlichen Upgrade-Operationen. `PYTHONPATH=backend .venv/bin/python -m app.openings` lief auf der leeren Datenbank und meldete 0 zugeordnete Spiele. |
+| `TEST_DATABASE_URL=<isolierter PG> PYTHONPATH=backend REQUIRE_STOCKFISH_TESTS=1 .venv/bin/python -m pytest backend/tests -q -rs` | **302 bestanden, 1 fehlgeschlagen**, 11 Deprecation-Warnungen. ORM-Testfixture erstellt Tabellen je Test neu. Der separate Migrationstest bleibt der Nachweis für das Alembic-Schema. |
+| `npm run test:e2e -- --config <temporäre Playwright-Konfiguration>` | Erster Lauf **5 bestanden, 10 fehlgeschlagen**. Nach Generierung der vorgesehenen UI-Fixture und mit frischer DB **10 bestanden, 5 fehlgeschlagen**. |
+| `PYTHONPATH=backend .venv/bin/python scripts/check_damengambit_ap02.py` | Prüfte Referenzen und Inhalt, einschließlich 69 gespeicherter Suchbelege und aller 30 AP01-Änderungszuordnungen. Diese 69 Suchen wurden beim Checker nicht neu gerechnet. |
+| `PYTHONPATH=backend .venv/bin/python scripts/prepare_damengambit_ap09.py <tmp>/ap09.json --check-engine` | **18 Vergleiche** mit echter Engine bei 100.000 und 500.000 Knoten. Größte positive cp-Differenz 13, niedrigste −33. Negative Differenzen dokumentieren Suchvarianz bei freien und erzwungenen Suchen. |
+| `PYTHONPATH=backend .venv/bin/python -m app.knowledge check <tmp>/ap09.json` | Kompiliert, 24 Strategieübungen, **3 redaktionelle Lücken**, kein Veröffentlichungsnachweis. |
+| `PYTHONPATH=backend .venv/bin/python -m app.knowledge check backend/data/knowledge/damengambit-0.2.2.json` | 94 Knoten, 15 Pfade, 8 Aufgaben, keine vom statischen Checker ermittelten Freigabelücken. Check führt keine Freigabe aus. |
+| ORM-/OpenAPI-/Content-Inventar, lesende SQLite-Kursstatusabfrage | 40 SQLAlchemy-Entitäten, 85 Operationen, 77 Pfade, 53 Starterpositionen. OpenAPI warnt über doppelte Operation-ID beim kombinierten GET/POST `/v1/opening-lessons`. Lokale DB ohne Modulversionen. |
+
+Für den Browserlauf wurde der bestehende `tests.e2e_server:app` auf Loopback-Port 18129 mit eigener `E2E_DATABASE_URL` gestartet. Vite lief auf 15129 und leitete `/v1` auf 18129 weiter. Headless-System-Chromium wurde über `launchOptions.executablePath` gewählt, ein Worker und die 15 unveränderten Testfälle. `PUBLIC_ORIGIN` entsprach der Vite-Adresse. Vor dem zweiten Lauf erzeugte `PYTHONPATH=../backend ../.venv/bin/python ../scripts/prepare_ui_preview.py` aus `web/` die vorgesehene ignorierte Vorschau-Fixture und sie wurde danach entfernt. Die vier Layout-/Interaktionsfälle und der persönliche Grundlagenplan verwenden dort Browserdoubles. Positiv im API-Fixture-Browser zusätzlich Zugqualität beider Farben, Auswahlfragen, öffentlicher/Redaktionsgrenzpfad, mobiles Fehlerfeedback sowie Import zu Analyse und Brettvariante. [Browserkonfiguration](../../web/playwright.config.ts) · [Fixture-Server](../../backend/tests/e2e_server.py) · [Fixture-Generator](../../scripts/prepare_ui_preview.py)
+
+## Zusätzliche Engine-Stichprobe für mögliche MVP-Fälle
+
+Ausführung mit `PYTHONPATH=backend .venv/bin/python -`, den `ReferencePosition`-Daten aus `build_ap09_draft()` und `Stockfish.evaluate`. Die Historie wurde aus Start-FEN und UCI-Zügen abgespielt. Pro Budget 100.000 und 1.000.000 Knoten mit jeweils 10 Sekunden Höchstzeit wurden freie und erzwungene Wurzelsuchen verglichen, insgesamt 20 Suchen. `classify_pair` liefert je Suchpaar eine vorläufige Klasse.
+
+| Referenz | Beobachtung |
+| --- | --- |
+| R021 | `fxe3` bei beiden Budgets beste freie Fortsetzung. `Bxb4 exf2+` als konkrete Widerlegung, Verlust 471/512 cp aus Weißsicht. Beste Suche mit ausgeschlossenem `fxe3` liefert `Qa4` mit 126/151 cp Verlust. |
+| R023 | `Qf3` bei beiden Budgets beste freie Fortsetzung. `Nf3` verliert 272/286 cp. Beste Suche mit ausgeschlossenem `Qf3` liefert `Nc3` mit 262/285 cp Verlust. |
+| R032 | `…Ne4 Bxd8` mit 512/565 cp Verlust aus Schwarzsicht. `…Be7` und `…Nbd7` innerhalb von 5 cp gegenüber der freien Suche, erwarteter Verlust jeweils höchstens 0,008. Der freie Bestzug wechselte von `…c6` zu `…Be7`, in den Alternativvergleichen wechselten die Detailklassen best/excellent. |
+
+R021 und R023 sind geeignete Gegenfälle für den Anspruch mehrerer Lösungen. R032 ist ein enger Kandidat für zwei Alternativen. Die Stichprobe belegt nützliche Prüfbeispiele und illustriert, warum sie erst nach Anwendung der vollständigen S4-/AOT-Policy, Quellprüfung und Fachreview öffentlich eingesetzt werden können. [Engine](../../backend/app/engine.py) · [Klassifikation](../../backend/app/classification.py) · [AP09-Generator](../../scripts/prepare_damengambit_ap09.py)
+
+## Fehler und verbleibende Nachweise
+
+- **PostgreSQL.** `test_hint_exposure_privacy_and_resume_keep_exact_content_version` scheitert bei einem Request mit Idempotency-Key. Der Scope ist Methode plus voller URL-Pfad mit zwei IDs. Spalte `idempotency.scope` hat `varchar(100)`. PostgreSQL lehnt den Wert mit `StringDataRightTruncation` ab. SQLite toleriert die Länge. Für AP02/16 bei neuen Pfaden und Altverhalten prüfen. [Idempotenz](../../backend/app/main.py) · [Modell](../../backend/app/db.py) · [Test](../../backend/tests/test_knowledge.py)
+- **CI-Befehl.** Der direkt aufgerufene Launcher `PYTHONPATH=backend .venv/bin/pytest backend/tests -q -rs` brach vor Testausführung mit zehn Importfehlern für `scripts` ab. `python -m pytest` vom Repo-Root löste das Setup. Der Workflow verwendet derzeit den direkten Launcher und enthält keinen Schritt zur Erzeugung der UI-Vorschau-Fixture. Ein aktueller erfolgreicher Remote-CI-Run wurde nicht verifiziert. [Workflow](../../.github/workflows/check.yml)
+- **Browser, erneuter Import.** `slice1.spec.ts` scheitert nach Erstimport und Replay. Der Browsertrace zeigt, dass der zweite Sync nach Reload das Standardintervall 10. September bis 9. Dezember statt 1. bis 30. November 2026 sendet. Damit wird auch das Oktober-Archiv aus der Fixture angefragt, für das der Testadapter kein Monatsobjekt mit Partienliste liefert. Der gezielte API-Test belegt Deduplikation im November. Das Live-Verhalten bei Intervallwechsel wurde nicht geprüft. [Spec](../../web/tests/slice1.spec.ts) · [Backendtest](../../backend/tests/test_slice1.py)
+- **Browser, Navigation.** Ein S1-, der S2- und der erste Trainingstest treffen in Chromium mit unscharfen Rollen-/Namensselektoren je zwei Schaltflächen, etwa `Eröffnungen ↗` und `Eröffnungen lernen`. Diese drei nachgelagerten Testabläufe sind über die Specs nicht bestätigt. [S1](../../web/tests/slice1.spec.ts) · [S2](../../web/tests/slice2.spec.ts) · [Training](../../web/tests/training.spec.ts)
+- **Browser, Tagesrunde.** Der zweite Trainingstest wartet bei `getByLabel('Zeitbudget', { exact: true })` bis zum Timeout. Im Fehler-Snapshot ist der Combobox-Text sichtbar. Der nachgelagerte Reload-/Hilfefluss ist im Browser offen, backendseitige Scheduler-Tests bestehen. [Training](../../web/tests/training.spec.ts) · [Backendtest](../../backend/tests/test_study.py)
+- **Offen.** Kein autorisierter echter Chess.com-Kontolauf, keine echte OpenAI-Anfrage, kein repräsentativer 100-Partien-Benchmark und keine unabhängige fachliche Prüfung der neuen Strategieregeln. Historische Freigabebelege und echte Engine-Stichproben dokumentieren begrenzte Umfänge. In den AP12-Tests ist der Provider mockbasiert. [Benchmark](../../README.md) · [Redaktionstest](../../backend/tests/test_editorial_proposals.py)
+
+Testzählung für den Abschlussbericht umfasst 303 SQLite- plus 303 PostgreSQL-Fälle und 15 Browserfälle im vorbereiteten Lauf, zusammen **621**. Der anfängliche Browserlauf wird als Wiederholung **15 zusätzliche Ausführungen** ausgewiesen. Sammlung mit Importfehler, Build, Migrationen und fachliche Prüfskripte sind separat aufgeführt.
+
+## Referenzkatalog für den künftigen Slice
+
+Die folgenden Fälle sind geplante AOT-Akzeptanznachweise. Als Ausgangsmaterial verwendete Bestandstests bleiben separat. Synthetische Partien haben legale UCI-Historie und unabhängige Prüfrolle.
+
+| ID | Positives Beispiel | Negatives Beispiel oder Gegenprobe |
+| --- | --- | --- |
+| V01 PGN und Besitz | Chess.com-Fixture legal replayen, Farbe und FEN vor/nach Match-Ply prüfen, Wiederimport. | Ungültiger SAN, falsches Resultat, Spielerwiderspruch, nicht unterstützte Variante und fremde Eigentümer-ID. |
+| V02 Varianten und Umstellung | Halbslawisch in den zwei legalen Zugfolgen aus S2 mit gleicher EPD. | Zusätzlicher früher Variantentreffer mit derselben Katalogtiefe bleibt Kandidat. Unbekannte Variante öffnet nur Familienebene oder bleibt unabgedeckt. |
+| V03 Historie | Gleiche EPD bei ignorierten Anzeigenummern. Gleiche Suchidentität bei identischer relevanter Historie. | Rochade-/legales EP-Recht, 50-Zug-Zähler oder Wiederholungshistorie unterscheiden Regel-/Suchzustand. Zwei Zugumstellungen können denselben Index, aber getrennte Suchbelege haben. |
+| V04 Bewertung | Weiß- und Schwarzfälle, native WDL, stabile cp-/Matt-Gegenlinie, konkurrierende gespielte Alternative. | Inversion der Perspektive, Bound, saturiertes WDL, instabiler Mate oder geänderter Engine-/Policyvergleich erzeugt keinen bestätigten Fehler. |
+| V05 Theorieabweichung | Gezielte Verschlechterung auf legaler Alternativlinie in veröffentlichtem Theoriekontext. | `R041`, AP11-Fixture `…a6` als gute Abweichung zu `…c5`. Gleiche Struktur allein erzeugt keine Diagnose. |
+| V06 Taktischer Beleg | AP11 `R021`, nach `Bxb4` legale Folge `…exf2+`, `fxe3` als Prüfzug. Für Freigabe unabhängige Belege/Budgets und Expositionsprüfung. | Gleiche Pfeilrichtung in Position ohne wirksame Gegenlinie oder gleichwertiger Verteidigungszug ohne Diagnose. |
+| V07 Strategische Eignung | AP11 `R023`, freier Diagonalangriff mit `Qf3`, fachlich bestätigter Geltungsbereich mit stabilem Vergleich. | `R024`, Bauer auf e4 blockiert das Muster. Anwenden gegen den Ausschluss ergibt einen Transferkandidaten mit Vorwissensprüfung. Unterlassen einer möglichen Idee bleibt neutral. |
+| V08 Mechanismenstatus | Dieselbe Geometrie in drei Episoden (Pflichten, wirksamer Hebel, erfolgreiche Umsetzung), separat geprüfter Abbruch bei Gegenspiel. | R002-Strukturanalogie bei anderer Figurenstellung, zeitliche Reihenfolge oder nicht geprüfte Gegenseite führt zu Enthaltung oder Ausschluss. |
+| V09 Diagnose und Aggregation | Zwei vergleichbare Gelegenheiten aus zwei Partien, gespeicherte Nutzerbestätigung und spätere unabhängige Prüfantwort. | Mehrere Züge aus derselben Partie, andere Ziele gleicher Geometrie, Gegenspiel oder Gegenevidenz trennen Fälle. |
+| V10 Aufgabengenerator | Qualifizierte eigene Originalstellung, zwei stabile gültige Lösungen, UCI- und Brettprüfung, Quellen-/Versionsbezug. R032 als Kandidat, R021/R023 für Fälle mit nur einer geprüften geeigneten Lösung. | Illegale UCI, veraltete PGN, gelöschter Kurs, unfreigegebene Strategieversion, Fremdversuch, Hilfe vor erster Antwort. |
+| V11 Retry und Revisionsschutz | Reanalyse, erneute Requests und parallele Tabs ergeben einmaligen Fehler und Attempt, alte Versuche bleiben sichtbar. | Abbruch, Konflikt oder neuer Quellenhash darf keine halbe Termintransaktion erzeugen. Separate PostgreSQL-Tests für langen Scope und Sperren. |
+| V12 Zeit und Scheduling | Akzeptierter Erstzug, Hilfestellung, Fälligkeit, erneutes Anbieten bei Zeitzonenwechsel und DST. | Unsichere Bewertung, veraltete Quelle, verfrüht fälliger Check oder doppelter Request lassen Termine korrekt bestehen. |
+| V13 Transfer, Praxis und Erfolg | Zurückgehaltene zweite Stellung plus Praxisepisode, nächste eigene Partie mit eingegrenzter Gelegenheit, Nenner korrekt. | Bereits erklärte oder zuvor gespielte Stellung, fehlende Gelegenheit oder abweichende Engineberechnung lassen Beherrschung offen. |
+| V14 Regression und Redaktion | Öffentlicher Damengambit-Kurs, S4/S7 und bestehendes Dashboard nach Upgrade, erlaubter Admin-Entwurf mit Rollback als Version. | Fremd-IDs, Entwurf im Public-Feed, ungeprüfter Vorschlag oder veralteter Inhaltsstand werden abgewiesen. |
+| V15 Datenschutz und Betrieb | Export/Löschung, reproduzierbarer temporärer Engine-Job und fortgesetzter Lease-Lauf. | Caches, Snapshots, Prompts und Logs dürfen gelöschte oder öffentlich nicht erlaubte Partiedaten nicht ausgeben. |
+
+[Umstellungen](../../backend/tests/test_slice2.py) · [Pilotregeln](../../backend/data/knowledge/damengambit-ap11-decisions.json) · [AP11-Gegenproben](../../backend/tests/test_personal_strategy.py)
+
+Freigaberelevante Pfade mit positivem und negativem fachlichem Review je Mechanismus, unabhängigem Prüfsatz nach Variante/Farbe und protokolliertem Enthaltungsanteil validieren. Die offene Veröffentlichungsfähigkeit und der laufzeitbezogene Nachweis der Baseline bleiben im Abschlussbericht sichtbar. [Risiken](AOT_AP01_RiskRegister.md) · [Abschlussbericht](AOT_AP01_Abschlussbericht.md)

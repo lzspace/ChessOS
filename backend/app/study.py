@@ -5,10 +5,10 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 from sqlalchemy import select, delete, update, case, func
-from . import training
+from . import aot, training
 from .analysis import source_hash
 from .openings import position_key
-from .db import User, Game, TrainingTask, TrainingAttempt, ReviewState, StudySession, StudyItem
+from .db import User, Game, TrainingTask, TrainingAttempt, AotAttemptLink, PersonalExercise, ReviewState, StudySession, StudyItem
 
 VERSION = 'spaced-review-v1'
 INTERVALS = (1, 3, 7, 14, 30)
@@ -29,17 +29,30 @@ def next_due(now, days, zone):
     return (datetime.fromtimestamp(now, ZoneInfo(zone)) + timedelta(days=days)).timestamp()
 
 
+def review_family(s, task):
+    return aot.exercise_family(task.id) if s.get(PersonalExercise, task.id) else family(task)
+
+
 def valid_tasks(s, user_id):
     tasks = []
     for task in s.scalars(select(TrainingTask).where(TrainingTask.user_id == user_id).order_by(TrainingTask.id)):
         game = s.get(Game, task.game_id)
-        if game is not None and task.evidence['source_hash'] == source_hash(game):
+        exercise = s.get(PersonalExercise, task.id)
+        if (game is not None and task.evidence['source_hash'] == source_hash(game)
+                and (exercise is None or aot.exercise_available(s, exercise))):
             tasks.append(task)
     return tasks
 
 
 def prune(s, user_id):
-    families = {family(task) for task in valid_tasks(s, user_id)}
+    families = {review_family(s, task) for task in valid_tasks(s, user_id)}
+    # Retain paused and historical AOT schedules while the source task exists.
+    linked = s.scalars(select(TrainingTask).join(PersonalExercise).where(TrainingTask.user_id == user_id))
+    for task in linked:
+        families.add(review_family(s, task))
+        game = s.get(Game, task.game_id)
+        if game and task.evidence['source_hash'] == source_hash(game):
+            families.add(family(task))
     s.execute(delete(ReviewState).where(ReviewState.user_id == user_id, ReviewState.family.not_in(families)))
 
 
@@ -47,15 +60,19 @@ def locked_user(s, user_id):
     s.scalar(select(User).where(User.id == user_id).with_for_update())
 
 
-def item_owned(s, item_id, user_id):
+def item_owned(s, item_id, user_id, *, lock_game=False):
     item = s.get(StudyItem, item_id)
     session = s.get(StudySession, item.session_id) if item else None
     if session is None or session.user_id != user_id:
         raise StudyError('Übung nicht gefunden.', 404)
     task = s.get(TrainingTask, item.task_id)
-    game = s.get(Game, task.game_id) if task else None
+    game = s.get(Game, task.game_id, with_for_update=lock_game) if task else None
     if game is None or task.evidence['source_hash'] != source_hash(game):
         raise StudyError('Die Quellstellung wurde verändert. Bitte die Tagesrunde neu laden.')
+    exercise = s.get(PersonalExercise, task.id)
+    if (item.status == 'pending' and exercise and item.family == review_family(s, task)
+            and not aot.exercise_available(s, exercise)):
+        raise StudyError('Die Wissensfassung dieser Aufgabe ist nicht verfügbar.')
     return session, item, task
 
 
@@ -70,8 +87,12 @@ def session_json(s, session):
         game = s.get(Game, task.game_id) if task else None
         if game is None or task.evidence['source_hash'] != source_hash(game):
             item.status = 'skipped'
+        exercise = s.get(PersonalExercise, task.id) if task else None
+        if (item.status == 'pending' and exercise and item.family == review_family(s, task)
+                and not aot.exercise_available(s, exercise)):
+            item.status = 'skipped'
         attempt = s.get(TrainingAttempt, item.attempt_id) if item.attempt_id else None
-        data = training.public_task(task) if task else None
+        data = training.public_task(task) if task and item.status != 'skipped' else None
         if data:
             data['hint_level'] = item.hint_level
         state = s.get(ReviewState, (session.user_id, item.family))
@@ -112,7 +133,7 @@ def start(s, user_id, minutes, zone, now=None):
     tasks = valid_tasks(s, user_id)
     groups = {}
     for task in tasks:
-        groups.setdefault(family(task), []).append(task)
+        groups.setdefault(review_family(s, task), []).append(task)
     candidates = []
     for key, group in groups.items():
         state = s.get(ReviewState, (user_id, key))
@@ -157,7 +178,7 @@ def begin(s, item_id, user_id, now=None):
 
 def inherit_help(s, user_id, task, level):
     active = select(StudySession.id).where(StudySession.user_id == user_id, StudySession.status == 'active')
-    s.execute(update(StudyItem).where(StudyItem.session_id.in_(active), StudyItem.family == family(task),
+    s.execute(update(StudyItem).where(StudyItem.session_id.in_(active), StudyItem.family.in_((family(task), review_family(s, task))),
         StudyItem.status == 'pending').values(hint_level=case((StudyItem.hint_level < level, level), else_=StudyItem.hint_level)))
 
 
@@ -216,7 +237,7 @@ def attempt(db, user_id, item_id, request_id, move, reflection, factory, now=Non
         expected_source = task.evidence['source_hash']
     with db.transaction(immediate=True) as s:
         locked_user(s, user_id)
-        session, item, task = item_owned(s, item_id, user_id)
+        session, item, task = item_owned(s, item_id, user_id, lock_game=True)
         if item.status == 'completed' and item.attempt_id:
             prior = s.get(TrainingAttempt, item.attempt_id)
             if prior.request_id == request_id and prior.move == move and prior.reflection == reflection:
@@ -228,9 +249,16 @@ def attempt(db, user_id, item_id, request_id, move, reflection, factory, now=Non
             raise StudyError('Der Lernstand hat sich geändert. Bitte die Tagesrunde neu laden.')
         # Help may have been requested in another tab during engine calculation.
         result = dict(result, independent=result['outcome'] == 'accepted' and item.hint_level == 0, hint_level=item.hint_level)
-        row = TrainingAttempt(task_id=task.id, request_id=request_id, move=move, reflection=reflection, hint_level=item.hint_level, result=result, created_at=now)
+        exercise = s.get(PersonalExercise, task.id)
+        assignment = exercise if exercise and item.family == review_family(s, task) else None
+        if assignment and not aot.exercise_available(s, assignment, lock=True):
+            raise StudyError('Die Wissensfassung dieser Aufgabe ist nicht verfügbar.')
+        row = TrainingAttempt(task_id=task.id, request_id=request_id, move=move, reflection=reflection,
+            hint_level=item.hint_level, result=result, created_at=now)
         s.add(row)
         s.flush()
+        if assignment:
+            s.add(AotAttemptLink(attempt_id=row.id, exercise_id=assignment.task_id))
         item.status, item.attempt_id = 'completed', row.id
         changed = advance(state, result['outcome'], item.hint_level, now, session.timezone)
         item.elapsed_seconds = min(900, max(0, int(now - (item.started_at if item.started_at is not None else now))))

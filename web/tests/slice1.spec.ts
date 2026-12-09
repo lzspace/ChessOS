@@ -28,8 +28,8 @@ test('Konto → Profilimport → Partie → Nachspielen → erneuter Import → 
   await page.reload();
   await expect(page.locator('.game-row')).toHaveCount(3);
   await page.getByRole('button', { name: 'Dashboard', exact: false }).click();
-  await page.getByLabel('Import von').fill('2026-11-01');
-  await page.getByLabel('Import bis').fill('2026-11-30');
+  await expect(page.getByLabel('Import von')).toHaveValue('2026-11-01');
+  await expect(page.getByLabel('Import bis')).toHaveValue('2026-11-30');
   await page.getByRole('button', { name: 'Synchronisieren', exact: false }).click();
   await expect(page.locator('.job-status')).toContainText('0 neu importiert');
   await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Meine Partien' }).click();

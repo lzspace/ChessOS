@@ -1,5 +1,7 @@
 # Umsetzungsslices: Adaptive Eröffnungslektionen
 
+Für den aktuellen Stand von ChessOS und die Weiterführung dieser Slices im adaptiven Eröffnungstraining siehe [AOT-AP01-Abschlussbericht](AdaptiveOpeningTraining/AOT_AP01_Abschlussbericht.md) und [AOT-Roadmap](AdaptiveOpeningTraining/AOT_ROADMAP.md).
+
 Stand: 8. Dezember 2026. Grundlage: [Fach- und Architekturkonzept](Adaptive_Lektionen_Konzept.md). Die Slices erweitern den vorhandenen Trainer. Vorhandene veröffentlichte Inhalte bleiben unveränderlich; neue KI-Theorie wird nicht ungeprüft ausgeliefert.
 
 **Umsetzungsstand:** AL1 ist mit Migration 0011, privaten APIs und Kursoberfläche umgesetzt. AL2–AL6 sind konzipiert und noch nicht umgesetzt. Die bisherige Kurs-/Übungsfreigabe wird dadurch nicht durch eine neue KI- oder menschliche Freigabe ersetzt.

@@ -1,0 +1,1305 @@
+{
+  "schema_version": 1,
+  "baseline": "0a664381d7aa4ec521c9cf6e7ca0abb1cbb09ead",
+  "count_basis": "Komponentengruppen; SQLAlchemy-Entitäten; OpenAPI-Operationen nach Methode und Pfad. Status gilt dem Bestand einschließlich ausgewiesener Vorschaupfade. Testtiefe und Wiederverwendung stehen in Bestandsaufnahme und Gap-Analyse.",
+  "counts": {
+    "components": 30,
+    "data_objects": 40,
+    "interfaces": 85,
+    "paths": 77
+  },
+  "components": [
+    {
+      "id": "C01",
+      "name": "Konten und Idempotenz",
+      "status": "I",
+      "evidence": [
+        "backend/app/main.py"
+      ],
+      "data_objects": [
+        "User",
+        "LoginSession",
+        "Idempotency"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Chess.com-Import und PGN",
+      "status": "I",
+      "evidence": [
+        "backend/app/provider.py",
+        "backend/app/worker.py",
+        "backend/app/pgn.py"
+      ],
+      "data_objects": [
+        "Profile",
+        "Job",
+        "ProviderLease",
+        "Archive",
+        "Game",
+        "Move"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Repertoire und Positionskatalog",
+      "status": "I",
+      "evidence": [
+        "backend/app/openings.py"
+      ],
+      "data_objects": [
+        "OpeningCatalog",
+        "Opening",
+        "GameOpening"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "UCI und Analysepipeline",
+      "status": "I",
+      "evidence": [
+        "backend/app/engine.py",
+        "backend/app/analysis.py",
+        "backend/app/analysis_worker.py"
+      ],
+      "data_objects": [
+        "AnalysisRun",
+        "PositionEvaluation",
+        "AnalysisDecision",
+        "MistakeEvent"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Zugklassifikation",
+      "status": "I",
+      "evidence": [
+        "backend/app/classification.py"
+      ],
+      "data_objects": [
+        "MoveClassification"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Interaktive Stellungsanalyse",
+      "status": "I",
+      "evidence": [
+        "backend/app/position_analysis.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C07",
+      "name": "Eigene Fehlerübungen S4",
+      "status": "I",
+      "evidence": [
+        "backend/app/training.py"
+      ],
+      "data_objects": [
+        "TrainingTask",
+        "TrainingAttempt"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Taktische Vorschau S5",
+      "status": "T",
+      "evidence": [
+        "backend/app/motifs.py"
+      ],
+      "data_objects": [
+        "MotifScan",
+        "MotifOpportunity"
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Eröffnungslektionen S6",
+      "status": "I",
+      "evidence": [
+        "backend/app/opening_lessons.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C10",
+      "name": "Tagesrunde S7",
+      "status": "I",
+      "evidence": [
+        "backend/app/study.py"
+      ],
+      "data_objects": [
+        "ReviewState",
+        "StudySession",
+        "StudyItem"
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Wissen und Publikation",
+      "status": "I",
+      "evidence": [
+        "backend/app/knowledge.py",
+        "backend/app/knowledge_schema.py",
+        "backend/app/knowledge_adapter.py",
+        "backend/app/knowledge_worker.py"
+      ],
+      "data_objects": [
+        "KnowledgeEditor",
+        "OpeningKnowledgeModule",
+        "OpeningModuleVersion",
+        "OpeningModulePosition",
+        "ModuleExercise",
+        "ModuleValidationJob"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Strategievertrag AP03",
+      "status": "P",
+      "evidence": [
+        "backend/app/knowledge_strategy_schema.py",
+        "backend/app/knowledge_strategy.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C13",
+      "name": "Mechanismen AP04",
+      "status": "P",
+      "evidence": [
+        "backend/app/knowledge_mechanisms.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C14",
+      "name": "Lektionen, Annotationen und Modellpartien AP05/AP07/AP08",
+      "status": "P",
+      "evidence": [
+        "backend/app/knowledge_chapter_guides.py",
+        "backend/app/knowledge_study_boards.py",
+        "backend/app/knowledge_model_games.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C15",
+      "name": "Vergleiche AP06",
+      "status": "P",
+      "evidence": [
+        "backend/app/knowledge_transfer.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C16",
+      "name": "Modulaufgaben",
+      "status": "I",
+      "evidence": [
+        "backend/app/knowledge_learning.py",
+        "backend/app/knowledge_api.py"
+      ],
+      "data_objects": [
+        "ModuleLearningSession",
+        "ModuleLearningAttempt"
+      ]
+    },
+    {
+      "id": "C17",
+      "name": "Bedarf, Zuordnung und Aufschub",
+      "status": "I",
+      "evidence": [
+        "backend/app/knowledge_recommendations.py"
+      ],
+      "data_objects": [
+        "PersonalOpeningMatch",
+        "LearningRecommendationRecord",
+        "LearningRecommendationPause"
+      ]
+    },
+    {
+      "id": "C18",
+      "name": "Modulfortschritt",
+      "status": "I",
+      "evidence": [
+        "backend/app/knowledge_progress.py"
+      ],
+      "data_objects": [
+        "ModuleLearningProgress"
+      ]
+    },
+    {
+      "id": "C19",
+      "name": "Strategische Übungen und Sparring AP09",
+      "status": "P",
+      "evidence": [
+        "backend/app/knowledge_practice.py",
+        "backend/app/knowledge_practice_api.py"
+      ],
+      "data_objects": [
+        "StrategyPracticeAttempt"
+      ]
+    },
+    {
+      "id": "C20",
+      "name": "Kompetenzen AP10",
+      "status": "P",
+      "evidence": [
+        "backend/app/knowledge_competencies.py",
+        "backend/app/knowledge_practice_attempts.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C21",
+      "name": "Lernfokus AL1 und AP11",
+      "status": "P",
+      "evidence": [
+        "backend/app/personal_lessons.py",
+        "backend/app/personal_strategy.py"
+      ],
+      "data_objects": [
+        "LearningEvidenceSnapshot",
+        "PersonalLessonPlan"
+      ]
+    },
+    {
+      "id": "C22",
+      "name": "Kursredaktion AP12",
+      "status": "P",
+      "evidence": [
+        "backend/app/editorial_proposals.py",
+        "backend/app/editorial_signals.py",
+        "backend/app/editorial_model.py",
+        "backend/app/editorial_api.py"
+      ],
+      "data_objects": [
+        "EditorialProposal"
+      ]
+    },
+    {
+      "id": "C23",
+      "name": "Dashboard und Navigation",
+      "status": "I",
+      "evidence": [
+        "web/src/main.tsx",
+        "web/src/ContinueLearning.tsx",
+        "web/src/StrategyCompetencies.tsx",
+        "web/src/Openings.tsx"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C24",
+      "name": "Partien und Matchanalyse UI",
+      "status": "I",
+      "evidence": [
+        "web/src/MatchAnalysis.tsx",
+        "web/src/MoveReview.tsx",
+        "web/src/Analysis.tsx"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C25",
+      "name": "Übungsoberflächen",
+      "status": "I",
+      "evidence": [
+        "web/src/ExerciseUI.tsx",
+        "web/src/Training.tsx",
+        "web/src/DailyTraining.tsx",
+        "web/src/Patterns.tsx",
+        "web/src/OpeningLessons.tsx",
+        "web/src/StrategyPractice.tsx"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C26",
+      "name": "Kurs und Redaktionsoberflächen",
+      "status": "I",
+      "evidence": [
+        "web/src/OpeningKnowledge.tsx",
+        "web/src/TheoryBoard.tsx",
+        "web/src/VariantStudy.tsx",
+        "web/src/ChapterStudyGuide.tsx",
+        "web/src/ModelGameLibrary.tsx",
+        "web/src/MechanismLibrary.tsx",
+        "web/src/EditorialProposals.tsx",
+        "web/src/PersonalLearningFocus.tsx",
+        "web/src/PersonalStrategyLessons.tsx"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C27",
+      "name": "Migration und Betrieb",
+      "status": "I",
+      "evidence": [
+        "backend/migrations/versions",
+        "scripts/dev.sh",
+        "compose.yaml",
+        "Makefile",
+        ".github/workflows/check.yml"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C28",
+      "name": "Damengambit-Wissensartefakte",
+      "status": "P",
+      "evidence": [
+        "docs/openings/damengambit",
+        "backend/data/knowledge",
+        "scripts/prepare_damengambit_ap09.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C29",
+      "name": "Test und Benchmark",
+      "status": "I",
+      "evidence": [
+        "backend/tests",
+        "web/tests",
+        "backend/app/benchmark_analysis.py"
+      ],
+      "data_objects": []
+    },
+    {
+      "id": "C30",
+      "name": "Architektur- und Designkonzepte",
+      "status": "K",
+      "evidence": [
+        "docs/Adaptive_Lektionen_Slices.md",
+        "docs/Adaptive_Lektionen_Konzept.md",
+        "docs/Eroeffnungswissen_Konzept.md",
+        "docs/Zugbewertungen.md",
+        "docs/UI_Design.md"
+      ],
+      "data_objects": []
+    }
+  ],
+  "data_objects": [
+    {
+      "name": "AnalysisDecision",
+      "table": "analysis_decisions",
+      "component_id": "C04",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "AnalysisRun",
+      "table": "analysis_runs",
+      "component_id": "C04",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "Archive",
+      "table": "archives",
+      "component_id": "C02",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "EditorialProposal",
+      "table": "editorial_proposals",
+      "component_id": "C22",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "Game",
+      "table": "games",
+      "component_id": "C02",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "GameOpening",
+      "table": "game_openings",
+      "component_id": "C03",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "game_id",
+        "catalog_version"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "Idempotency",
+      "table": "idempotency",
+      "component_id": "C01",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "Job",
+      "table": "jobs",
+      "component_id": "C02",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "KnowledgeEditor",
+      "table": "knowledge_editors",
+      "component_id": "C11",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "user_id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "LearningEvidenceSnapshot",
+      "table": "learning_evidence_snapshots",
+      "component_id": "C21",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "LearningRecommendationPause",
+      "table": "learning_recommendation_pauses",
+      "component_id": "C17",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "user_id",
+        "module_id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "LearningRecommendationRecord",
+      "table": "learning_recommendation_records",
+      "component_id": "C17",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "LoginSession",
+      "table": "sessions",
+      "component_id": "C01",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "token_hash"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "MistakeEvent",
+      "table": "mistake_events",
+      "component_id": "C04",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "ModuleExercise",
+      "table": "module_exercises",
+      "component_id": "C11",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "ModuleLearningAttempt",
+      "table": "module_learning_attempts",
+      "component_id": "C16",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "ModuleLearningProgress",
+      "table": "module_learning_progress",
+      "component_id": "C18",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "user_id",
+        "version_id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "ModuleLearningSession",
+      "table": "module_learning_sessions",
+      "component_id": "C16",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "ModuleValidationJob",
+      "table": "module_validation_jobs",
+      "component_id": "C11",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "MotifOpportunity",
+      "table": "motif_opportunities",
+      "component_id": "C08",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "MotifScan",
+      "table": "motif_scans",
+      "component_id": "C08",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "Move",
+      "table": "moves",
+      "component_id": "C02",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "MoveClassification",
+      "table": "move_classifications",
+      "component_id": "C05",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "Opening",
+      "table": "openings",
+      "component_id": "C03",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "OpeningCatalog",
+      "table": "opening_catalogs",
+      "component_id": "C03",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "version"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "OpeningKnowledgeModule",
+      "table": "opening_knowledge_modules",
+      "component_id": "C11",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "OpeningModulePosition",
+      "table": "opening_module_positions",
+      "component_id": "C11",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "version_id",
+        "node_id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "OpeningModuleVersion",
+      "table": "opening_module_versions",
+      "component_id": "C11",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "PersonalLessonPlan",
+      "table": "personal_lesson_plans",
+      "component_id": "C21",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "PersonalOpeningMatch",
+      "table": "personal_opening_matches",
+      "component_id": "C17",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "PositionEvaluation",
+      "table": "position_evaluations",
+      "component_id": "C04",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "Profile",
+      "table": "profiles",
+      "component_id": "C02",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "ProviderLease",
+      "table": "provider_leases",
+      "component_id": "C02",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "name"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "ReviewState",
+      "table": "review_states",
+      "component_id": "C10",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "user_id",
+        "family"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "StrategyPracticeAttempt",
+      "table": "strategy_practice_attempts",
+      "component_id": "C19",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "user_id",
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "StudyItem",
+      "table": "study_items",
+      "component_id": "C10",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "StudySession",
+      "table": "study_sessions",
+      "component_id": "C10",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "TrainingAttempt",
+      "table": "training_attempts",
+      "component_id": "C07",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    },
+    {
+      "name": "TrainingTask",
+      "table": "training_tasks",
+      "component_id": "C07",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": true
+    },
+    {
+      "name": "User",
+      "table": "users",
+      "component_id": "C01",
+      "evidence": "backend/app/db.py",
+      "primary_key": [
+        "id"
+      ],
+      "direct_user_id": false
+    }
+  ],
+  "interfaces": [
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports",
+      "operation_id": "drafts_v1_admin_opening_module_imports_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports",
+      "operation_id": "ingest_v1_admin_opening_module_imports_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}",
+      "operation_id": "editorial_detail_v1_admin_opening_module_imports__version_id__get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/actions",
+      "operation_id": "action_v1_admin_opening_module_imports__version_id__actions_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/comparisons/{case_id}/answer",
+      "operation_id": "preview_transfer_answer_v1_admin_opening_module_imports__version_id__comparisons__case_id__answer_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals",
+      "operation_id": "overview_v1_admin_opening_module_imports__version_id__editorial_proposals_get",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals",
+      "operation_id": "manual_v1_admin_opening_module_imports__version_id__editorial_proposals_post",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/brief",
+      "operation_id": "brief_v1_admin_opening_module_imports__version_id__editorial_proposals_brief_get",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/generate",
+      "operation_id": "generate_v1_admin_opening_module_imports__version_id__editorial_proposals_generate_post",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/restore",
+      "operation_id": "restore_v1_admin_opening_module_imports__version_id__editorial_proposals_restore_post",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/{proposal_id}",
+      "operation_id": "detail_v1_admin_opening_module_imports__version_id__editorial_proposals__proposal_id__get",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/{proposal_id}",
+      "operation_id": "edit_v1_admin_opening_module_imports__version_id__editorial_proposals__proposal_id__put",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/{proposal_id}/decision",
+      "operation_id": "decision_v1_admin_opening_module_imports__version_id__editorial_proposals__proposal_id__decision_post",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/editorial-proposals/{proposal_id}/validate",
+      "operation_id": "validate_v1_admin_opening_module_imports__version_id__editorial_proposals__proposal_id__validate_post",
+      "evidence": "backend/app/editorial_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/lesson-preview",
+      "operation_id": "lesson_preview_v1_admin_opening_module_imports__version_id__lesson_preview_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/mechanisms",
+      "operation_id": "mechanisms_v1_admin_opening_module_imports__version_id__mechanisms_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/strategy-practice",
+      "operation_id": "list_practice_v1_admin_opening_module_imports__version_id__strategy_practice_get",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/strategy-practice/competencies",
+      "operation_id": "profile_v1_admin_opening_module_imports__version_id__strategy_practice_competencies_get",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/strategy-practice/{exercise_id}/answer",
+      "operation_id": "answer_v1_admin_opening_module_imports__version_id__strategy_practice__exercise_id__answer_post",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/opening-module-imports/{version_id}/strategy-practice/{exercise_id}/hint",
+      "operation_id": "hint_v1_admin_opening_module_imports__version_id__strategy_practice__exercise_id__hint_get",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/strategy-practice/{exercise_id}/position-analysis",
+      "operation_id": "analyze_v1_admin_opening_module_imports__version_id__strategy_practice__exercise_id__position_analysis_post",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/opening-module-imports/{version_id}/strategy-practice/{exercise_id}/threats",
+      "operation_id": "threats_v1_admin_opening_module_imports__version_id__strategy_practice__exercise_id__threats_post",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/analyses/{run_id}",
+      "operation_id": "get_analysis_v1_analyses__run_id__get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "operation_id": "login_v1_auth_login_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/logout",
+      "operation_id": "logout_v1_auth_logout_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/register",
+      "operation_id": "register_v1_auth_register_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/auth/session",
+      "operation_id": "session_v1_auth_session_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games",
+      "operation_id": "games_v1_games_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{game_id}",
+      "operation_id": "game_detail_v1_games__game_id__get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/games/{game_id}/analysis",
+      "operation_id": "request_analysis_v1_games__game_id__analysis_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{game_id}/pgn",
+      "operation_id": "export_pgn_v1_games__game_id__pgn_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/games/{game_id}/position-analysis",
+      "operation_id": "analyze_position_v1_games__game_id__position_analysis_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/health",
+      "operation_id": "health_v1_health_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}",
+      "operation_id": "job_status_v1_jobs__job_id__get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/learning-progress",
+      "operation_id": "learning_progress_v1_learning_progress_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/learning-recommendations",
+      "operation_id": "suggest_v1_learning_recommendations_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/learning-recommendations/{module_id}/snooze",
+      "operation_id": "snooze_v1_learning_recommendations__module_id__snooze_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/learning-recommendations/{record_id}",
+      "operation_id": "recommendation_record_v1_learning_recommendations__record_id__get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/learning-sessions",
+      "operation_id": "start_v1_learning_sessions_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/learning-sessions/{session_id}",
+      "operation_id": "resume_v1_learning_sessions__session_id__get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/learning-sessions/{session_id}/attempts",
+      "operation_id": "answer_v1_learning_sessions__session_id__attempts_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/learning-sessions/{session_id}/exercises/{exercise_id}/hint",
+      "operation_id": "hint_v1_learning_sessions__session_id__exercises__exercise_id__hint_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/learning-sessions/{session_id}/exercises/{exercise_id}/retry",
+      "operation_id": "retry_v1_learning_sessions__session_id__exercises__exercise_id__retry_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/learning-sessions/{session_id}/exercises/{exercise_id}/{kind}",
+      "operation_id": "exercise_help_v1_learning_sessions__session_id__exercises__exercise_id___kind__post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/learning-tasks/{origin}/{task_id}",
+      "operation_id": "task_view_v1_learning_tasks__origin___task_id__get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-lessons",
+      "operation_id": "lessons_v1_opening_lessons_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opening-lessons",
+      "operation_id": "lessons_v1_opening_lessons_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-module-schema",
+      "operation_id": "schema_v1_opening_module_schema_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules",
+      "operation_id": "modules_v1_opening_modules_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules/editor-access",
+      "operation_id": "access_v1_opening_modules_editor_access_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules/{version_id}/chapters",
+      "operation_id": "chapters_v1_opening_modules__version_id__chapters_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opening-modules/{version_id}/comparisons/{case_id}/answer",
+      "operation_id": "answer_transfer_v1_opening_modules__version_id__comparisons__case_id__answer_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opening-modules/{version_id}/position-analysis",
+      "operation_id": "analyze_v1_opening_modules__version_id__position_analysis_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules/{version_id}/positions/{node_id}",
+      "operation_id": "node_v1_opening_modules__version_id__positions__node_id__get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/opening-modules/{version_id}/progress",
+      "operation_id": "save_progress_v1_opening_modules__version_id__progress_put",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules/{version_id}/strategy-practice",
+      "operation_id": "list_practice_v1_opening_modules__version_id__strategy_practice_get",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules/{version_id}/strategy-practice/competencies",
+      "operation_id": "profile_v1_opening_modules__version_id__strategy_practice_competencies_get",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opening-modules/{version_id}/strategy-practice/{exercise_id}/answer",
+      "operation_id": "answer_v1_opening_modules__version_id__strategy_practice__exercise_id__answer_post",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opening-modules/{version_id}/strategy-practice/{exercise_id}/hint",
+      "operation_id": "hint_v1_opening_modules__version_id__strategy_practice__exercise_id__hint_get",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opening-modules/{version_id}/strategy-practice/{exercise_id}/position-analysis",
+      "operation_id": "analyze_v1_opening_modules__version_id__strategy_practice__exercise_id__position_analysis_post",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opening-modules/{version_id}/strategy-practice/{exercise_id}/threats",
+      "operation_id": "threats_v1_opening_modules__version_id__strategy_practice__exercise_id__threats_post",
+      "evidence": "backend/app/knowledge_practice_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/openings",
+      "operation_id": "openings_v1_openings_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/patterns",
+      "operation_id": "get_patterns_v1_patterns_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/patterns/refresh",
+      "operation_id": "refresh_patterns_v1_patterns_refresh_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/personal-lesson-plans",
+      "operation_id": "personal_plans_v1_personal_lesson_plans_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/personal-lesson-plans",
+      "operation_id": "create_personal_plan_v1_personal_lesson_plans_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/personal-lesson-plans/{plan_id}",
+      "operation_id": "personal_plan_v1_personal_lesson_plans__plan_id__get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/personal-strategy-plans",
+      "operation_id": "strategy_plans_v1_personal_strategy_plans_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/personal-strategy-plans",
+      "operation_id": "create_strategy_plan_v1_personal_strategy_plans_post",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profiles",
+      "operation_id": "profiles_v1_profiles_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/profiles",
+      "operation_id": "add_profile_v1_profiles_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/profiles/{profile_id}",
+      "operation_id": "remove_profile_v1_profiles__profile_id__delete",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/profiles/{profile_id}/sync",
+      "operation_id": "sync_v1_profiles__profile_id__sync_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/strategy-competencies",
+      "operation_id": "strategy_competencies_v1_strategy_competencies_get",
+      "evidence": "backend/app/knowledge_api.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/study/current",
+      "operation_id": "current_study_v1_study_current_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/study/items/{item_id}/begin",
+      "operation_id": "begin_study_v1_study_items__item_id__begin_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/study/items/{item_id}/{kind}",
+      "operation_id": "help_study_v1_study_items__item_id___kind__post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/study/sessions",
+      "operation_id": "start_study_v1_study_sessions_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/study/sessions/{session_id}",
+      "operation_id": "get_study_v1_study_sessions__session_id__get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/training/tasks",
+      "operation_id": "prepare_training_v1_training_tasks_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/training/tasks/{task_id}/attempts",
+      "operation_id": "training_history_v1_training_tasks__task_id__attempts_get",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/training/tasks/{task_id}/attempts",
+      "operation_id": "training_attempt_v1_training_tasks__task_id__attempts_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/training/tasks/{task_id}/exposure",
+      "operation_id": "training_exposure_v1_training_tasks__task_id__exposure_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/training/tasks/{task_id}/hint",
+      "operation_id": "training_hint_v1_training_tasks__task_id__hint_post",
+      "evidence": "backend/app/main.py"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/training/tasks/{task_id}/threats",
+      "operation_id": "training_threats_v1_training_tasks__task_id__threats_post",
+      "evidence": "backend/app/main.py"
+    }
+  ]
+}

@@ -296,7 +296,10 @@ def fixture_uci(hang=False, bound=False):
         command.append("--hang")
     if bound:
         command.append("--lowerbound")
-    adapter.engine = chess.engine.SimpleEngine.popen_uci(command, timeout=0.1 if hang else 2)
+    adapter.engine = chess.engine.SimpleEngine.popen_uci(command, timeout=2)
+    if hang:
+        # Keep the short search timeout, independent of Python process startup.
+        adapter.engine.timeout = 0.1
     adapter.identity = FixtureEngine.identity
     return adapter
 

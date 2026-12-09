@@ -1,0 +1,2045 @@
+{
+  "schema_version": 1,
+  "baseline": "0a664381d7aa4ec521c9cf6e7ca0abb1cbb09ead",
+  "requirement_count": 70,
+  "status_counts": {
+    "IMPLEMENTED": 19,
+    "PARTIALLY_IMPLEMENTED": 38,
+    "PROTOTYPE": 4,
+    "CONCEPT_ONLY": 2,
+    "MISSING": 3,
+    "NOT_VERIFIED": 4
+  },
+  "priority_counts": {
+    "P1": 42,
+    "P3": 7,
+    "P2": 21
+  },
+  "requirements": [
+    {
+      "id": "G01",
+      "area": "Partien",
+      "target": "Providerimport abgeschlossener eigener Blitz-/Rapid-Partien",
+      "current": "Chess.com API, Monatsarchive, Jobtracking und PGN",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/worker.py",
+          "symbol_or_scope": "import_job"
+        },
+        {
+          "path": "backend/tests/test_slice1.py"
+        }
+      ],
+      "reuse": "Profile, Job, ProviderLease, Game",
+      "missing": "Providerablauf weiterverwenden",
+      "domain_risk": "Ungültige Partien bleiben mit Parse-Status",
+      "technical_risk": "Providerquote begrenzt Importe",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Vorhandenen Import im MVP nutzen"
+    },
+    {
+      "id": "G02",
+      "area": "Partien",
+      "target": "Beliebiges eigenes PGN und mehr Quellen",
+      "current": "PGN für Providerdaten validiert, kein Upload",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/pgn.py",
+          "symbol_or_scope": "parse_pgn"
+        },
+        {
+          "path": "backend/app/main.py"
+        }
+      ],
+      "reuse": "PGN-Replay und Besitzmodell",
+      "missing": "Upload, Nutzer-Farbzuordnung und neue Providergrenzen",
+      "domain_risk": "Gespielte Seite falsch",
+      "technical_risk": "Quellenübergreifende Dubletten",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP16"
+      ],
+      "priority": "P3",
+      "recommendation": "Kernreplay wiederverwenden, später Uploadkontrakt"
+    },
+    {
+      "id": "G03",
+      "area": "Partien",
+      "target": "Nutzer- und Farbzuordnung",
+      "current": "Besitz in Game/Profile, Farbe aus Account im Providerobjekt",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "Game"
+        },
+        {
+          "path": "backend/app/worker.py",
+          "symbol_or_scope": "game_data"
+        }
+      ],
+      "reuse": "Game und Profile",
+      "missing": "Konfliktregel vor Mehrprofil-/Uploadausbau",
+      "domain_risk": "Beide Profile derselben Partie können zu Sichtwechsel führen",
+      "technical_risk": "Verlust des bei Erstimport gebundenen Profils kann Spiel löschen",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03"
+      ],
+      "priority": "P1",
+      "recommendation": "MVP je Partie mit abgesicherter gespeicherter Sichtfarbe"
+    },
+    {
+      "id": "G04",
+      "area": "Partien",
+      "target": "Beide Spielstärken verlässlich zugänglich",
+      "current": "Eigenes Rating strukturiert, Gegenrating optional im Raw-PGN/Cache",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/worker.py",
+          "symbol_or_scope": "game_data"
+        },
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "Game"
+        }
+      ],
+      "reuse": "Bestehende Metadaten",
+      "missing": "Optionale WhiteElo/BlackElo mit Provenienz",
+      "domain_risk": "Spielstärken nicht vergleichbar",
+      "technical_risk": "Null- und Quellenkonflikte",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03"
+      ],
+      "priority": "P3",
+      "recommendation": "Optionale Felder, Rückbefüllung ohne Pflichtannahmen"
+    },
+    {
+      "id": "G05",
+      "area": "Partien",
+      "target": "Zeitformat, Kontrolle, Ergebnis und Zuguhren",
+      "current": "Game-Felder plus Move.clock aus PGN",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "Move"
+        },
+        {
+          "path": "backend/app/pgn.py",
+          "symbol_or_scope": "parse_pgn"
+        }
+      ],
+      "reuse": "Game und Move",
+      "missing": "Bei späterer Bedarfsanalyse normalisierte Zeitkontrolle",
+      "domain_risk": "Clock kann fehlen",
+      "technical_risk": "Verschiedene Rohformate",
+      "work_packages": [
+        "AOT-AP03"
+      ],
+      "priority": "P2",
+      "recommendation": "Rohwert und optionale Partiedaten verwenden"
+    },
+    {
+      "id": "G06",
+      "area": "Partien",
+      "target": "Eindeutiger legaler Replay und FEN",
+      "current": "Initial-FEN und Vor-/Nach-FEN je Ply, PGN-Replay",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/pgn.py",
+          "symbol_or_scope": "parse_pgn"
+        },
+        {
+          "path": "backend/tests/test_slice1.py"
+        }
+      ],
+      "reuse": "Game und Move",
+      "missing": "Historische Revisionen als eigener Ausbau",
+      "domain_risk": "Ply relativ zu Startstellung",
+      "technical_risk": "Move-ID nach Korrektur neu",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03"
+      ],
+      "priority": "P1",
+      "recommendation": "Stellung vor Zug über source_hash und Ply adressieren"
+    },
+    {
+      "id": "G07",
+      "area": "Partien",
+      "target": "Quellenbezogene Import-Deduplikation",
+      "current": "UUID/URL/Fingerprint je User/Provider, keine Wiederanlage beim API-Test",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/worker.py",
+          "symbol_or_scope": "game_identity"
+        },
+        {
+          "path": "backend/tests/test_slice1.py"
+        }
+      ],
+      "reuse": "UniqueConstraint, Worker",
+      "missing": "Abweichender Fingerabdruck bleibt eigener Fall",
+      "domain_risk": "Korrigierte datenarme Quelle evtl. Dublette",
+      "technical_risk": "Fallback-Identität ändert sich mit PGN",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03"
+      ],
+      "priority": "P1",
+      "recommendation": "Vorhandene Provenienz als Basis"
+    },
+    {
+      "id": "G08",
+      "area": "Partien",
+      "target": "Live-Synchronisation und erneuter Browserimport",
+      "current": "Zweiter Browser-Sync nach Reload umfasst Oktober ohne passende Fixture",
+      "status": "NOT_VERIFIED",
+      "evidence": [
+        {
+          "path": "web/tests/slice1.spec.ts"
+        },
+        {
+          "path": "backend/app/provider.py"
+        }
+      ],
+      "reuse": "Archivcache, Reimport-Logik",
+      "missing": "Fixture-Zeitraum oder Archivantwort konsistent halten, Live-Zugriff separat prüfen",
+      "domain_risk": "Falscher Eindruck fehlender Folgepartien",
+      "technical_risk": "Nicht abgedeckte Monatsarchive im Fixture",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Browserablauf mit explizitem Zeitraum und vollständiger Fixture prüfen"
+    },
+    {
+      "id": "G09",
+      "area": "Partien",
+      "target": "Reanalyse und historische Reproduktion",
+      "current": "Retry und neue Quellen/Policies unterstützt; kein historisches vollständiges Replaymodell",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/analysis.py",
+          "symbol_or_scope": "enqueue"
+        },
+        {
+          "path": "backend/app/analysis.py",
+          "symbol_or_scope": "invalidate"
+        }
+      ],
+      "reuse": "Run, source_hash, Generation",
+      "missing": "Explizite Revision/Snapshot und Reanalysevertrag",
+      "domain_risk": "Alter Befund kann falschem Brett zugeordnet werden",
+      "technical_risk": "PGN-Korrektur ersetzt Move-Zeilen",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03",
+        "AOT-AP05"
+      ],
+      "priority": "P1",
+      "recommendation": "Immutable bezogene Brettquelle und aktuelle Projektion"
+    },
+    {
+      "id": "G10",
+      "area": "Analyse",
+      "target": "Reproduzierbare UCI-Engineidentität und Bewertungsdaten",
+      "current": "17.1, Pinning, cp/Matt, WDL, Nodes/Tiefe/PV gespeichert",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/engine.py",
+          "symbol_or_scope": "Stockfish"
+        },
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "PositionEvaluation"
+        }
+      ],
+      "reuse": "UCI und ORM",
+      "missing": "Versioniert weiter nutzen",
+      "domain_risk": "WDL ist Enginebeleg",
+      "technical_risk": "Zeitlimit kann Knotenziel unterschreiten",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP04"
+      ],
+      "priority": "P1",
+      "recommendation": "Unvollständigkeit und Identität weitergeben"
+    },
+    {
+      "id": "G11",
+      "area": "Analyse",
+      "target": "Tatsächlichen Zug gegen beste Option vergleichen",
+      "current": "Freie und erzwungene Suche auf derselben Wurzel; perspektivische Bewertung stabilisiert",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/analysis_worker.py",
+          "symbol_or_scope": "analyze_run"
+        },
+        {
+          "path": "backend/app/classification.py",
+          "symbol_or_scope": "classify_pair"
+        }
+      ],
+      "reuse": "Searchphasen und Klassifikation",
+      "missing": "Gleiche Vergleichsregeln im MVP",
+      "domain_risk": "Stabile Signale hängen am Budget",
+      "technical_risk": "Falsche Farbe bei Feldprojektion",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP04"
+      ],
+      "priority": "P1",
+      "recommendation": "Weiß-Rohwerte und ziehende Perspektive speichern"
+    },
+    {
+      "id": "G12",
+      "area": "Analyse",
+      "target": "Alle geeigneten Lernalternativen zuverlässig bewerten",
+      "current": "Interaktive bis drei Rootausschlüsse, AP09 kuratiert, S4 dynamisch",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/position_analysis.py",
+          "symbol_or_scope": "evaluate_position"
+        },
+        {
+          "path": "backend/app/training.py",
+          "symbol_or_scope": "assess"
+        }
+      ],
+      "reuse": "Rootmoves und AP09-Antworten",
+      "missing": "Explizites versioniertes Kandidatenset und vergleichbare Suchen",
+      "domain_risk": "Strategisch passende Alternativen können fehlen",
+      "technical_risk": "Native MultiPV fehlt, Kosten für Mehrfachsuche",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP07"
+      ],
+      "priority": "P1",
+      "recommendation": "Begrenzte geprüfte Alternativen mit Gegenprobe"
+    },
+    {
+      "id": "G13",
+      "area": "Analyse",
+      "target": "Zulässige Theorieabweichung als neutral erkennen",
+      "current": "Bestätigte Zugqualität und Book-Feature, Pilotregeln kennen gute Alternative",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/classification.py",
+          "symbol_or_scope": "apply_features"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "decision_status"
+        }
+      ],
+      "reuse": "Book, WDL und Regelansatz",
+      "missing": "Freigegebene Theoriekanten, legitime Off-Book-Aktionen",
+      "domain_risk": "Unbekannte Fortsetzung als Fehler",
+      "technical_risk": "Katalog/Engine nicht gleiche Evidenz",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP04",
+        "AOT-AP06"
+      ],
+      "priority": "P1",
+      "recommendation": "Fehler nur bei bestätigter Konsequenz"
+    },
+    {
+      "id": "G14",
+      "area": "Analyse",
+      "target": "Konkrete Gegenlinie für Bedrohungen",
+      "current": "S4-PVs und AP09-Pfeile, keine allgemeine Prophylaxeprüfung",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/training.py",
+          "symbol_or_scope": "threats"
+        },
+        {
+          "path": "backend/app/knowledge_practice.py",
+          "symbol_or_scope": "practice_threats"
+        }
+      ],
+      "reuse": "Legale PV und Brettoverlay",
+      "missing": "Zugrecht, wichtige Gegenzüge und Zeitfenster prüfen",
+      "domain_risk": "Illustrationspfeil als Zwang missdeutet",
+      "technical_risk": "Begrenzt analysierte Antworten",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP07"
+      ],
+      "priority": "P1",
+      "recommendation": "Konkrete Widerlegung und Verteidigung speichern"
+    },
+    {
+      "id": "G15",
+      "area": "Analyse",
+      "target": "Asynchroner Lauf, Teilbefund, Wiederaufnahme",
+      "current": "DB-Lease, Phasenfortschritt, Retries und Run-API angeschlossen",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/analysis_worker.py",
+          "symbol_or_scope": "work_once"
+        },
+        {
+          "path": "backend/tests/test_slice3.py"
+        }
+      ],
+      "reuse": "Lease und Phasen",
+      "missing": "Bestehende Technik auf AOT-Auswertung beziehen",
+      "domain_risk": "Teilbewertung klingt abschließend",
+      "technical_risk": "Lease/Cpu-Grenze je Worker",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Befundreife separat vom Laufstatus"
+    },
+    {
+      "id": "G16",
+      "area": "Analyse",
+      "target": "Expliziter Nutzerabbruch und kontrollierte Neuplanung",
+      "current": "Quellwechsel bricht ab, expliziter Abbruch-API fehlt",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/analysis.py",
+          "symbol_or_scope": "invalidate"
+        },
+        {
+          "path": "backend/app/main.py"
+        }
+      ],
+      "reuse": "Tokens, Status",
+      "missing": "API und generationssichere Wiederaufnahme nach Abbruch",
+      "domain_risk": "Zwischenresultate irritieren",
+      "technical_risk": "Rennen mit Commit",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP16"
+      ],
+      "priority": "P2",
+      "recommendation": "Quellinvalidate beibehalten, später kontrollierten Nutzerabbruch"
+    },
+    {
+      "id": "G17",
+      "area": "Analyse",
+      "target": "Cache über Partien, Modi und Laufgenerationen",
+      "current": "Wiederverwendung im Lauf über context_key",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/analysis_worker.py",
+          "symbol_or_scope": "analyze_run"
+        },
+        {
+          "path": "backend/app/analysis.py",
+          "symbol_or_scope": "context_key"
+        }
+      ],
+      "reuse": "Schlüssel und Suchbelege",
+      "missing": "Versionierter geteilter Suchcache nach Ressourcenmessung",
+      "domain_risk": "Gleiche FEN mit anderem Remiszustand",
+      "technical_risk": "Privatsphäre und Cache-Wachstum",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP04",
+        "AOT-AP16"
+      ],
+      "priority": "P2",
+      "recommendation": "Exakte Suchidentität und Besitzergrenze"
+    },
+    {
+      "id": "G18",
+      "area": "Analyse",
+      "target": "Zuverlässig über Engineversionen vergleichen",
+      "current": "Identitäten und Budgets gespeichert, kein Vergleichskalibrierer",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/engine.py",
+          "symbol_or_scope": "Stockfish"
+        },
+        {
+          "path": "backend/app/analysis_worker.py",
+          "symbol_or_scope": "analyze_run"
+        }
+      ],
+      "reuse": "Identitätsdaten",
+      "missing": "Überlappungsprüfung und Vergleichskohorte",
+      "domain_risk": "Scheinbarer Fortschritt durch Versionswechsel",
+      "technical_risk": "Erneute Berechnung kostet",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Nur kohärente Vergleichsgruppen"
+    },
+    {
+      "id": "G19",
+      "area": "Erkennung",
+      "target": "ECO, Eröffnungsname und Umstellungen",
+      "current": "53 positionale Startkatalogeinträge, Katalogstatus und EPD",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/openings.py",
+          "symbol_or_scope": "classify"
+        },
+        {
+          "path": "backend/tests/test_slice2.py"
+        }
+      ],
+      "reuse": "Katalog/EPD/Filter",
+      "missing": "Abdeckung für MVP objektiv prüfen",
+      "domain_risk": "Kein vollständiger ECO-Bestand",
+      "technical_risk": "Katalogversion kann Zuordnung ändern",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP06"
+      ],
+      "priority": "P1",
+      "recommendation": "Katalog-ID als ein Nachweis"
+    },
+    {
+      "id": "G20",
+      "area": "Erkennung",
+      "target": "PGN-ECO und Providerhinweise mit Provenienz",
+      "current": "PGN enthält optionale Header; S2 leitet aus Katalog ab",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/pgn.py",
+          "symbol_or_scope": "parse_pgn"
+        },
+        {
+          "path": "backend/app/openings.py",
+          "symbol_or_scope": "assign_game"
+        }
+      ],
+      "reuse": "Raw-PGN und Katalog",
+      "missing": "Hinweise strukturiert extrahieren, Konflikte zeigen",
+      "domain_risk": "Quelllabels können falsch sein",
+      "technical_risk": "Headerwerte uneinheitlich",
+      "work_packages": [
+        "AOT-AP03"
+      ],
+      "priority": "P3",
+      "recommendation": "Hinweisrang unter belegtem Treffer"
+    },
+    {
+      "id": "G21",
+      "area": "Erkennung",
+      "target": "Mehrdeutige Varianten und unbekannte Eröffnungen robust",
+      "current": "Unbekannt/parse_error und deterministische Mehrdeutigkeit, nur ein Ergebnis persisted",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/openings.py",
+          "symbol_or_scope": "classify"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "find_contexts"
+        }
+      ],
+      "reuse": "Katalog- und Variantenmengen",
+      "missing": "Vollständiger versionierter Kandidatensatz mit Gründen",
+      "domain_risk": "Scheingenauigkeit",
+      "technical_risk": "Kollidierende Pfadregeln",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP06"
+      ],
+      "priority": "P1",
+      "recommendation": "Status und Kandidaten an API liefern"
+    },
+    {
+      "id": "G22",
+      "area": "Erkennung",
+      "target": "Kursvariante und Theorieabschnitt bis zur Abweichung",
+      "current": "PersonalOpeningMatch, AP11 letzte eindeutige Variante, kein persistiertes Theorieende",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_recommendations.py",
+          "symbol_or_scope": "recommendations"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "find_contexts"
+        }
+      ],
+      "reuse": "Kursknoten und Matcher",
+      "missing": "Ply, letzte belegte Theoriekante, Übergang zur Struktursuche",
+      "domain_risk": "Falsche Ebene der Zuordnung",
+      "technical_risk": "Quellpfad und Modulrevision",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP06"
+      ],
+      "priority": "P1",
+      "recommendation": "Exakter Match zuerst, danach begrenzte Kontextregel"
+    },
+    {
+      "id": "G23",
+      "area": "Erkennung",
+      "target": "Positionsidentität inklusive Partiehistorie",
+      "current": "EPD für Opening, Wurzel und UCI für Engine bereits verschieden",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/openings.py",
+          "symbol_or_scope": "position_key"
+        },
+        {
+          "path": "backend/app/analysis.py",
+          "symbol_or_scope": "context_key"
+        }
+      ],
+      "reuse": "Normalisierung und Replay",
+      "missing": "Getrennte Schlüssel für Brett, Historie, Analyse, Aufgabe",
+      "domain_risk": "Remisrecht und Zugzahl missverstanden",
+      "technical_risk": "Falsche Cachetreffer",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03"
+      ],
+      "priority": "P1",
+      "recommendation": "Identitäten im Datenvertrag spezifizieren"
+    },
+    {
+      "id": "G24",
+      "area": "Wissen",
+      "target": "Öffentlicher Kurs mit Quellen, Kapiteln und Lernzielen",
+      "current": "Modulvalidator, Workflow und historisch dokumentierter Pilot 0.2.2",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge.py",
+          "symbol_or_scope": "transition"
+        },
+        {
+          "path": "docs/openings/damengambit/Freigabe_0.2.2.json"
+        }
+      ],
+      "reuse": "Katalog, Kapitel, Claims, Quellen",
+      "missing": "Pilotinhalt für lokale Installation freigegeben bereitstellen",
+      "domain_risk": "Eingeschränkte Pilotabdeckung",
+      "technical_risk": "Leere Cloud-Datenbank startet ohne Kurs",
+      "work_packages": [
+        "AOT-AP06",
+        "AOT-AP09",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Veröffentlichte Version konfigurierbar machen"
+    },
+    {
+      "id": "G25",
+      "area": "Wissen",
+      "target": "Unabhängige fachliche Freigabe und Quellenrechte für erweiterte Strategie",
+      "current": "Kompilierbare Entwürfe AP03–AP09, Strategie-Gate und weitere Lücken",
+      "status": "NOT_VERIFIED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge.py",
+          "symbol_or_scope": "editorial_gaps"
+        },
+        {
+          "path": "docs/openings/damengambit/AP08_Modellpartien.md"
+        }
+      ],
+      "reuse": "Root-/Legality-Compiler und bestehender Gate-Workflow",
+      "missing": "Eigene Regel-, Rechte- und Fachprüfung für Freigabe",
+      "domain_risk": "Erklärungen können zu stark verallgemeinern",
+      "technical_risk": "Public-Pfad scheitert am Gate",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP06",
+        "AOT-AP15",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Kleine prüfbare Referenzfreigabe als MVP-Voraussetzung"
+    },
+    {
+      "id": "G26",
+      "area": "Wissen",
+      "target": "Maschinenlesbare Mechanismusvoraussetzungen und Ausschlüsse",
+      "current": "AP04 IDs/Quellen/Seite, Voraussetzungen überwiegend Texte",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_strategy_schema.py",
+          "symbol_or_scope": "MechanismDefinition"
+        },
+        {
+          "path": "backend/app/knowledge_mechanisms.py",
+          "symbol_or_scope": "build_library"
+        }
+      ],
+      "reuse": "AP04 und AP11-Regelsätze",
+      "missing": "Versionierte Prädikate, Gegenspiel, Alternativen und Zeitfenster",
+      "domain_risk": "Viele falsche Treffer durch gleiche Struktur",
+      "technical_risk": "Regelrevision kann alte Befunde entwerten",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP04",
+        "AOT-AP06"
+      ],
+      "priority": "P1",
+      "recommendation": "Zuerst exakte geprüfte Referenzen"
+    },
+    {
+      "id": "G27",
+      "area": "Wissen",
+      "target": "Modellpartien, Annotationen und Vergleich mit Transfergrenzen",
+      "current": "Compiler und Editoransichten, AP08 Abdeckung 17/19 dokumentiert",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_study_boards.py"
+        },
+        {
+          "path": "docs/openings/damengambit/AP08_Modellpartien.md"
+        }
+      ],
+      "reuse": "AP06–AP08 und Replay",
+      "missing": "Freigabe und Vergleichsauswahl aus privaten Befunden",
+      "domain_risk": "Fragment als Vollpartie verkannt",
+      "technical_risk": "Reservierte Prüffälle offenlegbar",
+      "work_packages": [
+        "AOT-AP06",
+        "AOT-AP09",
+        "AOT-AP10"
+      ],
+      "priority": "P2",
+      "recommendation": "Quellenrolle und Expositionsgrenze erzwingen"
+    },
+    {
+      "id": "G28",
+      "area": "Mechanismen",
+      "target": "Deterministische Strukturmerkmale und schachliche Ausschlüsse",
+      "current": "AP11 nutzt exakte Bauernbitmaps, AP03 Brettbedingungen punktuell",
+      "status": "PROTOTYPE",
+      "evidence": [
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "pawn_key"
+        },
+        {
+          "path": "backend/app/knowledge_strategy_schema.py",
+          "symbol_or_scope": "ClearRay"
+        }
+      ],
+      "reuse": "Bitmaps, legal replay, Bedingungstypen",
+      "missing": "Versionierte Feature-Extraktion und Regeln",
+      "domain_risk": "Bauernform reicht für Anwendung nicht aus",
+      "technical_risk": "Featurefehler wirken auf viele Fälle",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP06"
+      ],
+      "priority": "P2",
+      "recommendation": "Mit flankierenden positiven und negativen Referenzen"
+    },
+    {
+      "id": "G29",
+      "area": "Mechanismen",
+      "target": "Anwendbarkeit, Umsetzung und Güte in acht Zuständen",
+      "current": "AP11 Referenz, Struktur, applied, alternative und confirmed_gap",
+      "status": "PROTOTYPE",
+      "evidence": [
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "decision_status"
+        }
+      ],
+      "reuse": "AP11 Zweibudget-Evidenz",
+      "missing": "Vollständiger Vertrag für Ereignis und Verlauf",
+      "domain_risk": "Unterlassung als Fehlanwendung",
+      "technical_risk": "Statuskollision zwischen Läufen",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP05"
+      ],
+      "priority": "P1",
+      "recommendation": "Begrenzten Zustandsausschnitt im MVP verwenden"
+    },
+    {
+      "id": "G30",
+      "area": "Mechanismen",
+      "target": "Konfidenz, Gegenbeleg und prüfbare Regeln",
+      "current": "Stabilität in Klassifikation, kein gemeinsames Modell",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/classification.py",
+          "symbol_or_scope": "stable_classification"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "pair_evidence"
+        }
+      ],
+      "reuse": "Beleg- und Stabilitätskontrakte",
+      "missing": "Mehrteilige Konfidenz und Enthaltung über Quellen und Regeln",
+      "domain_risk": "Inflation unbelegter Sicherheit",
+      "technical_risk": "Kein Vergleich über Versionen",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Versionierte Mindestkriterien und Prüfsatz"
+    },
+    {
+      "id": "G31",
+      "area": "Mechanismen",
+      "target": "KI als optionale kontextbezogene Erklärung",
+      "current": "AP12 nur Kursredaktion, AL4 mit optionaler KI-Konzeption",
+      "status": "CONCEPT_ONLY",
+      "evidence": [
+        {
+          "path": "docs/Adaptive_Lektionen_Slices.md"
+        },
+        {
+          "path": "backend/app/editorial_model.py"
+        }
+      ],
+      "reuse": "Struktur- und Freigabeprinzip, deterministische Erklärung",
+      "missing": "Privates kontrolliertes Erklärformat nur bei Nutzen",
+      "domain_risk": "Vermutung als Fakt",
+      "technical_risk": "Private Daten im Prompt und Kosten",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP15"
+      ],
+      "priority": "P3",
+      "recommendation": "MVP rein deterministisch"
+    },
+    {
+      "id": "G32",
+      "area": "Fehler",
+      "target": "Objektive Fehler- und Zugbewertung pro Lauf",
+      "current": "MistakeEvent und MoveClassification getrennt und persistiert",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "MistakeEvent"
+        },
+        {
+          "path": "backend/app/classification.py",
+          "symbol_or_scope": "save_classification"
+        }
+      ],
+      "reuse": "Belege, Klassen, Scores",
+      "missing": "Über Lauf hinaus per Fehleranker",
+      "domain_risk": "Nicht jeder Bewertungsfehler ist Lernfehler",
+      "technical_risk": "Divergierende Policies",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP05"
+      ],
+      "priority": "P1",
+      "recommendation": "Policy und Zweck explizit lassen"
+    },
+    {
+      "id": "G33",
+      "area": "Fehler",
+      "target": "Konkrete Konsequenz getrennt von Mechanismus und Ursache",
+      "current": "Ausgewählte PVs und AP11-Erklärungen, kein allgemeines Datenobjekt",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/analysis_worker.py",
+          "symbol_or_scope": "analyze_run"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "DecisionRule"
+        }
+      ],
+      "reuse": "PV und redaktionelles Beispiel",
+      "missing": "Ergebnismerkmale, Zeitraum, Verursachung und Gegenlinie typisieren",
+      "domain_risk": "Scheinbare taktische Ursache",
+      "technical_risk": "Fehlende Belegvollständigkeit",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP05"
+      ],
+      "priority": "P1",
+      "recommendation": "Konsequenz zuerst, Hypothese separat"
+    },
+    {
+      "id": "G34",
+      "area": "Fehler",
+      "target": "F01–F13 als evidenzbasierte Ursachenhypothesen",
+      "current": "AP11-Regeln und Kurs-ErrorPattern, Kategorien nicht modelliert",
+      "status": "MISSING",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_schema.py",
+          "symbol_or_scope": "ErrorPattern"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "DecisionRule"
+        }
+      ],
+      "reuse": "AP11-Kriterien und didaktische Ziele",
+      "missing": "Ursachenklasse, Evidenz, Konfidenz und Lernrelevanz",
+      "domain_risk": "Denkprozess vorschnell zugeschrieben",
+      "technical_risk": "Nachvollziehbarkeit der Revision",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP05"
+      ],
+      "priority": "P1",
+      "recommendation": "Typen versionieren, MVP enger Ausschnitt"
+    },
+    {
+      "id": "G35",
+      "area": "Fehler",
+      "target": "Nutzerbestätigung und kausale Gegenprobe",
+      "current": "AP11 Nachmessung und AP09 Versuch, keine Diagnoseantwort",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "remeasure"
+        },
+        {
+          "path": "backend/app/knowledge_practice_attempts.py"
+        }
+      ],
+      "reuse": "Versuche und Lernsnapshot",
+      "missing": "Antwortoptionen, Evidenz und Statuswechsel",
+      "domain_risk": "Selbstauskunft als Kausalnachweis",
+      "technical_risk": "Fremd-/Wiederholzugriff",
+      "work_packages": [
+        "AOT-AP05",
+        "AOT-AP09",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Private Zustandsbelege, keine Gedankeninferenz"
+    },
+    {
+      "id": "G36",
+      "area": "Fehler",
+      "target": "Private persistente Bibliothek mit Reanalyse-Dedup",
+      "current": "Laufgebundene Belege und private Snapshots, kein stabiler Fehleranker",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "MistakeEvent"
+        },
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "LearningEvidenceSnapshot"
+        }
+      ],
+      "reuse": "Run-Belege, Snapshots",
+      "missing": "Ein stabiler Entscheidungsschlüssel, Evidenzrevisionen und Bindungen",
+      "domain_risk": "Veraltete oder doppelte Fehler",
+      "technical_risk": "Quelle kann ersetzt werden",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP05"
+      ],
+      "priority": "P1",
+      "recommendation": "Aktuelle Projektion und historische Belege"
+    },
+    {
+      "id": "G37",
+      "area": "Fehler",
+      "target": "Vergleichbare Muster über Varianten und Eröffnungen",
+      "current": "S5 Motivmengen, S6 frühe Entscheidungen, AP11 zählt gruppiert",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/motifs.py",
+          "symbol_or_scope": "overview"
+        },
+        {
+          "path": "backend/app/opening_lessons.py",
+          "symbol_or_scope": "overview"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "build"
+        }
+      ],
+      "reuse": "Motiv-/Kontextbelege",
+      "missing": "Mechanismusfamilie, Kontext, Nenner und Quellunabhängigkeit",
+      "domain_risk": "Oberflächlich ähnliche Fälle vermischt",
+      "technical_risk": "Versionsübergreifende Aliasbildung",
+      "work_packages": [
+        "AOT-AP05",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Mehrere vergleichbare Partien je Muster"
+    },
+    {
+      "id": "G38",
+      "area": "Übungen",
+      "target": "Eigene Originalstellung als Übung erzeugen",
+      "current": "S4 prüft und erzeugt eigene Aufgaben, vorhandene private Replaylinks",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/training.py",
+          "symbol_or_scope": "prepare"
+        },
+        {
+          "path": "backend/tests/test_training.py"
+        }
+      ],
+      "reuse": "TrainingTask/TrainingAttempt",
+      "missing": "MVP-Wissensreferenz als Zusatz",
+      "domain_risk": "Nur qualifizierte Fälle",
+      "technical_risk": "Quellkorrektur veraltet Aufgabe",
+      "work_packages": [
+        "AOT-AP05",
+        "AOT-AP07"
+      ],
+      "priority": "P1",
+      "recommendation": "S4 direkt wiederverwenden"
+    },
+    {
+      "id": "G39",
+      "area": "Übungen",
+      "target": "Flexibler Aufgabengenerator für Strategie und Transfer",
+      "current": "AP09 kuratiert viele Formate und Antworten, kein privater Generator",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_practice.py",
+          "symbol_or_scope": "compile_practice"
+        },
+        {
+          "path": "backend/app/knowledge_practice.py",
+          "symbol_or_scope": "answer_exercise"
+        }
+      ],
+      "reuse": "AP09-Typen und S4-Erzeugung",
+      "missing": "Zusammenführung mit Zielen, belegten Alternativen und Resolver",
+      "domain_risk": "Unlösbare oder mehrdeutige Aufgabe",
+      "technical_risk": "Antwortleak und Enginekosten",
+      "work_packages": [
+        "AOT-AP06",
+        "AOT-AP07",
+        "AOT-AP10"
+      ],
+      "priority": "P1",
+      "recommendation": "Originalstellung zuerst, andere Formate schrittweise"
+    },
+    {
+      "id": "G40",
+      "area": "Übungen",
+      "target": "Felder, Pfeile, Züge, Auswahl und mehrzügige Brettaufgaben",
+      "current": "S4 und Modul öffentlich, AP09 redaktionell bedienbar",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "web/src/Training.tsx"
+        },
+        {
+          "path": "web/src/StrategyPractice.tsx"
+        },
+        {
+          "path": "backend/app/knowledge_practice.py",
+          "symbol_or_scope": "maneuver"
+        }
+      ],
+      "reuse": "Brett und Antwortadapter",
+      "missing": "Einbindung strategischer Formate mit Nutzerbelegen",
+      "domain_risk": "Gesten bei falschem Zugrecht",
+      "technical_risk": "Mobile/Tastatur-Evidenz je Typ",
+      "work_packages": [
+        "AOT-AP07",
+        "AOT-AP10",
+        "AOT-AP11",
+        "AOT-AP16"
+      ],
+      "priority": "P2",
+      "recommendation": "Vorhandene Interaktionen nutzen, ohne Freitextantwort"
+    },
+    {
+      "id": "G41",
+      "area": "Übungen",
+      "target": "Feedback, Alternativzüge und Analyse im neuen Tab",
+      "current": "S4, Modul und AP09 zeigen Feedback und Analyse, Hinweise verfolgbar",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "web/src/Training.tsx"
+        },
+        {
+          "path": "web/src/StrategyPractice.tsx"
+        },
+        {
+          "path": "backend/app/training.py",
+          "symbol_or_scope": "assess"
+        }
+      ],
+      "reuse": "Toolbars, Analyse-Links, Serverbewertungen",
+      "missing": "Historische Quellenbindung im AOT-Link",
+      "domain_risk": "Lösung vor Erstversuch verfälscht Nachweis",
+      "technical_risk": "Divergierende Client-Hilfezustände",
+      "work_packages": [
+        "AOT-AP07",
+        "AOT-AP09",
+        "AOT-AP12"
+      ],
+      "priority": "P1",
+      "recommendation": "Hilfe vor Lösung auf dem Server persistieren"
+    },
+    {
+      "id": "G42",
+      "area": "Übungen",
+      "target": "Fortlaufender Modus und Ergebnisse über erneuten Besuch",
+      "current": "S4/S7/Modulsitzung persistiert, AP09-Rundenposition tablokal",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "web/src/Training.tsx"
+        },
+        {
+          "path": "web/src/DailyTraining.tsx"
+        },
+        {
+          "path": "docs/openings/damengambit/AP09_Strategische_Uebungen.md"
+        }
+      ],
+      "reuse": "Session und private Versuche",
+      "missing": "Strategieitems in wiederaufnehmbare Auswahl integrieren",
+      "domain_risk": "Vorherige Teilbearbeitung geht verloren",
+      "technical_risk": "Parallel-Tabs und Zyklusstate",
+      "work_packages": [
+        "AOT-AP07",
+        "AOT-AP08",
+        "AOT-AP09"
+      ],
+      "priority": "P2",
+      "recommendation": "S7 für persönliche Runde statt zweitem Scheduler"
+    },
+    {
+      "id": "G43",
+      "area": "Übungen",
+      "target": "Bedrohung, Planwahl, Manöver, Hebel und Prophylaxe aus eigener Partie",
+      "current": "AP09-Typen und S4-Konsequenz vorhanden, eigenes strategisches Mapping fehlt",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_practice.py",
+          "symbol_or_scope": "selection_answer"
+        },
+        {
+          "path": "backend/app/training.py",
+          "symbol_or_scope": "threats"
+        }
+      ],
+      "reuse": "Geprüfte Brettantworten und AP09-Feedback",
+      "missing": "Typisierte Ziele und belegte Lösungsschlüssel generieren",
+      "domain_risk": "Aufgaben mit falscher Schlüsseldrohung",
+      "technical_risk": "Mehrere legale Antworten",
+      "work_packages": [
+        "AOT-AP04",
+        "AOT-AP07"
+      ],
+      "priority": "P2",
+      "recommendation": "Zunächst Einzug und eine konkrete Teilkompetenz"
+    },
+    {
+      "id": "G44",
+      "area": "Transfer",
+      "target": "Eröffnungsübergreifende, vergleichbare und unbekannte Teststellung",
+      "current": "AP06-Vergleiche, AP09 reservierte Fälle und AP10 Exposition innerhalb vorhandener Scopes",
+      "status": "PROTOTYPE",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_transfer.py",
+          "symbol_or_scope": "compile_transfer"
+        },
+        {
+          "path": "backend/app/knowledge_practice_attempts.py",
+          "symbol_or_scope": "prior_exposure"
+        }
+      ],
+      "reuse": "Reservierungs- und Vergleichslogik",
+      "missing": "Mechanismenfamilie, allgemeine Exposition, Vergleich über Kurse",
+      "domain_risk": "Lehrbeispiel fälschlich als Transfer",
+      "technical_risk": "Nicht synchron bestrittene Versionen",
+      "work_packages": [
+        "AOT-AP06",
+        "AOT-AP10",
+        "AOT-AP12"
+      ],
+      "priority": "P2",
+      "recommendation": "Getrennte Beispiele, Gegenbeispiele und verdeckte Prüffälle"
+    },
+    {
+      "id": "G45",
+      "area": "Praxis",
+      "target": "Praktische Planumsetzung gegen Stockfish",
+      "current": "AP09-Sparring mit drei eigenen Zügen und simplem Hebelziel",
+      "status": "PROTOTYPE",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_practice.py",
+          "symbol_or_scope": "spar"
+        },
+        {
+          "path": "docs/openings/damengambit/AP09_Strategische_Uebungen.md"
+        }
+      ],
+      "reuse": "Engine und legaler Sequenzchecker",
+      "missing": "Reproduzierbare Gegnerprofile, Ziel- und Auswertungszustand",
+      "domain_risk": "Hebel gespielt bedeutet kein Planerfolg",
+      "technical_risk": "Budget, Abbruch, Responsevarianz",
+      "work_packages": [
+        "AOT-AP11",
+        "AOT-AP12"
+      ],
+      "priority": "P3",
+      "recommendation": "Kleines legal nachprüfbares Praxisprofil"
+    },
+    {
+      "id": "G46",
+      "area": "Fortschritt",
+      "target": "Kapitel, Kursabschluss und letzte Aktivität erhalten",
+      "current": "Modulfortschritt und ContinueLearning versionsgebunden",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_progress.py",
+          "symbol_or_scope": "summary"
+        },
+        {
+          "path": "web/src/ContinueLearning.tsx"
+        }
+      ],
+      "reuse": "Kursfortschritt und Lesecursor",
+      "missing": "Kontrakte unverändert mit Regression prüfen",
+      "domain_risk": "Falsche Gleichsetzung von Abschluss und Beherrschung",
+      "technical_risk": "Versionseinführung wirkt wie Reset",
+      "work_packages": [
+        "AOT-AP09",
+        "AOT-AP12",
+        "AOT-AP13",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Kursabschluss und Kompetenz parallel ausweisen"
+    },
+    {
+      "id": "G47",
+      "area": "Fortschritt",
+      "target": "Versuche, Erfolg, Hilfe, Wiederholung und Fehlerhistorie zusammen nutzbar",
+      "current": "Drei Versuchsfamilien und getrennte Fortschritts-/Reviewdaten",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "StrategyPracticeAttempt"
+        },
+        {
+          "path": "backend/app/knowledge_practice_attempts.py"
+        }
+      ],
+      "reuse": "Persistente Versuche und Exposition",
+      "missing": "Lesesicht mit beurteilbarer Erstleistung und Zeitfenster",
+      "domain_risk": "Verzerrte Erfolgsquote bei Wiederholung",
+      "technical_risk": "Dubletten und alte Payloads",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP08",
+        "AOT-AP12",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Origins und unveränderte Historie im Ereignisvertrag"
+    },
+    {
+      "id": "G48",
+      "area": "Fortschritt",
+      "target": "Mechanismus und Lernziel pro Versuch adressierbar",
+      "current": "Modul-Lernziele, AP09-Mechanismen und AP10 Themen teilweise ableitbar",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_schema.py",
+          "symbol_or_scope": "Exercise"
+        },
+        {
+          "path": "backend/app/knowledge_competencies.py",
+          "symbol_or_scope": "exercise_dimensions"
+        }
+      ],
+      "reuse": "Aufgabenmetadaten und Zuordnung",
+      "missing": "Stable IDs, versionierte Zielachsen und eindeutige Ursprungsschlüssel",
+      "domain_risk": "Alte Versuche werden überinterpretiert",
+      "technical_risk": "Kurswechsel und Aufgabenumbenennung",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP07",
+        "AOT-AP12"
+      ],
+      "priority": "P1",
+      "recommendation": "Alte Versuche bei fehlendem Mapping unbekannt lassen"
+    },
+    {
+      "id": "G49",
+      "area": "Kompetenz",
+      "target": "Acht Lern- und Anwendungsdimensionen mit unbeobachtet",
+      "current": "AP10 acht überwiegend thematische Achsen und Stufen, keine vollen AOT-Dimensionen",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge_competencies.py",
+          "symbol_or_scope": "aggregate"
+        },
+        {
+          "path": "docs/openings/damengambit/AP10_Kompetenzmodell.md"
+        }
+      ],
+      "reuse": "AP10 Assessment, Help/Exposure",
+      "missing": "Aufgabenorientierte Nachweisachsen und Belegabdeckung",
+      "domain_risk": "Fehlende Beobachtung als schlecht gelesen",
+      "technical_risk": "Fehlendes historisches Mapper-Schema",
+      "work_packages": [
+        "AOT-AP12",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Kompetenzachse separat vom Thema"
+    },
+    {
+      "id": "G50",
+      "area": "Wiederholung",
+      "target": "Fällige eigene Aufgaben und Budget",
+      "current": "S7 ReviewState, Tagesrunde und Budget mit IANA-Zeitzone",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/study.py",
+          "symbol_or_scope": "start"
+        },
+        {
+          "path": "backend/tests/test_study.py"
+        }
+      ],
+      "reuse": "Auswahl, Schedule und Sessions",
+      "missing": "AOT-Quellen prüfen und integrieren",
+      "domain_risk": "Nur S4-Familien im Bestand",
+      "technical_risk": "Stale Zustände bei Quellkorrektur",
+      "work_packages": [
+        "AOT-AP08",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "S7 im MVP wiederverwenden"
+    },
+    {
+      "id": "G51",
+      "area": "Wiederholung",
+      "target": "Adaptive Reviewtermine nach Antwort und Hilfe",
+      "current": "Stufen 1/3/7/14/30, Hilfe und Unsicherheit wirken",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/study.py",
+          "symbol_or_scope": "advance"
+        },
+        {
+          "path": "backend/tests/test_study.py"
+        }
+      ],
+      "reuse": "Intervallpolicy und Zeitmodell",
+      "missing": "Mechanismus- bzw. zielgebundenen Schlüssel konzipieren",
+      "domain_risk": "Stellungsabruf mit Beherrschung verwechselt",
+      "technical_risk": "DST und mehrere Tabs",
+      "work_packages": [
+        "AOT-AP08"
+      ],
+      "priority": "P1",
+      "recommendation": "Vorhandene Intervalle für Originalstellung"
+    },
+    {
+      "id": "G52",
+      "area": "Wiederholung",
+      "target": "Repertoire, Lernrelevanz, Transfer und echte Wiederkehr in Priorität",
+      "current": "S7 nutzt Fälligkeit, Schwere und Frequenz aus S4",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/study.py",
+          "symbol_or_scope": "start"
+        },
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "remeasure"
+        }
+      ],
+      "reuse": "Queue und private Prioritäten",
+      "missing": "Belegbare Zielpriorisierung und Ablauf neuer Analyse",
+      "domain_risk": "Übertrainieren weniger taktischer Ausreißer",
+      "technical_risk": "Verdeckte Policywechsel",
+      "work_packages": [
+        "AOT-AP08",
+        "AOT-AP12",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Fällig sowie Frequenz/Schwere zuerst"
+    },
+    {
+      "id": "G53",
+      "area": "Wiederholung",
+      "target": "Gemeinsame Fälligkeit strategischer und Modulaufgaben",
+      "current": "S7 auf S4 beschränkt, AL3 dokumentiert Erweiterung",
+      "status": "CONCEPT_ONLY",
+      "evidence": [
+        {
+          "path": "docs/Adaptive_Lektionen_Slices.md"
+        },
+        {
+          "path": "backend/app/study.py",
+          "symbol_or_scope": "valid_tasks"
+        }
+      ],
+      "reuse": "S7 und ModuleAttempt",
+      "missing": "Origin-Adapter, Exposition und unabhängige Zielschlüssel",
+      "domain_risk": "Version/ID verwechselt Kompetenzen",
+      "technical_risk": "Rundentransaktion über Aufgabentypen",
+      "work_packages": [
+        "AOT-AP08",
+        "AOT-AP09",
+        "AOT-AP12"
+      ],
+      "priority": "P2",
+      "recommendation": "Gemeinsame Scheduler-Semantik nach MVP"
+    },
+    {
+      "id": "G54",
+      "area": "Wiederholung",
+      "target": "Langfristiges Gedächtnismodell, SM-2/FSRS und Mechanismenbedarf",
+      "current": "Stufenheuristik, keine geeichte Modellalternative",
+      "status": "MISSING",
+      "evidence": [
+        {
+          "path": "backend/app/study.py",
+          "symbol_or_scope": "advance"
+        }
+      ],
+      "reuse": "Reviewlogs als Ausgangspunkt",
+      "missing": "Vergleichsdaten und getrennte Retentions-/Transferbelege",
+      "domain_risk": "Falsche Aussage über Mechanismenbeherrschung",
+      "technical_risk": "Zu wenig Wiederholungsdaten",
+      "work_packages": [
+        "AOT-AP08",
+        "AOT-AP12",
+        "AOT-AP14"
+      ],
+      "priority": "P3",
+      "recommendation": "Regelbaseline und spätere Offline-Evaluation"
+    },
+    {
+      "id": "G55",
+      "area": "Lernpfad",
+      "target": "Individuellen begründeten Plan speichern und wieder öffnen",
+      "current": "AL1 Evidenzsnapshot und Plan, private API, Ablaufstatus",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/personal_lessons.py",
+          "symbol_or_scope": "create"
+        },
+        {
+          "path": "backend/tests/test_personal_lessons.py"
+        }
+      ],
+      "reuse": "Snapshot, Plan und UI",
+      "missing": "AOT-Quellenreferenzen ergänzen",
+      "domain_risk": "Evidenz kann veralten",
+      "technical_risk": "Hash und Version bei Planerzeugung",
+      "work_packages": [
+        "AOT-AP09",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Bestehende Planversion behalten"
+    },
+    {
+      "id": "G56",
+      "area": "Lernpfad",
+      "target": "Eigene Fehler, Theorie, Modell, Verständnis und Transfer als ein Lernweg",
+      "current": "AL1 Kapitelplan, AP11 Pilotbezüge, S7 und Übungen separat",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "build"
+        },
+        {
+          "path": "docs/Adaptive_Lektionen_Slices.md"
+        }
+      ],
+      "reuse": "AL1, AP06–AP11, S7",
+      "missing": "Geordnete Methoden, Aufgabenlinks und stabiler Fortschritt",
+      "domain_risk": "Aus fehlender Evidenz falsche Empfehlung",
+      "technical_risk": "Sitzungs- und Kursversionen auseinander",
+      "work_packages": [
+        "AOT-AP06",
+        "AOT-AP08",
+        "AOT-AP09",
+        "AOT-AP10"
+      ],
+      "priority": "P1",
+      "recommendation": "Minimaler Tiefenlink vor kompletter AL2-Runde"
+    },
+    {
+      "id": "G57",
+      "area": "Dashboard",
+      "target": "Start, Kurs, Repertoire und Matchanalyse mit vorhandener Navigation",
+      "current": "Integrierte Ansichten und Versionstiefenlinks mit E2E-Defiziten",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "web/src/main.tsx"
+        },
+        {
+          "path": "web/src/OpeningKnowledge.tsx"
+        },
+        {
+          "path": "web/tests/slice2.spec.ts"
+        }
+      ],
+      "reuse": "Dashboard, Filter, Kurs, Replay",
+      "missing": "Selektoren und erreichbare Schritte verifizieren",
+      "domain_risk": "Falsche Navigation zwischen Kurs und Repertoire",
+      "technical_risk": "Nicht abgedeckte Browserregression",
+      "work_packages": [
+        "AOT-AP13",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "In vorhandenen Ansichten ausbauen"
+    },
+    {
+      "id": "G58",
+      "area": "Dashboard",
+      "target": "Fehler, Muster, neue/fällige Übungen, Transfer, Praxis und Kompetenzen im Kurs",
+      "current": "Bestehende Kurs-/Trainingseinstiege und öffentlicher AP10-Feed",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "web/src/StrategyCompetencies.tsx"
+        },
+        {
+          "path": "web/src/ContinueLearning.tsx"
+        },
+        {
+          "path": "web/src/DailyTraining.tsx"
+        }
+      ],
+      "reuse": "Bestehende UI-Karten und Tieflinks",
+      "missing": "Private Kursprojektion und leere/unsichere Zustände",
+      "domain_risk": "Unklare Aussage über persönliche Daten",
+      "technical_risk": "Fremde Version oder unfreigegebene Daten in Aggregat",
+      "work_packages": [
+        "AOT-AP08",
+        "AOT-AP09",
+        "AOT-AP12",
+        "AOT-AP13"
+      ],
+      "priority": "P2",
+      "recommendation": "Nächste Aktion und Kurskontext integrieren"
+    },
+    {
+      "id": "G59",
+      "area": "Feedback",
+      "target": "Fehlerhäufigkeit und Lernerfolg in späteren Partien vergleichen",
+      "current": "AP11 Nachmessung basiert auf belegten Gelegenheiten im Pilot",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/personal_strategy.py",
+          "symbol_or_scope": "remeasure"
+        },
+        {
+          "path": "docs/Chess.md"
+        }
+      ],
+      "reuse": "Belege und spätere Gelegenheit",
+      "missing": "AOT-weit Cohort, Kennzahl, Fehlerepisoden und Drift",
+      "domain_risk": "Ergebnisquote als kausale Wirkung",
+      "technical_risk": "Stichprobe, Zeit-/Versionsänderungen",
+      "work_packages": [
+        "AOT-AP12",
+        "AOT-AP14"
+      ],
+      "priority": "P2",
+      "recommendation": "Gelegenheiten als Nenner, Ergebnisquelle separat"
+    },
+    {
+      "id": "G60",
+      "area": "Feedback",
+      "target": "Optionale KI-Kursentwürfe mit Adminprüfung und Geschichte",
+      "current": "AP12 laufender Entwurfspfad, Mock prüft externen Adapter",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/editorial_api.py"
+        },
+        {
+          "path": "backend/tests/test_editorial_proposals.py"
+        }
+      ],
+      "reuse": "Versionen, Redaktionsrevision, Audit und Restore",
+      "missing": "AOT-Aggregate und öffentliche Strategie-Freigabe im AP15",
+      "domain_risk": "Herkunft oder allgemeine Nutzung unklar",
+      "technical_risk": "Revision/Quellen ändern sich zwischen Prüfung und Schluss",
+      "work_packages": [
+        "AOT-AP15",
+        "AOT-AP16"
+      ],
+      "priority": "P2",
+      "recommendation": "AP12 ausbauen, vorhandenes Gate erhalten"
+    },
+    {
+      "id": "G61",
+      "area": "Feedback",
+      "target": "Real geprüfter externer Modellbetrieb",
+      "current": "Adapter implementiert und offline getestet, kein Live-Aufruf geprüft",
+      "status": "NOT_VERIFIED",
+      "evidence": [
+        {
+          "path": "backend/app/editorial_model.py"
+        },
+        {
+          "path": "backend/tests/test_editorial_proposals.py"
+        }
+      ],
+      "reuse": "Adapter, Modellherkunft, Offline-Workflow",
+      "missing": "Ressourcen- und Datenschutztest für autorisierten Einsatz",
+      "domain_risk": "Unbelegte Qualität des Modells",
+      "technical_risk": "Key, Verfügbarkeit und Kosten",
+      "work_packages": [
+        "AOT-AP15",
+        "AOT-AP16"
+      ],
+      "priority": "P3",
+      "recommendation": "MVP und Freigabe unabhängig vom Modell"
+    },
+    {
+      "id": "G62",
+      "area": "Datenschutz",
+      "target": "Besitz und Trennung privater Daten von Kursen",
+      "current": "Besitzprüfung, Preview-Gate, aggregierte AP12-Signale",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/main.py"
+        },
+        {
+          "path": "backend/app/knowledge_api.py"
+        },
+        {
+          "path": "backend/app/editorial_signals.py"
+        }
+      ],
+      "reuse": "Owner-/Editorregeln und Mindestkohorten",
+      "missing": "Eigentum und Filter für neue AOT-Daten testen",
+      "domain_risk": "Persönliche Befunde können identifizierbar sein",
+      "technical_risk": "Fremdschlüssel-/Cachefehler",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP05",
+        "AOT-AP15",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "In jedem Lese- und Schreibpfad absichern"
+    },
+    {
+      "id": "G63",
+      "area": "Datenschutz",
+      "target": "Umfassender Export und Löschung eigener Lerndaten",
+      "current": "Einzel-PGN-Export und Profillöschung, kein Gesamt-Lernexport",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "symbol_or_scope": "remove_profile"
+        },
+        {
+          "path": "backend/app/personal_lessons.py",
+          "symbol_or_scope": "purge_profile"
+        }
+      ],
+      "reuse": "Lösch- und Exportpfad, private Beziehungen",
+      "missing": "Kontolöschung, personenbezogene Ableitungen und Gültigkeitsregeln",
+      "domain_risk": "Fortbestehender privater Snapshot",
+      "technical_risk": "JSON-Referenzen und Caches",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP05",
+        "AOT-AP12",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Lösch- und Exportmodell vor neuen Daten"
+    },
+    {
+      "id": "G64",
+      "area": "Integrität",
+      "target": "Inhaltsversionen, Rücknahme und persistente alte Lernstände",
+      "current": "Versionstatus, Audit, scoped Fortschritt und Veröffentlichung",
+      "status": "IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge.py",
+          "symbol_or_scope": "transition"
+        },
+        {
+          "path": "backend/app/knowledge_progress.py"
+        }
+      ],
+      "reuse": "Inhaltsversion und Audit",
+      "missing": "Aktives Regel-/Aufgabenmapping auf zurückgezogene Version prüfen",
+      "domain_risk": "Alte Quellenweitergabe",
+      "technical_risk": "Uneinheitlicher Rücknahmepfad",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP06",
+        "AOT-AP15",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Mit neuen Bezügen explizit testen"
+    },
+    {
+      "id": "G65",
+      "area": "Integrität",
+      "target": "Idempotente private Schreibpfade auch in PostgreSQL",
+      "current": "Scope ist varchar(100), langer Hintpfad scheitert",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/db.py",
+          "symbol_or_scope": "Idempotency"
+        },
+        {
+          "path": "backend/app/main.py",
+          "symbol_or_scope": "idempotent"
+        },
+        {
+          "path": "backend/tests/test_knowledge.py"
+        }
+      ],
+      "reuse": "Request-Key und Fingerprint",
+      "missing": "Abwärtskompatiblen Scope- oder Migrationsvertrag definieren",
+      "domain_risk": "Hilfe wird nicht gespeichert, Ergebnis falsch eingeordnet",
+      "technical_risk": "PostgreSQL-Truncation, SQLite toleriert Länge",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP07",
+        "AOT-AP08",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Vor neuen langen Pfaden gezielte PG-Regression"
+    },
+    {
+      "id": "G66",
+      "area": "Betrieb",
+      "target": "Messbare Analysekapazität und Kosten",
+      "current": "Zeit- und Knotenbudgets, Harness, keine repräsentative Messung in AP01",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "backend/app/benchmark_analysis.py"
+        },
+        {
+          "path": "backend/app/analysis.py",
+          "symbol_or_scope": "Policy"
+        },
+        {
+          "path": "README.md"
+        }
+      ],
+      "reuse": "CPU/Wall- und Knotenbelege, Harness",
+      "missing": "Referenzlast, Queue und Cachebudgets fachlich festlegen",
+      "domain_risk": "Zu wenig Rechenbudget für verlässliche Kandidaten",
+      "technical_risk": "Backlog und CPU-Konkurrenz",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP04",
+        "AOT-AP16"
+      ],
+      "priority": "P2",
+      "recommendation": "Benchmark auf API-freiem repräsentativem Sample"
+    },
+    {
+      "id": "G67",
+      "area": "Betrieb",
+      "target": "Redaktionelle Wissensprüfung im Compose-Betrieb",
+      "current": "Dev startet Worker, Compose hat keinen knowledge_worker",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": "scripts/dev.sh"
+        },
+        {
+          "path": "compose.yaml"
+        },
+        {
+          "path": "backend/app/knowledge_worker.py"
+        }
+      ],
+      "reuse": "Bestehender Worker",
+      "missing": "Startpfad und Health-/Jobnachweis für Zielbetrieb",
+      "domain_risk": "Freigabestatus bleibt hängen",
+      "technical_risk": "Queue ohne Consumer",
+      "work_packages": [
+        "AOT-AP06",
+        "AOT-AP15",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Geprüften Betrieb vor öffentlichem MVP dokumentieren"
+    },
+    {
+      "id": "G68",
+      "area": "Validierung",
+      "target": "Systemweiter AOT-Referenzkatalog und browserfähige CI",
+      "current": "Einzeltests plus CI-Konfig, Cloud-Suite nicht grün",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": [
+        {
+          "path": ".github/workflows/check.yml"
+        },
+        {
+          "path": "backend/tests"
+        },
+        {
+          "path": "web/tests"
+        }
+      ],
+      "reuse": "Fixtures, echte UCI-Stichprobe und Hardwareprofil",
+      "missing": "Zugangsfälle, CI-Aufrufe, Browserbasis und neue AOT-Tests",
+      "domain_risk": "Falsche strategische Treffer werden sichtbar erst im Produkt",
+      "technical_risk": "Treiber- und Frontendregressionen",
+      "work_packages": [
+        "AOT-AP02",
+        "AOT-AP03",
+        "AOT-AP04",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "Baselineabweichungen sichtbar halten und Referenzfälle mitführen"
+    },
+    {
+      "id": "G69",
+      "area": "Validierung",
+      "target": "Öffentlicher kompletter Prozess auf freigegebenem strategischem Inhalt",
+      "current": "Teilstrecken und Redaktion nachgewiesen, keine MVP-Vollabnahme",
+      "status": "MISSING",
+      "evidence": [
+        {
+          "path": "backend/app/knowledge.py",
+          "symbol_or_scope": "editorial_gaps"
+        },
+        {
+          "path": "docs/Adaptive_Lektionen_Slices.md"
+        }
+      ],
+      "reuse": "S1–S7, AP03–AP12 und AL1",
+      "missing": "Durchstich und Freigabe mit Test- und Rollenbeleg",
+      "domain_risk": "Verwechslung technischer und fachlicher Abnahme",
+      "technical_risk": "Versions-/Datenlücken an Integrationsgrenzen",
+      "work_packages": [
+        "AOT-AP03",
+        "AOT-AP04",
+        "AOT-AP05",
+        "AOT-AP06",
+        "AOT-AP07",
+        "AOT-AP08",
+        "AOT-AP16"
+      ],
+      "priority": "P1",
+      "recommendation": "MVP-Ende-zu-Ende mit positiver und negativer Partie"
+    },
+    {
+      "id": "G70",
+      "area": "Validierung",
+      "target": "Wirkungsnachweis und unabhängige Vollabnahme",
+      "current": "Historischer Pilotreview und ausgewählte Enginebelege, kein AOT-Wirksamkeitsnachweis",
+      "status": "NOT_VERIFIED",
+      "evidence": [
+        {
+          "path": "docs/openings/damengambit/Review_0.2.2.md"
+        },
+        {
+          "path": "docs/Adaptive_Lektionen_Slices.md"
+        }
+      ],
+      "reuse": "Freigabeprotokolle, AP11 Messansatz",
+      "missing": "Fachreview und gehaltene Test-/Langzeitstichprobe",
+      "domain_risk": "Aus UI/Versuch auf Lernerfolg geschlossen",
+      "technical_risk": "Keine vergleichbare Grundgesamtheit",
+      "work_packages": [
+        "AOT-AP14",
+        "AOT-AP16"
+      ],
+      "priority": "P2",
+      "recommendation": "Technische und fachliche Abnahmen dokumentieren"
+    }
+  ],
+  "status_updates": [
+    {
+      "work_package": "AOT-AP02",
+      "report": "AOT_AP02_Abschlussbericht.md",
+      "requirements": [
+        {
+          "id": "G06",
+          "status": "IMPLEMENTED",
+          "current": "Replayanker der gespeicherten privaten Entscheidung über Providerkorrektur hinweg vorhanden."
+        },
+        {
+          "id": "G08",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Ausgewählter Importzeitraum nach Reload erhalten und Dublettenfall mit Offline-Provider geprüft. Live-Account bleibt offen."
+        },
+        {
+          "id": "G09",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Kritische Positionen über Quellenhash und Halbzug historisiert. Alte Stellungen ohne vorhandenen Snapshot bleiben gegebenenfalls nicht rekonstruierbar."
+        },
+        {
+          "id": "G22",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Katalogkontext und genauer privater Theoriebezug speicherbar. Versionierte automatische Kurszuordnung folgt in AP03."
+        },
+        {
+          "id": "G23",
+          "status": "IMPLEMENTED",
+          "current": "Quellbindung, normalisierter Positionsschlüssel und historischer Replay separat gespeichert. Suche und Zuordnung behalten unterschiedliche Identitäten."
+        },
+        {
+          "id": "G26",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Versionsgebundener Mechanismus- und Referenzbezug möglich. Ausführbare fachliche Regeln bleiben Aufgabe von AP04/06."
+        },
+        {
+          "id": "G33",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Konkrete geprüfte Linie des gespielten Zugs ist separat referenziert. Allgemeine typisierte strategische Konsequenz folgt in AP04."
+        },
+        {
+          "id": "G34",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "F01–F13 als mehrere versionierte Hypothesen mit eigenständiger Evidenz implementiert. Die automatische diagnostische Fachregel fehlt."
+        },
+        {
+          "id": "G35",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Private Selbstauskunft pro Hypothese. Didaktischer Gegenbeleg und Lernwirkung folgen in AP05/14."
+        },
+        {
+          "id": "G36",
+          "status": "IMPLEMENTED",
+          "current": "Privater Fehleranker, append-only Beleg je Lauf und lesbare Historie. Automatische Befüllung gehört zu folgenden Verarbeitungspaketen."
+        },
+        {
+          "id": "G37",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Nutzerbezogenes Muster mit mehreren Fehlern und prüfbarem Nenner. Eröffnungsübergreifende Ableitung folgt in AP05."
+        },
+        {
+          "id": "G47",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Private Historie verbindet vorhandene S4-Versuche und S7-Fälligkeit mit dem Fehlerbeleg. Gemeinsame Projektion weiterer Aufgabenformate offen."
+        },
+        {
+          "id": "G48",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Lernziel, Quellen- und Mechanismenbezug pro S4-Aufgabenrevision und Versuch verbunden. AOT-spezifische Kompetenzmessung offen."
+        },
+        {
+          "id": "G50",
+          "status": "IMPLEMENTED",
+          "current": "Verifizierte AOT-Aufgaben werden in S7 aufgenommen, vor Fälligkeit zurückgestellt und bei Fälligkeit angeboten."
+        },
+        {
+          "id": "G52",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "AOT-Fälligkeit bindet die private Aufgabenrevision. Gewichtung über Mechanismen und Folgerevisionen folgt in AP08/12."
+        },
+        {
+          "id": "G57",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Browserbasis für Start, Navigation, mobile Repertoireansicht und separates Brett stabilisiert. AOT-Dashboard folgt in AP13."
+        },
+        {
+          "id": "G62",
+          "status": "IMPLEMENTED",
+          "current": "Neue Referenzen verlangen gleichen Nutzer und konsistente Belegkette. Authentifizierte private API und Negativtests vorhanden."
+        },
+        {
+          "id": "G63",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "Paginierter eigener Export pro Spiel und Kaskaden bei Profillöschung. Nutzerweiter Sammel-Export bleibt offen."
+        },
+        {
+          "id": "G64",
+          "status": "IMPLEMENTED",
+          "current": "Release-ID, Hash und lokaler Bezug bleiben historisch auch bei Rücknahme und Ersetzung. Neue AOT-Reviews verwenden geeignete veröffentlichte Fassungen."
+        },
+        {
+          "id": "G65",
+          "status": "IMPLEMENTED",
+          "current": "Langer Scope wird eindeutig begrenzt. Kurze und historisch lange SQLite-Scopes bleiben auflösbar."
+        },
+        {
+          "id": "G68",
+          "status": "PARTIALLY_IMPLEMENTED",
+          "current": "SQLite-, PostgreSQL-, Migrations-, AOT- und Browserabdeckung im Cloud-Lauf. Remote-CI- und AOT-Fachnachweise bleiben offen."
+        },
+        {
+          "id": "G69",
+          "status": "MISSING",
+          "current": "Ein isolierter technischer End-to-End-Fall belegt Datenverträge und Queue. Der öffentliche fachlich freigegebene Prozess steht aus."
+        }
+      ]
+    }
+  ]
+}
