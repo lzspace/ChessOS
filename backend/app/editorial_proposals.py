@@ -14,7 +14,6 @@ from .knowledge_strategy_schema import (ArrowAnswer, GuideTopic, MoveAnswer, Pra
                                         SourcePassage, SourceWork, SquareAnswer, StrategyExercise)
 from .knowledge_types import Identifier, Record
 from .personal_lessons import digest
-from .personal_strategy import MODULE
 
 NONBLANK = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
 AdditionalPassage = 'ADDITIONAL'
@@ -57,7 +56,7 @@ class Change(Record):
 
 def version(s, version_id):
     row = s.get(OpeningModuleVersion, version_id)
-    if (row is None or row.module_id != MODULE or not row.compiled.get('chapter_guides')
+    if (row is None or not row.compiled.get('chapter_guides')
             or not row.compiled.get('practice_exercises')):
         raise knowledge.KnowledgeError('Für diese Version stehen keine Kursverbesserungen bereit.', 404)
     return row

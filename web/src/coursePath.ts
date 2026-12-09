@@ -7,6 +7,7 @@ import { bishopLesson, lineTitle, type BishopLine } from './bishopLessonContent'
 import { karlsbadLesson, type KarlsbadLessonData } from './KarlsbadLesson';
 import { transpositionPaths } from './TranspositionLesson';
 import { isDamengambitIntro } from './openingIntro';
+import { precedingTheoryCount } from './courseSequence';
 
 export type CourseModule = {
   id: string; module_id: string; version: string; title: string; status: string; scope: string;
@@ -79,7 +80,8 @@ export function planCourse(course: OpeningCourse, tasks: StrategyTask[]): Course
         ? 'Auf eine neue Stellung übertragen' : first.format === 'guided_board_sequence'
           ? 'Ein Manöver ausführen' : practice.length === 0 ? 'Erste Stellung prüfen' : 'Die Idee am Brett anwenden';
       practice.push({ id: `${chapter.id}:practice:${first.id}`, chapterId: chapter.id, kind: 'practice',
-        title, minutes: first.format === 'sparring' ? 5 : group.length * 2, tasks: group });
+        title, minutes: first.format === 'sparring' ? 5 : group.length * 2, tasks: group,
+        boardPerspective: course.module.perspective === 'black' ? 'black' : 'white' });
     }
     if (isKarlsbad) {
       const lessonId = 'CH02:karlsbad:lesson';
@@ -109,7 +111,14 @@ export function planCourse(course: OpeningCourse, tasks: StrategyTask[]): Course
       units.push({ id: `${chapter.id}:bishop:check`, chapterId: chapter.id, kind: 'bishopCheck',
         title: 'Die Aufgaben der Läufer vergleichen', minutes: 2, requires: [declined, slav, recognition] });
     }
-    if (practice.length && practice[0].kind === 'practice' && practiceLevel[practice[0].tasks[0].format] < 2) units.push(practice.shift()!);
+    if (practice.length && practice[0].kind === 'practice' && practiceLevel[practice[0].tasks[0].format] < 2) {
+      // Demonstrate the task's actual position before its first guided answer,
+      // even when that position occurs beyond the first six plies.
+      if (!withBishopLesson && !isKarlsbad) {
+        units.push(...theory.splice(0, precedingTheoryCount(course.paths, theory, practice[0].tasks)));
+      }
+      units.push(practice.shift()!);
+    }
     if (course.variant_study?.chapters[chapter.id]?.some(item => !withBishopLesson || item.id !== 'AP06-VG10')) {
       units.push({ id: `${chapter.id}:comparison`, chapterId: chapter.id, kind: 'comparison', title: 'Zwei Stellungen vergleichen', minutes: 3 });
     }

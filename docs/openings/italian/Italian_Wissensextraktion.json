@@ -1,0 +1,2691 @@
+{
+  "claims": [
+    {
+      "id": "C01",
+      "text": "Grundstellung: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P01; Konzept: d3, Nbd2–f1–g3, h3, Re1, …d5 und Ausnahmen; PDF-S. [3, 4, 5, 6, 7]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S02"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C02",
+      "text": "Giuoco Pianissimo: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P02; Konzept: d3, Nbd2–f1–g3, h3, Re1, …d5 und Ausnahmen; PDF-S. [3, 4, 5, 6, 7]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S02"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C03",
+      "text": "Zugumstellung aus …Nf6: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P03; Konzept: d3, Nbd2–f1–g3, h3, Re1, …d5 und Ausnahmen; PDF-S. [3, 4, 5, 6, 7]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S02"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C04",
+      "text": "Verfrühtes …d5 ohne Rochade: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P04; Konzept: d3, Nbd2–f1–g3, h3, Re1, …d5 und Ausnahmen; PDF-S. [3, 4, 5, 6, 7]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S02"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C05",
+      "text": "Vorbereitetes …d5 mit Rochade: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P05; Emms–Greet, Douglas 2005, …d5/…f6, Isolani und Endspiel; PDF-S. [10, 11, 12, 13]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S05"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C06",
+      "text": "Offenes Italienisch mit Bd2: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P06; Giuoco Piano, Zentrum mit c3/d4, Bd2 und Möller-Angriff; PDF-S. [34, 35, 36, 37]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C07",
+      "text": "Möller-Angriff: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P07; Giuoco Piano, Zentrum mit c3/d4, Bd2 und Möller-Angriff; PDF-S. [34, 35, 36, 37]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C08",
+      "text": "Evans angenommen: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P08; Evans: Annahme mit …Ba5, Ablehnung …Bb6 und Lasker-Verteidigung; PDF-S. [42, 43]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C09",
+      "text": "Evans abgelehnt: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P09; Evans: Annahme mit …Ba5, Ablehnung …Bb6 und Lasker-Verteidigung; PDF-S. [42, 43]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C10",
+      "text": "Evans: Lasker-Verteidigung: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P10; Evans: Annahme mit …Ba5, Ablehnung …Bb6 und Lasker-Verteidigung; PDF-S. [42, 43]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C11",
+      "text": "Polerio mit …Na5: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P11; Zweispringerspiel: 4.Ng5, 4.d4 und 4.Nc3; Gegenstoß …d5; PDF-S. [46, 47, 48, 49]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C12",
+      "text": "Fried Liver: exponierter König: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P12; Fried Liver, Vier-Springer, Scotch-Gambit, Nebenwege und ersticktes Matt; PDF-S. [25, 26, 27, 28, 29, 31, 33]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S06"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C13",
+      "text": "Traxler: Gegenschach vor Material: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P13; Fried Liver, Vier-Springer, Scotch-Gambit, Nebenwege und ersticktes Matt; PDF-S. [25, 26, 27, 28, 29, 31, 33]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S06"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C14",
+      "text": "Ruhig mit …Be7: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P14; Zweispringerspiel 4.d3 Be7; 4…h6 und vorbereiteter Zentralvorstoß; PDF-S. [8, 9, 10]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S02"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C15",
+      "text": "Schottisches Gambit: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P15; Fried Liver, Vier-Springer, Scotch-Gambit, Nebenwege und ersticktes Matt; PDF-S. [25, 26, 27, 28, 29, 31, 33]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S06"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C16",
+      "text": "Ungarische Verteidigung: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P16; Ungarisch 3…Be7 mit d4/d6 und Pariser Verteidigung 3…d6; PDF-S. [170]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C17",
+      "text": "Pariser Verteidigung: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P17; Ungarisch 3…Be7 mit d4/d6 und Pariser Verteidigung 3…d6; PDF-S. [170]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S01"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C18",
+      "text": "Vier Springer: …Nxe4 und …d5: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P18; Fried Liver, Vier-Springer, Scotch-Gambit, Nebenwege und ersticktes Matt; PDF-S. [25, 26, 27, 28, 29, 31, 33]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S06"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C19",
+      "text": "Blackburne-Falle als Gegenbeispiel: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P19; Fried Liver, Vier-Springer, Scotch-Gambit, Nebenwege und ersticktes Matt; PDF-S. [25, 26, 27, 28, 29, 31, 33]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S06"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C20",
+      "text": "Offene f-Linie nach …Bxe3: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P20; Mason–Winawer, Vienna 1882, vollständige Hauptlinie bis 44.Bc8+ 1–0; PDF-S. [14, 15]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S03"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C21",
+      "text": "Legal-Motiv: Matt vor Damengewinn: legale Quellzugfolge und eigenständig formulierte Erklärung ihrer Brettwirkung.",
+      "context": "P21; Game #3 – Legal’s Mate: 6.Nxe5 Bxd1 7.Bxf7+ Ke7 8.Nd5#; konstruierte Fallenfolge; PDF-S. [32, 33, 34, 35, 36, 37]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S11"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    },
+    {
+      "id": "C22",
+      "text": "Redaktionelles Gegenbeispiel: ungedeckte Dame: redaktionell konstruierte Abweichung ab der belegten Grundstellung, keine Autorenempfehlung.",
+      "context": "P22; Konzept: d3, Nbd2–f1–g3, h3, Re1, …d5 und Ausnahmen; PDF-S. [3, 4, 5, 6, 7]. Repertoireempfehlung und Illustration sind je Zug gekennzeichnet.",
+      "source_ids": [
+        "S02"
+      ],
+      "kind": "editorial_judgment",
+      "status": "supported"
+    }
+  ],
+  "strategy_claims": [
+    {
+      "id": "SC-CH01",
+      "passage_ids": [
+        "T02"
+      ],
+      "title": "Italienisch erkennen: Zentrum und f7",
+      "core_idea": "Weiß verbindet Entwicklung und Rochade mit Druck auf f7. Schwarz entwickelt …Bc5 oder …Nf6 und prüft das Zentrum.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P01"
+      ],
+      "reference_position_ids": [
+        "R01"
+      ],
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M17"
+      ]
+    },
+    {
+      "id": "SC-CH02",
+      "passage_ids": [
+        "T02"
+      ],
+      "title": "Giuoco Pianissimo: entwickeln und umgruppieren",
+      "core_idea": "Weiß verbessert den Springer über d2–f1–g3 und prüft d4. Schwarz hält die Mitte beweglich und sucht …d5 oder …Be6 gegen den italienischen Läufer.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P02",
+        "V-P03"
+      ],
+      "reference_position_ids": [
+        "R02"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH03",
+      "passage_ids": [
+        "T02",
+        "T09"
+      ],
+      "title": "Schwarz spielt …d5: den Zeitpunkt beurteilen",
+      "core_idea": "Schwarz will …d5 zur Aktivierung nutzen. Weiß prüft exd5 und die offenen Diagonalen; nach schwarzer Rochade kann das Entlastung statt Angriff bedeuten.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P04",
+        "V-P05"
+      ],
+      "reference_position_ids": [
+        "R03"
+      ],
+      "mechanism_ids": [
+        "M17",
+        "M18",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH04",
+      "passage_ids": [
+        "T01"
+      ],
+      "title": "Offenes Italienisch: Schachgebote und Isolani",
+      "core_idea": "Weiß sucht aktive Figuren und gegebenenfalls d5; Schwarz strebt Kontrolle vor dem Bauern und günstige Abtäusche an. Der genaue Wert hängt von Aktivität und König ab.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P06",
+        "V-P07"
+      ],
+      "reference_position_ids": [
+        "R04"
+      ],
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M15",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH05",
+      "passage_ids": [
+        "T06"
+      ],
+      "title": "Evans-Gambit: Tempi gegen einen Bauern",
+      "core_idea": "Weiß nutzt Tempi für Entwicklung und Zentralspiel. Schwarz kann solide entwickeln, Material zurückgeben oder das Gambit mit …Bb6 ablehnen.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P08",
+        "V-P09",
+        "V-P10"
+      ],
+      "reference_position_ids": [
+        "R05"
+      ],
+      "mechanism_ids": [
+        "M16",
+        "M10",
+        "M18",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH06",
+      "passage_ids": [
+        "T10",
+        "T11"
+      ],
+      "title": "Zweispringerspiel: f7 und aktives Gegenspiel",
+      "core_idea": "Weiß bringt den König in Sicherheit und entwickelt weiter. Schwarz gewinnt Tempi gegen Läufer und Springer und nutzt …e4 oder …c5 zur Initiative.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P11",
+        "V-P12",
+        "V-P13"
+      ],
+      "reference_position_ids": [
+        "R06"
+      ],
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M18",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH07",
+      "passage_ids": [
+        "T07",
+        "T11"
+      ],
+      "title": "Ruhiges Zweispringerspiel und schottischer Übergang",
+      "core_idea": "Weiß kann ruhig aufbauen oder die Mitte öffnen. Schwarz wählt …Be7 für Entwicklung und Rochade oder reagiert in offenen Linien mit …Nxe4 und …d5.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P14",
+        "V-P15"
+      ],
+      "reference_position_ids": [
+        "R07"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH08",
+      "passage_ids": [
+        "T12",
+        "T11",
+        "T15",
+        "T02"
+      ],
+      "title": "Nebenwege und taktische Gegenbeispiele",
+      "core_idea": "Weiß entwickelt und prüft d4 gegen ruhige Verteidigungen. Schwarz kann nach …Nxe4 mit …d5 einen Doppelangriff im Zentrum anstreben.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P16",
+        "V-P17",
+        "V-P18",
+        "V-P19",
+        "V-P21",
+        "V-P22"
+      ],
+      "reference_position_ids": [
+        "R08"
+      ],
+      "mechanism_ids": [
+        "M16",
+        "M17",
+        "M18",
+        "ITM01"
+      ]
+    },
+    {
+      "id": "SC-CH09",
+      "passage_ids": [
+        "T04"
+      ],
+      "title": "Modellpartien, Strukturwandel und Transfer",
+      "core_idea": "Mason aktiviert Türme auf der f-Linie und öffnet später das Zentrum. Emms nutzt im einen Beispiel einen Turmschwenk, im anderen aktive Figuren und den König im Endspiel.",
+      "statement_kind": "editorial_interpretation",
+      "origin_note": "Eigenständige Quellenparaphrase und Anwendung am konkreten Brett.",
+      "variant_ids": [
+        "V-P20"
+      ],
+      "reference_position_ids": [
+        "R09"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M10",
+        "M12",
+        "M15",
+        "M18",
+        "ITM01"
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "id": "BS01",
+      "passage_ids": [
+        "T02"
+      ],
+      "name": "c3/d3/e4 gegen d6/e5",
+      "reference_position_ids": [
+        "R-P02"
+      ],
+      "mechanism_ids": [
+        "ITM01"
+      ],
+      "identifying_features": "Flexible e-Bauernspannung; c3 bereitet d4 vor.",
+      "white_plan": "Figuren verbessern, d4 vorbereiten und den Läufer erhalten.",
+      "black_plan": "…d5 vorbereiten oder den Läufer durch …Be6 befragen.",
+      "strategic_risks": "Plan nur bei passender Figurenkoordination und Königssicherheit anwenden; statische Merkmale ersetzen keine konkrete Rechnung.",
+      "pawn_breaks": [
+        "d3–d4",
+        "…d6–d5"
+      ]
+    },
+    {
+      "id": "BS02",
+      "passage_ids": [
+        "T01"
+      ],
+      "name": "Isolierter weißer d-Bauer",
+      "reference_position_ids": [
+        "R-P06"
+      ],
+      "mechanism_ids": [
+        "M05"
+      ],
+      "identifying_features": "Ein weißer Bauer d4 ohne weißen Bauern auf c- und e-Linie.",
+      "white_plan": "Aktivität und Raum nutzen; d5 bei günstiger Figurenstellung prüfen.",
+      "black_plan": "d5 kontrollieren, blockieren und passende Figuren tauschen.",
+      "strategic_risks": "Plan nur bei passender Figurenkoordination und Königssicherheit anwenden; statische Merkmale ersetzen keine konkrete Rechnung.",
+      "pawn_breaks": [
+        "d4–d5"
+      ]
+    },
+    {
+      "id": "BS03",
+      "passage_ids": [
+        "T06"
+      ],
+      "name": "Evans-Zentrum mit Materialdefizit",
+      "reference_position_ids": [
+        "R-P08"
+      ],
+      "mechanism_ids": [
+        "ITM01"
+      ],
+      "identifying_features": "Weiß hat den b-Bauern geopfert und nutzt c-/d-Zentralzüge.",
+      "white_plan": "Entwicklung und offene Linien rechtzeitig in Aktivität verwandeln.",
+      "black_plan": "Entwickeln und gegebenenfalls Material zur Entlastung zurückgeben.",
+      "strategic_risks": "Plan nur bei passender Figurenkoordination und Königssicherheit anwenden; statische Merkmale ersetzen keine konkrete Rechnung.",
+      "pawn_breaks": [
+        "d2–d4",
+        "…d7–d5"
+      ]
+    },
+    {
+      "id": "BS04",
+      "passage_ids": [
+        "T10"
+      ],
+      "name": "Dynamische schwarze Zentralstellung",
+      "reference_position_ids": [
+        "R-P11"
+      ],
+      "mechanism_ids": [
+        "ITM01"
+      ],
+      "identifying_features": "Bauernabtäusche im Polerio-Zweig öffnen Linien; keine symmetrische Pianissimo-Struktur.",
+      "white_plan": "König sichern und den materiellen Vorteil konsolidieren.",
+      "black_plan": "Mit Tempi und Figurenaktivität ausreichend Gegenspiel schaffen.",
+      "strategic_risks": "Plan nur bei passender Figurenkoordination und Königssicherheit anwenden; statische Merkmale ersetzen keine konkrete Rechnung.",
+      "pawn_breaks": [
+        "…e5–e4",
+        "…c6–c5"
+      ]
+    },
+    {
+      "id": "BS05",
+      "passage_ids": [
+        "T04"
+      ],
+      "name": "Doppelbauern e3/e4 und halboffene f-Linie",
+      "reference_position_ids": [
+        "R09"
+      ],
+      "mechanism_ids": [
+        "M10"
+      ],
+      "identifying_features": "fxe3 öffnet die f-Linie und vermehrt den Einfluss auf zentrale Felder.",
+      "white_plan": "König sichern und Türme auf die f-Linie bringen; d4 im richtigen Moment.",
+      "black_plan": "Die langsame Aktivierung durch Zentral- oder Flügelspiel unterbrechen.",
+      "strategic_risks": "Plan nur bei passender Figurenkoordination und Königssicherheit anwenden; statische Merkmale ersetzen keine konkrete Rechnung.",
+      "pawn_breaks": [
+        "d3–d4"
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "M05",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Dynamik des isolierten Damenbauern",
+      "description": "Den isolierten d-Bauern als Raumgeber und Ausgangspunkt aktiver Figuren nutzen, bevor seine statische Schwäche überwiegt.",
+      "strategic_goal": "Den isolierten d-Bauern als Raumgeber und Ausgangspunkt aktiver Figuren nutzen, bevor seine statische Schwäche überwiegt.",
+      "executing_side": "both",
+      "typical_direction": "center_and_kingside",
+      "relevant_pawn_structure": "Isolierter Bauer d4 oder d5 ohne eigenen c-/e-Bauern",
+      "attack_target": "König, zentrale Einbruchsfelder und Öffnung blockierter Linien",
+      "application_prerequisites": [
+        "Hinreichend aktive Figuren und eine konkrete Wirkung des Raumvorteils; noch genügend Angriffskräfte."
+      ],
+      "supporting_pieces": [
+        "Koordinierte Leichtfiguren, Turmunterstützung und Damenangriff"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Ne5, Figuren gegen den König, Türme c1/d1/e1 und gegebenenfalls d4-d5; farbvertauscht entsprechend prüfen."
+      ],
+      "opponent_counterplay": [
+        "Gegner blockiert vor dem Bauern, erzwingt Abtäusche und greift den isolierten Bauern an."
+      ],
+      "risks": [
+        "Ohne Kompensation vereinfacht sich die Stellung zu einer dauerhaft zu verteidigenden Schwäche."
+      ],
+      "alternative_plans": [
+        "Bauernauflösung durch geeigneten Abtausch oder Übergang in eine andere Struktur."
+      ],
+      "transfer_limits": [
+        "Der verbleibende gegnerische c- oder e-Bauer verändert Hebel und Diagonalen; gleiche Isolani-Form genügt nicht für identische Taktik."
+      ]
+    },
+    {
+      "id": "M06",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Blockade und Vereinfachung gegen den Isolani",
+      "description": "Die Beweglichkeit des isolierten d-Bauern hemmen, Angriffskräfte reduzieren und seine Verteidigung belasten.",
+      "strategic_goal": "Die Beweglichkeit des isolierten d-Bauern hemmen, Angriffskräfte reduzieren und seine Verteidigung belasten.",
+      "executing_side": "both",
+      "typical_direction": "center",
+      "relevant_pawn_structure": "Isolani des Gegners; Blockadefeld direkt davor",
+      "attack_target": "Bauern d4/d5 und eingeschränkte gegnerische Figuren",
+      "application_prerequisites": [
+        "Ein Blockadefeld kann gehalten werden, ohne einen entscheidenden Angriff zuzulassen."
+      ],
+      "supporting_pieces": [
+        "Springer als Blockadefigur, Türme gegen d4, aktive verbleibende Läufer"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Schwarzer Springer d5 gegen d4; Umgruppierungen über b4/d7/b6; gezielte statt pauschale Figurenabtausche."
+      ],
+      "opponent_counterplay": [
+        "Durchbruch, Königsangriff, Abtausch des Blockadeurs oder Strukturveränderung."
+      ],
+      "risks": [
+        "Zu viele Abtäusche können auch eigene Gewinnchancen beseitigen; falsche Abtäusche aktivieren den Gegner."
+      ],
+      "alternative_plans": [
+        "Aktives Gegenspiel und Sicherung des Königs vor der reinen Bauernbelagerung."
+      ],
+      "transfer_limits": [
+        "Die Faustregel ist keine Garantie eines gewonnenen Endspiels. Besitz des Blockadefeldes muss konkret belegt werden."
+      ]
+    },
+    {
+      "id": "M09",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Strategische Springerstützpunkte und Umgruppierung",
+      "description": "Ein durch Bauern nicht leicht vertreibbares Feld mit konkreter Funktion besetzen und die Route dorthin begründen.",
+      "strategic_goal": "Ein durch Bauern nicht leicht vertreibbares Feld mit konkreter Funktion besetzen und die Route dorthin begründen.",
+      "executing_side": "both",
+      "typical_direction": "center_and_flanks",
+      "relevant_pawn_structure": "IQP, slawische Raumstellung oder durch a4 entstandene Felder",
+      "attack_target": "Blockadefeld, gegnerische Bauern und Einbruchsfelder",
+      "application_prerequisites": [
+        "Das Feld ist erreichbar, ausreichend unterstützt und für Angriff/Blockade relevant."
+      ],
+      "supporting_pieces": [
+        "Deckende Bauern, übrige Leichtfiguren und Turmkoordination"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Ne5 über f3; ...Na6-b4; ...Nc6-b4-d5; nicht alle genannten Routen sind in jeder Stellung möglich."
+      ],
+      "opponent_counterplay": [
+        "Tausch des Springers, Hebel gegen seine Stütze, Gegenangriff auf der anderen Brettseite."
+      ],
+      "risks": [
+        "Ein schön aussehender Springer kann das Zentrum verlassen oder auf dem Zielfeld eingeschlossen werden."
+      ],
+      "alternative_plans": [
+        "Die Figur auf einem funktional besseren Feld behalten statt nur geometrisch vorzurücken."
+      ],
+      "transfer_limits": [
+        "Ein Randfeld ist nur mit einer konkreten Fortsetzung gut; die Stützpunktidee ist keine pauschale Aufstellungsregel."
+      ]
+    },
+    {
+      "id": "M10",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Druck auf offenen und halboffenen Linien",
+      "description": "Durch Abtäusche entstandene Linien mit koordinierten Schwerfiguren nutzen; Einbruch und Zielbauer bestimmen.",
+      "strategic_goal": "Durch Abtäusche entstandene Linien mit koordinierten Schwerfiguren nutzen; Einbruch und Zielbauer bestimmen.",
+      "executing_side": "both",
+      "typical_direction": "line_dependent",
+      "relevant_pawn_structure": "Karlsbad c-/e-Linien, QGA c-Linie, Isolani-Zentrallinien, offene c-Linie im slawischen Abtausch",
+      "attack_target": "Schwacher Bauer, siebte Reihe oder König",
+      "application_prerequisites": [
+        "Eine konkrete Linie und ein sinnvolles Ziel bzw. Einbruchsfeld bestehen; Figurenwege sind frei."
+      ],
+      "supporting_pieces": [
+        "Dame und Leichtfiguren kontrollieren Einbruchsfelder"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Rc1 gegen c-Bauern, ...Re8 im Karlsbad, Rd1 gegen Zentrum; Turmschwenk erst nach tatsächlicher Routenprüfung."
+      ],
+      "opponent_counterplay": [
+        "Linie tauschen/überdecken, aktive Gegenlinie oder günstiger Strukturwechsel."
+      ],
+      "risks": [
+        "Linienbesitz ohne Einbruch kann wertlos sein; ein Turm kann bei einseitigem Druck ungedeckt zurückbleiben."
+      ],
+      "alternative_plans": [
+        "Besseres Einbruchsfeld vorbereiten oder den gegnerischen Hebel prophylaktisch behandeln."
+      ],
+      "transfer_limits": [
+        "Offene und halboffene Linien sind nicht gleich. Das Ziel bestimmt die Spielrichtung, nicht der Eröffnungsname."
+      ]
+    },
+    {
+      "id": "M12",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Königsflügelangriff aus Figurenaktivität",
+      "description": "Einen Angriff aus Raum, geöffneten Linien und ausreichenden Angriffskräften aufbauen, statt ihn aus dem Eröffnungsnamen abzuleiten.",
+      "strategic_goal": "Einen Angriff aus Raum, geöffneten Linien und ausreichenden Angriffskräften aufbauen, statt ihn aus dem Eröffnungsnamen abzuleiten.",
+      "executing_side": "both",
+      "typical_direction": "kingside",
+      "relevant_pawn_structure": "Aktives Isolani-Spiel, QGA-Raumzentrum oder veränderte slawische Zentralstellung",
+      "attack_target": "König und geschwächte Deckungsfelder",
+      "application_prerequisites": [
+        "Figuren können rechtzeitig mitwirken; Zentrum und eigener König sind hinreichend sicher."
+      ],
+      "supporting_pieces": [
+        "Zusammenwirkende Dame, Läufer, Springer und ggf. schwenkender Turm"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Ne5, Dame und Läufer gegen den König, Turmüberführung oder geeigneter f-/h-Hebel nur bei konkreter Unterstützung."
+      ],
+      "opponent_counterplay": [
+        "Gegenstoß im Zentrum/Damenflügel, Figurenabtausch und Verteidigungsumgruppierung."
+      ],
+      "risks": [
+        "Ein ungedeckter König oder fehlende Angriffskräfte können ein Opfer widerlegen; der Verteidiger erhält Tempi."
+      ],
+      "alternative_plans": [
+        "Stellung verbessern oder gegnerisches Gegenspiel zuerst begrenzen."
+      ],
+      "transfer_limits": [
+        "Quellen zeigen sowohl gelungene Angriffe als auch falsche Flügelvorstöße; kein allgemeiner Königsflügelplan für alle Varianten."
+      ]
+    },
+    {
+      "id": "M15",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Funktionale Figurenabtausche",
+      "description": "Die nach einem Tausch verbleibenden Figuren, Felder, Bauern und Königsangriffe beurteilen.",
+      "strategic_goal": "Die nach einem Tausch verbleibenden Figuren, Felder, Bauern und Königsangriffe beurteilen.",
+      "executing_side": "both",
+      "typical_direction": "center",
+      "relevant_pawn_structure": "IQP, slawischer Läuferkampf, QGA ohne Damen",
+      "attack_target": "Angriffskraft oder zentrale Verteidigung des Gegners",
+      "application_prerequisites": [
+        "Vorher-/Nachherstellung und neue Bauernstruktur sind nachvollzogen."
+      ],
+      "supporting_pieces": [
+        "Die verbleibende Koordination zählt stärker als ein pauschaler materieller Figurenvergleich"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Blockade fördern, Angriffskräfte reduzieren, problematische Figur tauschen oder dem Gegner ein starkes Feld nehmen."
+      ],
+      "opponent_counterplay": [
+        "Gegner kann durch Rücknahme eine Linie öffnen, Bauernmehrheit ändern oder aktive Gegenchancen erhalten."
+      ],
+      "risks": [
+        "Vereinfachung kann eigene Gewinnchancen reduzieren; Läufer gegen Springer ist nicht ohne Stellung gut oder schlecht."
+      ],
+      "alternative_plans": [
+        "Spannung halten oder die eigene problematische Figur verbessern."
+      ],
+      "transfer_limits": [
+        "Isolani-Besitzer vermeiden nicht ausnahmslos jeden Tausch; auch nach Damentausch bleiben taktische Möglichkeiten."
+      ]
+    },
+    {
+      "id": "M16",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Forcierte Tempi vor Materialgewinn",
+      "description": "Schachgebote und direkte Angriffe beider Seiten vor einem Materialgriff berechnen und Umwandlungswahl daran messen.",
+      "strategic_goal": "Schachgebote und direkte Angriffe beider Seiten vor einem Materialgriff berechnen und Umwandlungswahl daran messen.",
+      "executing_side": "both",
+      "typical_direction": "tactical_not_fixed_flank",
+      "relevant_pawn_structure": "Geöffnete Diagonalen und exponierte Könige",
+      "attack_target": "König und nachfolgend ungedeckte Figur",
+      "application_prerequisites": [
+        "Konkrete legale Zugfolge; Zugrecht und Rückschläge sind bekannt."
+      ],
+      "supporting_pieces": [
+        "Koordinierte Angriffsfiguren und vorgerückter Bauer"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Albin: ...exf2+ und ...fxg1=N+; QGA: konkrete Nutzung von Qf3 statt Routineentwicklung."
+      ],
+      "opponent_counterplay": [
+        "Gefährlichen Bauern entfernen, Linie schließen oder mit einem stärkeren Tempo reagieren."
+      ],
+      "risks": [
+        "Ein Motivbild ersetzt keine Berechnung; eine Umwandlung mit Schach ist nicht in jeder Stellung die richtige."
+      ],
+      "alternative_plans": [
+        "Sichere Gefahrenabwehr vor Materialgewinn."
+      ],
+      "transfer_limits": [
+        "Lasker-Motiv im Albin ist von der QGD-Lasker-Verteidigung zu trennen; X06 ist bereits eine vorhandene Aufgabe."
+      ]
+    },
+    {
+      "id": "M17",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Liniengeometrie und Blockade eines Motivs",
+      "description": "Vor einem taktischen Muster prüfen, welche Zwischenfelder tatsächlich frei oder blockiert sind.",
+      "strategic_goal": "Vor einem taktischen Muster prüfen, welche Zwischenfelder tatsächlich frei oder blockiert sind.",
+      "executing_side": "both",
+      "typical_direction": "line_dependent",
+      "relevant_pawn_structure": "Offene Diagonale oder Linie mit konkretem Ziel",
+      "attack_target": "Ungedeckte Figur oder König am Ende der Linie",
+      "application_prerequisites": [
+        "Die vollständige Strahlgeometrie und Zwischenzüge werden am Brett geprüft."
+      ],
+      "supporting_pieces": [
+        "Angriffsfigur, Linienöffner und Deckung gegen Gegenangriffe"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Qf3 entlang f3-e4-d5-c6-b7-a8; eigenes e4 unterbricht genau diese Wirkung."
+      ],
+      "opponent_counterplay": [
+        "Zwischenstellen, Ziel wegziehen oder den Angreifer mit Tempo angreifen."
+      ],
+      "risks": [
+        "Kopieren des Musterzuges bei verändertem Bauernstand verliert die taktische Begründung."
+      ],
+      "alternative_plans": [
+        "Entwicklung und Zentralspiel, wenn die Voraussetzung fehlt."
+      ],
+      "transfer_limits": [
+        "Sichtbare geometrische Ähnlichkeit ist kein Beleg derselben taktischen Wirkung."
+      ]
+    },
+    {
+      "id": "M18",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Gegenspiel und rechtzeitiger Planwechsel",
+      "description": "Den eigenen Plan unterbrechen, sobald gegnerische Aktivität, neue Felder oder ein Zentralhebel dringlicher werden.",
+      "strategic_goal": "Den eigenen Plan unterbrechen, sobald gegnerische Aktivität, neue Felder oder ein Zentralhebel dringlicher werden.",
+      "executing_side": "both",
+      "typical_direction": "position_dependent",
+      "relevant_pawn_structure": "Asymmetrische Mehrheiten, Raumketten und aktive Figuren",
+      "attack_target": "Eigene Koordination und neue Ziele im gegnerischen Lager",
+      "application_prerequisites": [
+        "Konkrete gegnerische Möglichkeiten statt nur des eigenen Wunschplans wurden geprüft."
+      ],
+      "supporting_pieces": [
+        "Aktive Läufer/Springer und Türme gegen die relevante offene Linie"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "Schwarz nutzt nach a4 b4; im Slawen reagieren ...Nc5 oder ...f5 auf weiße Flügelpläne; im Albin begrenzt d4 die weiße Entwicklung."
+      ],
+      "opponent_counterplay": [
+        "Prophylaxe, Vereinfachung, Rückzug oder eigener forcierter Gegenstoß."
+      ],
+      "risks": [
+        "Ein universeller Flügelplan ignoriert Zentrum und Königssicherheit."
+      ],
+      "alternative_plans": [
+        "Plan nach Neubewertung wechseln, auch wenn die ursprüngliche Idee grundsätzlich richtig war."
+      ],
+      "transfer_limits": [
+        "Strukturgleichheit garantiert keine gleiche Spielrichtung; konkrete Zeitfaktoren entscheiden."
+      ]
+    },
+    {
+      "id": "M19",
+      "passage_ids": [
+        "T14"
+      ],
+      "name": "Prophylaxe mit erkennbarem Preis",
+      "description": "Eine konkrete gegnerische Idee erschweren und zugleich die dadurch geschwächten Felder benennen.",
+      "strategic_goal": "Eine konkrete gegnerische Idee erschweren und zugleich die dadurch geschwächten Felder benennen.",
+      "executing_side": "both",
+      "typical_direction": "queenside_or_center",
+      "relevant_pawn_structure": "Slawisch/QGA mit geplanter Stütze ...b5; Karlsbader Gegenmaßnahmen",
+      "attack_target": "Stütze, Einbruchsfeld und gegnerische Vorbereitung",
+      "application_prerequisites": [
+        "Gegnerische Absicht ist stellungsbezogen identifiziert, keine bloß denkbare beliebige Folge."
+      ],
+      "supporting_pieces": [
+        "Deckende Figuren und Reaktion auf die freigegebenen Felder"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "a4 erschwert die Bauernstütze b5, überlässt aber häufig b4; ...b5 kann gegen einen Minderheitsangriff festlegen."
+      ],
+      "opponent_counterplay": [
+        "Andere Hebel wählen oder das geschwächte Feld mit einer Figur besetzen."
+      ],
+      "risks": [
+        "Ein prophylaktischer Bauernzug kostet Tempo und kann ein Einbruchsfeld schaffen."
+      ],
+      "alternative_plans": [
+        "Entwicklung oder zentrale Gegenaktion, wenn die gegnerische Idee noch nicht dringend ist."
+      ],
+      "transfer_limits": [
+        "a4 verhindert ...b5 nicht regeltechnisch und ist nicht in jeder QGA-Stellung nötig."
+      ]
+    },
+    {
+      "id": "ITM01",
+      "passage_ids": [
+        "T01",
+        "T02",
+        "T05",
+        "T09"
+      ],
+      "name": "Zentralhebel d4/…d5 im offenen e-Spiel",
+      "description": "Die d-Bauern verändern die e4/e5-Spannung und öffnen Linien; der Zeitpunkt hängt von Entwicklung, König und taktischen Zwischenzügen ab.",
+      "strategic_goal": "Raum oder aktive Figuren gewinnen und gegnerische Flügelpläne durch Zentralspiel begrenzen.",
+      "executing_side": "both",
+      "typical_direction": "Zentrum; Folgen auf beiden Flügeln",
+      "relevant_pawn_structure": "e4/e5 mit d3/d6 oder unmittelbar geöffnetem Zentrum",
+      "attack_target": "Gegnerisches Zentrum und Figuren hinter der geöffneten Zentralspannung",
+      "application_prerequisites": [
+        "Legale Zentralöffnung und alle Schachs nach Abtausch berechnen.",
+        "Entwicklung und Königssicherheit beider Seiten vergleichen."
+      ],
+      "supporting_pieces": [
+        "Springer f3/f6",
+        "Türme auf e- und d-Linien",
+        "Läufer c4/c5"
+      ],
+      "typical_sequences_and_maneuvers": [
+        "c3 und d3–d4",
+        "…d5 exd5 …Nxd5",
+        "…d5 im Zweispringerspiel unterbricht c4–f7"
+      ],
+      "opponent_counterplay": [
+        "Gegenschachs und Angriffe auf f7/f2",
+        "Blockade oder günstige Abtäusche"
+      ],
+      "risks": [
+        "Zu frühes Öffnen vor der Rochade",
+        "Zu langes Manövrieren bei drohendem Zentraldurchbruch"
+      ],
+      "alternative_plans": [
+        "Entwicklung abschließen und Spannung halten",
+        "Läufer erhalten und Flügelraum nutzen"
+      ],
+      "transfer_limits": [
+        "Nicht gleichbedeutend mit …c5 gegen d4 im Damengambit.",
+        "Gleiche Bauernzüge können bei anderem Königsstand taktisch verschieden wirken."
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "PLAN-CH01-white",
+      "claim_id": "SC-CH01",
+      "reference_position_ids": [
+        "R01"
+      ],
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M17"
+      ],
+      "side": "white",
+      "plan": "Weiß verbindet Entwicklung und Rochade mit Druck auf f7. Schwarz entwickelt …Bc5 oder …Nf6 und prüft das Zentrum.",
+      "counterplay": "…Nf6 greift e4 an; …Bc5 kontrolliert d4. Auf f7 steht ein gedeckter Bauer, kein frei gewinnbares Material.",
+      "preparation": [
+        "Nf3 kontrolliert e5 und d4; Bc4 wirkt über d5 und e6 nach f7. Beide Figuren tragen zur schnellen Rochade bei."
+      ],
+      "maneuvers": [
+        "c3 kann d4 stützen; d3 kann e4 stützen. Beide Züge haben einen Zeitpreis und verändern die Springerentwicklung."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…Nf6 greift e4 an; …Bc5 kontrolliert d4. Auf f7 steht ein gedeckter Bauer, kein frei gewinnbares Material."
+        ],
+        "strategic": [
+          "Weiß verbindet Entwicklung und Rochade mit Druck auf f7. Schwarz entwickelt …Bc5 oder …Nf6 und prüft das Zentrum."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "Angriffsgeometrie und forcierte Tempi sind aus anderen Kursen bekannt; ihre konkrete Anwendung hängt hier vom offenen Zentrum ab."
+      ]
+    },
+    {
+      "id": "PLAN-CH01-black",
+      "claim_id": "SC-CH01",
+      "reference_position_ids": [
+        "R01"
+      ],
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M17"
+      ],
+      "side": "black",
+      "plan": "Mit …Bc5 oder …Nf6 entwickeln, e4 und d4 kontrollieren und den König sichern.",
+      "counterplay": "…Nf6 greift e4 an; …Bc5 kontrolliert d4. Auf f7 steht ein gedeckter Bauer, kein frei gewinnbares Material.",
+      "preparation": [
+        "Nf3 kontrolliert e5 und d4; Bc4 wirkt über d5 und e6 nach f7. Beide Figuren tragen zur schnellen Rochade bei."
+      ],
+      "maneuvers": [
+        "c3 kann d4 stützen; d3 kann e4 stützen. Beide Züge haben einen Zeitpreis und verändern die Springerentwicklung."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…Nf6 greift e4 an; …Bc5 kontrolliert d4. Auf f7 steht ein gedeckter Bauer, kein frei gewinnbares Material."
+        ],
+        "strategic": [
+          "Weiß verbindet Entwicklung und Rochade mit Druck auf f7. Schwarz entwickelt …Bc5 oder …Nf6 und prüft das Zentrum."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "Angriffsgeometrie und forcierte Tempi sind aus anderen Kursen bekannt; ihre konkrete Anwendung hängt hier vom offenen Zentrum ab."
+      ]
+    },
+    {
+      "id": "PLAN-CH02-white",
+      "claim_id": "SC-CH02",
+      "reference_position_ids": [
+        "R02"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Weiß verbessert den Springer über d2–f1–g3 und prüft d4. Schwarz hält die Mitte beweglich und sucht …d5 oder …Be6 gegen den italienischen Läufer.",
+      "counterplay": "Vor Re1 und Nf1 sind …Ng4, …d5 und Angriffe gegen den Läufer zu prüfen. Ein langsames Manöver ist nur bei ausreichender Zeit sinnvoll.",
+      "preparation": [
+        "Re1 räumt f1. h3 kontrolliert g4, kostet aber ein Tempo und kann eine Angriffsmarke schaffen. Die Quelle empfiehlt es in ihrem konkreten Aufbau nach der schwarzen Rochade."
+      ],
+      "maneuvers": [
+        "d3–d4 braucht Unterstützung und eine Antwort auf …exd4. Der gegnerische Hebel …d5 kann einen Planwechsel erzwingen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Vor Re1 und Nf1 sind …Ng4, …d5 und Angriffe gegen den Läufer zu prüfen. Ein langsames Manöver ist nur bei ausreichender Zeit sinnvoll."
+        ],
+        "strategic": [
+          "Weiß verbessert den Springer über d2–f1–g3 und prüft d4. Schwarz hält die Mitte beweglich und sucht …d5 oder …Be6 gegen den italienischen Läufer."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M09 wird als bedingte Umgruppierung wiederverwendet. Anders als in Karlsbad gibt es hier keinen automatischen Angriff gegen einen Bauern c6."
+      ]
+    },
+    {
+      "id": "PLAN-CH02-black",
+      "claim_id": "SC-CH02",
+      "reference_position_ids": [
+        "R02"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "Die Mitte mit …d6/e5 halten, Entwicklung vollenden und …d5 oder …Be6 im geeigneten Moment prüfen.",
+      "counterplay": "Vor Re1 und Nf1 sind …Ng4, …d5 und Angriffe gegen den Läufer zu prüfen. Ein langsames Manöver ist nur bei ausreichender Zeit sinnvoll.",
+      "preparation": [
+        "Re1 räumt f1. h3 kontrolliert g4, kostet aber ein Tempo und kann eine Angriffsmarke schaffen. Die Quelle empfiehlt es in ihrem konkreten Aufbau nach der schwarzen Rochade."
+      ],
+      "maneuvers": [
+        "d3–d4 braucht Unterstützung und eine Antwort auf …exd4. Der gegnerische Hebel …d5 kann einen Planwechsel erzwingen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Vor Re1 und Nf1 sind …Ng4, …d5 und Angriffe gegen den Läufer zu prüfen. Ein langsames Manöver ist nur bei ausreichender Zeit sinnvoll."
+        ],
+        "strategic": [
+          "Weiß verbessert den Springer über d2–f1–g3 und prüft d4. Schwarz hält die Mitte beweglich und sucht …d5 oder …Be6 gegen den italienischen Läufer."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M09 wird als bedingte Umgruppierung wiederverwendet. Anders als in Karlsbad gibt es hier keinen automatischen Angriff gegen einen Bauern c6."
+      ]
+    },
+    {
+      "id": "PLAN-CH03-white",
+      "claim_id": "SC-CH03",
+      "reference_position_ids": [
+        "R03"
+      ],
+      "mechanism_ids": [
+        "M17",
+        "M18",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Schwarz will …d5 zur Aktivierung nutzen. Weiß prüft exd5 und die offenen Diagonalen; nach schwarzer Rochade kann das Entlastung statt Angriff bedeuten.",
+      "counterplay": "Im frühen Beispiel kann Qb3 gegen f7 und b7 wirken. Die Damenbewegung ist ein bedingtes Motiv, keine Antwort auf jedes …d5.",
+      "preparation": [
+        "Ein gedeckter Zentralbauer und ein König außerhalb der Diagonale verändern die Funktion von …Nxd5 und …f6."
+      ],
+      "maneuvers": [
+        "Der Hebel …d5 muss nach Entwicklung, Königssicherheit und der möglichen Antwort exd5 beurteilt werden. Ein verzögerter Hebel kann dem Gegner mehr Raum lassen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Im frühen Beispiel kann Qb3 gegen f7 und b7 wirken. Die Damenbewegung ist ein bedingtes Motiv, keine Antwort auf jedes …d5."
+        ],
+        "strategic": [
+          "Schwarz will …d5 zur Aktivierung nutzen. Weiß prüft exd5 und die offenen Diagonalen; nach schwarzer Rochade kann das Entlastung statt Angriff bedeuten."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M17 erklärt die Liniengeometrie, M18 den Planwechsel. Die neue Anwendung des Zentralhebels ist nicht mit dem Damengambit-Hebel …c5 identisch."
+      ]
+    },
+    {
+      "id": "PLAN-CH03-black",
+      "claim_id": "SC-CH03",
+      "reference_position_ids": [
+        "R03"
+      ],
+      "mechanism_ids": [
+        "M17",
+        "M18",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "…d5 erst nach konkreter Prüfung von exd5, offenen Diagonalen und Königssicherheit ausführen; gegebenenfalls zuerst entwickeln.",
+      "counterplay": "Im frühen Beispiel kann Qb3 gegen f7 und b7 wirken. Die Damenbewegung ist ein bedingtes Motiv, keine Antwort auf jedes …d5.",
+      "preparation": [
+        "Ein gedeckter Zentralbauer und ein König außerhalb der Diagonale verändern die Funktion von …Nxd5 und …f6."
+      ],
+      "maneuvers": [
+        "Der Hebel …d5 muss nach Entwicklung, Königssicherheit und der möglichen Antwort exd5 beurteilt werden. Ein verzögerter Hebel kann dem Gegner mehr Raum lassen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Im frühen Beispiel kann Qb3 gegen f7 und b7 wirken. Die Damenbewegung ist ein bedingtes Motiv, keine Antwort auf jedes …d5."
+        ],
+        "strategic": [
+          "Schwarz will …d5 zur Aktivierung nutzen. Weiß prüft exd5 und die offenen Diagonalen; nach schwarzer Rochade kann das Entlastung statt Angriff bedeuten."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M17 erklärt die Liniengeometrie, M18 den Planwechsel. Die neue Anwendung des Zentralhebels ist nicht mit dem Damengambit-Hebel …c5 identisch."
+      ]
+    },
+    {
+      "id": "PLAN-CH04-white",
+      "claim_id": "SC-CH04",
+      "reference_position_ids": [
+        "R04"
+      ],
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M15",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Weiß sucht aktive Figuren und gegebenenfalls d5; Schwarz strebt Kontrolle vor dem Bauern und günstige Abtäusche an. Der genaue Wert hängt von Aktivität und König ab.",
+      "counterplay": "…Bb4+ ist ein unmittelbares Schach. Nach Nc3 sind die absolute Fesselung und …Nxe4 konkret zu beachten; Bd2 verändert die Abtauschfolge.",
+      "preparation": [
+        "Nbxd2 nach dem Läufertausch entwickelt eine Figur ohne die Fesselung auf c3. Ein Tausch kann damit Entwicklung und die Struktur zugleich beeinflussen."
+      ],
+      "maneuvers": [
+        "d4 öffnet sofort, …d5 greift zurück. Ein späteres d5 des Isolani verlangt eine konkrete Prüfung von Blockade und Figurenkoordination."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…Bb4+ ist ein unmittelbares Schach. Nach Nc3 sind die absolute Fesselung und …Nxe4 konkret zu beachten; Bd2 verändert die Abtauschfolge."
+        ],
+        "strategic": [
+          "Weiß sucht aktive Figuren und gegebenenfalls d5; Schwarz strebt Kontrolle vor dem Bauern und günstige Abtäusche an. Der genaue Wert hängt von Aktivität und König ab."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M05 und M06 sind funktional aus dem Damengambit übertragbar. Ein konkretes Opfer aus einer anderen Isolani-Stellung wird dadurch nicht automatisch spielbar."
+      ]
+    },
+    {
+      "id": "PLAN-CH04-black",
+      "claim_id": "SC-CH04",
+      "reference_position_ids": [
+        "R04"
+      ],
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M15",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "…Bb4+ zur Entwicklung nutzen; gegen den Isolani d5 kontrollieren und Abtäusche nur ohne Verlust an Gegenspiel wählen.",
+      "counterplay": "…Bb4+ ist ein unmittelbares Schach. Nach Nc3 sind die absolute Fesselung und …Nxe4 konkret zu beachten; Bd2 verändert die Abtauschfolge.",
+      "preparation": [
+        "Nbxd2 nach dem Läufertausch entwickelt eine Figur ohne die Fesselung auf c3. Ein Tausch kann damit Entwicklung und die Struktur zugleich beeinflussen."
+      ],
+      "maneuvers": [
+        "d4 öffnet sofort, …d5 greift zurück. Ein späteres d5 des Isolani verlangt eine konkrete Prüfung von Blockade und Figurenkoordination."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…Bb4+ ist ein unmittelbares Schach. Nach Nc3 sind die absolute Fesselung und …Nxe4 konkret zu beachten; Bd2 verändert die Abtauschfolge."
+        ],
+        "strategic": [
+          "Weiß sucht aktive Figuren und gegebenenfalls d5; Schwarz strebt Kontrolle vor dem Bauern und günstige Abtäusche an. Der genaue Wert hängt von Aktivität und König ab."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M05 und M06 sind funktional aus dem Damengambit übertragbar. Ein konkretes Opfer aus einer anderen Isolani-Stellung wird dadurch nicht automatisch spielbar."
+      ]
+    },
+    {
+      "id": "PLAN-CH05-white",
+      "claim_id": "SC-CH05",
+      "reference_position_ids": [
+        "R05"
+      ],
+      "mechanism_ids": [
+        "M16",
+        "M10",
+        "M18",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Weiß nutzt Tempi für Entwicklung und Zentralspiel. Schwarz kann solide entwickeln, Material zurückgeben oder das Gambit mit …Bb6 ablehnen.",
+      "counterplay": "…d5 ist auch im Evans-Gambit ein Gegenschlag. Ein Mehrbauer rechtfertigt keinen Entwicklungsrückstand oder einen ungesicherten König.",
+      "preparation": [
+        "Der angegriffene Läufer muss ein Rückzugsfeld wählen. …Ba5, …Be7 oder …Bf8 erzeugen unterschiedliche Stellungen; der Kurs vertieft …Ba5."
+      ],
+      "maneuvers": [
+        "b4 ist ein Angebot gegen den Läufer, c3 ein Tempo mit Zentralstütze, d4 der eigentliche Zentralhebel. Diese Funktionen gehören zusammen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…d5 ist auch im Evans-Gambit ein Gegenschlag. Ein Mehrbauer rechtfertigt keinen Entwicklungsrückstand oder einen ungesicherten König."
+        ],
+        "strategic": [
+          "Weiß nutzt Tempi für Entwicklung und Zentralspiel. Schwarz kann solide entwickeln, Material zurückgeben oder das Gambit mit …Bb6 ablehnen."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M16 priorisiert forcierte Tempi; M10 beschreibt die spätere Liniennutzung. Anders als beim Damengambit ist der geopferte Flügelbauer nicht bloß ein vorübergehendes Angebot gegen einen Zentralbauern."
+      ]
+    },
+    {
+      "id": "PLAN-CH05-black",
+      "claim_id": "SC-CH05",
+      "reference_position_ids": [
+        "R05"
+      ],
+      "mechanism_ids": [
+        "M16",
+        "M10",
+        "M18",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "Den Mehrbauern nicht um jeden Preis halten: entwickeln, das Zentrum angreifen oder Material für Entlastung zurückgeben.",
+      "counterplay": "…d5 ist auch im Evans-Gambit ein Gegenschlag. Ein Mehrbauer rechtfertigt keinen Entwicklungsrückstand oder einen ungesicherten König.",
+      "preparation": [
+        "Der angegriffene Läufer muss ein Rückzugsfeld wählen. …Ba5, …Be7 oder …Bf8 erzeugen unterschiedliche Stellungen; der Kurs vertieft …Ba5."
+      ],
+      "maneuvers": [
+        "b4 ist ein Angebot gegen den Läufer, c3 ein Tempo mit Zentralstütze, d4 der eigentliche Zentralhebel. Diese Funktionen gehören zusammen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…d5 ist auch im Evans-Gambit ein Gegenschlag. Ein Mehrbauer rechtfertigt keinen Entwicklungsrückstand oder einen ungesicherten König."
+        ],
+        "strategic": [
+          "Weiß nutzt Tempi für Entwicklung und Zentralspiel. Schwarz kann solide entwickeln, Material zurückgeben oder das Gambit mit …Bb6 ablehnen."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M16 priorisiert forcierte Tempi; M10 beschreibt die spätere Liniennutzung. Anders als beim Damengambit ist der geopferte Flügelbauer nicht bloß ein vorübergehendes Angebot gegen einen Zentralbauern."
+      ]
+    },
+    {
+      "id": "PLAN-CH06-white",
+      "claim_id": "SC-CH06",
+      "reference_position_ids": [
+        "R06"
+      ],
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M18",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Weiß bringt den König in Sicherheit und entwickelt weiter. Schwarz gewinnt Tempi gegen Läufer und Springer und nutzt …e4 oder …c5 zur Initiative.",
+      "counterplay": "…d5 unterbricht c4–f7 und greift das Zentrum an. Im Traxler kann …Bxf2+ als Gegenschach wichtiger sein als der angegriffene Turm.",
+      "preparation": [
+        "…Na5 greift c4 an; der Springer am Rand erfüllt eine konkrete Tempoaufgabe. Daraus folgt keine allgemeine Empfehlung, Springer an den Rand zu stellen."
+      ],
+      "maneuvers": [
+        "…d5 muss unmittelbar berechnet werden. Nach späterem d2–d4 ist ein en-passant-Schlag …exd3 möglich; P11 spielt den tatsächlichen Übergang ab."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…d5 unterbricht c4–f7 und greift das Zentrum an. Im Traxler kann …Bxf2+ als Gegenschach wichtiger sein als der angegriffene Turm."
+        ],
+        "strategic": [
+          "Weiß bringt den König in Sicherheit und entwickelt weiter. Schwarz gewinnt Tempi gegen Läufer und Springer und nutzt …e4 oder …c5 zur Initiative."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M12 und M16 betreffen aktive Figuren und Tempi. Der Mehrbauer bestimmt nicht allein die Stellung; M18 fordert bei einem Zentralstoß eine neue Bewertung."
+      ]
+    },
+    {
+      "id": "PLAN-CH06-black",
+      "claim_id": "SC-CH06",
+      "reference_position_ids": [
+        "R06"
+      ],
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M18",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "Mit …d5 die Läuferdiagonale unterbrechen, nach …Na5 Tempi gegen c4 gewinnen und die Aktivität im Zentrum erhalten.",
+      "counterplay": "…d5 unterbricht c4–f7 und greift das Zentrum an. Im Traxler kann …Bxf2+ als Gegenschach wichtiger sein als der angegriffene Turm.",
+      "preparation": [
+        "…Na5 greift c4 an; der Springer am Rand erfüllt eine konkrete Tempoaufgabe. Daraus folgt keine allgemeine Empfehlung, Springer an den Rand zu stellen."
+      ],
+      "maneuvers": [
+        "…d5 muss unmittelbar berechnet werden. Nach späterem d2–d4 ist ein en-passant-Schlag …exd3 möglich; P11 spielt den tatsächlichen Übergang ab."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "…d5 unterbricht c4–f7 und greift das Zentrum an. Im Traxler kann …Bxf2+ als Gegenschach wichtiger sein als der angegriffene Turm."
+        ],
+        "strategic": [
+          "Weiß bringt den König in Sicherheit und entwickelt weiter. Schwarz gewinnt Tempi gegen Läufer und Springer und nutzt …e4 oder …c5 zur Initiative."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M12 und M16 betreffen aktive Figuren und Tempi. Der Mehrbauer bestimmt nicht allein die Stellung; M18 fordert bei einem Zentralstoß eine neue Bewertung."
+      ]
+    },
+    {
+      "id": "PLAN-CH07-white",
+      "claim_id": "SC-CH07",
+      "reference_position_ids": [
+        "R07"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Weiß kann ruhig aufbauen oder die Mitte öffnen. Schwarz wählt …Be7 für Entwicklung und Rochade oder reagiert in offenen Linien mit …Nxe4 und …d5.",
+      "counterplay": "Nach …Be7 fehlt der Läuferdruck auf f2; das bedeutet noch keine passive Gesamtstellung. Ein …d5 muss weiterhin vorbereitet oder beantwortet werden.",
+      "preparation": [
+        "Im ruhigen Aufbau können Re1 und a4 sinnvolle Rollen haben. Die Quelle verwendet a4 zur Raumgewinnung und zur Vorbereitung von Figurenfeldern am Damenflügel."
+      ],
+      "maneuvers": [
+        "d4 braucht in der ruhigen Stellung eine andere Begründung als im Gambit. Der Hebel öffnet Figurenlinien und verändert die Deckung von e4."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Nach …Be7 fehlt der Läuferdruck auf f2; das bedeutet noch keine passive Gesamtstellung. Ein …d5 muss weiterhin vorbereitet oder beantwortet werden."
+        ],
+        "strategic": [
+          "Weiß kann ruhig aufbauen oder die Mitte öffnen. Schwarz wählt …Be7 für Entwicklung und Rochade oder reagiert in offenen Linien mit …Nxe4 und …d5."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "Der gemeinsame Zentralgedanke ist übertragbar; die konkrete Figurenstellung ist es nicht. Der Test hält eine neue Stellung zurück und fragt nach dieser Grenze."
+      ]
+    },
+    {
+      "id": "PLAN-CH07-black",
+      "claim_id": "SC-CH07",
+      "reference_position_ids": [
+        "R07"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "Im …Be7-Aufbau rochieren und das Zentrum stabilisieren; gegen d4 die konkrete Antwortfolge statt eines ruhigen Schemas berechnen.",
+      "counterplay": "Nach …Be7 fehlt der Läuferdruck auf f2; das bedeutet noch keine passive Gesamtstellung. Ein …d5 muss weiterhin vorbereitet oder beantwortet werden.",
+      "preparation": [
+        "Im ruhigen Aufbau können Re1 und a4 sinnvolle Rollen haben. Die Quelle verwendet a4 zur Raumgewinnung und zur Vorbereitung von Figurenfeldern am Damenflügel."
+      ],
+      "maneuvers": [
+        "d4 braucht in der ruhigen Stellung eine andere Begründung als im Gambit. Der Hebel öffnet Figurenlinien und verändert die Deckung von e4."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Nach …Be7 fehlt der Läuferdruck auf f2; das bedeutet noch keine passive Gesamtstellung. Ein …d5 muss weiterhin vorbereitet oder beantwortet werden."
+        ],
+        "strategic": [
+          "Weiß kann ruhig aufbauen oder die Mitte öffnen. Schwarz wählt …Be7 für Entwicklung und Rochade oder reagiert in offenen Linien mit …Nxe4 und …d5."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "Der gemeinsame Zentralgedanke ist übertragbar; die konkrete Figurenstellung ist es nicht. Der Test hält eine neue Stellung zurück und fragt nach dieser Grenze."
+      ]
+    },
+    {
+      "id": "PLAN-CH08-white",
+      "claim_id": "SC-CH08",
+      "reference_position_ids": [
+        "R08"
+      ],
+      "mechanism_ids": [
+        "M16",
+        "M17",
+        "M18",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Weiß entwickelt und prüft d4 gegen ruhige Verteidigungen. Schwarz kann nach …Nxe4 mit …d5 einen Doppelangriff im Zentrum anstreben.",
+      "counterplay": "Nach …Qg5 greifen Drohungen gegen g2 und den König in den weißen Materialplan ein. Die Mattfolge ist eine mögliche Fehlerfortsetzung, keine erzwungene Hauptvariante.",
+      "preparation": [
+        "Figurenentwicklung schützt nicht automatisch vor taktischen Schlägen. Prüfe, ob ein Läufer gefesselt ist und ob eigene Figuren Fluchtfelder blockieren."
+      ],
+      "maneuvers": [
+        "…d5 im Vier-Springer-Beispiel gewinnt ein Tempo gegen Läufer und Springer. Gegen …Be7 kann d4 zunächst Raum beanspruchen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Nach …Qg5 greifen Drohungen gegen g2 und den König in den weißen Materialplan ein. Die Mattfolge ist eine mögliche Fehlerfortsetzung, keine erzwungene Hauptvariante."
+        ],
+        "strategic": [
+          "Weiß entwickelt und prüft d4 gegen ruhige Verteidigungen. Schwarz kann nach …Nxe4 mit …d5 einen Doppelangriff im Zentrum anstreben."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M16 und M17 erklären Schachs, Tempo und Fesselung. Die Gegenbeispiele verhindern, dass das allgemeine Ziel f7 mechanisch angewendet wird."
+      ]
+    },
+    {
+      "id": "PLAN-CH08-black",
+      "claim_id": "SC-CH08",
+      "reference_position_ids": [
+        "R08"
+      ],
+      "mechanism_ids": [
+        "M16",
+        "M17",
+        "M18",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "Gegnerische Schachs und Angriffe auf eigene Figuren vor Materialgewinn prüfen; ruhige Verteidigungen durch Entwicklung und Zentralspiel ergänzen.",
+      "counterplay": "Nach …Qg5 greifen Drohungen gegen g2 und den König in den weißen Materialplan ein. Die Mattfolge ist eine mögliche Fehlerfortsetzung, keine erzwungene Hauptvariante.",
+      "preparation": [
+        "Figurenentwicklung schützt nicht automatisch vor taktischen Schlägen. Prüfe, ob ein Läufer gefesselt ist und ob eigene Figuren Fluchtfelder blockieren."
+      ],
+      "maneuvers": [
+        "…d5 im Vier-Springer-Beispiel gewinnt ein Tempo gegen Läufer und Springer. Gegen …Be7 kann d4 zunächst Raum beanspruchen."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Nach …Qg5 greifen Drohungen gegen g2 und den König in den weißen Materialplan ein. Die Mattfolge ist eine mögliche Fehlerfortsetzung, keine erzwungene Hauptvariante."
+        ],
+        "strategic": [
+          "Weiß entwickelt und prüft d4 gegen ruhige Verteidigungen. Schwarz kann nach …Nxe4 mit …d5 einen Doppelangriff im Zentrum anstreben."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "M16 und M17 erklären Schachs, Tempo und Fesselung. Die Gegenbeispiele verhindern, dass das allgemeine Ziel f7 mechanisch angewendet wird."
+      ]
+    },
+    {
+      "id": "PLAN-CH09-white",
+      "claim_id": "SC-CH09",
+      "reference_position_ids": [
+        "R09"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M10",
+        "M12",
+        "M15",
+        "M18",
+        "ITM01"
+      ],
+      "side": "white",
+      "plan": "Mason aktiviert Türme auf der f-Linie und öffnet später das Zentrum. Emms nutzt im einen Beispiel einen Turmschwenk, im anderen aktive Figuren und den König im Endspiel.",
+      "counterplay": "Ein nicht rochierter König kann trotz Materialvorteil angreifbar bleiben. Die Quelle nennt bei Mason–Winawer …O-O als Verteidigungsmöglichkeit; das Ergebnis beseitigt diese Alternative nicht.",
+      "preparation": [
+        "Nf1–g3 ist eine Umgruppierung, kein Sofortangriff. Türme müssen offene Linien tatsächlich erreichen; ein Zielpfeil allein erzeugt keine Kontrolle."
+      ],
+      "maneuvers": [
+        "d4 bei Mason–Winawer richtet sich gegen einen exponierten König. Nach strukturellen Abtäuschen muss das Angriffsziel neu bestimmt werden."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Ein nicht rochierter König kann trotz Materialvorteil angreifbar bleiben. Die Quelle nennt bei Mason–Winawer …O-O als Verteidigungsmöglichkeit; das Ergebnis beseitigt diese Alternative nicht."
+        ],
+        "strategic": [
+          "Mason aktiviert Türme auf der f-Linie und öffnet später das Zentrum. Emms nutzt im einen Beispiel einen Turmschwenk, im anderen aktive Figuren und den König im Endspiel."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "Aus dem Damengambit sind Linienaktivität und Isolani-Blockade bekannt. Der Karlsbader Minderheitsangriff ist bei c3/d3/e4 ohne schwarzes c6-Ziel nicht übertragbar."
+      ]
+    },
+    {
+      "id": "PLAN-CH09-black",
+      "claim_id": "SC-CH09",
+      "reference_position_ids": [
+        "R09"
+      ],
+      "mechanism_ids": [
+        "M09",
+        "M10",
+        "M12",
+        "M15",
+        "M18",
+        "ITM01"
+      ],
+      "side": "black",
+      "plan": "Offene Linien und Zentralstöße des Gegners durch rechtzeitige Königssicherung und aktives Gegenspiel begrenzen; nach Abtäuschen das Endspiel neu bewerten.",
+      "counterplay": "Ein nicht rochierter König kann trotz Materialvorteil angreifbar bleiben. Die Quelle nennt bei Mason–Winawer …O-O als Verteidigungsmöglichkeit; das Ergebnis beseitigt diese Alternative nicht.",
+      "preparation": [
+        "Nf1–g3 ist eine Umgruppierung, kein Sofortangriff. Türme müssen offene Linien tatsächlich erreichen; ein Zielpfeil allein erzeugt keine Kontrolle."
+      ],
+      "maneuvers": [
+        "d4 bei Mason–Winawer richtet sich gegen einen exponierten König. Nach strukturellen Abtäuschen muss das Angriffsziel neu bestimmt werden."
+      ],
+      "threats": {
+        "immediate": [],
+        "potential": [
+          "Ein nicht rochierter König kann trotz Materialvorteil angreifbar bleiben. Die Quelle nennt bei Mason–Winawer …O-O als Verteidigungsmöglichkeit; das Ergebnis beseitigt diese Alternative nicht."
+        ],
+        "strategic": [
+          "Mason aktiviert Türme auf der f-Linie und öffnet später das Zentrum. Emms nutzt im einen Beispiel einen Turmschwenk, im anderen aktive Figuren und den König im Endspiel."
+        ]
+      },
+      "interrupt_conditions": [
+        "Gegnerisches Schach, Materialdrohung oder Zentralöffnung verlangt neue Berechnung."
+      ],
+      "alternatives": [
+        "Entwicklung abschließen, bedrohte Figur sichern oder Spannung halten."
+      ],
+      "transfer_limits": [
+        "Aus dem Damengambit sind Linienaktivität und Isolani-Blockade bekannt. Der Karlsbader Minderheitsangriff ist bei c3/d3/e4 ohne schwarzes c6-Ziel nicht übertragbar."
+      ]
+    }
+  ],
+  "pawn_breaks": [
+    {
+      "id": "PB01",
+      "passage_ids": [
+        "T02"
+      ],
+      "reference_position_id": "R02",
+      "executing_side": "white",
+      "pawn_from": "d3",
+      "pawn_to": "d4",
+      "strategic_goal": "Zentralspannung verändern und Figurenlinien öffnen.",
+      "necessary_preparation": "Figuren koordinieren und die schwarze Antwort auf die Zentralöffnung berechnen.",
+      "supporting_pieces": [
+        "Zentralspringer und Türme"
+      ],
+      "favourable_conditions": [
+        "Ausreichende Entwicklung und berechnete Abtauschfolge."
+      ],
+      "opponent_responses": [
+        "Schlag im Zentrum, Gegenhebel oder taktischer Zwischenzug."
+      ],
+      "premature_push_risks": [
+        "Linien gegen den eigenen König öffnen."
+      ],
+      "possible_structural_consequences": "Abtäusche können offene Linien oder einen isolierten Bauern erzeugen.",
+      "mechanism_id": "ITM01",
+      "execution_semantics": "Bedingter Plan; keine unmittelbare Bestzugbehauptung.",
+      "is_negative_example": false
+    },
+    {
+      "id": "PB02",
+      "passage_ids": [
+        "T02"
+      ],
+      "reference_position_id": "R03",
+      "executing_side": "black",
+      "pawn_from": "d7",
+      "pawn_to": "d5",
+      "strategic_goal": "Zentralspannung verändern und Figurenlinien öffnen.",
+      "necessary_preparation": "Negativbeispiel: König noch in der Mitte; exd5 und Qb3 beachten.",
+      "supporting_pieces": [
+        "Zentralspringer und Türme"
+      ],
+      "favourable_conditions": [
+        "Ausreichende Entwicklung und berechnete Abtauschfolge."
+      ],
+      "opponent_responses": [
+        "Schlag im Zentrum, Gegenhebel oder taktischer Zwischenzug."
+      ],
+      "premature_push_risks": [
+        "Linien gegen den eigenen König öffnen."
+      ],
+      "possible_structural_consequences": "Abtäusche können offene Linien oder einen isolierten Bauern erzeugen.",
+      "mechanism_id": "ITM01",
+      "execution_semantics": "Bedingter Plan; keine unmittelbare Bestzugbehauptung.",
+      "is_negative_example": true
+    },
+    {
+      "id": "PB03",
+      "passage_ids": [
+        "T09"
+      ],
+      "reference_position_id": "R-P05",
+      "executing_side": "white",
+      "pawn_from": "d3",
+      "pawn_to": "d4",
+      "strategic_goal": "Zentralspannung verändern und Figurenlinien öffnen.",
+      "necessary_preparation": "…f6 stützt e5; Entwicklung und Königsposition vor dem Hebel neu bewerten.",
+      "supporting_pieces": [
+        "Zentralspringer und Türme"
+      ],
+      "favourable_conditions": [
+        "Ausreichende Entwicklung und berechnete Abtauschfolge."
+      ],
+      "opponent_responses": [
+        "Schlag im Zentrum, Gegenhebel oder taktischer Zwischenzug."
+      ],
+      "premature_push_risks": [
+        "Linien gegen den eigenen König öffnen."
+      ],
+      "possible_structural_consequences": "Abtäusche können offene Linien oder einen isolierten Bauern erzeugen.",
+      "mechanism_id": "ITM01",
+      "execution_semantics": "Bedingter Plan; keine unmittelbare Bestzugbehauptung.",
+      "is_negative_example": false
+    }
+  ],
+  "exercises": [
+    {
+      "id": "X01",
+      "objective_id": "O01",
+      "chapter_id": "CH01",
+      "node_id": "N3f14009766c295",
+      "path_id": "XP01",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Was bedeutet der Läuferzug nach c4 in dieser Stellung?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Der Läufer entwickelt sich und greift f7 an; ein Opfer braucht zusätzliche konkrete Gründe."
+        },
+        {
+          "id": "B",
+          "text": "Weil nur der König f7 deckt, gewinnt Bxf7+ immer."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Der Läufer entwickelt sich und greift f7 an; ein Opfer braucht zusätzliche konkrete Gründe."
+      ],
+      "explanation": "f7 ist ein Angriffsziel, kein automatisch gewinnbares Feld.",
+      "claim_ids": [
+        "C01"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF01"
+    },
+    {
+      "id": "X02",
+      "objective_id": "O02",
+      "chapter_id": "CH02",
+      "node_id": "Na0eb512394fffe",
+      "path_id": "XP02",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Was muss vor der Springerroute d2–f1–g3 vorbereitet sein?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "f1 muss frei sein; nach der Rochade kann Re1 das Feld räumen, sofern Gegenspiel geprüft ist."
+        },
+        {
+          "id": "B",
+          "text": "Der Springer kann über den Turm f1 hinweg nach g3 springen."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "f1 muss frei sein; nach der Rochade kann Re1 das Feld räumen, sofern Gegenspiel geprüft ist."
+      ],
+      "explanation": "Der Springer muss auf jedem Zwischenfeld legal landen können; Re1 räumt f1.",
+      "claim_ids": [
+        "C02"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF02"
+    },
+    {
+      "id": "X03",
+      "objective_id": "O03",
+      "chapter_id": "CH03",
+      "node_id": "Nf1367dbd4fd05e",
+      "path_id": "XP03",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Warum ist das sofortige …d5 hier besonders kritisch?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Schwarz hat noch nicht rochiert; exd5 und Qb3 können die Diagonale nach f7 ausnutzen."
+        },
+        {
+          "id": "B",
+          "text": "…d5 ist in jeder italienischen Stellung ein Fehler."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Schwarz hat noch nicht rochiert; exd5 und Qb3 können die Diagonale nach f7 ausnutzen."
+      ],
+      "explanation": "Der Vergleich mit P05 zeigt die Grenze: Rochade und Figurenaufstellung verändern den Hebel.",
+      "claim_ids": [
+        "C04"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF03"
+    },
+    {
+      "id": "X04",
+      "objective_id": "O04",
+      "chapter_id": "CH04",
+      "node_id": "Nf7409fcfa1b472",
+      "path_id": "XP04",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Wie beantwortet die gezeigte Bd2-Linie das Schach?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Bd2 entwickelt und stellt eine Figur zwischen Läufer b4 und König e1."
+        },
+        {
+          "id": "B",
+          "text": "Weiß kann zuerst rochieren und das Schach ignorieren."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Bd2 entwickelt und stellt eine Figur zwischen Läufer b4 und König e1."
+      ],
+      "explanation": "Rochieren ist im Schach verboten. Bd2 beantwortet es und erhält grundsätzlich das Rochaderecht.",
+      "claim_ids": [
+        "C06"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF04"
+    },
+    {
+      "id": "X05",
+      "objective_id": "O05",
+      "chapter_id": "CH05",
+      "node_id": "N1f989b35a88266",
+      "path_id": "XP05",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welchen Zweck erfüllt c3 nach Annahme des Evans-Gambits?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Den Läufer b4 mit Tempo angreifen und d4 stützen."
+        },
+        {
+          "id": "B",
+          "text": "Den geopferten b-Bauern sofort zurücknehmen."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Den Läufer b4 mit Tempo angreifen und d4 stützen."
+      ],
+      "explanation": "c3 gewinnt kein Material zurück. Das Tempo soll Entwicklung und Zentralspiel ermöglichen.",
+      "claim_ids": [
+        "C08"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF05"
+    },
+    {
+      "id": "X06",
+      "objective_id": "O06",
+      "chapter_id": "CH06",
+      "node_id": "N2530cd647be2ba",
+      "path_id": "XP06",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Weshalb ist …Na5 eine eigenständige schwarze Idee?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Der Springer greift den Läufer c4 an; Schwarz setzt auf Tempi und Entwicklung statt sofort auf Materialrückgewinn."
+        },
+        {
+          "id": "B",
+          "text": "…Na5 deckt f7 und gewinnt ohne weiteres Zutun einen Bauern."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Der Springer greift den Läufer c4 an; Schwarz setzt auf Tempi und Entwicklung statt sofort auf Materialrückgewinn."
+      ],
+      "explanation": "Der Springer a5 deckt f7 nicht. Entscheidend ist der Angriff auf den Läufer.",
+      "claim_ids": [
+        "C11"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF06"
+    },
+    {
+      "id": "X07",
+      "objective_id": "O07",
+      "chapter_id": "CH07",
+      "node_id": "Nba00451905f1c9",
+      "path_id": "XP07",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Was unterscheidet …Be7 von …Bc5 im ruhigen Aufbau?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Schwarz entwickelt für die Rochade, ohne mit dem Läufer direkt auf f2 zu zielen."
+        },
+        {
+          "id": "B",
+          "text": "Beide Läuferzüge führen sofort in dieselbe Stellung."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Schwarz entwickelt für die Rochade, ohne mit dem Läufer direkt auf f2 zu zielen."
+      ],
+      "explanation": "Eine Zugumstellung verlangt identische Figuren, Zugrecht, Rochade- und legale En-passant-Rechte.",
+      "claim_ids": [
+        "C14"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF07"
+    },
+    {
+      "id": "X08",
+      "objective_id": "O08",
+      "chapter_id": "CH08",
+      "node_id": "N0cdf7cb30a4aa1",
+      "path_id": "XP08",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welche Prüfroutine hilft nach dem schwarzen Damenzug nach g5?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Vor dem Turmangriff auf f7 die Drohungen gegen g2 und die möglichen Schachs prüfen."
+        },
+        {
+          "id": "B",
+          "text": "Den Turm gewinnen; der Gegner muss zuerst den Angriff auf die eigene Dame beantworten."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Vor dem Turmangriff auf f7 die Drohungen gegen g2 und die möglichen Schachs prüfen."
+      ],
+      "explanation": "Die Dame g5 ist nicht angegriffen. Der Partieverlauf zeigt eine konkrete Mattgefahr.",
+      "claim_ids": [
+        "C19"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF08"
+    },
+    {
+      "id": "X09",
+      "objective_id": "O09",
+      "chapter_id": "CH09",
+      "node_id": "Nf828c5d04843e0",
+      "path_id": "XP09",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Wie verändert fxe3 die Pläne?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Weiß erhält Doppelbauern und eine halboffene f-Linie; Türme und König müssen den Plan erst ermöglichen."
+        },
+        {
+          "id": "B",
+          "text": "Doppelbauern sind immer schlecht und jede Turmaktivität ist unwichtig."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Weiß erhält Doppelbauern und eine halboffene f-Linie; Türme und König müssen den Plan erst ermöglichen."
+      ],
+      "explanation": "Statische Schwächen und dynamische Linien müssen gemeinsam bewertet werden.",
+      "claim_ids": [
+        "C20"
+      ],
+      "transfer": "original",
+      "family": "ITALIAN-AF09"
+    },
+    {
+      "id": "X10",
+      "objective_id": "O07",
+      "chapter_id": "CH07",
+      "node_id": "N1523a36e04b67f",
+      "path_id": "XP-TRANSFER",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Welcher Plan ist in dieser bisher nicht gezeigten Stellung strukturell begründet?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Zentrum und Entwicklung prüfen; d4 ist ein möglicher vorbereiteter Hebel, kein automatisches Opfer auf f7."
+        },
+        {
+          "id": "B",
+          "text": "Sofort einen Karlsbader Minderheitsangriff gegen einen Bauern auf c6 beginnen."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Vergleiche die zentralen Bauern.",
+        "Ein schwarzer Bauer auf c6 fehlt.",
+        "Die d3/e4-Struktur verlangt eine Prüfung von d4."
+      ],
+      "explanation": "Der bekannte Zentralgedanke ist übertragbar. Ein Karlsbader c6-Ziel existiert hier nicht. Figuren und Königssicherheit entscheiden über das Tempo.",
+      "claim_ids": [
+        "C14"
+      ],
+      "transfer": "near_transfer",
+      "family": "ITALIAN-TRANSFER01"
+    },
+    {
+      "id": "X11",
+      "objective_id": "O08",
+      "chapter_id": "CH08",
+      "node_id": "N0cdf7cb30a4aa1",
+      "path_id": "XP08",
+      "ply": 0,
+      "type": "single_choice",
+      "prompt": "Gegenbeispiel: Warum beweist der Angriff auf f7 hier keinen guten Materialzug?",
+      "solutions": [],
+      "options": [
+        {
+          "id": "A",
+          "text": "Die schwarze Dame erzeugt eigene konkrete Drohungen; Schachs und Königssicherheit haben Vorrang."
+        },
+        {
+          "id": "B",
+          "text": "Ein Angriff auf f7 ist unabhängig von der Stellung stets entscheidend."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "hints": [
+        "Lies die Brettveränderung des letzten Zugs.",
+        "Vergleiche das Angriffsziel mit der Figurenstellung.",
+        "Vor dem Turmangriff auf f7 die Drohungen gegen g2 und die möglichen Schachs prüfen."
+      ],
+      "explanation": "Die Dame g5 ist nicht angegriffen. Der Partieverlauf zeigt eine konkrete Mattgefahr.",
+      "claim_ids": [
+        "C19"
+      ],
+      "transfer": "counterexample",
+      "family": "ITALIAN-COUNTER01"
+    }
+  ],
+  "practice": [
+    {
+      "id": "IT-SE01",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH01",
+      "objective_id": "O01",
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M17"
+      ],
+      "reference_id": "R01",
+      "candidate_id": "UE01",
+      "continuation_uci": [],
+      "prompt": "Was bedeutet der Läuferzug nach c4 in dieser Stellung?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "f7 ist ein Angriffsziel, kein automatisch gewinnbares Feld.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Der Läufer entwickelt sich und greift f7 an; ein Opfer braucht zusätzliche konkrete Gründe.",
+            "feedback": "f7 ist ein Angriffsziel, kein automatisch gewinnbares Feld."
+          },
+          {
+            "id": "B",
+            "text": "Weil nur der König f7 deckt, gewinnt Bxf7+ immer.",
+            "feedback": "f7 ist ein Angriffsziel, kein automatisch gewinnbares Feld."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE02",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH02",
+      "objective_id": "O02",
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19",
+        "ITM01"
+      ],
+      "reference_id": "R02",
+      "candidate_id": "UE02",
+      "continuation_uci": [],
+      "prompt": "Was muss vor der Springerroute d2–f1–g3 vorbereitet sein?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Der Springer muss auf jedem Zwischenfeld legal landen können; Re1 räumt f1.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "f1 muss frei sein; nach der Rochade kann Re1 das Feld räumen, sofern Gegenspiel geprüft ist.",
+            "feedback": "Der Springer muss auf jedem Zwischenfeld legal landen können; Re1 räumt f1."
+          },
+          {
+            "id": "B",
+            "text": "Der Springer kann über den Turm f1 hinweg nach g3 springen.",
+            "feedback": "Der Springer muss auf jedem Zwischenfeld legal landen können; Re1 räumt f1."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE03",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH03",
+      "objective_id": "O03",
+      "mechanism_ids": [
+        "M17",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R03",
+      "candidate_id": "UE03",
+      "continuation_uci": [],
+      "prompt": "Warum ist das sofortige …d5 hier besonders kritisch?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Der Vergleich mit P05 zeigt die Grenze: Rochade und Figurenaufstellung verändern den Hebel.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Schwarz hat noch nicht rochiert; exd5 und Qb3 können die Diagonale nach f7 ausnutzen.",
+            "feedback": "Der Vergleich mit P05 zeigt die Grenze: Rochade und Figurenaufstellung verändern den Hebel."
+          },
+          {
+            "id": "B",
+            "text": "…d5 ist in jeder italienischen Stellung ein Fehler.",
+            "feedback": "Der Vergleich mit P05 zeigt die Grenze: Rochade und Figurenaufstellung verändern den Hebel."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE04",
+      "passage_ids": [
+        "T01"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH04",
+      "objective_id": "O04",
+      "mechanism_ids": [
+        "M05",
+        "M06",
+        "M15",
+        "ITM01"
+      ],
+      "reference_id": "R04",
+      "candidate_id": "UE04",
+      "continuation_uci": [],
+      "prompt": "Wie beantwortet die gezeigte Bd2-Linie das Schach?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Rochieren ist im Schach verboten. Bd2 beantwortet es und erhält grundsätzlich das Rochaderecht.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Bd2 entwickelt und stellt eine Figur zwischen Läufer b4 und König e1.",
+            "feedback": "Rochieren ist im Schach verboten. Bd2 beantwortet es und erhält grundsätzlich das Rochaderecht."
+          },
+          {
+            "id": "B",
+            "text": "Weiß kann zuerst rochieren und das Schach ignorieren.",
+            "feedback": "Rochieren ist im Schach verboten. Bd2 beantwortet es und erhält grundsätzlich das Rochaderecht."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE05",
+      "passage_ids": [
+        "T06"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH05",
+      "objective_id": "O05",
+      "mechanism_ids": [
+        "M16",
+        "M10",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R05",
+      "candidate_id": "UE05",
+      "continuation_uci": [],
+      "prompt": "Welchen Zweck erfüllt c3 nach Annahme des Evans-Gambits?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "c3 gewinnt kein Material zurück. Das Tempo soll Entwicklung und Zentralspiel ermöglichen.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Den Läufer b4 mit Tempo angreifen und d4 stützen.",
+            "feedback": "c3 gewinnt kein Material zurück. Das Tempo soll Entwicklung und Zentralspiel ermöglichen."
+          },
+          {
+            "id": "B",
+            "text": "Den geopferten b-Bauern sofort zurücknehmen.",
+            "feedback": "c3 gewinnt kein Material zurück. Das Tempo soll Entwicklung und Zentralspiel ermöglichen."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE06",
+      "passage_ids": [
+        "T10"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH06",
+      "objective_id": "O06",
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R06",
+      "candidate_id": "UE06",
+      "continuation_uci": [],
+      "prompt": "Weshalb ist …Na5 eine eigenständige schwarze Idee?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Der Springer a5 deckt f7 nicht. Entscheidend ist der Angriff auf den Läufer.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Der Springer greift den Läufer c4 an; Schwarz setzt auf Tempi und Entwicklung statt sofort auf Materialrückgewinn.",
+            "feedback": "Der Springer a5 deckt f7 nicht. Entscheidend ist der Angriff auf den Läufer."
+          },
+          {
+            "id": "B",
+            "text": "…Na5 deckt f7 und gewinnt ohne weiteres Zutun einen Bauern.",
+            "feedback": "Der Springer a5 deckt f7 nicht. Entscheidend ist der Angriff auf den Läufer."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE07",
+      "passage_ids": [
+        "T07"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH07",
+      "objective_id": "O07",
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R07",
+      "candidate_id": "UE07",
+      "continuation_uci": [],
+      "prompt": "Was unterscheidet …Be7 von …Bc5 im ruhigen Aufbau?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Eine Zugumstellung verlangt identische Figuren, Zugrecht, Rochade- und legale En-passant-Rechte.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Schwarz entwickelt für die Rochade, ohne mit dem Läufer direkt auf f2 zu zielen.",
+            "feedback": "Eine Zugumstellung verlangt identische Figuren, Zugrecht, Rochade- und legale En-passant-Rechte."
+          },
+          {
+            "id": "B",
+            "text": "Beide Läuferzüge führen sofort in dieselbe Stellung.",
+            "feedback": "Eine Zugumstellung verlangt identische Figuren, Zugrecht, Rochade- und legale En-passant-Rechte."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE08",
+      "passage_ids": [
+        "T11"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH08",
+      "objective_id": "O08",
+      "mechanism_ids": [
+        "M16",
+        "M17",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R08",
+      "candidate_id": "UE08",
+      "continuation_uci": [],
+      "prompt": "Welche Prüfroutine hilft nach dem schwarzen Damenzug nach g5?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Die Dame g5 ist nicht angegriffen. Der Partieverlauf zeigt eine konkrete Mattgefahr.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Vor dem Turmangriff auf f7 die Drohungen gegen g2 und die möglichen Schachs prüfen.",
+            "feedback": "Die Dame g5 ist nicht angegriffen. Der Partieverlauf zeigt eine konkrete Mattgefahr."
+          },
+          {
+            "id": "B",
+            "text": "Den Turm gewinnen; der Gegner muss zuerst den Angriff auf die eigene Dame beantworten.",
+            "feedback": "Die Dame g5 ist nicht angegriffen. Der Partieverlauf zeigt eine konkrete Mattgefahr."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE09",
+      "passage_ids": [
+        "T04"
+      ],
+      "kind": "plan",
+      "chapter_id": "CH09",
+      "objective_id": "O09",
+      "mechanism_ids": [
+        "M09",
+        "M10",
+        "M12",
+        "M15",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R09",
+      "candidate_id": "UE09",
+      "continuation_uci": [],
+      "prompt": "Wie verändert fxe3 die Pläne?",
+      "hint": "Lies die Brettveränderung des letzten Zugs.",
+      "explanation": "Statische Schwächen und dynamische Linien müssen gemeinsam bewertet werden.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Weiß erhält Doppelbauern und eine halboffene f-Linie; Türme und König müssen den Plan erst ermöglichen.",
+            "feedback": "Statische Schwächen und dynamische Linien müssen gemeinsam bewertet werden."
+          },
+          {
+            "id": "B",
+            "text": "Doppelbauern sind immer schlecht und jede Turmaktivität ist unwichtig.",
+            "feedback": "Statische Schwächen und dynamische Linien müssen gemeinsam bewertet werden."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE10",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "threat",
+      "chapter_id": "CH01",
+      "objective_id": "O01",
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M17"
+      ],
+      "reference_id": "R01",
+      "continuation_uci": [],
+      "candidate_id": null,
+      "prompt": "Markiere den bestehenden Angriff des italienischen Läufers auf den schwarzen f-Bauern.",
+      "hint": "Prüfe die tatsächlichen Figuren, legalen Felder und die letzte Brettveränderung.",
+      "explanation": "Der Läufer c4 greift f7 über d5 und e6 an. Der König deckt f7; die Markierung beweist kein gutes Opfer.",
+      "answer": {
+        "format": "arrow_select",
+        "accepted_arrows": [
+          {
+            "from_square": "c4",
+            "to_square": "f7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "IT-SE11",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "key_square",
+      "chapter_id": "CH02",
+      "objective_id": "O02",
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19",
+        "ITM01"
+      ],
+      "reference_id": "R02",
+      "continuation_uci": [],
+      "candidate_id": null,
+      "prompt": "Auf welchem Feld soll die gelehrte Springerroute d2–f1–… enden?",
+      "hint": "Prüfe die tatsächlichen Figuren, legalen Felder und die letzte Brettveränderung.",
+      "explanation": "g3 ist ein bedingtes Ziel. Vorher muss f1 frei sein und gegnerisches Gegenspiel geprüft werden.",
+      "answer": {
+        "format": "square_select",
+        "accepted_squares": [
+          "g3"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE12",
+      "passage_ids": [
+        "T10"
+      ],
+      "kind": "development",
+      "chapter_id": "CH06",
+      "objective_id": "O06",
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R06",
+      "continuation_uci": [],
+      "candidate_id": null,
+      "prompt": "Schwarz: Führe die gelehrte Entwicklung mit Tempo gegen den Läufer aus.",
+      "hint": "Prüfe die tatsächlichen Figuren, legalen Felder und die letzte Brettveränderung.",
+      "explanation": "…Na5 ist die in der Quelle behandelte Antwort; der sofortige Materialrückgewinn ist eine andere, taktisch kritische Variante.",
+      "answer": {
+        "format": "move",
+        "moves": [
+          {
+            "uci": "c6a5",
+            "feedback": "…Na5 greift den Läufer c4 an und setzt auf aktive Kompensation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "IT-SE13",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "maneuver",
+      "chapter_id": "CH02",
+      "objective_id": "O02",
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "M19",
+        "ITM01"
+      ],
+      "reference_id": "R-MANEUVER",
+      "continuation_uci": [],
+      "candidate_id": null,
+      "prompt": "Führe die erklärte Umgruppierung aus; die schwarzen Beispielantworten werden eingespielt.",
+      "hint": "Prüfe die tatsächlichen Figuren, legalen Felder und die letzte Brettveränderung.",
+      "explanation": "Re1 räumt f1. Nf1 und Ng3 verbessern den Springer. Die konkreten gegnerischen Antworten machen dies zu einer geführten Quellenfolge, nicht zu einem universellen Zwangsplan.",
+      "answer": {
+        "format": "guided_board_sequence",
+        "accepted_sequence_uci": [
+          "f1e1",
+          "f8e8",
+          "d2f1",
+          "c8e6",
+          "f1g3"
+        ],
+        "learner_move_indices": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "IT-SE14",
+      "passage_ids": [
+        "T02"
+      ],
+      "kind": "sparring",
+      "chapter_id": "CH01",
+      "objective_id": "O01",
+      "mechanism_ids": [
+        "M12",
+        "M16",
+        "M17"
+      ],
+      "reference_id": "R-SPAR",
+      "continuation_uci": [],
+      "candidate_id": null,
+      "prompt": "Entwickle den Läufer nach c4 und spiele die Entwicklung für zwei eigene Züge gegen Stockfish weiter.",
+      "hint": "Prüfe die tatsächlichen Figuren, legalen Felder und die letzte Brettveränderung.",
+      "explanation": "Das Lernziel ist Bc4 und anschließende legale Entwicklung. Eine kurze Runde beweist keine praktische Beherrschung der gesamten Eröffnung.",
+      "answer": {
+        "format": "sparring",
+        "turns": 2,
+        "goal_moves": [
+          "f1c4"
+        ]
+      }
+    },
+    {
+      "id": "IT-SE15",
+      "passage_ids": [
+        "T07"
+      ],
+      "kind": "transfer",
+      "chapter_id": "CH07",
+      "objective_id": "O07",
+      "mechanism_ids": [
+        "M09",
+        "M18",
+        "ITM01"
+      ],
+      "reference_id": "R-P14",
+      "continuation_uci": [
+        "a7a6",
+        "c4b3",
+        "h7h6",
+        "h2h3",
+        "g8h8"
+      ],
+      "candidate_id": null,
+      "prompt": "Welche Planübertragung ist auf dieser neuen Stellung begründet?",
+      "hint": "Prüfe die tatsächlichen Figuren, legalen Felder und die letzte Brettveränderung.",
+      "explanation": "Ein allgemeiner Zentralgedanke kann passen; das spezielle Karlsbader Angriffsziel existiert hier nicht.",
+      "answer": {
+        "format": "choice",
+        "options": [
+          {
+            "id": "A",
+            "text": "Zentralspiel mit d4 anhand von Entwicklung und Gegenspiel prüfen.",
+            "feedback": "Der Zentralgedanke passt, der Zeitpunkt muss berechnet werden."
+          },
+          {
+            "id": "B",
+            "text": "Den Karlsbader Minderheitsangriff gegen c6 unverändert übernehmen.",
+            "feedback": "Ein schwarzer Bauer auf c6 fehlt; das klassische Angriffsziel ist nicht vorhanden."
+          }
+        ],
+        "correct_option_ids": [
+          "A"
+        ]
+      }
+    }
+  ],
+  "matching_rules": [
+    {
+      "objective_id": "O08",
+      "node_id": "N13294567c5ba2b",
+      "move": "h5d1",
+      "chapter_id": "CH08",
+      "relationship": "exact_position_and_move",
+      "requirement": "Nur bestätigter Analysebefund derselben Stellung und desselben Fehlzugs; keine Diagnose aus bloßer Repertoireabweichung."
+    },
+    {
+      "objective_id": "O08",
+      "node_id": "N3f14009766c295",
+      "move": "d8h4",
+      "chapter_id": "CH08",
+      "relationship": "exact_position_and_move",
+      "requirement": "Nur bestätigter Analysebefund derselben Stellung und desselben Fehlzugs; keine Diagnose aus bloßer Repertoireabweichung."
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "date": "2026-12-09",
+  "sources": [
+    {
+      "id": "F01",
+      "work_id": "W01",
+      "locator": "docs/openings/modern-chess-openings-15th-edition-0-15nbsped-0812936825-9780812936827_compress.pdf",
+      "sha256": "af85b5b7615c291f99b1c1cc9aa4639b941d984087be2226a3a69c088d6f4fc0",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "766 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 766,
+      "analyzed_pdf_pages": [
+        2,
+        3,
+        4,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        170
+      ],
+      "limitations": [
+        "Ältere Theorie; Tabellen und Figurenschrift teils fehlerhaft extrahiert. Nur ausgewählte italienische Seiten ausgewertet."
+      ]
+    },
+    {
+      "id": "F02",
+      "work_id": "W02",
+      "locator": "docs/openings/italian/italian-chess.pdf",
+      "sha256": "ff6f2f595c1db67858473cefb802a5d0b094f8f639ed05da59a74ac6b29ef2e8",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "22 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 22,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "limitations": [
+        "Auszug: Inhaltsverzeichnis, Vorwort, Konzept S. 11–13 und Kapitel 3 S. 26–40; Strategie- und Endspielkapitel fehlen."
+      ]
+    },
+    {
+      "id": "F03",
+      "work_id": "W03",
+      "locator": "docs/openings/italian/Modernized-Italian-Game.pdf",
+      "sha256": "b8ed935e107d1edfef932c999fa7193833c8238f880d4828a58e6fd441be7f45",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "18 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 18,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "limitations": [
+        "18-seitige Leseprobe, kein Vollbuch. Kapitel 2–4 nur im Inhaltsverzeichnis. Steinitz–Zukertort bricht ab."
+      ]
+    },
+    {
+      "id": "F04",
+      "work_id": "W04",
+      "locator": "docs/openings/italian/BATTLING-THE-AGGRESSIVE-ITALIAN.pdf",
+      "sha256": "e0c4e325bfaf13c97b6acfeca76cf8725f221a3f39a20d6cdc8438865f12e174",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "15 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 15,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "limitations": [
+        "Leseprobe bis S. 15. Figurensymbole fehlen im Text; Hauptlinie auf PDF-S. 12–13 zusätzlich visuell kontrolliert."
+      ]
+    },
+    {
+      "id": "F05",
+      "work_id": "W05",
+      "locator": "docs/openings/italian/Microsoft Word - Beating 1 e4 e5 typeset.doc.pdf",
+      "sha256": "42f8b1ee715234ab08bb3794be775cecea97dfa3af008e0107a6963a966e2782",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "13 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 13,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "limitations": [
+        "Auszug mit Einleitung und Kapitel 2 S. 49–56. Zweispaltige Extraktion benötigt manuelle Zuordnung; keine vollständige Theorie."
+      ]
+    },
+    {
+      "id": "F06",
+      "work_id": "W06",
+      "locator": "docs/openings/italian/Italian Game_ Complete Opening Guide & Variations.pdf",
+      "sha256": "07943a205ec9290acb3586eae6500d53d8a3ac15592d7ef39fe2a9140d31f678",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "39 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 39,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "limitations": [
+        "Webausdruck vom 08.12.2026. Teils illegale oder fehlerhaft bezeichnete Züge (z. B. „…ed5“, Bb5 ohne Schachzeichen). Modellpartien abgeschnitten; keine vollständigen PGNs oder verlässlichen Populationsfilter."
+      ]
+    },
+    {
+      "id": "F07",
+      "work_id": "W07",
+      "locator": "docs/openings/italian/Italian Game Table Repertoire 2025 (F).pdf",
+      "sha256": "214802c45d79b9172f230dea3089c5dd23c753c6e4418ebca0da40e86a9ec31b",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "25 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 25,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        25
+      ],
+      "limitations": [
+        "Autor und Erscheinungsjahr nicht verifiziert; „2025“ ist nur Teil des Dateinamens. Tabellen ohne ausreichende Planerklärungen. Inventarquelle, keine alleinige Theoriebegründung."
+      ]
+    },
+    {
+      "id": "F10",
+      "work_id": "W10",
+      "locator": "docs/openings/italian/Italienische Partie_ kompletter Leitfaden und Strategie _ WhyThisMove.pdf",
+      "sha256": "71813c1802578a54ba7b0a62ffb694992a223a394ad4b89a43ad244fcb100086",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "15 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 15,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "limitations": [
+        "Während der Bearbeitung hinzugekommener Webausdruck vom 09.12.2026. Nur ergänzende Orientierung: pauschale Vorteilsaussagen und f7-Erklärungen ohne konkrete Evidenz, keine nachprüfbaren Enginebudgets. Keine alleinige Grundlage für Kursbehauptungen."
+      ]
+    },
+    {
+      "id": "F11",
+      "work_id": "W11",
+      "locator": "docs/openings/italian/The Chess _Italian Game_ Handbook_ Traps for White.pdf",
+      "sha256": "57d55d91d3fc44c9bae37c09d920001576f72d267571000d1c991ba9721ae28c",
+      "inspection_method": "PDFKit-Textextraktion; manuelle Lektüre der angegebenen Seiten; S04 PDF-S.13 zusätzlich als Bild kontrolliert.",
+      "access": "supplied_local_file",
+      "available_content": "50 PDF-Seiten",
+      "analysis_scope": "Nur die angegebenen Seiten; Leseprobe nicht als Vollbuch behandelt.",
+      "usage": "Nur Fakten, Zugdaten und eigene Paraphrasen im Kurs; keine PDF-Verteilung.",
+      "pdf_pages": 50,
+      "analyzed_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "limitations": [
+        "Webausdruck vom 09.12.2026, Artikel vom 16.02.2026. Konstruierte Fallen, ausdrücklich keine Meisterpartien. Wertungen und Häufigkeitsaussagen ohne ausreichende Nachweise nicht übernommen."
+      ]
+    },
+    {
+      "id": "F09",
+      "work_id": "W09",
+      "locator": "backend/data/knowledge/damengambit-0.3.0.json",
+      "sha256": "f4eead5aba8803314f6d7aed359cbd9d72eed28e94960341bfbc83984d680f12",
+      "inspection_method": "Strukturierte JSON-Profile und Transfergrenzen eingesehen.",
+      "analysis_scope": "Wiederverwendete Definitionen mit unveränderten fachlichen Feldern.",
+      "available_content": "Versionierte Strategiedefinitionen",
+      "usage": "Projektinterne Wiederverwendung.",
+      "analyzed_pdf_pages": []
+    }
+  ],
+  "works": [
+    {
+      "id": "W01",
+      "title": "Modern Chess Openings, 15th edition",
+      "authors": [
+        "Nick de Firmian"
+      ],
+      "publication_year": 2008
+    },
+    {
+      "id": "W02",
+      "title": "Winning with the Slow (but Venomous!) Italian",
+      "authors": [
+        "Karsten Müller",
+        "Georgios Souleidis"
+      ],
+      "publication_year": 2016
+    },
+    {
+      "id": "W03",
+      "title": "The Modernized Italian Game for White",
+      "authors": [
+        "Alexander Kalinin",
+        "Nikolai Kalinichenko"
+      ],
+      "publication_year": 2021
+    },
+    {
+      "id": "W04",
+      "title": "Battling the Aggressive Italian Game: Calm Precision Against Fierce Attacks",
+      "authors": [
+        "Milos Pavlovic"
+      ],
+      "publication_year": 2025
+    },
+    {
+      "id": "W05",
+      "title": "Beating 1 e4 e5",
+      "authors": [
+        "John Emms"
+      ],
+      "publication_year": 2010
+    },
+    {
+      "id": "W06",
+      "title": "Italian Game: Complete Opening Guide & Variations",
+      "authors": [
+        "Federico Vinas / 365Chess"
+      ],
+      "publication_year": 2026
+    },
+    {
+      "id": "W07",
+      "title": "Italian Game Table Repertoire 2025 (F)",
+      "authors": [],
+      "publication_year": null
+    },
+    {
+      "id": "W10",
+      "title": "Italienische Partie: kompletter Leitfaden und Strategie",
+      "authors": [
+        "WhyThisMove",
+        "Einzelautor nicht ausgewiesen"
+      ],
+      "publication_year": null
+    },
+    {
+      "id": "W11",
+      "title": "The Chess “Italian Game” Handbook: Traps for White",
+      "authors": [
+        "Ihechikara Abba / freeCodeCamp"
+      ],
+      "publication_year": 2026
+    },
+    {
+      "id": "W09",
+      "title": "ChessOS-Mechanismenbibliothek Damengambit 0.3.0",
+      "authors": [
+        "ChessOS"
+      ],
+      "publication_year": 2026
+    }
+  ],
+  "source_count": 9,
+  "content_sources": 7,
+  "duplicate_policy": "Leseproben nicht mit ihren vollständigen Werken doppelt zählen.",
+  "disagreements": [
+    {
+      "issue": "Emms bevorzugt nach 8.Nc4 das aktive …d5; das ältere ruhige Schema wird dadurch nicht pauschal widerlegt.",
+      "resolution": "Voraussetzungen und Abzweige getrennt gelehrt."
+    },
+    {
+      "issue": "365Chess verwechselt u. a. Figurfarbe/Bezeichnung und enthält „…ed5“ ohne legalen Sinn.",
+      "resolution": "Keine ungeprüfte Übernahme; SAN/UCI/FEN vom Parser berechnet."
+    }
+  ]
+}

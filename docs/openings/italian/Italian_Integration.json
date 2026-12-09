@@ -1,0 +1,50 @@
+{
+  "module": {
+    "id": "e4f5cd45-a8bb-4de4-b3bd-bf5c1f226881",
+    "module_id": "italian-opening-both",
+    "version": "0.1.1",
+    "title": "Italienische Eröffnung · Italian Opening",
+    "perspective": "both",
+    "locale": "de-DE",
+    "status": "validated",
+    "scope": "Beide Farben: Pianissimo, offenes Italienisch, Evans, Zweispringerspiel, Nebenwege, Modellpartien und Transfer.",
+    "exclusions": [
+      "Keine vollständige ECO-Enzyklopädie oder aktuelle Turnierrepertoiregarantie.",
+      "Fritz, Ulvestad, Max-Lange, Rousseau, Jerome, Deutz, Rosentreter, frühe …g6/…f5 sowie die vollständige a4-Theorie sind kartiert, nicht vertieft trainiert.",
+      "Nicht gelieferte Strategie- und Endspielkapitel werden nicht als eingesehen ausgegeben."
+    ],
+    "content_hash": "9d0206291632dcb267f80d3df6b7a26fd8da2adc11815c60cae2b1062e0f1f77",
+    "review_kind": "ai_assisted_editorial_pilot",
+    "has_strategy_practice": true
+  },
+  "engine_policy": "module-engine-v3",
+  "engine_passed": true,
+  "checks": 345,
+  "search_cache_entries": 557,
+  "previous_module_versions_unchanged": true,
+  "private_existing_records_unchanged": {
+    "module_learning_progress": true,
+    "module_learning_attempts": true,
+    "strategy_practice_attempts": true
+  },
+  "private_record_counts_before": {
+    "module_learning_progress": 4,
+    "module_learning_attempts": 15,
+    "strategy_practice_attempts": 7
+  },
+  "private_record_counts_after": {
+    "module_learning_progress": 4,
+    "module_learning_attempts": 15,
+    "strategy_practice_attempts": 9
+  },
+  "concurrent_new_records": {
+    "module_learning_progress": 0,
+    "module_learning_attempts": 0,
+    "strategy_practice_attempts": 2
+  },
+  "note": "Bestehende private Datensätze sind unverändert. Zusätzlich während der Arbeit angelegte Versuche wurden erhalten; der Modulimport erzeugt keine Lernversuche.",
+  "publication": false,
+  "independent_human_review": "pending",
+  "target": "configured local application database",
+  "access": "Eröffnungen lernen → Redaktion → Lektionen ansehen / Strategische Übungen testen"
+}

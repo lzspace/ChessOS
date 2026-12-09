@@ -189,7 +189,7 @@ export function GuidedCourse({ course, accountId, entry, onModulePractice, onStr
   const completion = units.filter(unit => state.completed.includes(unit.id)).length;
   const chapterCompletion = chapterUnits.filter(unit => state.completed.includes(unit.id)).length;
   const guide = course.chapter_guides?.[chapter?.id];
-  const strategicFocus = module.module_id === 'damengambit-basis-both' && !!module.has_strategy_practice;
+  const strategicFocus = !!module.has_strategy_practice;
   const bishop = useMemo(() => bishopLesson(course), [course]);
   const transpositions = useMemo(() => transpositionPaths(course), [course]);
   const matrixExample = course.variant_study?.chapters[chapter?.id]?.[0];

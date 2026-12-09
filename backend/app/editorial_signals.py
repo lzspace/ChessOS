@@ -6,7 +6,7 @@ from sqlalchemy import select
 
 from .analysis import source_hash
 from .db import AnalysisRun, Game, LearningEvidenceSnapshot, StrategyPracticeAttempt
-from .personal_strategy import decision_rules
+from .personal_strategy import version_decision_rules
 
 MIN_LEARNERS = 3
 WINDOW_DAYS = 90
@@ -48,7 +48,7 @@ def game_signals(s, version, cutoff, now):
         LearningEvidenceSnapshot.data['strategy']['preview'].as_boolean().is_(False),
     ).order_by(LearningEvidenceSnapshot.created_at.desc(), LearningEvidenceSnapshot.id))
     signaled, seen = [], set()
-    rules_sha = decision_rules()[1]
+    rules_sha = version_decision_rules(version)[1]
     for user_id, document in snapshots:
         if user_id in seen:
             continue

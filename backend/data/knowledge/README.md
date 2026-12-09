@@ -2,6 +2,8 @@
 
 Damengambit **0.3.0** liegt als begrenzter Pilotkurs mit offengelegtem KI-gestütztem redaktionellem Review vor. Die Importfassung und die technische Abnahme sind dokumentiert. [Veröffentlichungsnachweis](../../../docs/openings/damengambit/AP13_Validierung_und_Veroeffentlichung.md)
 
+Italienische Eröffnung **0.1.1** ergänzt neun Kapitel für beide Farben, 22 Theoriepfade, drei vollständige Modellpartien und zwei Übungsarten im bestehenden Vertrag. Quellen, Prüfungen und der gesonderte Freigabestand stehen im [Kursverzeichnis](../../../docs/openings/italian/README.md). Der Quellenentwurf veröffentlicht sich nicht selbst.
+
 ## Start und Redaktionsrechte
 
 `make dev` führt Migrationen bis **0013** aus und startet neben Import- und Partieanalyseworker auch `app.knowledge_worker`. Docker Compose startet den Prüfworker nach der Datenbankmigration als eigenen Dienst. Nach einem Codeupdate laufende API- und Workerprozesse neu starten.
@@ -27,7 +29,7 @@ Prüfung ohne Datenbankänderung:
 PYTHONPATH=backend .venv/bin/python -m app.knowledge check backend/data/knowledge/damengambit-0.2.1.json
 ```
 
-Die Importfassung Damengambit 0.2.1 enthält 94 Knoten, 95 kommentierte Zugkanten, 14 Pfade und acht Aufgaben: vier Zugaufgaben, drei Einfachauswahlfragen und eine Mehrfachauswahl. Kapiteltexte und alle Erklärungsfelder sind ausgefüllt; fünf bereitgestellte Transkripte sind mit Hash und Textanker dokumentiert. Die ursprüngliche Recherche 0.1.0 bleibt unverändert als historischer Entwurf erhalten. Eine Vertragsprüfung allein bestätigt kein fachliches Review.
+Die Importfassung Damengambit 0.2.1 enthält 94 Knoten, 95 kommentierte Zugkanten, 14 Pfade und acht Aufgaben: vier Zugaufgaben, drei Einfachauswahlfragen und eine Mehrfachauswahl. Kapiteltexte und alle Erklärungsfelder sind ausgefüllt; fünf bereitgestellte Transkripte sind mit Hash und Textanker dokumentiert. Die ursprüngliche Recherche 0.1.1 bleibt unverändert als historischer Entwurf erhalten. Eine Vertragsprüfung allein bestätigt kein fachliches Review.
 
 Import über CLI mit bereits erteilter Redaktionsrolle:
 
@@ -55,7 +57,7 @@ Vor Veröffentlichung verlangt `opening-publication-v2` vollständige Erklärung
 6. Veröffentlichung: `published`; erst jetzt erscheinen Module im Lernkatalog und in persönlichen Vorschlägen.
 7. Kritischer Befund: `withdrawn`; keine neuen Aufgaben/Sessions/Empfehlungen aus dieser Version. Historische private Versuche behalten ihre Inhaltsversion und Ergebnisse.
 
-`module-engine-v2` beginnt mit 100.000 und 1.000.000 Knoten und erweitert bei Bedarf auf 3 bzw. 8 Millionen. Theoriezüge müssen in beiden berücksichtigten Suchen innerhalb von 0,05 Erwartungspunkten und 50 cp Verlust liegen; dies bestätigt eine Qualitätsklasse, keinen eindeutigen Bestzug. Aufgabenlösungen, Korrekturen und Widerlegungen haben die strengere Grenze 0,02/50 cp und maximal 0,01 numerischen Verlustdrift. Fehlermuster benötigen mindestens 0,10 Verlust und werden mindestens zwischen 1 und 3 Millionen Knoten, bei Bedarf zwischen 3 und 8 Millionen, mit derselben Driftgrenze geprüft. Illustrative Beispielantworten werden berechnet, erhalten aber keine Optimalitätsbehauptung. Diese Grenzen sind Policyentscheidungen, keine universelle Definition einer guten Eröffnung.
+`module-engine-v3` beginnt mit 100.000 und 1.000.000 Knoten und erweitert bei Bedarf auf 3 bzw. 8 Millionen. Theoriezüge müssen in beiden berücksichtigten Suchen innerhalb von 0,05 Erwartungspunkten und 50 cp Verlust liegen; dies bestätigt eine Qualitätsklasse, keinen eindeutigen Bestzug. Aufgabenlösungen, Korrekturen und Widerlegungen haben die strengere Grenze 0,02/50 cp und maximal 0,01 numerischen Verlustdrift. Fehlermuster benötigen mindestens 0,10 Verlust **oder ein in beiden Suchen neu zugelassenes Zwangsmatt**. Sie werden mindestens zwischen 1 und 3 Millionen Knoten, bei Bedarf zwischen 3 und 8 Millionen, mit derselben Driftgrenze geprüft. Beim Matt müssen zusätzlich Gewinner und Distanz unverändert sein; ein bereits bestehendes gegnerisches Zwangsmatt erfüllt die Ausnahme nicht. Historische `module-engine-v2`-Protokolle bleiben unverändert. Illustrative Beispielantworten werden berechnet, erhalten aber keine Optimalitätsbehauptung. Diese Grenzen sind Policyentscheidungen, keine universelle Definition einer guten Eröffnung.
 
 Ist der Kandidat genau der beobachtete Spitzenzug, verweist der Vergleich auf dieselbe Wurzelauswertung (`evaluation_aliases`), statt durch eine zweite Suche desselben Zuges zusätzliche Suchschwankung einzuführen. Ein kurzer vollständiger Wurzel-PV wird bei Bedarf durch eine tatsächlich ausgeführte, separat protokollierte Kindstellungssuche ergänzt (`exercise_lines.continuation_search`). Bereits ausgeführte lokale Worker-Suchen können nur mit passender Engineidentität, Wurzelstellung, vollständiger Historie, Einschränkung und Nodebudget wiederverwendet werden. Kriterien und Referenzen werden neu geprüft; eingehende Paketprotokolle sind keine vertrauenswürdige Cachequelle.
 

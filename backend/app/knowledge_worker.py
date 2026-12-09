@@ -12,6 +12,17 @@ from .knowledge_practice import PRACTICE_ENGINE_BUDGETS, practice_engine_cases, 
 
 NODES = (100000, 1000000)
 EXTENDED_NODES = (3000000, 8000000)
+POLICY = 'module-engine-v3'
+
+
+def supported_error(grades):
+    """A newly allowed forced mate is distinct from saturated WDL loss.
+
+    Call only after both exact searches and the mate outcome/distance stability
+    check. Already losing by forced mate does not set ``allows_mate``.
+    """
+    return (all(grade['expected_loss'] >= .10 for grade in grades)
+            or all(grade.get('features', {}).get('allows_mate') for grade in grades))
 
 
 def claim(db):
@@ -44,7 +55,7 @@ def validate_run(db, engine, job_id, token):
         existing = row.validation
         if existing.get('engine') and existing['engine'] != engine.identity:
             raise KnowledgeError('Engineidentität geändert; neue Inhaltsversion erforderlich.')
-        row.validation = dict(existing, engine=engine.identity, content_hash=row.content_hash, policy='module-engine-v2', passed=False)
+        row.validation = dict(existing, engine=engine.identity, content_hash=row.content_hash, policy=POLICY, passed=False)
     def search(board, key, nodes, root=None):
         cache_key = hashlib.sha256(json.dumps(dict(fen=board.root().fen(), history=[move.uci() for move in board.move_stack],
             nodes=nodes, root=root.uci() if root else None), sort_keys=True).encode()).hexdigest()
@@ -105,9 +116,9 @@ def validate_run(db, engine, job_id, token):
                     and (grade['cp_loss'] is None or grade['cp_loss'] >= -50) for grade in grades[-2:])
             if eligible and any(value['score_white']['type'] == 'mate' for pair in pairs[-2:] for value in pair):
                 eligible = stable_classification(grades[-2], grades[-1], pairs[-2], pairs[-1])['status'] == 'confirmed'
-            quality = all(grade['expected_loss'] >= .10 if allow_error else
+            quality = (supported_error(grades[-2:]) if allow_error else all(
                 grade['expected_loss'] <= max_loss and (grade['cp_loss'] is None or grade['cp_loss'] <= 50)
-                for grade in grades[-2:]) if eligible else False
+                for grade in grades[-2:])) if eligible else False
             stable = theory or drift is not None and round(drift * 2000) <= 20
             if (illustration and exact) or eligible and quality and stable:
                 budgets = [pair[0]['budget'] for pair in pairs[-2:]]
@@ -116,6 +127,8 @@ def validate_run(db, engine, job_id, token):
                     row.validation = dict(row.validation, checks={**row.validation.get('checks', {}), key: dict(
                         budgets=budgets, role='illustration' if illustration else 'error' if allow_error else 'recommendation',
                         expected_loss=grades[-1]['expected_loss'], loss_drift=drift,
+                        error_kind=('allows_mate' if all(grade.get('features', {}).get('allows_mate') for grade in grades[-2:])
+                                    else 'expected_points_loss') if allow_error else None,
                         max_allowed_loss=None if illustration or allow_error else max_loss,
                         stability_metric='quality_band' if theory else 'loss_drift',
                         optimality_asserted=False)})

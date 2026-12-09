@@ -1,0 +1,84 @@
+[Event "Vienna"]
+[Site "?"]
+[Date "1882.??.??"]
+[Round "?"]
+[White "James Mason"]
+[Black "Szymon Winawer"]
+[Result "1-0"]
+[Source "T04"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4
+{ Die Läuferentwicklung legt die italienische Diagonale fest. } 3... Bc5 4. d3
+d6 5. Be3 Bb6 6. Nbd2 h6 7. Nf1 Nf6 8. h3 Ne7 9. Ng3 c6 10. Bb3 Bxe3 11. fxe3
+{ Nach …Bxe3 und fxe3 besitzt Weiß Doppelbauern und eine halboffene f-Linie. }
+11... Qb6 12. Qd2 a5 13. c3 a4 14. Bd1 Be6 15. O-O Qc7
+{ Die Rochade bringt den Turm f1 auf die Linie; die Stellung verlangt jetzt Koordination. }
+16. Nh4 b5 17. Bc2 c5 18. Ngf5 Bxf5 19. Nxf5 Nxf5 20. Rxf5 Nd7
+{ Nach mehreren Abtäuschen steht der Turm auf f5. Die Linie ist nun tatsächlich nutzbar. }
+21. Raf1 f6 22. Bd1 a3 23. Bh5+ Ke7 24. b3 Rhf8 25. R5f3 Nb6 26. Rg3 Kd8 27.
+Bg4 Qe7 28. Be2 Kc7
+{ Der schwarze König steht auf c7. Damenflügelbauern und Zentrum beeinflussen seine Sicherheit. }
+29. d4
+{ d4 öffnet das Zentrum gegen den exponierten König. Der Flügelplan wurde durch einen Zentralstoß ergänzt. }
+29... c4 30. Rb1 g5 31. bxc4 bxc4 32. Rb4 Qe6 33. d5 Qc8 34. Bxc4 Na4 35. Bb5
+Nc5 36. Qe2 f5 37. exf5 e4 38. Bc6 Rb8 39. Qh5 Rf6 40. Rxg5 hxg5 41. Qh7+ Nd7
+42. Bxd7 Qg8 43. Rb7+ Kxb7 44. Bc8+
+{ Bc8+ beendet den Quellenpartieverlauf mit Aufgabe. Das frühere …O-O war eine wichtige Verteidigungsalternative, die der Partieverlauf nicht widerlegt. }
+1-0
+
+[Event "Jack Speigel Memorial, Southend"]
+[Site "?"]
+[Date "2009.??.??"]
+[Round "?"]
+[White "John Emms"]
+[Black "Glenn Flear"]
+[Result "1-0"]
+[Source "T08"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 a6 6. Bb3 Ba7
+{ Der Läufer b3 bleibt auf der Diagonale zum Königsflügel. } 7. Nbd2 O-O 8. Nc4
+d6 9. Bg5 h6 10. Bh4 Be6
+{ Die Fesselung auf h4–d8 bindet den Springer f6 relativ an die Dame. } 11. Ne3
+g5 12. Nxg5 hxg5 13. Bxg5
+{ Bxg5 schließt die Opferfolge ab. Weiß hat eine Figur investiert und braucht fortdauernde Aktivität. }
+13... Kg7 14. Qf3 Nb8 15. Nf5+ Bxf5 16. Qxf5 Nbd7 17. h4 Rg8 18. Rh3
+{ Rh3 nutzt den vorgerückten h-Bauern: Der Turm kann auf der dritten Reihe seitlich wechseln. }
+18... Qe7 19. Rf3 Kh8
+{ …Kh8 weicht der Diagonale aus. Der Angriff muss neu organisiert werden. } 20.
+Ke2 Rg6 21. h5 Rxg5 22. Qxg5 Kh7 23. Rg3 Rg8 24. Qf5+ Kh8 25. Rxg8+ Kxg8 26. h6
+Kh8 27. Rh1
+{ Rh1 bringt den letzten Turm ins Spiel, während der König auf e2 steht. }
+27... c6 28. Rh3 Bb6 29. Rg3 Bd8 30. Rg7 d5 31. exd5 Nc5 32. dxc6 Nxb3 33. axb3
+bxc6 34. g4 e4 35. d4 e3 36. fxe3 Qd6 37. g5 Qh2+ 38. Kd3 Qh1 39. Kc2 Qe4+ 40.
+Qxe4 Nxe4 41. Rxf7 Bxg5 42. Kd3
+{ Nach dem Damentausch und Rxf7 endet der Quellenverlauf 1–0. Das Beispiel zeigt gelungene Koordination, keinen erzwungenen Sieg seit dem frühen Opfer. }
+1-0
+
+[Event "British Championship, Douglas"]
+[Site "?"]
+[Date "2005.??.??"]
+[Round "?"]
+[White "John Emms"]
+[Black "Andrew Greet"]
+[Result "1-0"]
+[Source "T09"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 a6 6. Bb3 Ba7 7. Nbd2 O-O 8. Nc4
+d5 { …d5 nutzt die Entwicklung und stellt eine konkrete Zentralfrage. } 9. exd5
+Nxd5 10. O-O f6
+{ …f6 stützt e5; das ist eine bewusste strukturelle Konzession. } 11. Re1 Kh8
+12. h3 Re8 13. Be3 Nxe3 14. Nxe3 Na5 15. Bc2 Be6 16. d4
+{ d4 fordert die schwarze Zentralstellung heraus. } 16... exd4 17. Nxd4 Bg8 18.
+Qg4 Bxd4 19. cxd4
+{ cxd4 erzeugt einen isolierten d-Bauern. Die weißen Figuren brauchen Aktivität, bevor getauscht wird. }
+19... Nc6 20. d5 Ne5 21. Qh4 Qd6 22. Red1 Qf8 23. Rac1 Rad8 24. Bb1 Re7 25. Qb4
+c6 26. dxc6 Nxc6
+{ …Nxc6 beseitigt den d-Bauern nach dxc6. Die Struktur ist nun symmetrisch; der Plan muss sich ändern. }
+27. Qb6 Red7 28. Rxd7 Rxd7 29. Be4 Qd8 30. Qxd8 Nxd8
+{ Nach dem Damentausch ist Figurenaktivität und Königszentralisierung wichtiger als ein Angriff auf den König. }
+31. a3 g6 32. Rc8 Kg7 33. Kf1 Be6 34. Ke1 Kf7 35. Bf3 Ke7 36. Nc4 Rd1+ 37. Kxd1
+Bxc8 38. Kd2 Be6 39. Kc3 Kd7 40. Kd4 Bf7 41. Kc5 Kc7 42. Bd5 Ne6+ 43. Bxe6 Bxe6
+44. Nb6 g5 45. Nd5+ Bxd5 46. Kxd5 Kd7 47. g4 Ke7 48. Kc5 Kd7 49. Kb6 Kc8 50. a4
+Kb8 51. b4 Kc8 52. Ka7 a5 53. b5 Kc7 54. Ka8
+{ Ka8 beendet den Quellenverlauf. Der entfernte weiße König und die Bauernzüge haben eine konkrete Gewinnstellung geschaffen; Symmetrie hatte kein Remis garantiert. }
+1-0

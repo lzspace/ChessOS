@@ -1,0 +1,1366 @@
+{
+  "variants": [
+    {
+      "id": "V-P01",
+      "name": "Grundstellung",
+      "existing_path_ids": [
+        "P01"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P02",
+      "name": "Giuoco Pianissimo",
+      "existing_path_ids": [
+        "P02"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P03",
+      "name": "Zugumstellung aus …Nf6",
+      "existing_path_ids": [
+        "P03"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P04",
+      "name": "Verfrühtes …d5 ohne Rochade",
+      "existing_path_ids": [
+        "P04"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P05",
+      "name": "Vorbereitetes …d5 mit Rochade",
+      "existing_path_ids": [
+        "P05"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P06",
+      "name": "Offenes Italienisch mit Bd2",
+      "existing_path_ids": [
+        "P06"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P07",
+      "name": "Möller-Angriff",
+      "existing_path_ids": [
+        "P07"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P08",
+      "name": "Evans angenommen",
+      "existing_path_ids": [
+        "P08"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P09",
+      "name": "Evans abgelehnt",
+      "existing_path_ids": [
+        "P09"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P10",
+      "name": "Evans: Lasker-Verteidigung",
+      "existing_path_ids": [
+        "P10"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P11",
+      "name": "Polerio mit …Na5",
+      "existing_path_ids": [
+        "P11"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P12",
+      "name": "Fried Liver: exponierter König",
+      "existing_path_ids": [
+        "P12"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P13",
+      "name": "Traxler: Gegenschach vor Material",
+      "existing_path_ids": [
+        "P13"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P14",
+      "name": "Ruhig mit …Be7",
+      "existing_path_ids": [
+        "P14"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P15",
+      "name": "Schottisches Gambit",
+      "existing_path_ids": [
+        "P15"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P16",
+      "name": "Ungarische Verteidigung",
+      "existing_path_ids": [
+        "P16"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P17",
+      "name": "Pariser Verteidigung",
+      "existing_path_ids": [
+        "P17"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P18",
+      "name": "Vier Springer: …Nxe4 und …d5",
+      "existing_path_ids": [
+        "P18"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P19",
+      "name": "Blackburne-Falle als Gegenbeispiel",
+      "existing_path_ids": [
+        "P19"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P20",
+      "name": "Offene f-Linie nach …Bxe3",
+      "existing_path_ids": [
+        "P20"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P21",
+      "name": "Legal-Motiv: Matt vor Damengewinn",
+      "existing_path_ids": [
+        "P21"
+      ],
+      "scope": "Begrenzter Quellpfad mit Entscheidungspunkt.",
+      "perspective": "both"
+    },
+    {
+      "id": "V-P22",
+      "name": "Redaktionelles Gegenbeispiel: ungedeckte Dame",
+      "existing_path_ids": [
+        "P22"
+      ],
+      "scope": "Redaktionell konstruiertes Gegenbeispiel ab der belegten italienischen Grundstellung; kein Quellenrepertoire.",
+      "perspective": "both"
+    }
+  ],
+  "coverage": [
+    {
+      "variant_id": "V-P01",
+      "mechanism_id": "M12",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P01"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P01",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P01"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P01",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P01"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P02",
+      "mechanism_id": "M09",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P02"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P02",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P02"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P02",
+      "mechanism_id": "M19",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P02"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P02",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P02"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P03",
+      "mechanism_id": "M09",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P03"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P03",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P03"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P03",
+      "mechanism_id": "M19",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P03"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P03",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P03"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P04",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P04"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P04",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P04"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P04",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P04"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P05",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P05"
+      ],
+      "passage_ids": [
+        "T09"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P05",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P05"
+      ],
+      "passage_ids": [
+        "T09"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P05",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P05"
+      ],
+      "passage_ids": [
+        "T09"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P06",
+      "mechanism_id": "M05",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P06"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P06",
+      "mechanism_id": "M06",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P06"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P06",
+      "mechanism_id": "M15",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P06"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P06",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P06"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P07",
+      "mechanism_id": "M05",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P07"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P07",
+      "mechanism_id": "M06",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P07"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P07",
+      "mechanism_id": "M15",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P07"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P07",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P07"
+      ],
+      "passage_ids": [
+        "T01"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P08",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P08"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P08",
+      "mechanism_id": "M10",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P08"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P08",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P08"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P08",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P08"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P09",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P09"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P09",
+      "mechanism_id": "M10",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P09"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P09",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P09"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P09",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P09"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P10",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P10"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P10",
+      "mechanism_id": "M10",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P10"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P10",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P10"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P10",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P10"
+      ],
+      "passage_ids": [
+        "T06"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P11",
+      "mechanism_id": "M12",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P11"
+      ],
+      "passage_ids": [
+        "T10"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P11",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P11"
+      ],
+      "passage_ids": [
+        "T10"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P11",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P11"
+      ],
+      "passage_ids": [
+        "T10"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P11",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P11"
+      ],
+      "passage_ids": [
+        "T10"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P12",
+      "mechanism_id": "M12",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P12"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P12",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P12"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P12",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P12"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P12",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P12"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P13",
+      "mechanism_id": "M12",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P13"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P13",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P13"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P13",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P13"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P13",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P13"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P14",
+      "mechanism_id": "M09",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P14"
+      ],
+      "passage_ids": [
+        "T07"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P14",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P14"
+      ],
+      "passage_ids": [
+        "T07"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P14",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P14"
+      ],
+      "passage_ids": [
+        "T07"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P15",
+      "mechanism_id": "M09",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P15"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P15",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P15"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P15",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P15"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P16",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P16"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P16",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P16"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P16",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P16"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P16",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P16"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P17",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P17"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P17",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P17"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P17",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P17"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P17",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P17"
+      ],
+      "passage_ids": [
+        "T12"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P18",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P18"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P18",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P18"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P18",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P18"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P18",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P18"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P19",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P19"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P19",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P19"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P19",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P19"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P19",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P19"
+      ],
+      "passage_ids": [
+        "T11"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P20",
+      "mechanism_id": "M09",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P20"
+      ],
+      "passage_ids": [
+        "T04"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P20",
+      "mechanism_id": "M10",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P20"
+      ],
+      "passage_ids": [
+        "T04"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P20",
+      "mechanism_id": "M12",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P20"
+      ],
+      "passage_ids": [
+        "T04"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P20",
+      "mechanism_id": "M15",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P20"
+      ],
+      "passage_ids": [
+        "T04"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P20",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P20"
+      ],
+      "passage_ids": [
+        "T04"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P20",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P20"
+      ],
+      "passage_ids": [
+        "T04"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P21",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P21"
+      ],
+      "passage_ids": [
+        "T15"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P21",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P21"
+      ],
+      "passage_ids": [
+        "T15"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P21",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P21"
+      ],
+      "passage_ids": [
+        "T15"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P21",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P21"
+      ],
+      "passage_ids": [
+        "T15"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P22",
+      "mechanism_id": "M16",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P22"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P22",
+      "mechanism_id": "M17",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P22"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P22",
+      "mechanism_id": "M18",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P22"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    },
+    {
+      "variant_id": "V-P22",
+      "mechanism_id": "ITM01",
+      "relationship": "situational",
+      "reference_position_ids": [
+        "R-P22"
+      ],
+      "passage_ids": [
+        "T02"
+      ],
+      "limitation": "Lernkontext und bedingte Anwendung; weder automatische Planerkennung noch gleiche taktische Durchführung in anderen Varianten."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "VG01",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R01",
+        "R06"
+      ],
+      "mechanisms": [
+        "M12"
+      ],
+      "same_position": false,
+      "conclusion": "Angriffsgeometrie und forcierte Tempi sind aus anderen Kursen bekannt; ihre konkrete Anwendung hängt hier vom offenen Zentrum ab."
+    },
+    {
+      "id": "VG02",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R02",
+        "R07"
+      ],
+      "mechanisms": [
+        "M09"
+      ],
+      "same_position": false,
+      "conclusion": "M09 wird als bedingte Umgruppierung wiederverwendet. Anders als in Karlsbad gibt es hier keinen automatischen Angriff gegen einen Bauern c6."
+    },
+    {
+      "id": "VG03",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R03",
+        "R-P05"
+      ],
+      "mechanisms": [
+        "ITM01"
+      ],
+      "same_position": false,
+      "conclusion": "M17 erklärt die Liniengeometrie, M18 den Planwechsel. Die neue Anwendung des Zentralhebels ist nicht mit dem Damengambit-Hebel …c5 identisch."
+    },
+    {
+      "id": "VG04",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R04",
+        "R-P07"
+      ],
+      "mechanisms": [
+        "ITM01"
+      ],
+      "same_position": false,
+      "conclusion": "M05 und M06 sind funktional aus dem Damengambit übertragbar. Ein konkretes Opfer aus einer anderen Isolani-Stellung wird dadurch nicht automatisch spielbar."
+    },
+    {
+      "id": "VG05",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R05",
+        "R-P09"
+      ],
+      "mechanisms": [
+        "ITM01"
+      ],
+      "same_position": false,
+      "conclusion": "M16 priorisiert forcierte Tempi; M10 beschreibt die spätere Liniennutzung. Anders als beim Damengambit ist der geopferte Flügelbauer nicht bloß ein vorübergehendes Angebot gegen einen Zentralbauern."
+    },
+    {
+      "id": "VG06",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R06",
+        "R01"
+      ],
+      "mechanisms": [
+        "M16"
+      ],
+      "same_position": false,
+      "conclusion": "M12 und M16 betreffen aktive Figuren und Tempi. Der Mehrbauer bestimmt nicht allein die Stellung; M18 fordert bei einem Zentralstoß eine neue Bewertung."
+    },
+    {
+      "id": "VG07",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R07",
+        "R-P15"
+      ],
+      "mechanisms": [
+        "ITM01"
+      ],
+      "same_position": false,
+      "conclusion": "Der gemeinsame Zentralgedanke ist übertragbar; die konkrete Figurenstellung ist es nicht. Der Test hält eine neue Stellung zurück und fragt nach dieser Grenze."
+    },
+    {
+      "id": "VG08",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R08",
+        "R01"
+      ],
+      "mechanisms": [
+        "M17"
+      ],
+      "same_position": false,
+      "conclusion": "M16 und M17 erklären Schachs, Tempo und Fesselung. Die Gegenbeispiele verhindern, dass das allgemeine Ziel f7 mechanisch angewendet wird."
+    },
+    {
+      "id": "VG09",
+      "kind": "conditional_plan_comparison",
+      "references": [
+        "R09",
+        "R-P06"
+      ],
+      "mechanisms": [
+        "M18"
+      ],
+      "same_position": false,
+      "conclusion": "Aus dem Damengambit sind Linienaktivität und Isolani-Blockade bekannt. Der Karlsbader Minderheitsangriff ist bei c3/d3/e4 ohne schwarzes c6-Ziel nicht übertragbar."
+    },
+    {
+      "id": "VG10",
+      "kind": "transposition",
+      "references": [
+        "R-P03",
+        "R-TRANSPOSE"
+      ],
+      "mechanisms": [
+        "ITM01"
+      ],
+      "same_position": true,
+      "conclusion": "Beide Geschichten erreichen dieselbe Position einschließlich Zugrecht, Rochade- und legalem En-passant-Recht; Zähler und Historien bleiben separat."
+    }
+  ],
+  "transpositions": [
+    {
+      "paths": [
+        "P02@12",
+        "P03@12"
+      ],
+      "equal_position": true,
+      "different_history": true
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 from collections import defaultdict
 from functools import lru_cache
 import hashlib
+import json
 from pathlib import Path
 from typing import Literal
 
@@ -55,11 +56,38 @@ def decision_rules():
     return TypeAdapter(list[DecisionRule]).validate_json(raw), hashlib.sha256(raw).hexdigest()
 
 
+def version_decision_rules(version):
+    """Use legacy curated rules only for their own course, otherwise exact errors.
+
+    Published packages have already passed the engine gates. An unplayed plan
+    never becomes an error merely because a reference names a mechanism.
+    """
+    if version.module_id == MODULE:
+        return decision_rules()
+    strategy = version.payload['strategy']
+    guides = {row['chapter_id']: row for row in strategy['chapter_guides']}
+    rules = []
+    for pattern in version.compiled['errors'].values():
+        chapter = guides.get(pattern['chapter_id'])
+        if not chapter:
+            continue
+        public = {key for section in chapter['sections'] for key in section['reference_ids']}
+        key = chess.Board(pattern['context']['fen']).epd(en_passant='legal')
+        reference = next((ref for ref in strategy['references']
+                          if ref['id'] in public and ref['position_key'] == key and ref['mechanism_ids']), None)
+        if reference:
+            rules.append(DecisionRule(reference_id=reference['id'], chapter_id=pattern['chapter_id'],
+                mechanism_id=reference['mechanism_ids'][0], dimension='threat_recognition', kind='threat',
+                candidates=pattern['better_moves'], error_moves=[pattern['move']], explanation=pattern['explanation']))
+    canonical = json.dumps([rule.model_dump() for rule in rules], sort_keys=True, ensure_ascii=False)
+    return rules, hashlib.sha256(canonical.encode()).hexdigest()
+
+
 def available(s, user_id, version_id, preview):
     if preview and not s.get(KnowledgeEditor, user_id):
         raise KnowledgeError('Redaktionsberechtigung erforderlich.', 403)
     version = s.get(OpeningModuleVersion, version_id)
-    if (version is None or version.module_id != MODULE or not version.compiled.get('practice_exercises')
+    if (version is None or not version.compiled.get('practice_exercises')
             or not version.compiled.get('chapter_guides')
             or version.status == 'withdrawn' or not preview and version.status != 'published'):
         raise KnowledgeError('Strategischer Lernfokus ist für diese Kursversion nicht verfügbar.', 404)
@@ -93,7 +121,7 @@ def course_index(version):
     variants.update(exact_variants)
 
     decisions = defaultdict(list)
-    rules, rules_sha = decision_rules()
+    rules, rules_sha = version_decision_rules(version)
     for rule in rules:
         ref = refs.get(rule.reference_id)
         if ref is None or rule.chapter_id not in guides or ref.id not in guides[rule.chapter_id]['references']:
@@ -108,7 +136,11 @@ def course_index(version):
 
     structures = defaultdict(list)
     for structure in strategy.structures:
-        topic = STRUCTURE_TOPICS.get(structure.id)
+        topic = STRUCTURE_TOPICS.get(structure.id) if version.module_id == MODULE else next((
+            (mechanism, chapter_id, 'pawn_structures')
+            for chapter_id, guide in guides.items() for mechanism in structure.mechanism_ids
+            if mechanism in definitions and any(ref_id in guide['references'] for ref_id in structure.reference_position_ids)
+        ), None)
         if not topic:
             continue
         mechanism_id, chapter_id, dimension = topic
